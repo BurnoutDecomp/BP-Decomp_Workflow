@@ -3504,11 +3504,11 @@
       "name_evidence": true
     },
     "BrnDirector::Camera::Behav": {
-      "symbol": "Array::operator[]",
-      "const": true,
-      "file": "GameShared/GameClasses/Containers/CgsArray.h",
+      "symbol": "CgsContainers::Array<BrnDirector::Camera::BehaviourHelperIndex,28>::GetItem",
+      "file": "GameSource/Director/Camera/CgsArrayBehaviourHelperIndex28.cpp",
       "x360_address": "0x821FFF30",
-      "evidence": "Array<BehaviourHelperIndex,28>::operator[] const: CgsArray.h:556/557 asserts, count at +0x70, 4-byte stride; callers BehaviourManager::GenerateSceneQueries/ProcessSceneQueryResults/PostCollisionUpdateAllBehaviours/UpdateAllBehaviours/CheckNoBehavioursAreAllocatedByState iterating mBehaviourHelperIndexArray."
+      "byte_match": true,
+      "evidence": "ARTIST GenerateSceneQueries and ProcessSceneQueryResults call the same capacity-28 helper-index array accessor at 0x8221F278 and 0x8221F560. Native callers reference the actual helper-index specialization. DecFIGS BrnBehaviourManager.h:141 declares mBehaviourHelperIndexArray with that element type. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
     },
     "BrnDirector::Camera::BehaviourAfterto": {
       "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourAftertouchCrash>::IsBehaviourPrepared",
@@ -22400,6 +22400,104 @@
       "x360_address": "0x82B70640",
       "byte_match": true,
       "evidence": "ARTIST AEMS table index 10 at 0x82F87DE8 selects this native range-trigger callback. The current typed table has the same adjacent callbacks and its complete 108-byte body matches without relocations."
+    },
+    "??$SetDifference@$0P@$0P@@?$Set@G$0P@@CgsContainers@@QAAXABV01@0@Z": {
+      "symbol": "CgsContainers::Set<unsigned short,15>::SetDifference<15,15>",
+      "file": "GameShared/GameClasses/Containers/CgsSetUnsignedShort15.cpp",
+      "x360_address": "0x822E5440",
+      "byte_match": true,
+      "evidence": "ARTIST PropEntityModule::UpdateInstanceStreaming makes the pair of SetDifference calls on its 15-entry zone sets, and the XDK caller relocates to this specialization for both. DecFIGS CgsSet.h:490/550 and BrnEntityModuleUnity.cpp:28322/28332 recover the exact unsigned-short set and calls. All 264 native bytes match outside relocations; all 16 branch and 3 data references were verified."
+    },
+    "??$SetDifference@$0EI@$0EI@@?$Set@G$0EI@@CgsContainers@@QAAXABV01@0@Z": {
+      "symbol": "CgsContainers::Set<unsigned short,72>::SetDifference<72,72>",
+      "file": "GameShared/GameClasses/Containers/CgsSetUnsignedShort72.cpp",
+      "x360_address": "0x8272C810",
+      "byte_match": true,
+      "evidence": "ARTIST TrafficEntityModule::RecalculateActiveHulls calls SetDifference four times on the 72-entry active-hull sets and the XDK caller has the same typed relocation. DecFIGS CgsSet.h:865/925 and BrnTrafficUnity.cpp:16047/16080/16081/16094 corroborate the element type, capacity and caller-side API. All 264 native bytes match outside relocations; all 16 branch and 3 data references were verified."
+    },
+    "??$SetDifference@$0KA@$0KA@@?$Set@G$0KA@@CgsContainers@@QAAXABV01@0@Z": {
+      "symbol": "CgsContainers::Set<unsigned short,160>::SetDifference<160,160>",
+      "file": "GameShared/GameClasses/Containers/CgsSetUnsignedShort160.cpp",
+      "x360_address": "0x827C8608",
+      "byte_match": true,
+      "evidence": "ARTIST CrashModule::HandleNetworkCrashingTraffic calls this specialization twice to build the new and retired 160-entry sets. The XDK caller uses the same specialization, corroborated by DecFIGS CgsSet.h:1038/1098 and BrnWorldUnity.cpp:13244/13249. All 264 native bytes match outside relocations; all 16 branch and 3 data references were verified."
+    },
+    "short,72>::GetItem": {
+      "symbol": "CgsContainers::Set<unsigned short,72>::GetItem",
+      "file": "GameShared/GameClasses/Containers/CgsSetUnsignedShort72.cpp",
+      "x360_address": "0x8270A5C8",
+      "byte_match": true,
+      "evidence": "ARTIST TrafficEntityModule::SpawnShowtimeTraffic calls the unsigned-short hull accessor at 0x82743224. The XDK caller references the same type, which DecFIGS BrnTrafficEntityModule.h:478 and CgsSet.h:865 declare as a 72-entry unsigned-short set. All 124 native bytes match outside relocations; all 8 branch and 3 data references were verified."
+    },
+    "int,80>::Append": {
+      "symbol": "CgsContainers::Array<unsigned int,80>::Append",
+      "file": "GameSource/World/EntityModules/PropEntityModule/BrnPropZoneManager.cpp",
+      "x360_address": "0x822ADA78",
+      "byte_match": true,
+      "evidence": "ARTIST PropZoneManager::LoadProp appends the four-byte traffic-light instance ID at 0x822F3D90. The native caller relocates to Array<unsigned int,80>::Append. DecFIGS BrnPropZoneManager.h:89 identifies the receiver as the uint32_t traffic-light array. All 284 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "int,80>::GetItem": {
+      "symbol": "CgsContainers::Array<unsigned int,80>::GetItem",
+      "file": "GameSource/World/EntityModules/PropEntityModule/BrnPropZoneManager.cpp",
+      "x360_address": "0x822AF790",
+      "byte_match": true,
+      "evidence": "ARTIST PropZoneManager::SendTrafficLightRestoreEvents calls the same 80-entry traffic-light array getter at 0x822CDEB4 and passes the returned uint32_t instance ID to the restore event. The current XDK caller references that specialization and DecFIGS BrnPropZoneManager.h:89 provides the unsigned member declaration. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "int,237>::Append": {
+      "symbol": "CgsContainers::Array<unsigned int,237>::Append",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x824F66F0",
+      "byte_match": true,
+      "evidence": "The original StateLoadingHelper callers append a resource ID to the same dirty-list receiver used by the already bound EraseInstancesOf calls at 0x824FDCF4 and 0x824FE1DC. Native callers reference the unsigned specialization. DecFIGS BrnGuiCache.h:130 confirms the unsigned resource ID; the Xbox 360 array has the count at +0x3B4 and capacity 237. All 284 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "int,237>::GetItem": {
+      "symbol": "CgsContainers::Array<unsigned int,237>::GetItem",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x824F7280",
+      "byte_match": true,
+      "evidence": "ARTIST StateLoadingHelper::Update retrieves a resource ID from the dirty list at 0x8250DCF8, with count at +0x3B4. The current XDK caller references Array<unsigned int,237>::GetItem and DecFIGS BrnGuiCache.h:130 corroborates the unsigned resource ID. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "int,16>::Append": {
+      "symbol": "CgsContainers::Array<unsigned int,16>::Append",
+      "file": "GameSource/World/AI/BrnRouteRequestManager.cpp",
+      "x360_address": "0x82769830",
+      "byte_match": true,
+      "evidence": "ARTIST GenerateStandardRouteRequest appends 32-bit block IDs at both sites after reading the checkpoint lists. The XDK caller references the unsigned 16-entry destination. DecFIGS BrnRouteRequestManager.cpp:301/331/336 declares the original route method and unsigned block IDs. All 284 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "??$AppendArray@$07@?$Array@I$07@CgsContainers@@QAAXABV01@@Z": {
+      "symbol": "CgsContainers::Array<unsigned int,8>::AppendArray",
+      "file": "GameShared/GameClasses/Containers/CgsArrayU32_8.cpp",
+      "x360_address": "0x8278A108",
+      "byte_match": true,
+      "evidence": "AIModule::OnModeStart inlines SetBlockSections at 0x82791F08, passing the checkpoint slot and source list to this helper. DecFIGS BrnRouteRequestManager.cpp:36-39 declares the unsigned eight-entry slot and matching AppendArray<8>. The standalone native SetBlockSections carries the same typed relocation and the paired Append call matches at +0xE4. All 248 native bytes match outside relocations; all 16 branch and 3 data references were verified."
+    },
+    "int,8>::Append": {
+      "symbol": "CgsContainers::Array<unsigned int,8>::Append",
+      "file": "GameShared/GameClasses/Containers/CgsArrayU32_8.cpp",
+      "x360_address": "0x82317A10",
+      "byte_match": true,
+      "evidence": "At 0x8278A1EC the original unsigned checkpoint AppendArray<8> calls this append on the same receiving list. The typed XDK AppendArray carries the identical relocation. DecFIGS BrnRouteRequestManager.cpp:36-39 declares the unsigned eight-entry source and destination. All 284 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "BrnDirector::IceMovie,20,int>::AllocateObject": {
+      "symbol": "CgsContainers::ObjectPool<BrnDirector::IceMovie,20,int>::AllocateObject",
+      "file": "GameSource/Director/Utils/ObjectPool_IceMovie.cpp",
+      "x360_address": "0x82212BF8",
+      "byte_match": true,
+      "evidence": "The first typed allocation in ARTIST ICEMoviePlaylist::InsertMovieBefore uses the IceMovie pool. DecFIGS BrnICEMoviePlayer.h:118 and BrnICEMoviePlayer.cpp:169 identify this member and call. The XDK caller relocates to the same type. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int>::Alloca": {
+      "symbol": "CgsContainers::ObjectPool<BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int>::AllocateObject",
+      "file": "GameSource/Director/Utils/ObjectPool_DebugMenuRemoveData.cpp",
+      "x360_address": "0x822130B0",
+      "byte_match": true,
+      "evidence": "The later allocation in ARTIST ICEMoviePlaylist::InsertMovieBefore uses the separate debug removal-data pool. DecFIGS BrnICEMoviePlayer.h:124 and BrnICEMoviePlayer.cpp:176 distinguish this owner from the IceMovie allocation. The XDK caller relocates to the same type. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "CgsSound::Logic::StateManager::RegisteredContent,4,int>::AllocateOb": {
+      "symbol": "CgsContainers::ObjectPool<CgsSound::Logic::StateManager::RegisteredContent,4,int>::AllocateObject",
+      "file": "GameShared/GameClasses/Sound/Logic/ObjectPool_StateManagerRegisteredContent_4.cpp",
+      "x360_address": "0x826A70D8",
+      "byte_match": true,
+      "evidence": "ARTIST StateManager::RegisterContent allocates a row from the four-entry RegisteredContent pool at 0x826C7798 and the native caller relocates to the same type. DecFIGS CgsStateManager.h:139 declares this member with a signed int32_t index. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
     }
   },
   "sdk_entry_groups": {
@@ -37872,6 +37970,20 @@
       "size": 20,
       "tu": "vendor/renderware/src/rw/audio/core/PlugIn.cpp",
       "evidence": "ARTIST AemsStandardSamplePlayer::GetOutputs passes a typed double out-slot at 0x82B71FFC and 0x82B7200C. The original 20-byte lfdx/stfd leaf matches the native const double overload. The distinct float overload uses lfsx/stfs."
+    },
+    "0x82B2B5F0": {
+      "exported_name": null,
+      "symbol": "_SocketIdle",
+      "size": 192,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "evidence": "DecFIGS dirtynetps3.c:464 identifies the original DirtySock idle callback. ARTIST SocketCreate stages this callback at 82B2BB14 and registers it with NetIdleAdd, and SocketDestroy calls it directly at 82B2D1F0. The full 192-byte original unwind extent matches XDK, with every external target, the callback slot, and the deferred-release cursor verified."
+    },
+    "0x82B2B4C8": {
+      "exported_name": "sub_82B2B4C8",
+      "symbol": "_SocketClose",
+      "size": 296,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "evidence": "DecFIGS dirtynetps3.c:403 corroborates the private close routine name. The ARTIST SocketClose forwarder at 82B2BD24 and SocketDestroy at 82B2D1DC call this body with a close selector of one, compared unsigned by the original callee. The 296-byte unwind extent, socket list mutation, original socket-state singleton, warning text, and every branch target match the XDK body."
     }
   },
   "native_leaf_functions": {
@@ -39210,6 +39322,14 @@
       "crt_slot": "0x82CD2E70",
       "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
       "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E70. Its store writes the same original global at 0x8307A33C independently bound by CgsNetwork::StartTimeManager::UpdateClientWaitStartTimeArrive at 0x8288a41c. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82B29A90": {
+      "symbol": "NetCritKill",
+      "size": 32,
+      "tu": "vendor/dirtysdk/src/x360/dirtylib_x360.cpp",
+      "caller": "0x82B2B4C8",
+      "call_site": "0x82B2B578",
+      "evidence": "DecFIGS dirtylibps3.c:348 confirms the C entry point and NetCritT pointer. ARTIST _SocketClose calls it from 82B2B578 with SocketT.recvCrit at +0x68, and SocketDestroy independently calls it from 82B2D1F8 with SocketStateX360.recvEventCrit at +0xF6C. The 32-byte leaf clears the lock at +8 and shares its default 8324EAD0 NetCritT with NetCritInit. Full XDK instructions and the BSS operand match."
     }
   },
   "sdk_archive_splits": {
