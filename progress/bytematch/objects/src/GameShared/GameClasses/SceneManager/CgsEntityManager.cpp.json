@@ -1,13 +1,13 @@
 {
  "blob": "3e8d8cab5c0f85da42a7bda78283abd08a73df1e",
- "commit": "fd9af637dc9fb2d0eaaed9816dc41a524bb75878",
+ "commit": "80821b8457cdbf3b606d0f711265c0116b7523bb",
  "compiled": true,
- "measured": "2026-11-26T19:58:46Z",
+ "measured": "2026-11-29T19:35:57Z",
  "schema": 1,
  "source": "src/GameShared/GameClasses/SceneManager/CgsEntityManager.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 83,
+ "unpaired": 81,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -19,7 +19,9 @@
   {"artist": "821F1138", "artist_size": 92, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::Append64IntHex", "score": 100.0, "size": 92, "status": "exact", "symbol": "?Append64IntHex@StrStreamBase@CgsDev@@IAAX_K@Z"},
   {"artist": "82203EE8", "artist_size": 136, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 136, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@_K@Z"},
   {"artist": "82815E68", "artist_size": 20, "name": "CgsDev::StrStream::Reset", "score": 100.0, "size": 20, "status": "exact", "symbol": "?Reset@StrStream@CgsDev@@UAAXXZ"},
+  {"artist": "828AC450", "artist_size": 396, "data_unchecked": 13, "name": "CgsContainers::ObjectPool<CgsSceneManager::VolumeInstance,5048,int>::AllocateObject", "score": 100.0, "size": 396, "status": "exact", "symbol": "?AllocateObject@?$ObjectPool@UVolumeInstance@CgsSceneManager@@$0BDLI@H@CgsContainers@@QAAHXZ"},
   {"artist": "828AEB00", "artist_size": 108, "name": "CgsContainers::ObjectPool<CgsSceneManager::VolumeInstance,5048,int>::Clear", "score": 100.0, "size": 108, "status": "exact", "symbol": "?Clear@?$ObjectPool@UVolumeInstance@CgsSceneManager@@$0BDLI@H@CgsContainers@@QAAXXZ"},
+  {"artist": "828B68A0", "artist_size": 392, "data_unchecked": 13, "name": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::AllocateObject", "score": 100.0, "size": 392, "status": "exact", "symbol": "?AllocateObject@?$ObjectPool@USceneManagerEntity@CgsSceneManager@@$0CHBA@H@CgsContainers@@QAAHXZ"},
   {"artist": "828B6A28", "artist_size": 476, "data_unchecked": 13, "name": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::FreeObject", "score": 100.0, "size": 476, "status": "exact", "symbol": "?FreeObject@?$ObjectPool@USceneManagerEntity@CgsSceneManager@@$0CHBA@H@CgsContainers@@QAAXH@Z"},
   {"artist": "828B6C08", "artist_size": 356, "data_unchecked": 11, "name": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::operator[]", "score": 100.0, "size": 356, "status": "exact", "symbol": "??A?$ObjectPool@USceneManagerEntity@CgsSceneManager@@$0CHBA@H@CgsContainers@@QBAABUSceneManagerEntity@CgsSceneManager@@H@Z"},
   {"artist": "828B6D70", "artist_size": 356, "data_unchecked": 11, "name": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::operator[]", "score": 100.0, "size": 356, "status": "exact", "symbol": "??A?$ObjectPool@USceneManagerEntity@CgsSceneManager@@$0CHBA@H@CgsContainers@@QAAAAUSceneManagerEntity@CgsSceneManager@@H@Z"},
@@ -38,7 +40,7 @@
   {"artist": "828C59F0", "artist_size": 168, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeInstanceId,unsigned int,509>::GetInternal", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetInternal@?$IndexedHashTable@UVolumeInstanceId@CgsSceneManager@@I$0BPN@@CgsContainers@@AAAPAV?$IndexedLinkedListNode@U?$IndexedHashTableElementData@UVolumeInstanceId@CgsSceneManager@@I@CgsContainers@@G@2@UVolumeInstanceId@CgsSceneManager@@PAPAV?$IndexedLinkedList@U?$IndexedHashTableElementData@UVolumeInstanceId@CgsSceneManager@@I@CgsContainers@@G@2@@Z"},
   {"artist": "828C5DC0", "artist_size": 164, "data_unchecked": 3, "name": "CgsSceneManager::EntityManager::GetFirstEntityVolumeInstance", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetFirstEntityVolumeInstance@EntityManager@CgsSceneManager@@QBAPBUVolumeInstance@2@GPAH@Z"},
   {"artist": "828C5FC8", "artist_size": 196, "name": "CgsSceneManager::EntityManager::Prepare", "score": 100.0, "size": 196, "status": "exact", "symbol": "?Prepare@EntityManager@CgsSceneManager@@QAA_NXZ"},
-  {"artist": "828C6090", "artist_size": 560, "first_diff": 8, "name": "CgsSceneManager::EntityManager::AddEntity", "score": 21.6, "size": 216, "status": "nonmatching", "symbol": "?AddEntity@EntityManager@CgsSceneManager@@QAAGVEntityId@2@@Z"},
+  {"artist": "828C6090", "artist_size": 560, "first_diff": 8, "name": "CgsSceneManager::EntityManager::AddEntity", "score": 22.7, "size": 216, "status": "nonmatching", "symbol": "?AddEntity@EntityManager@CgsSceneManager@@QAAGVEntityId@2@@Z"},
   {"artist": "828CBC58", "artist_size": 124, "data_unchecked": 2, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::EntityId,unsigned short,541>::Get", "score": 100.0, "size": 124, "status": "exact", "symbol": "?Get@?$IndexedHashTable@VEntityId@CgsSceneManager@@G$0CBN@@CgsContainers@@QBAPBGVEntityId@CgsSceneManager@@@Z"},
   {"artist": "828CBCD8", "artist_size": 572, "data_unchecked": 10, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::EntityId,unsigned short,541>::Remove", "score": 100.0, "size": 572, "status": "exact", "symbol": "?Remove@?$IndexedHashTable@VEntityId@CgsSceneManager@@G$0CBN@@CgsContainers@@QAAXVEntityId@CgsSceneManager@@@Z"},
   {"artist": "828CBF18", "artist_size": 124, "data_unchecked": 2, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeInstanceId,unsigned int,509>::Get", "score": 100.0, "size": 124, "status": "exact", "symbol": "?Get@?$IndexedHashTable@UVolumeInstanceId@CgsSceneManager@@I$0BPN@@CgsContainers@@QBAPBIUVolumeInstanceId@CgsSceneManager@@@Z"},
@@ -46,6 +48,6 @@
   {"artist": "828CD580", "artist_size": 216, "first_diff": 8, "name": "CgsSceneManager::EntityManager::SetVolumeInstanceTransform", "score": 31.4, "size": 192, "status": "nonmatching", "symbol": "?SetVolumeInstanceTransform@EntityManager@CgsSceneManager@@QAA?AVVector3@vpu@math@rw@@UVolumeInstanceId@2@ABUMatrix44Affine@456@@Z"},
   {"artist": "828CD658", "artist_size": 156, "first_diff": 40, "name": "CgsSceneManager::EntityManager::SetVolumeForCollision", "score": 59.7, "size": 152, "status": "nonmatching", "symbol": "?SetVolumeForCollision@EntityManager@CgsSceneManager@@QAAXUVolumeInstanceId@2@_N@Z"},
   {"artist": "828CD6F8", "artist_size": 148, "data_unchecked": 2, "name": "CgsSceneManager::EntityManager::RemoveEntity", "score": 100.0, "size": 148, "status": "exact", "symbol": "?RemoveEntity@EntityManager@CgsSceneManager@@QAAXG@Z"},
-  {"artist": "828CD790", "artist_size": 524, "first_diff": 8, "name": "CgsSceneManager::EntityManager::AddVolumeInstance", "score": 40.9, "size": 668, "status": "nonmatching", "symbol": "?AddVolumeInstance@EntityManager@CgsSceneManager@@QAAHUVolumeInstanceId@2@UVolumeId@2@ABUMatrix44Affine@vpu@math@rw@@@Z"}
+  {"artist": "828CD790", "artist_size": 524, "first_diff": 8, "name": "CgsSceneManager::EntityManager::AddVolumeInstance", "score": 41.6, "size": 668, "status": "nonmatching", "symbol": "?AddVolumeInstance@EntityManager@CgsSceneManager@@QAAHUVolumeInstanceId@2@UVolumeId@2@ABUMatrix44Affine@vpu@math@rw@@@Z"}
  ]
 }

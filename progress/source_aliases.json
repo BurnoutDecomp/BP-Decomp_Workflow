@@ -1559,6 +1559,13 @@
         "CgsSound::Playback::Object::`vector deleting destructor'": "src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsInterfaceImplementationFactoryDtor.cpp"
       },
       "evidence": "The ARTIST Object vtable at 0x820AA908 selects this exact 132-byte deleting body. The XDK scalar provider implements the original refcount diagnostic at line 104 and flag-bit-zero delete. The vector external and the scalar COMDAT share its original vtable path."
+    },
+    "0x82839600": {
+      "exported_name": "CgsGeometric::PolygonSoupListSpatialMap::Construct",
+      "aliases": {
+        "ICE::ICETakeData::FixUp": "src/SDKs/Packages/ICE/ICEData.cpp"
+      },
+      "evidence": "The original dictionary loop at 0x82666068 loads an ICE take's mpData, then calls 0x82839600 at 0x8266606C. The native Dictionary<ICE::ICETakeData>::FixUp call names ICETakeData::FixUp. DecFIGS ICEData.cpp:140 declares the original API, and the exact 16-byte ICETakeData body zeroes its intrusive Next/Prev links. This records the call identity at the existing shared extent."
     }
   },
   "xdk_functions": {
@@ -22589,6 +22596,90 @@
       "x360_address": "0x82319EE0",
       "byte_match": true,
       "evidence": "ARTIST calls the paired allocation at 0x8232D704 and indexed access at 0x8232D738 on the same stack+0xC0 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. ARTIST's retained allocation symbol names the full StuntModeScoringOnline::CarLeapingData owner and seven-entry signed index. DecFIGS CgsObjectPool.h and BrnChallengeManager.cpp:1361/1413-1415 corroborate the local pool pattern; the online specialization is independently established by the original Xbox 360 label and local receiver. The native getter is referenced in the later scan of the same stack-local pool, which ARTIST reaches again at 0x8232D7FC. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
+    },
+    "CgsSceneManager::VolumeInstance,5048,int>::AllocateObject": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::VolumeInstance,5048,int>::AllocateObject",
+      "file": "GameShared/GameClasses/SceneManager/ObjectPool_VolumeInstance_5048.cpp",
+      "x360_address": "0x828AC450",
+      "byte_match": true,
+      "evidence": "ARTIST EntityManager::AddVolumeInstance calls this typed 5,048-entry pool allocator at 0x828CD7B8. The XDK caller has the same typed relocation, and DecFIGS CgsEntityManager.h:41 declares the signed-index VolumeInstance pool. All 396 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "CgsSceneManager::VolumeManagerVolume,5048,int>::AllocateObject": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::VolumeManagerVolume,5048,int>::AllocateObject",
+      "file": "GameShared/GameClasses/SceneManager/ObjectPool_VolumeManagerVolume_5048.cpp",
+      "x360_address": "0x828AC5E0",
+      "byte_match": true,
+      "evidence": "ARTIST VolumeManager::AddDynamicVolume calls this 5,048-entry VolumeManagerVolume allocator at 0x828D1C50. The XDK caller carries the same relocation and DecFIGS CgsVolumeManager.h:27 declares the original pool. This call occurs before the separate VolumeStore slot allocation. All 396 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "CgsSceneManager::SceneManagerEntity,10000,int>::AllocateObject": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::AllocateObject",
+      "file": "GameShared/GameClasses/SceneManager/ObjectPool_SceneManagerEntity_10000.cpp",
+      "x360_address": "0x828B68A0",
+      "byte_match": true,
+      "evidence": "ARTIST EntityManager::AddEntity calls the actual 10,000-entry SceneManagerEntity pool allocator at 0x828C60A4. The XDK caller references the same allocator and DecFIGS CgsEntityManager.h:38 declares the signed-index mEntityPool. All 392 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnNetwork::RoadRulesMes": {
+      "symbol": "CgsModule::BaseEventQueue<BrnNetwork::RoadRulesMessageData>::GetEvent",
+      "file": "GameSource/Network/SharedIO/EventQueue_RoadRulesMessageData_40.cpp",
+      "x360_address": "0x823188E8",
+      "byte_match": true,
+      "evidence": "ARTIST StreetManager::UpdateUserScoresFromServerRecords at 0x823490A4 uses this const RoadRulesMessageData accessor. The current XDK caller has the typed relocation and DecFIGS BrnGameStateStreetManager.cpp:764 names the specialization used in the loop. All 172 native bytes match outside relocations; all 11 branch and 4 data references were verified."
+    },
+    "BrnNetwork::Brn": {
+      "symbol": "CgsModule::BaseEventQueue<BrnNetwork::BrnNetworkModuleIO::DirtyTrickEvent>::GetEvent",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnScoringSystem_UpdateA.cpp",
+      "x360_address": "0x823186F0",
+      "byte_match": true,
+      "evidence": "ARTIST ScoringSystem::UpdatePaybackTakedowns calls the mutable DirtyTrickEvent getter on its local payback queue. The XDK caller relocates to the same overload. DecFIGS BrnScoringSystem.cpp:309 and 327 recover the local queue and its accessor. All 164 native bytes match outside relocations; all 11 branch and 4 data references were verified."
+    },
+    "BrnDirector::Momen": {
+      "symbol": "CgsContainers::Array<BrnDirector::MomentController::MomentHandle,10>::GetItem",
+      "file": "GameSource/Director/MomentController/Array_MomentControllerMomentHandle_10.cpp",
+      "x360_address": "0x822010D8",
+      "byte_match": true,
+      "evidence": "ARTIST MomentSelector::ActualDebugRender calls this const MomentHandle accessor repeatedly, beginning at 0x8221C794. Current native caller relocations target the same specialization. DecFIGS BrnMomentSelector.h:51 and CgsArray.h:2108 identify the ten-entry array. All 272 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "CgsContainers::Array<": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SetUpAllEventStartsInterface::EventStart,175>::GetItem",
+      "file": "GameSource/GameState/Interface_SetUpAllEventStarts.cpp",
+      "x360_address": "0x8235B918",
+      "byte_match": true,
+      "evidence": "ARTIST SetUpAllEventStartsInterface::AddEventStart reads the EventStart array at both corresponding sites before the known Append arm. The native method relocates to the same mutable getter, and DecFIGS BrnGameStateSharedIO.h:986 declares the 175-entry member. All 272 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "BrnGameSta": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SoundTriggerAction,16>::GetItem",
+      "file": "GameSource/GameState/TriggerQueryManager/BrnTriggerQueryManager.cpp",
+      "x360_address": "0x8235FCE8",
+      "byte_match": true,
+      "evidence": "ARTIST TriggerQueryManager::IsSoundActionPresent calls the const SoundTriggerAction getter at 0x8236E8C0 and 0x8236E8D8, testing the two fields on the returned row. Current native typed relocations distinguish it from the mutable overload and from TriggerQueryRecord. DecFIGS BrnTriggerQueryManager.h:57 and CgsArray.h:5192 specify this 16-entry owner. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "BrnGameState::Onl": {
+      "symbol": "CgsContainers::Array<enum BrnGameState::OnlineFlybyManager::ENewRivalryCompare,4>::GetItem",
+      "file": "GameSource/GameState/FlybyManager/BrnGameStateOnlineFlybyManager.cpp",
+      "x360_address": "0x82360718",
+      "byte_match": true,
+      "evidence": "ARTIST OnlineFlybyManager::AddNewRivalryMessage reads the four-entry comparison enum list at 0x8236DEA4. The XDK getter relocation carries the enum type and capacity, and DecFIGS CgsFlagSet.h:570 corroborates that specialization. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "BrnGameState:": {
+      "symbol": "CgsContainers::Array<enum BrnGameState::OnlineFlybyManager::EOngoingRivalryCompare,6>::GetItem",
+      "file": "GameSource/GameState/FlybyManager/BrnGameStateOnlineFlybyManager.cpp",
+      "x360_address": "0x82360820",
+      "byte_match": true,
+      "evidence": "ARTIST OnlineFlybyManager::AddOngoingRivalryMessage reads the six-entry comparison enum list at 0x8236E188. The XDK relocation carries the enum type and capacity, and DecFIGS CgsFlagSet.h:572 corroborates the second distinct specialization. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "BrnGameState::HUDMessageLogic::BufferedCrashingCar,8,int>::Allocate": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::HUDMessageLogic::BufferedCrashingCar,8,int>::AllocateObject",
+      "file": "GameSource/GameState/ModeManager/Hud/ObjectPool_BufferedCrashingCar_8.cpp",
+      "x360_address": "0x8235D9D0",
+      "byte_match": true,
+      "evidence": "ARTIST HUDMessageLogic::DetectOnlineCrashes allocates from the eight-entry crashing-car buffer at 0x823945E0, on the same receiver used by the proven subscript. The native method references the identical typed allocation, and DecFIGS BrnHUDMessageLogic.h:32 declares the eight-entry signed-index pool. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "ICE::ICETakeData>::FixUp": {
+      "symbol": "CgsContainers::Dictionary<ICE::ICETakeData>::FixUp",
+      "x360_address": "0x82665FF8",
+      "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST the ICE Take Dictionary resource vtable FixUp wrapper at 0x8266AA28 tail-branches here, as does the typed native wrapper. This exact body calls DictionaryBase::FixUp at 0x8266600C, then calls ICETakeData::FixUp through the existing folded leaf at 0x8266606C. All seven branches and both diagnostic references resolve to the original targets."
     }
   },
   "sdk_entry_groups": {
@@ -38107,6 +38198,65 @@
       "size": 348,
       "native_symbol": "??A?$ObjectPool@UStoredLeapingData@ChallengeManager@BrnGameState@@$06H@CgsContainers@@QAAAAUStoredLeapingData@ChallengeManager@BrnGameState@@H@Z",
       "evidence": "ARTIST calls the paired allocation at 0x8233426C and indexed access at 0x823342A0 on the same r16 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. DecFIGS BrnChallengeManager.h:73 and BrnChallengeManager.cpp:1448-1450 declare the persistent seven-entry StoredLeapingData pool and its allocation/access calls. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
+    },
+    "0x828B8EA0": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::VolumeSlot,4608,int>::AllocateObject",
+      "file": "GameShared/GameClasses/SceneManager/ObjectPool_VolumeSlot_4608.cpp",
+      "exported_name": null,
+      "size": 396,
+      "native_symbol": "?AllocateObject@?$ObjectPool@UVolumeSlot@CgsSceneManager@@$0BCAA@H@CgsContainers@@QAAHXZ",
+      "evidence": "ARTIST VolumeManager::AddDynamicVolume inlines the VolumeStore AddVolume call and allocates from its distinct 4,608-entry slot pool at 0x828D1CBC. The XDK VolumeStore<4608>::AddVolume carries the typed relocation, and DecFIGS CgsVolumeStore.h:40 declares the separate VolumeSlot pool. All 396 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "0x822ACF98": {
+      "symbol": "CgsModule::BaseEventQueue<BrnWorld::RaceCarEntityModuleIO::AudioCarDataLoadedEvent>::GetEvent",
+      "file": "GameSource/Sound/Module/LogicModule/BrnSoundLogicModule.cpp",
+      "exported_name": "sub_822ACF98",
+      "size": 172,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VAudioCarDataLoadedEvent@RaceCarEntityModuleIO@BrnWorld@@@CgsModule@@QBAABVAudioCarDataLoadedEvent@RaceCarEntityModuleIO@BrnWorld@@H@Z",
+      "evidence": "ARTIST SoundLogicModule::ProcessCarDataLoadingQueue and RaceCarAudioStreamer::Update call this const getter. Both native callers reference the same AudioCarDataLoadedEvent specialization. DecFIGS BrnRaceCarEntityModuleIO.h:83 and BrnSoundUnity.cpp:16689 identify the typed load queue. All 172 native bytes match outside relocations; all 11 branch and 4 data references were verified."
+    },
+    "0x8279BD58": {
+      "symbol": "CgsModule::BaseEventQueue<BrnGameState::GameStateModuleIO::HitOverheadSignEvent>::GetEvent",
+      "file": "GameShared/GameClasses/Module/VariableEventQueue_1536_16.cpp",
+      "exported_name": "sub_8279BD58",
+      "size": 160,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VHitOverheadSignEvent@GameStateModuleIO@BrnGameState@@@CgsModule@@QBAABVHitOverheadSignEvent@GameStateModuleIO@BrnGameState@@H@Z",
+      "evidence": "ARTIST retains the fully typed HitOverheadSignEvent Append instantiation at 0x827AECF8. It calls this const event getter at 0x827AEDAC. The same current native Append instantiation has the typed relocation at the identical +0xA4 instruction offset. All 160 native bytes match outside relocations; all 11 branch and 4 data references were verified."
+    },
+    "0x8276A3D8": {
+      "symbol": "CgsContainers::Array<unsigned int,16>::GetItem",
+      "file": "GameSource/World/AI/Route/BrnRouteMapModule.cpp",
+      "exported_name": null,
+      "size": 264,
+      "native_symbol": "?GetItem@?$Array@I$0BA@@CgsContainers@@QBAABII@Z",
+      "evidence": "ARTIST RouteMapModule::ProcessRaceRoute reads a 32-bit blocked section ID through this const getter at 0x8278C414. The native route caller relocates to the same sixteen-entry unsigned accessor. DecFIGS BrnRouteRequestManager.cpp:331-336 confirms the unsigned section-ID representation. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "0x8266AA18": {
+      "exported_name": "sub_8266AA18",
+      "symbol": "CgsContainers::DictionaryResourceType<ICE::ICETakeData>::FixDown",
+      "native_symbol": "?FixDown@?$DictionaryResourceType@UICETakeData@ICE@@@CgsContainers@@UBAXPAXABUResource@rw@@@Z",
+      "size": 12,
+      "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
+      "evidence": "ARTIST ICE Take Dictionary vtable started at 0x820A1A18, with GetTypeID 0x41, points to this wrapper at slot 0x820A1A24. The native registered vtable and the wrapper's sole tail relocation to 0x82666090 verify the typed resource adapter. Existing 12-byte extent."
+    },
+    "0x8266AA28": {
+      "exported_name": "sub_8266AA28",
+      "symbol": "CgsContainers::DictionaryResourceType<ICE::ICETakeData>::FixUp",
+      "native_symbol": "?FixUp@?$DictionaryResourceType@UICETakeData@ICE@@@CgsContainers@@UBAXPAXABUResource@rw@@@Z",
+      "size": 12,
+      "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
+      "evidence": "ARTIST ICE Take Dictionary vtable started at 0x820A1A18, with GetTypeID 0x41, points to this wrapper at slot 0x820A1A28. The native registered vtable and the wrapper's sole tail relocation to 0x82665FF8 verify the typed resource adapter. Existing 12-byte extent."
+    },
+    "0x82C108C8": {
+      "exported_name": null,
+      "symbol": "_time64",
+      "size": 100,
+      "sdk_provider": {
+        "lib": "libcMT.lib",
+        "member": "obj\\xbox\\time64.obj",
+        "archive_symbol": "_time64"
+      },
+      "evidence": "ARTIST ds_timeinsecs branches from 0x82B30488 to this 100-byte unwind extent. The native caller names _time64 and libcMT.lib time64.obj matches all instructions and its only relocation, the call at 0x82C108E0 to GetSystemTimeAsFileTime at 0x82C20B00. The published universe already credits this archive body."
     }
   },
   "native_leaf_functions": {
@@ -39453,6 +39603,15 @@
       "caller": "0x82B2B4C8",
       "call_site": "0x82B2B578",
       "evidence": "DecFIGS dirtylibps3.c:348 confirms the C entry point and NetCritT pointer. ARTIST _SocketClose calls it from 82B2B578 with SocketT.recvCrit at +0x68, and SocketDestroy independently calls it from 82B2D1F8 with SocketStateX360.recvEventCrit at +0xF6C. The 32-byte leaf clears the lock at +8 and shares its default 8324EAD0 NetCritT with NetCritInit. Full XDK instructions and the BSS operand match."
+    },
+    "0x828157F8": {
+      "symbol": "CgsContainers::DictionaryBase::FixUp",
+      "native_symbol": "?FixUp@DictionaryBase@CgsContainers@@QAAXXZ",
+      "size": 76,
+      "file": "GameShared/GameClasses/Containers/CgsDictionary.cpp",
+      "caller": "0x82665FF8",
+      "call_site": "0x8266600C",
+      "evidence": "ARTIST calls this dictionary index relocation before iterating ICE take records in 0x82665FF8. The typed native caller names DictionaryBase::FixUp. DecFIGS CgsDictionary.cpp:17 recovers that owner and method. The 76-byte leaf matches byte-for-byte, with terminal blr at 0x82815840, padding at 0x82815844 and the separate FixDown extent at 0x82815848."
     }
   },
   "sdk_archive_splits": {
