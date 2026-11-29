@@ -22498,6 +22498,97 @@
       "x360_address": "0x826A70D8",
       "byte_match": true,
       "evidence": "ARTIST StateManager::RegisterContent allocates a row from the four-entry RegisteredContent pool at 0x826C7798 and the native caller relocates to the same type. DecFIGS CgsStateManager.h:139 declares this member with a signed int32_t index. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnDirector::DebugLog::LogString,20,int>::AllocateObject": {
+      "symbol": "CgsContainers::ObjectPool<BrnDirector::DebugLog::LogString,20,int>::AllocateObject",
+      "file": "GameSource/Director/DirectorModule/BrnDebugLogStringPool.cpp",
+      "x360_address": "0x82210CF8",
+      "byte_match": true,
+      "evidence": "ARTIST DebugLog::ActualAppend allocates a slot from this same LogString pool twice, and the native method relocates to the typed pool. DecFIGS BrnDirectorUnity.cpp:16965 explicitly names AllocateObject for this 20-entry signed-index type. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnWorld::PropEntityID,32>::Contains": {
+      "symbol": "CgsContainers::Set<BrnWorld::PropEntityID,32>::Contains",
+      "file": "GameShared/GameClasses/Containers/CgsSetPropEntityID32.cpp",
+      "x360_address": "0x822E52C8",
+      "byte_match": true,
+      "evidence": "ARTIST ProcessContacts calls the typed Contains at 0x822FAEE4 on the PropEntityID set. The native caller has the same typed relocation and DecFIGS BrnEntityModuleUnity.cpp:20848 declares it. The original Contains calls the recovered Find helper at 0x822E5318. All 128 native bytes match outside relocations; all 4 branch and 2 data references were verified."
+    },
+    "BrnWorld::PropEntityID,32>::Erase": {
+      "symbol": "CgsContainers::Set<BrnWorld::PropEntityID,32>::Erase",
+      "file": "GameShared/GameClasses/Containers/CgsSetPropEntityID32.cpp",
+      "x360_address": "0x822E5220",
+      "byte_match": true,
+      "evidence": "ARTIST PropCellManager::DeactivateCell calls this typed Erase at 0x822F1CC0 and the native caller has the same relocation. DecFIGS CgsSet.h:430 declares the specialized 32-entry set and ARTIST accesses its count at +0x80. All 164 native bytes match outside relocations; all 9 branch and 3 data references were verified."
+    },
+    "BrnWorld::PropEntityID,32>::Insert": {
+      "symbol": "CgsContainers::Set<BrnWorld::PropEntityID,32>::Insert",
+      "file": "GameShared/GameClasses/Containers/CgsSetPropEntityID32.cpp",
+      "x360_address": "0x822F21E8",
+      "byte_match": true,
+      "evidence": "ARTIST ProcessContacts calls this typed Insert at 0x822FAF58 and the native caller has the same relocation; DecFIGS BrnEntityModuleUnity.cpp:20856 corroborates it. The body calls the bound PropEntityID Contains at 0x822F2234. All 168 native bytes match outside relocations; all 9 branch and 3 data references were verified."
+    },
+    "BrnWorld::PropEntityID,32>::Find": {
+      "symbol": "CgsContainers::Set<BrnWorld::PropEntityID,32>::Find",
+      "file": "GameShared/GameClasses/Containers/CgsSetPropEntityID32.cpp",
+      "x360_address": "0x822CACE0",
+      "name_evidence": true,
+      "evidence": "ARTIST Contains at 0x822E5318 and Erase at 0x822E526C call this same typed Find. DecFIGS BrnEntityModuleUnity.cpp:20722/20726 declares Contains and Find on Set<PropEntityID,32>. The original Find checks PropEntityID owner and scans 32-bit words under the count at +0x80. The current native Find body still differs, so this entry only establishes its name."
+    },
+    "ICE::ICETakeData>::FixDown": {
+      "symbol": "CgsContainers::Dictionary<ICE::ICETakeData>::FixDown",
+      "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
+      "x360_address": "0x82666090",
+      "byte_match": true,
+      "evidence": "ARTIST resource vtable 0x820A1A18 identifies the ICE Take Dictionary through GetTypeID 0x826659E0 returning 0x41 and supplies FixDown at 0x8266AA18. That wrapper tail-branches here, as does the typed native wrapper. DecFIGS CgsDictionaryResourceType.h:2/15 declares the actual resource type and FixDown; ARTIST then calls ICETakeData::FixDown per entry and DictionaryBase::FixDown. All 152 native bytes match outside relocations; all 7 branch and 2 data references were verified."
+    },
+    "BrnGameState::ChallengeManager::StoredLeapingData,7,int>::Allocate": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::ChallengeManager::StoredLeapingData,7,int>::AllocateObject",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp",
+      "x360_address": "0x82318BB8",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x8233426C and indexed access at 0x823342A0 on the same r16 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. DecFIGS BrnChallengeManager.h:73 and BrnChallengeManager.cpp:1448-1450 declare the persistent seven-entry StoredLeapingData pool and its allocation/access calls. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnGameState::ChallengeManager::CarLeapingData,7,int>::AllocateObj": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::ChallengeManager::CarLeapingData,7,int>::AllocateObject",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp",
+      "x360_address": "0x8231A168",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x82333FAC and indexed access at 0x82333FE0 on the same stack+0xC0 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. DecFIGS BrnChallengeManager.cpp:1361 and 1413-1415 declare the local seven-entry CarLeapingData pool and its allocation/access calls. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnGameState::": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::ChallengeManager::CarLeapingData,7,int>::operator[]",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp",
+      "x360_address": "0x8231A2E8",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x82333FAC and indexed access at 0x82333FE0 on the same stack+0xC0 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. DecFIGS BrnChallengeManager.cpp:1361 and 1413-1415 declare the local seven-entry CarLeapingData pool and its allocation/access calls. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
+    },
+    "BrnGameState::StuntModeScoringOnline::StoredLeapingData,7,int>::Al": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::StuntModeScoringOnline::StoredLeapingData,7,int>::AllocateObject",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnStuntModeScoringOnline.cpp",
+      "x360_address": "0x82319648",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x8232DA0C and indexed access at 0x8232DA40 on the same r28 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. ARTIST's retained allocation symbol names the full StuntModeScoringOnline::StoredLeapingData owner and seven-entry signed index. DecFIGS CgsObjectPool.h and BrnChallengeManager.cpp:1448-1450 corroborate the typed allocation/access sequence; the online specialization is independently established by the original Xbox 360 label and member receiver. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnGa": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::StuntModeScoringOnline::StoredLeapingData,7,int>::operator[]",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnStuntModeScoringOnline.cpp",
+      "x360_address": "0x823197C8",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x8232DA0C and indexed access at 0x8232DA40 on the same r28 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. ARTIST's retained allocation symbol names the full StuntModeScoringOnline::StoredLeapingData owner and seven-entry signed index. DecFIGS CgsObjectPool.h and BrnChallengeManager.cpp:1448-1450 corroborate the typed allocation/access sequence; the online specialization is independently established by the original Xbox 360 label and member receiver. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
+    },
+    "BrnGameState::StuntModeScoringOnline::CarLeapingData,7,int>::Alloc": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::StuntModeScoringOnline::CarLeapingData,7,int>::AllocateObject",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnStuntModeScoringOnline.cpp",
+      "x360_address": "0x82319D60",
+      "byte_match": true,
+      "evidence": "ARTIST the retained allocation label names StuntModeScoringOnline::CarLeapingData,7,int. The original allocation at 0x8232D704 receives the same stack+0xC0 pool used by the typed getter at 0x8232D738 and 0x8232D7FC. The native owning method references the getter and the allocation test on its CarLeapingData pool. The first-pass allocate is compiled out of that caller, and the explicit native specialization supplies the exact standalone AllocateObject body. DecFIGS CgsObjectPool.h and BrnChallengeManager.cpp:1361/1413-1415 corroborate the local pool pattern. All 380 native bytes match outside relocations; all 15 branch and 13 data references were verified."
+    },
+    "BrnGameS": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::StuntModeScoringOnline::CarLeapingData,7,int>::operator[]",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnStuntModeScoringOnline.cpp",
+      "x360_address": "0x82319EE0",
+      "byte_match": true,
+      "evidence": "ARTIST calls the paired allocation at 0x8232D704 and indexed access at 0x8232D738 on the same stack+0xC0 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. ARTIST's retained allocation symbol names the full StuntModeScoringOnline::CarLeapingData owner and seven-entry signed index. DecFIGS CgsObjectPool.h and BrnChallengeManager.cpp:1361/1413-1415 corroborate the local pool pattern; the online specialization is independently established by the original Xbox 360 label and local receiver. The native getter is referenced in the later scan of the same stack-local pool, which ARTIST reaches again at 0x8232D7FC. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
     }
   },
   "sdk_entry_groups": {
@@ -37984,6 +38075,38 @@
       "size": 296,
       "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
       "evidence": "DecFIGS dirtynetps3.c:403 corroborates the private close routine name. The ARTIST SocketClose forwarder at 82B2BD24 and SocketDestroy at 82B2D1DC call this body with a close selector of one, compared unsigned by the original callee. The 296-byte unwind extent, socket list mutation, original socket-state singleton, warning text, and every branch target match the XDK body."
+    },
+    "0x8270C878": {
+      "symbol": "CgsContainers::Array<BrnTraffic::PurgatoryInfo,199>::GetItem",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModule.cpp",
+      "exported_name": null,
+      "size": 264,
+      "native_symbol": "?GetItem@?$Array@UPurgatoryInfo@BrnTraffic@@$0MH@@CgsContainers@@QAAAAUPurgatoryInfo@BrnTraffic@@I@Z",
+      "evidence": "ARTIST StaticVehicles_UpdatePurgatory calls this mutable getter on mStaticParamPurgatoryList at 0x8272293C. The original callee addresses eight-byte records and reads the count at +0x638, fixing the Xbox 360 capacity at 199. The XDK caller has the exact typed relocation; DecFIGS BrnTrafficEntityModule.h:466 confirms the named member and PurgatoryInfo element type. All 264 native bytes match outside relocations; all 11 branch and 9 data references were verified."
+    },
+    "0x8271B5A8": {
+      "symbol": "CgsContainers::Array<unsigned short,72>::AppendSet<72>",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModule.cpp",
+      "exported_name": null,
+      "size": 332,
+      "native_symbol": "??$AppendSet@$0EI@@?$Array@G$0EI@@CgsContainers@@QAAXABV?$Set@G$0EI@@1@@Z",
+      "evidence": "ARTIST Reset and RecalculateActiveHulls call the capacity-72 unsigned-short AppendSet specialization on the trigger-hull arrays. Native call relocations name the same array and set. DecFIGS CgsArray.h:10743 and BrnTrafficUnity.cpp:9218 corroborate that operation and capacity. All 332 native bytes match outside relocations; all 21 branch and 6 data references were verified."
+    },
+    "0x82752E38": {
+      "symbol": "CgsContainers::Stack<unsigned short,400>::operator[]",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficLogger.cpp",
+      "exported_name": "sub_82752E38",
+      "size": 168,
+      "native_symbol": "??A?$Stack@G$0BJA@@CgsContainers@@QBAABGH@Z",
+      "evidence": "ARTIST Logger::HashState calls the const operator[] on mFreeParams at 0x8275E3F4 and the native caller uses the same specialization. DecFIGS BrnTrafficLogger.cpp:238-240 and BrnTrafficEntityModule.h:460 recover the exact stack receiver and element type. All 168 native bytes match outside relocations; all 11 branch and 3 data references were verified."
+    },
+    "0x82318D38": {
+      "symbol": "CgsContainers::ObjectPool<BrnGameState::ChallengeManager::StoredLeapingData,7,int>::operator[]",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp",
+      "exported_name": "sub_82318D38",
+      "size": 348,
+      "native_symbol": "??A?$ObjectPool@UStoredLeapingData@ChallengeManager@BrnGameState@@$06H@CgsContainers@@QAAAAUStoredLeapingData@ChallengeManager@BrnGameState@@H@Z",
+      "evidence": "ARTIST calls the paired allocation at 0x8233426C and indexed access at 0x823342A0 on the same r16 pool receiver. The allocated slot is passed directly to the getter after checking the signed result. The typed XDK caller carries this relocation. DecFIGS BrnChallengeManager.h:73 and BrnChallengeManager.cpp:1448-1450 declare the persistent seven-entry StoredLeapingData pool and its allocation/access calls. All 348 native bytes match outside relocations; all 14 branch and 11 data references were verified."
     }
   },
   "native_leaf_functions": {
