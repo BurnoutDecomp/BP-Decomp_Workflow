@@ -1552,6 +1552,13 @@
         "CgsGraphics::MoviePlayerCoreAllocator::`vector deleting destructor'": "src/GameShared/GameClasses/Graphics/MoviePlayer/CgsMoviePlayer.cpp"
       },
       "evidence": "The native vtable relocation at MoviePlayerCoreAllocator slot zero names the vector deleting symbol whose COFF weak-external fallback is the exact scalar body."
+    },
+    "0x826916F0": {
+      "exported_name": "CgsSound::Playback::Object::`scalar deleting destructor'",
+      "aliases": {
+        "CgsSound::Playback::Object::`vector deleting destructor'": "src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsInterfaceImplementationFactoryDtor.cpp"
+      },
+      "evidence": "The ARTIST Object vtable at 0x820AA908 selects this exact 132-byte deleting body. The XDK scalar provider implements the original refcount diagnostic at line 104 and flag-bit-zero delete. The vector external and the scalar COMDAT share its original vtable path."
     }
   },
   "xdk_functions": {
@@ -22347,6 +22354,52 @@
       "tu": "src/GameShared/GameClasses/Graphics/MoviePlayer/CgsMoviePlayer.cpp",
       "byte_match": true,
       "evidence": "ARTIST MoviePlayer constructor installs MoviePlayerCoreAllocator vtable 820CE054, whose first slot is 827DBAC0. On native XDK the same vtable slot selects the vector deleting symbol whose same-class weak fallback is the 72-byte exact scalar body. The body installs base ICoreAllocator vtable 8200F5B4 before optional delete at 82C08FB0."
+    },
+    "PPMMutexCreate": {
+      "symbol": "EA::Allocator::`anonymous namespace'::MutexCreate",
+      "x360_address": "0x82B4D758",
+      "byte_match": true,
+      "size": 72,
+      "tu": "vendor/PPMalloc/source/EAGeneralAllocator.cpp",
+      "evidence": "ARTIST SetOption passes the allocator mutex storage at +0x4E8 to PPMMutexCreate at 0x82B4DFC8 and stores the returned pointer at +0x4E4. Frozen native SetOption emits the same typed call at relative offset 0x68. The initializer returns null for null storage, otherwise zeros the signed lock depth at +0x1C, calls RtlInitializeCriticalSection at 0x82C75E8C, and returns the initialized 32-byte mutex storage. All 72 original pdata bytes and the call agree."
+    },
+    "PPMMutexLock": {
+      "symbol": "EA::Allocator::`anonymous namespace'::MutexLock",
+      "x360_address": "0x82B4D7A0",
+      "byte_match": true,
+      "size": 56,
+      "tu": "vendor/PPMalloc/source/EAGeneralAllocator.cpp",
+      "evidence": "ARTIST GeneralAllocator::Shutdown uses the allocator mutex at +0x4E4 and calls PPMMutexLock at 0x82B5018C. The frozen native Shutdown inlines the same typed helper and calls the same kernel primitive. The 56-byte pdata body preserves the signed lock-depth word at +0x1C of the 32-byte PPMMutex record and the original kernel critical-section call RtlEnterCriticalSection at 0x82C75E6C."
+    },
+    "PPMMutexUnlock": {
+      "symbol": "EA::Allocator::`anonymous namespace'::MutexUnlock",
+      "x360_address": "0x82B4D7D8",
+      "byte_match": true,
+      "size": 56,
+      "tu": "vendor/PPMalloc/source/EAGeneralAllocator.cpp",
+      "evidence": "ARTIST GeneralAllocator::Shutdown uses the allocator mutex at +0x4E4 and calls PPMMutexUnlock at 0x82B5029C. The frozen native Shutdown inlines the same typed helper and calls the same kernel primitive. The 56-byte pdata body preserves the signed lock-depth word at +0x1C of the 32-byte PPMMutex record and the original kernel critical-section call RtlLeaveCriticalSection at 0x82C75E7C."
+    },
+    "CgsR": {
+      "symbol": "CgsContainers::LinearSOAHashTable<CgsResource::ImportHashTableValue,unsigned __int64>::AddEntry",
+      "x360_address": "0x828DF8F8",
+      "byte_match": true,
+      "size": 396,
+      "tu": "src/GameShared/GameClasses/System/Resource/CgsResourceScratchPool.cpp",
+      "evidence": "ARTIST ScratchPool::AddEntry passes its owned linear SOA import hash table at +0x208, the complete 64-bit ID, and the temporary/final pointer pair at the call site 0x828EDF50. Both the typed native ScratchPool caller and native ImportHashTable wrapper emit the same AddEntry relocation. DecFIGS CgsLinearSOAHashTable.h:27 declares ImportHashTableValue* AddEntry(unsigned 64-bit key, const ImportHashTableValue*). The complete 396-byte pdata body, 8 direct calls and 7 data operands including the original diagnostic at line 242 match."
+    },
+    "CgsSound::Playback::Object::`vector deleting destructor'": {
+      "symbol": "CgsSound::Playback::Object::`scalar deleting destructor'",
+      "file": "src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsInterfaceImplementationFactoryDtor.cpp",
+      "x360_address": "0x826916F0",
+      "byte_match": true,
+      "evidence": "The ARTIST Object vtable at 0x820AA908 selects this exact 132-byte deleting body. The XDK scalar provider implements the original refcount diagnostic at line 104 and flag-bit-zero delete. The vector external and the scalar COMDAT share its original vtable path."
+    },
+    "SNDAEMSI_updaterangetrig": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateRangeTrigger",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "x360_address": "0x82B70640",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS table index 10 at 0x82F87DE8 selects this native range-trigger callback. The current typed table has the same adjacent callbacks and its complete 108-byte body matches without relocations."
     }
   },
   "sdk_entry_groups": {
@@ -37812,6 +37865,13 @@
       "size": 276,
       "tu": "src/GameSource/Network/Managers/X360/BrnNetworkCameraX360.cpp",
       "evidence": "ARTIST has four direct callers with a signed player ID: StateManager::OnFullConnection at 0x82560E7C, LeaveGameForOfflineGameFinishedCallback at 0x8256E810, ProcessGuiEvents at 0x825790EC and BrnNetworkManager::TriggerEventFromServerInterface at 0x825993BC. The callee reads the requested-player ID at +0x43B94, calls the integer ReleaseFeed overload at 0x825976DC and resets the request timer at +0x43B8C. It passes the supplied ID to IsLocalPlayer and scans the native 0x168-stride machine records. DecFIGS BrnNetworkCameraPS3.h:117 corroborates RequestFeed(int); the named ARTIST 0x8258B928 body is the independent no-arg overload. The current typed native integer overload matches all 276 bytes, eight direct branch relocations and the zero float at 0x82001CC0."
+    },
+    "0x82B6A8E0": {
+      "exported_name": "sub_82B6A8E0",
+      "symbol": "rw::audio::core::PlugIn::GetAttribute",
+      "size": 20,
+      "tu": "vendor/renderware/src/rw/audio/core/PlugIn.cpp",
+      "evidence": "ARTIST AemsStandardSamplePlayer::GetOutputs passes a typed double out-slot at 0x82B71FFC and 0x82B7200C. The original 20-byte lfdx/stfd leaf matches the native const double overload. The distinct float overload uses lfsx/stfs."
     }
   },
   "native_leaf_functions": {
@@ -39094,6 +39154,62 @@
       "crt_slot": "0x82CD3CC0",
       "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
       "evidence": "ARTIST registers this rwmath constructor in CRT slot 0x82CD3CC0. Its complete 584-byte body stores sixteen native vector lane masks at 0x8327F140. XDK emits the same instructions and original registration shape. Independent static dataflow verifies all 256 control bytes in original order, both before and after linking the sole mask-table operand."
+    },
+    "0x82C6EA28": {
+      "symbol": "CgsNetwork::`anonymous namespace'::`dynamic initializer for 'K_TIME_FOR_AVERAGE''",
+      "size": 20,
+      "crt_slot": "0x82CD2E50",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E50. Its store writes the same original global at 0x8307A308 independently bound by CgsNetwork::CompressionAndEncryptionUtils::Update at 0x828804f8. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EA40": {
+      "symbol": "CgsNetwork::`anonymous namespace'::`dynamic initializer for 'K_NETWORK_PLAYER_TIMEOUT''",
+      "size": 20,
+      "crt_slot": "0x82CD2E54",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E54. Its store writes the same original global at 0x8307A310 independently bound by CgsNetwork::NetworkPlayer::CheckForPlayerDisconnectTimeout at 0x828731c0. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EA70": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_MIN_TIME_SPENT_SYNCING_TIME''",
+      "size": 20,
+      "crt_slot": "0x82CD2E5C",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E5C. Its store writes the same original global at 0x8307A32C independently bound by CgsNetwork::StartTimeManager::Construct at 0x8289afb4. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EA88": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_MAX_TIME_SPENT_SYNCING_TIME''",
+      "size": 20,
+      "crt_slot": "0x82CD2E60",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E60. Its store writes the same original global at 0x8307A2B8 independently bound by CgsNetwork::StartTimeManager::Construct at 0x8289afb0. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EAA0": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_MAX_TIME_TO_WAIT_FOR_START_TIME''",
+      "size": 20,
+      "crt_slot": "0x82CD2E64",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E64. Its store writes the same original global at 0x8307A300 independently bound by CgsNetwork::StartTimeManager::Construct at 0x8289afd0. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EAB8": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_MAX_TIME_TO_WAIT_FOR_SILENT_CLIENT_READY''",
+      "size": 20,
+      "crt_slot": "0x82CD2E68",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E68. Its store writes the same original global at 0x8307A324 independently bound by CgsNetwork::StartTimeManager::Construct at 0x8289affc. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EAD0": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_MAX_TIME_TO_WAIT_FOR_COMMUNICATING_CLIENT_READY''",
+      "size": 20,
+      "crt_slot": "0x82CD2E6C",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E6C. Its store writes the same original global at 0x8307A334 independently bound by CgsNetwork::StartTimeManager::Construct at 0x8289aff0. The current native network unity CRT initializer, exact typed store and registration agree."
+    },
+    "0x82C6EAE8": {
+      "symbol": "CgsNetwork::`dynamic initializer for 'K_TIME_GAP_TO_LEAVE_BEFORE_START_TIME''",
+      "size": 20,
+      "crt_slot": "0x82CD2E70",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "ARTIST registers the 20-byte initializer in CRT slot 0x82CD2E70. Its store writes the same original global at 0x8307A33C independently bound by CgsNetwork::StartTimeManager::UpdateClientWaitStartTimeArrive at 0x8288a41c. The current native network unity CRT initializer, exact typed store and registration agree."
     }
   },
   "sdk_archive_splits": {
