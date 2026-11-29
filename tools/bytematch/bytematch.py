@@ -735,6 +735,8 @@ def diff(args):
         print("  wrong calls: " + json.dumps(result.calls_wrong))
     if result.data_wrong:
         print("  wrong constants: " + json.dumps(result.data_wrong))
+    if result.exception_scope_wrong:
+        print("  native exception scope metadata differs")
     width = 52
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():

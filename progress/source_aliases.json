@@ -1,6 +1,15 @@
 {
   "version": 1,
   "description": "Explicitly reviewed source and XDK identities for truncated or renamed ARTIST symbols. Identities require an exact address; no prefix or leaf inference.",
+  "native_exception_functions": {
+    "0x82B43000": {
+      "symbol": "EA::Thread::Thread::SetName",
+      "native_symbol": "?SetName@Thread@1EA@@QAAXPBD@Z",
+      "primary_size": 184,
+      "funclets": {"0x82B430B8": 12},
+      "evidence": "The original __C_specific_handler table at 0x821BA920 attaches the filter at 0x82B430B8. Both extents are already catalogued and independently bounded by packed unwind records."
+    }
+  },
   "folded_functions": {
     "0x82BA7AD8": {
       "exported_name": "rw::audio::core::XasEnc::`scalar deleting destructor'",
@@ -22680,6 +22689,111 @@
       "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
       "byte_match": true,
       "evidence": "ARTIST the ICE Take Dictionary resource vtable FixUp wrapper at 0x8266AA28 tail-branches here, as does the typed native wrapper. This exact body calls DictionaryBase::FixUp at 0x8266600C, then calls ICETakeData::FixUp through the existing folded leaf at 0x8266606C. All seven branches and both diagnostic references resolve to the original targets."
+    },
+    "SNDAEMSI_updatestategen": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateStateGenerator",
+      "x360_address": "0x82B70730",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 12 at 0x82F87DF0 points to this function. The same indexed native callback in sndaems.cpp emits the full 84-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatedemux": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateDemux",
+      "x360_address": "0x82B70C98",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 18 at 0x82F87E08 points to this function. The same indexed native callback in sndaems.cpp emits the full 76-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemin": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMinimum",
+      "x360_address": "0x82B70CE8",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 19 at 0x82F87E0C points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemax": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMaximum",
+      "x360_address": "0x82B70D48",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 20 at 0x82F87E10 points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemodulo": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateModulo",
+      "x360_address": "0x82B70F48",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 26 at 0x82F87E28 points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatesubtractmin": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateSubtractMinimum",
+      "x360_address": "0x82B71308",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 31 at 0x82F87E3C points to this function. The same indexed native callback in sndaems.cpp emits the full 32-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemultiplymax": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMultiplyMaximum",
+      "x360_address": "0x82B71328",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 32 at 0x82F87E40 points to this function. The same indexed native callback in sndaems.cpp emits the full 32-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemin2": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMinimum2",
+      "x360_address": "0x82B70D28",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 33 at 0x82F87E44 points to this function. The same indexed native callback in sndaems.cpp emits the full 28-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemax2": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMaximum2",
+      "x360_address": "0x82B70D88",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 34 at 0x82F87E48 points to this function. The same indexed native callback in sndaems.cpp emits the full 28-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_UpdateClassDestructor": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateClassDestructor",
+      "x360_address": "0x82B6FE60",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 0 at 0x82F87DC0 points to this function. The same indexed native callback in sndaems.cpp emits the full 20-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_UpdateClassData": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateClassData",
+      "x360_address": "0x82AD5168",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 1 at 0x82F87DC4 points to this function. The same indexed native callback in sndaems.cpp emits the full 8-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatesubtract": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateSubtract",
+      "x360_address": "0x82B70EF0",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 23 at 0x82F87E1C points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updatemultiply": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMultiply",
+      "x360_address": "0x82B70F00",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 24 at 0x82F87E20 points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
+    },
+    "SNDAEMSI_updateadd2": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateAdd2",
+      "x360_address": "0x82B70EE0",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 36 at 0x82F87E50 points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
+    },
+    "UpdateFunction": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateFunction",
+      "x360_address": "0x82B71348",
+      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST AEMS update dispatch index 37 at 0x82F87E54 points to this function. The same indexed native callback in sndaems.cpp emits the full 20-byte ARTIST body with no relocations."
     }
   },
   "sdk_entry_groups": {
@@ -39612,6 +39726,44 @@
       "caller": "0x82665FF8",
       "call_site": "0x8266600C",
       "evidence": "ARTIST calls this dictionary index relocation before iterating ICE take records in 0x82665FF8. The typed native caller names DictionaryBase::FixUp. DecFIGS CgsDictionary.cpp:17 recovers that owner and method. The 76-byte leaf matches byte-for-byte, with terminal blr at 0x82815840, padding at 0x82815844 and the separate FixDown extent at 0x82815848."
+    },
+    "0x82BA8088": {
+      "symbol": "rw::collision::GPSphere::GetMaximumFeature",
+      "size": 28,
+      "tu": "src/vendor/renderware/collision/GPSphere.cpp",
+      "data_table_slot": {
+        "address": "0x82F918F0",
+        "offset": 16
+      },
+      "evidence": "The original SPHERE VolumeMethods row points to this 28-byte body at 82F91900. The independently verified native CreateGPInstance references the original table at 82F918F0. The full 96-byte dispatch table and the typed GPSphere body match ARTIST."
+    },
+    "0x82B70C68": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMux",
+      "size": 48,
+      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "data_table_slot": {
+        "address": "0x82F87DC0",
+        "offset": 68
+      },
+      "evidence": "Original AEMS update dispatch slot 82F87E04 binds the native typed Mux callback. All forty native table entries match their original addresses and roles. The 48-byte body matches without relocations and ends immediately before 82B70C98."
+    },
+    "0x82B70F10": {
+      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateDivide",
+      "size": 52,
+      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "data_table_slot": {
+        "address": "0x82F87DC0",
+        "offset": 100
+      },
+      "evidence": "Original AEMS update dispatch slot 82F87E24 binds the native typed Divide callback. All forty native table entries match their original addresses and roles. The 52-byte body matches without relocations and ends before aligned 82B70F48."
+    },
+    "0x82B2D2D8": {
+      "symbol": "SockaddrCompare",
+      "size": 100,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_addr_x360.cpp",
+      "caller": "0x82B40030",
+      "call_site": "0x82B40150",
+      "evidence": "DecFIGS DirtySDK 5.5.3 core/source/dirtysock/dirtynet.c:74 names the two-sockaddr compare and the signed length local. ARTIST CommUDPConnect at 82B40150 passes two stack sockaddr values and calls this body. ARTIST independently calls it at 82B3A408 and 82B3ED50. Native XDK inline memcmp matches the whole 100-byte leaf including unsigned byte difference, six IPv4 versus fourteen generic payload bytes, final return, and following padding."
     }
   },
   "sdk_archive_splits": {

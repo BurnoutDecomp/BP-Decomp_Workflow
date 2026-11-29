@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from bisect import bisect_right
 import ctypes
+from dataclasses import dataclass
 import gzip
 from itertools import accumulate
 import json
@@ -120,6 +121,10 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
             if functions.get(address, {}).get("name") != proof["exported_name"]:
                 raise ValueError(f"SDK archive split {address} no longer agrees with the export")
             functions[address]["sdk_archive_split"] = proof
+        for address, proof in registry.get("native_exception_functions", {}).items():
+            if functions.get(address, {}).get("name") != proof["symbol"]:
+                raise ValueError(f"Native exception function {address} no longer agrees with the export")
+            functions[address]["native_exception"] = proof
     return functions
 
 
@@ -181,6 +186,13 @@ def demangle(symbol: str) -> str:
     return name
 
 
+@dataclass(frozen=True)
+class NativeExceptionScope:
+    native_symbol: str
+    unwind: dict[int, int]
+    table: tuple[tuple[int, int, int, int], ...]
+
+
 class Artist:
     """Names, extents and (lazily) bytes of every ARTIST function."""
 
@@ -203,6 +215,8 @@ class Artist:
         leaves = {}
         entry_groups = {}
         archive_splits = {}
+        native_exceptions = {}
+        self.native_exception_scopes = {}
         for text, row in self.pack.items():
             address = int(text, 16)
             if "identity" in row:
@@ -215,6 +229,8 @@ class Artist:
                 entry_groups[address] = row["sdk_entry_group"]
             if "sdk_archive_split" in row:
                 archive_splits[address] = row["sdk_archive_split"]
+            if "native_exception" in row:
+                native_exceptions[address] = row["native_exception"]
             if row.get("unlisted"):
                 continue
             self.names[address] = row["name"]
@@ -246,6 +262,8 @@ class Artist:
             self._split_sdk_entry_groups(entry_groups)
         if archive_splits:
             self._split_sdk_archive_extents(archive_splits)
+        if native_exceptions:
+            self._group_native_exception_functions(native_exceptions)
         self.by_name = {}
         for address, name in self.names.items():
             if address not in self.unnamed:
@@ -280,6 +298,56 @@ class Artist:
         if self._extents is None:
             self._extents = packed_extents(self.read(PDATA_START, PDATA_END - PDATA_START))
         return self._extents
+
+    def _group_native_exception_functions(self, proofs):
+        """Attach only explicitly attested, independently catalogued C scope funclets."""
+        pdata = self.bytes(PDATA_START, PDATA_END - PDATA_START)
+        primaries = packed_extents(pdata, record_kind=3)
+        linked = list(struct.iter_unpack(">II", pdata))
+        occupied = self.extents | {address: self.size(address)[0] for address in self.names}
+        for address, proof in sorted(proofs.items()):
+            primary = proof["primary_size"]
+            funclets = {int(fragment, 16): size for fragment, size in proof["funclets"].items()}
+            end = address + primary
+            eligible = (self.name_at(address) == proof["symbol"] and address not in self.sdk_leaves
+                        and occupied.get(address) == primaries.get(address) == primary and funclets)
+            for fragment, size in sorted(funclets.items()):
+                if (fragment != end or self.extents.get(fragment) != occupied.get(fragment)
+                        or self.extents.get(fragment) != size or fragment in self.sdk_leaves
+                        or (fragment in self.names and fragment not in self.unnamed)):
+                    eligible = False
+                    break
+                end += size
+            if not eligible or set((address, *funclets)) != {
+                    start for start, size in occupied.items() if start < end and start + size > address}:
+                raise ValueError(f"Native exception function {address:08X} has incompatible code extents")
+            table = self._read_c_exception_table(address, primary, funclets)
+            unwind = {start - address: flags for start, flags in linked if address <= start < end}
+            if unwind.keys() != {0, *(fragment - address for fragment in funclets)}:
+                raise ValueError(f"Native exception function {address:08X} has unexpected unwind entries")
+            self.native_exception_scopes[address] = NativeExceptionScope(proof["native_symbol"], unwind, table)
+            for fragment in funclets:
+                self.names.pop(fragment, None)
+                self.unnamed.discard(fragment)
+                del occupied[fragment]
+            self.leaf_extents[address] = (end - address, "native_exception")
+            occupied[address] = end - address
+
+    def _read_c_exception_table(self, address, primary, funclets):
+        handler, table = struct.unpack(">II", self.bytes(address - 8, 8))
+        if (self.name_at(handler) != "__C_specific_handler" or table % 4
+                or not RDATA_START <= table <= RDATA_END - 4):
+            raise ValueError(f"Native exception function {address:08X} has no C scope table")
+        count, = struct.unpack(">I", self.bytes(table, 4))
+        if not count or table + 4 + count * 16 > RDATA_END:
+            raise ValueError(f"Native exception function {address:08X} has an invalid C scope table")
+        scopes = tuple(struct.iter_unpack(">IIII", self.bytes(table + 4, count * 16)))
+        end = address + primary
+        if ({helper for _, _, helper, _ in scopes if helper not in (0, 1)} != funclets.keys()
+                or any(not (address <= begin < stop <= end and (not jump or address <= jump < end))
+                       or (begin | stop | jump) % 4 for begin, stop, _, jump in scopes)):
+            raise ValueError(f"Native exception function {address:08X} has incompatible C scope targets")
+        return scopes
 
     def include_unlisted_unwind_functions(self, addresses=None):
         """Include disjoint function extents missing from the name export in the census."""
@@ -434,10 +502,14 @@ class Artist:
         elif "data_table_slot" in proof:
             table = proof["data_table_slot"]
             offset = table["offset"]
-            slot = int(table["address"], 16) + offset
-            if (kind != "sdk_leaf" or start != address or offset < 0 or offset % 4 or slot % 4
+            table_start = int(table["address"], 16)
+            slot = table_start + offset
+            if (start != address or offset < 0 or offset % 4 or slot % 4
                     or self.bytes(slot, 4) != struct.pack(">I", address)):
                 raise ValueError(f"{label} {address:08X} has no matching data table witness")
+            if kind == "native_leaf" and not (
+                    RDATA_START <= table_start <= slot <= RDATA_END - 4 or TEXT_END <= table_start):
+                raise ValueError(f"{label} {address:08X} has a table slot in a code or header range")
         elif "fallthrough" in proof:
             if (kind != "native_leaf" or start == address
                     or not self._falls_into_tail(occupied, address, start, address + size)):

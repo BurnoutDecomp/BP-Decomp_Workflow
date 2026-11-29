@@ -902,6 +902,29 @@ def test_table_leaf_requires_a_matching_function_pointer(kind, slot_field, table
         art_with_slot(leaf)
 
 
+def test_native_data_table_leaf_requires_a_data_slot_and_matching_pointer():
+    leaf, table = 0x821F1000, 0x82F705B8
+    image = FakeArtist([(leaf, "Leaf", [BLR])], {table + 4: struct.pack(">I", leaf)})
+    proof = {"symbol": "Leaf", "size": 4, "data_table_slot": {"address": f"{table:X}", "offset": 4}}
+    pack = {f"0x{leaf:08X}": {"unlisted": True, "native_leaf": proof}}
+
+    def load_claim():
+        return Artist(pack=pack, read=lambda at, size: b"" if at == PDATA_START else image.bytes(at, size))
+
+    art = load_claim()
+    assert art.size(leaf) == (4, "native_leaf")
+    assert not art.sdk_leaves
+    image.memory[table + 4] = struct.pack(">I", leaf + 4)
+    with pytest.raises(ValueError, match="no matching data table witness"):
+        load_claim()
+
+    code_slot = 0x821F1020
+    proof["data_table_slot"] = {"address": f"{code_slot:X}", "offset": 0}
+    image.memory[code_slot] = struct.pack(">I", leaf)
+    with pytest.raises(ValueError, match="table slot in a code or header range"):
+        load_claim()
+
+
 def test_writable_table_leaf_requires_a_same_member_relocation_anchor(monkeypatch, tmp_path):
     leaf, caller, table = 0x821F1000, 0x821F1010, 0x82F705B8
     image = FakeArtist([(leaf, "Leaf", [BLR]), (caller, "Caller", [0x3D6082F7, 0x396B05C0, BLR])],
@@ -1424,3 +1447,48 @@ def test_ida_sizes_drop_trailing_padding():
     pdata_sized = FakeArtist([(address, "G", [0x38600000, BLR, 0x00000000])])
     pdata_sized._extents = {address: 12}
     assert pdata_sized.size(address) == (12, "pdata")
+
+
+def test_attested_native_exception_scope_requires_matching_metadata(monkeypatch):
+    begin, funclet, handler = 0x821F1008, 0x821F1010, 0x821F1100
+    table = artist.RDATA_START
+    flags = 0xC0000206, 0x40000100
+    pdata = struct.pack(">4I", begin, flags[0], funclet, flags[1])
+    monkeypatch.setattr(artist, "PDATA_END", PDATA_START + len(pdata))
+    proof = {"symbol": "Scoped", "native_symbol": "Scoped", "primary_size": 8,
+             "funclets": {f"0x{funclet:08X}": 4}}
+    code = struct.pack(">3I", 0x38600001, BLR, BLR)
+    image = {
+        PDATA_START: pdata,
+        begin - 8: struct.pack(">II", handler, table),
+        begin: code,
+        table: struct.pack(">I", 1),
+        table + 4: struct.pack(">4I", begin, begin + 4, funclet, begin + 4),
+    }
+    art = Artist(pack={f"0x{begin:08X}": {"name": "Scoped", "n": 2, "native_exception": proof},
+                       f"0x{handler:08X}": {"name": "__C_specific_handler", "n": 1}},
+                 read=lambda addr, size: image[addr][:size])
+    art.include_unlisted_unwind_functions()
+    assert art.size(begin) == (12, "native_exception") and funclet not in art.names
+
+    handler_symbol, table_symbol, owner = 1, 2, 3
+    obj = SimpleNamespace(sections={}, symbols={
+        handler_symbol: coff.Symbol(handler_symbol, "__C_specific_handler", 0, 0, 0, coff.CLASS_EXTERNAL),
+        table_symbol: coff.Symbol(table_symbol, ".xdata", 0, 3, 0, coff.CLASS_STATIC),
+        owner: coff.Symbol(owner, "Scoped", 8, 1, 0x20, coff.CLASS_EXTERNAL),
+    })
+    fn = coff.Function("Scoped", code, [], 1, 8, False)
+    obj.sections[1] = coff.Section(1, ".text", bytes(8) + code, 0, [
+        coff.Reloc(0, handler_symbol, coff.REL_ADDR32), coff.Reloc(4, table_symbol, coff.REL_ADDR32)])
+    obj.sections[2] = coff.Section(2, ".pdata", struct.pack(">4I", 0, flags[0], 8, flags[1]), 0, [
+        coff.Reloc(0, owner, coff.REL_ADDR32), coff.Reloc(8, owner, coff.REL_ADDR32)])
+    xdata = struct.pack(">5I", 1, 0, 4, 8, 4)
+    obj.sections[3] = coff.Section(3, ".xdata", xdata, 0, [
+        coff.Reloc(offset, owner, coff.REL_ADDR32) for offset in range(4, 20, 4)])
+    assert compare(fn, obj, art, begin, 12).status == "exact"
+    obj.sections[3].data = xdata[:16] + bytes(4)
+    result = compare(fn, obj, art, begin, 12)
+    assert result.status == "nonmatching" and result.row()["exception_scope_wrong"]
+    obj.sections[3].data = xdata
+    obj.sections[2].relocs.pop()
+    assert compare(fn, obj, art, begin, 12).status == "nonmatching"

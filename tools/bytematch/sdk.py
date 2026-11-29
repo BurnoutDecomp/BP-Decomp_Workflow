@@ -17,7 +17,7 @@ from pathlib import Path
 import struct
 
 from coff import (ObjectFile, CoffError, REL_ADDR32, REL_ADDR32NB, REL_REFHI, REL_REFLO, REL_PAIR, REL_REL14, REL_REL24,
-                  archive_members, be_words, ordinal_code_import)
+                  archive_members, be_words, function_unwind_records, ordinal_code_import)
 from artist import Artist, demangle, normal_name
 from compare import branch_target, compare, refhi_lo_address
 
@@ -344,24 +344,10 @@ def _verify_archive_fragments(artist, address, fn, obj, proof, result):
 
 def _verify_archive_unwind_records(fn, obj, proof):
     """Check the object records that bind a function body to its exception funclets."""
-    expected = proof["archive_unwind_records"]
-    recorded = {}
-    for section in obj.sections.values():
-        if not section.name.startswith(".pdata"):
-            continue
-        for rel in section.relocs:
-            symbol = obj.symbols.get(rel.symbol)
-            if (rel.type not in (REL_ADDR32, REL_ADDR32NB) or symbol is None or symbol.section != fn.section
-                    or rel.offset % 8 or rel.offset + 8 > len(section.data)):
-                continue
-            addend, flags = struct.unpack_from(">II", section.data, rel.offset)
-            offset = symbol.value + addend - fn.offset
-            if 0 <= offset < len(fn.code):
-                if offset in recorded:
-                    return False
-                recorded[offset] = flags
-    return (len(recorded) == len(expected)
-            and recorded == {row["offset"]: int(row["flags"], 16) for row in expected})
+    rows = proof["archive_unwind_records"]
+    expected = {row["offset"]: int(row["flags"], 16) for row in rows}
+    return len(expected) == len(rows) and function_unwind_records(fn, obj) == expected
+
 
 
 def _verify_linker_imports(artist, lib_dir, claims):

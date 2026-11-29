@@ -188,6 +188,26 @@ class ObjectFile:
         return out
 
 
+def function_unwind_records(fn, obj):
+    """Relocated packed .pdata flags indexed by their function-relative offsets."""
+    recorded = {}
+    for section in obj.sections.values():
+        if not section.name.startswith(".pdata"):
+            continue
+        for rel in section.relocs:
+            symbol = obj.symbols.get(rel.symbol)
+            if (rel.type not in (REL_ADDR32, REL_ADDR32NB) or symbol is None or symbol.section != fn.section
+                    or rel.offset % 8 or rel.offset + 8 > len(section.data)):
+                continue
+            addend, flags = struct.unpack_from(">II", section.data, rel.offset)
+            offset = symbol.value + addend - fn.offset
+            if 0 <= offset < len(fn.code):
+                if offset in recorded:
+                    return None
+                recorded[offset] = flags
+    return recorded
+
+
 def read_object(path):
     with open(path, "rb") as fh:
         return ObjectFile(fh.read(), str(path))

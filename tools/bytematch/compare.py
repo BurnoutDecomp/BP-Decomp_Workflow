@@ -19,9 +19,10 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 import difflib
 import re
+import struct
 
 from coff import (Function, ObjectFile, RELOC_FIELD, NOT_A_FIELD, REL_REL24, REL_REL14,
-                  REL_REFHI, REL_REFLO, be_words)
+                  REL_REFHI, REL_REFLO, REL_ADDR32, be_words, function_unwind_records)
 from artist import Artist, demangle, normal_name
 
 LITERAL = re.compile(r"^__(?:real|xmm|vec|m128)@([0-9a-fA-F]{8}|[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
@@ -53,6 +54,7 @@ class Result:
     data_unchecked: int = 0
     data_wrong: list = field(default_factory=list)
     unknown_relocs: int = 0
+    exception_scope_wrong: bool = False
 
     def row(self):
         out = {"status": self.status, "score": self.score, "size": self.size, "artist_size": self.artist_size}
@@ -65,6 +67,8 @@ class Result:
             out["calls_wrong"] = self.calls_wrong[:8]
         if self.data_wrong:
             out["data_wrong"] = self.data_wrong[:8]
+        if self.exception_scope_wrong:
+            out["exception_scope_wrong"] = True
         return out
 
 
@@ -142,6 +146,49 @@ def artist_tokens(words, address, size, artist: Artist):
     return tokens
 
 
+def _matches_exception_scope(fn, obj, address, scope):
+    """Bind native COFF handler, unwind flags and each scope word to the original."""
+    if (fn.symbol != scope.native_symbol or fn.offset < 8
+            or function_unwind_records(fn, obj) != scope.unwind):
+        return False
+    text = obj.sections[fn.section]
+    start = fn.offset - 8
+    prefix = sorted((rel for rel in text.relocs if start <= rel.offset < fn.offset), key=lambda rel: rel.offset)
+    if ([(rel.offset, rel.type) for rel in prefix] != [(start, REL_ADDR32), (start + 4, REL_ADDR32)]
+            or symbol_name(obj, prefix[0].symbol) != "__C_specific_handler"):
+        return False
+    handler_addend, table_addend = struct.unpack_from(">II", text.data, start)
+    symbol = obj.symbols.get(prefix[1].symbol)
+    section = obj.sections.get(symbol.section) if symbol else None
+    if handler_addend or section is None or not section.name.startswith(".xdata"):
+        return False
+    begin = symbol.value + table_addend
+    end = begin + 4 + len(scope.table) * 16
+    if begin % 4 or end > len(section.data):
+        return False
+    count, *words = be_words(section.data[begin:end])
+    if count != len(scope.table):
+        return False
+    relocations = {}
+    for reloc in section.relocs:
+        if not begin <= reloc.offset < end:
+            continue
+        target = obj.symbols.get(reloc.symbol)
+        offset = reloc.offset - begin - 4
+        if (reloc.type != REL_ADDR32 or offset < 0 or offset % 4 or offset in relocations
+                or target is None or target.section != fn.section):
+            return False
+        relocations[offset] = target.value
+    for i, expected in enumerate(word for scope_record in scope.table for word in scope_record):
+        addend = relocations.get(i * 4)
+        if expected in (0, 1):
+            if addend is not None or words[i] != expected:
+                return False
+        elif addend is None or address + addend + words[i] - fn.offset != expected:
+            return False
+    return True
+
+
 def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_size: int,
             fuzzy: bool = True) -> Result:
     """Exact or not, and (unless fuzzy=False, for callers that only need the verdict) a score."""
@@ -204,6 +251,10 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
                 result.data_wrong.append({"at": reloc.offset, "symbol": symbol, "artist": got.hex()})
 
     exact = aligned and not result.calls_wrong and not result.data_wrong and not unknown
+    scope = artist.native_exception_scopes.get(address)
+    if exact and scope is not None:
+        result.exception_scope_wrong = not _matches_exception_scope(fn, obj, address, scope)
+        exact = not (result.exception_scope_wrong or result.calls_unverified or result.data_unchecked)
     result.first_diff = None if exact else (first if first is not None else
                                             (result.calls_wrong[0]["at"] if result.calls_wrong else
                                              result.data_wrong[0]["at"] if result.data_wrong else 0))
