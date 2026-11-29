@@ -594,7 +594,8 @@
         "BrnNetwork::LiveRevengeManager::OnGameFinish": "src/GameSource/Network/Managers/BrnNetworkLiveRevengeManager.cpp",
         "BrnNetwork::NetworkPlayerStatsManager::OnGameStart": "src/GameSource/Network/Managers/BrnNetworkPlayerStatsManager.cpp",
         "BrnReplays::SoundSerialiser::Destruct": "src/GameSource/Replays/Serialisers/BrnReplaySoundSerialiser.cpp",
-        "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "src/GameSource/Network/Debug Components/BrnNetworkImageManagerDebugComponent.cpp"
+        "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "src/GameSource/Network/Debug Components/BrnNetworkImageManagerDebugComponent.cpp",
+        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "src/GameSource/Network/Managers/X360/BrnNetworkCameraX360.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -633,7 +634,8 @@
         "BrnNetwork::LiveRevengeManager::OnGameFinish": "The fold body is a bare blr; each native is an empty body, exact at the address (measured in src/GameSource/Unity/BrnNetworkManagerUnity.cpp for the two managers). Callers: NetworkImageManager::GetCompressedTexture 0x8256BC38 and ProcessBeforeSimulation 0x8256F6E8 (ImageManagerDebugComponent::PreWorldUpdate), BrnNetworkManager::OnGameFinish 0x82582070 (LiveRevengeManager::OnGameFinish), BrnNetworkManager::OnGameStart 0x82588980 (NetworkPlayerStatsManager::OnGameStart).",
         "BrnNetwork::NetworkPlayerStatsManager::OnGameStart": "The fold body is a bare blr; each native is an empty body, exact at the address (measured in src/GameSource/Unity/BrnNetworkManagerUnity.cpp for the two managers). Callers: NetworkImageManager::GetCompressedTexture 0x8256BC38 and ProcessBeforeSimulation 0x8256F6E8 (ImageManagerDebugComponent::PreWorldUpdate), BrnNetworkManager::OnGameFinish 0x82582070 (LiveRevengeManager::OnGameFinish), BrnNetworkManager::OnGameStart 0x82588980 (NetworkPlayerStatsManager::OnGameStart).",
         "BrnReplays::SoundSerialiser::Destruct": "The fold body 0x8284CB38 is a bare blr; the native SoundSerialiser::Destruct is an empty body (4-byte blr, no relocations). SoundSerialiser is X360-only (no DWARF); its DWARF siblings GameModuleSerialiser::Destruct (BrnReplayGameModuleSerialiser.cpp:51, PS3 0x7B6864) and RaceCarEntitySerialiser::Destruct (cpp:52, PS3 0x7B6858) are public, out of line and empty (bare blr), as is BaseSerialiser::Destruct (cpp:79, PS3 0x7B6850). ARTIST BrnSound::Module::SoundLogicModule::Destruct 0x82697850 calls 0x8284CB38 at 0x82697870 with r3 = this+0x13600 = mSoundSerialiser (the member SoundLogicModule::Construct builds with SoundSerialiser::Construct 0x8264C9F8), right after ModuleSingleBuffered::Destruct. With the alias SoundLogicModule::Destruct (76 B) is exact: in the physnd tree its only difference is this call's name (score 94.7, wrong call at +0x20 = SoundSerialiser::Destruct vs the fold's exported name).",
-        "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "ICF fold of the empty-body `blr` (4 B) already aliased at this address. ARTIST BrnNetwork::NetworkImageManager::GetCompressedTexture 0x8256BC38 calls 0x8284CB38 at 0x8256BD78 with r3 = this+0x217C (mDebugComponent) and r4 = the texture's +0x14 (lpTexture->GetTexture()), exactly where our GetCompressedTexture calls mDebugComponent.SetImageToEncode(lpTexture->GetTexture()); our SetImageToEncode is the same 4-byte blr with no relocations. D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function."
+        "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "ICF fold of the empty-body `blr` (4 B) already aliased at this address. ARTIST BrnNetwork::NetworkImageManager::GetCompressedTexture 0x8256BC38 calls 0x8284CB38 at 0x8256BD78 with r3 = this+0x217C (mDebugComponent) and r4 = the texture's +0x14 (lpTexture->GetTexture()), exactly where our GetCompressedTexture calls mDebugComponent.SetImageToEncode(lpTexture->GetTexture()); our SetImageToEncode is the same 4-byte blr with no relocations. D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
+        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "ARTIST CameraX360::AddPlayer materializes the address 0x8284CB38 in r9 at 0x82592408/0x82592410 and passes it as the delivered callback of RegisterMessageType(type 22, size 44) at 0x8259242C. The aligned native AddPlayer REFHI/REFLO pair binds CameraX360::_RequestResponseMessageDeliveredCallback in the same argument slot. DecFIGS BrnNetworkCameraPS3.h:303 corroborates its callback signature. The typed native body and the shared ARTIST return both have the same four bytes with no relocations. The address is already credited and this alias adds no bytes."
       }
     },
     "0x829646E0": {
@@ -1536,6 +1538,20 @@
       "call_evidence": {
         "CgsNetwork::ServerInterfaceComponent::GetLastError": "ICF fold of `lwz r3,0xC(r3); blr` (8 B; 0x82836DC8 is an export hole, ppcdis). ServerInterfaceComponent::GetLastError (DWARF CgsServerInterfaceComponent.h:144, body in the CgsNetworkUnity CU before ClearLastError) returns miLastError at +0xC: the same 8 bytes. ARTIST callers outside the network unity call 0x82836DC8 where our source calls GetLastError on a component: BrnNetwork::ScoreboardManager::ProcessBeforeSimulation 0x825688F8 (r3 = mpRankings, the 'Downloading of scoreboard failed: ' assert), BrnNetwork::BuddyManagerBase::_GetFriendsListFromServerComplete 0x82549C58 (custom-commands component), BrnNetwork::NetworkGamerCardManagerX360::PlayerInfoIdle 0x8254CED0. The other callers of 0x82836DC8 are GameTalk handlers (the real GetNumKeys). D7 condition met."
       }
+    },
+    "0x82ADBBD0": {
+      "exported_name": "AptValueVector::pop",
+      "aliases": {
+        "AptValuePtrStack<AptValue>::pop": "src/SDKs/EATech/include/Apt/AptValue/AptValueVector.cpp"
+      },
+      "evidence": "Both operand and scoped stacks use the same ARTIST 88-byte Release-then-decrement pop at 0x82ADBBD0. The typed scoped provider matches every instruction and the virtual Release at slot +4. This alias does not add an ARTIST address."
+    },
+    "0x827DBAC0": {
+      "exported_name": "CgsGraphics::MoviePlayerCoreAllocator::`scalar deleting destructor'",
+      "aliases": {
+        "CgsGraphics::MoviePlayerCoreAllocator::`vector deleting destructor'": "src/GameShared/GameClasses/Graphics/MoviePlayer/CgsMoviePlayer.cpp"
+      },
+      "evidence": "The native vtable relocation at MoviePlayerCoreAllocator slot zero names the vector deleting symbol whose COFF weak-external fallback is the exact scalar body."
     }
   },
   "xdk_functions": {
@@ -7840,11 +7856,11 @@
       "evidence": "The definition's ARTIST annotation is at src/GameSource/World/AI/PID/BrnPIDController.cpp:65. The existing native body compares exact across the full 92-byte ARTIST extent."
     },
     "CgsFileSystem::PhysicalX360Device::Init": {
-      "symbol": "CgsFileSystem::DevicePhysicalX360::Connect",
-      "file": "GameShared/GameClasses/System/FileSystem/Devices/CgsDevicePhysicalX360.cpp",
+      "symbol": "CgsFileSystem::DevicePhysicalX360::Init",
       "x360_address": "0x828DE998",
+      "file": "GameShared/GameClasses/System/FileSystem/Devices/CgsDevicePhysicalX360.cpp",
       "byte_match": true,
-      "evidence": "The definition's ARTIST annotation is at src/GameShared/GameClasses/System/FileSystem/Devices/CgsDevicePhysicalX360.cpp:36. The existing native body compares exact across the full 84-byte ARTIST extent."
+      "evidence": "DecFIGS CgsDevice.h:19 declares the int32_t virtual Init worker-start hook. The original physical-device slot and resource log behavior retain all 84 bytes and the three original data bindings under the recovered native method name."
     },
     "BrnGameState::OnlineFlybyManager::Calc": {
       "symbol": "BrnGameState::OnlineFlybyManager::CalculateFlybyRivals",
@@ -21921,6 +21937,416 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Universe row 0x826DE0B8 (196 B) is IDA's truncated raw MSVC decoration of VariableEventQueue<0x2000,16>::AddEvent<Message<VehicleImpactEvent>> (the decoration spells $0CAAA@ = 8192). Its caller BrnSound::Module::SoundLogicModule::ProcessGameEventQueue 0x826EC340 (192 B, BrnSoundUnity) is byte-identical to ours apart from this one call (bl 0x826de0b8 at 0x826EC3D4; our call names CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnGameState::GameStateModuleIO::VehicleImpactEvent>>), x360 physnd round 2 agent 11. Our AddEvent instance itself scores 75.8 against 0x826DE0B8 (net_cmpaddr)."
+    },
+    "CgsResource::Event": {
+      "symbol": "CgsModule::BaseEventQueue<CgsResource::Events::LoadBundleRequest>::GetEvent",
+      "x360_address": "0x828DF488",
+      "file": "GameShared/GameClasses/System/Resource/BaseEventQueue_LoadBundleRequest_GetEvent.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST ProcessBundleLoadRequests obtains the typed LoadBundleRequest queue at 828E1D48 and calls this const getter at 828E2A64. The native caller uses the complete decorated specialization and DecFIGS CgsBundleLoaderModuleIO.h names the same queue type. The 164-byte extent matches all eleven branches and four original assertion text and path references."
+    },
+    "CgsResource::Eve": {
+      "symbol": "CgsModule::BaseEventQueue<CgsResource::Events::UnloadBundleRequest>::GetEvent",
+      "x360_address": "0x828DF530",
+      "file": "GameShared/GameClasses/System/Resource/BaseEventQueue_UnloadBundleRequest_GetEvent.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST ProcessBundleLoadRequests obtains the typed UnloadBundleRequest queue at 828E1E98 and calls this const getter at 828E2B24. The native caller uses the complete decorated specialization and DecFIGS CgsBundleLoaderModuleIO.h names the same queue type. The 172-byte extent matches all eleven branches and four original assertion text and path references."
+    },
+    "BrnGui::GuiCache::": {
+      "symbol": "BrnGui::GuiCache::GetPresetEvent",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x8241E520",
+      "byte_match": true,
+      "evidence": "IDA truncated the name. DWARF BrnGuiCache.h:1392 `const SpecificGameModeEventInterface::Event* GetPresetEvent(int32_t) const`; ARTIST's asserts are BrnGuiCache.h:4639 \"liIndex >= 0\" and :4640 \"((uint32_t)liIndex) < mEvents.mEvents.GetNumEvents()\" (0x8241E54C / 0x8241E5A8), then a call to 0x8241E430 (SpecificGameModeEventInterface::GetEvent). Its callers are the GetPresetEvent users by DWARF (SelectRoutes::GetStartPointEventIndex/Setup, SatNavRenderer/CrashNavIconRenderer::GetIconInformation, OnlineSelectRoute::ShowPresetEvents/SetupNormalRoute/GetZoomBoundingBoxCoord, GuiCache::HandleSpecificPreSetRacesEvent). Our header-inline COMDAT (emitted in BrnGuiCache.cpp's object) matches all 176 bytes (symdiff exact). It also makes OnlineSelectRoute::ShowPresetEvents 0x82493308 exact: its only remaining difference is this call's name. Verified again with XDK 6534.4 at native 86220af3dcc2, including every direct branch and linked data reference."
+    },
+    "CgsContainers::Arr": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::Event,175>::GetItem",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x8241D4F8",
+      "byte_match": true,
+      "evidence": "IDA truncated the template name. ARTIST's body asserts CgsArray.h:538 (constructed) and :539 (\"Array index out of bounds. Index: \" streamed) and returns &maItems[i] with a 44-byte stride (the Event record), the const GetItem of DWARF CgsArray.h:528; its caller is SpecificGameModeEventInterface::GetEvent 0x8241E4AC (operator[] inlined). Our COMDAT ?GetItem@?$Array@VEvent@SpecificGameModeEventInterface@GameStateModuleIO@BrnGameState@@$0KP@@CgsContainers@@QBAABVEvent@... in BrnGuiCache.cpp's object matches all 264 bytes. Verified again with XDK 6534.4 at native 86220af3dcc2, including every direct branch and linked data reference."
+    },
+    "??$DestroyIOBuffer@VInputBuffer@DirectorIO@BrnDirector@@@IOBufferStack@CgsModule@@QAA_NPAPAVInputBuffer@DirectorIO@BrnD": {
+      "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnDirector::DirectorIO::InputBuffer>",
+      "x360_address": "0x823AE350",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameModule::DoUpdate at 0x823F21E4 releases its Director input buffer. The exact body explicitly calls BrnDirector::DirectorIO::InputBuffer::Destruct at 0x8221B298 and passes the original 0x7AE0-byte payload to IOBufferStack::Free. DecFIGS CgsIOBufferStack.h:1126 declares this typed instantiation and its T** parameter. The IOBufferStack.h:180 assertion and all code/data bindings match the native BrnGameModule provider."
+    },
+    "??$DestroyIOBuffer@VFilteredEntityData@@@IOBufferStack@CgsModule@@QAA_NPAPAVFilteredEntityData@@@Z": {
+      "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnWorld::FilteredEntityData>",
+      "x360_address": "0x827B73F0",
+      "byte_match": true,
+      "evidence": "ARTIST WorldModule::GenerateDispatchLists at 0x827D2DDC destroys the same temporary FilteredEntityData buffer acquired at 0x827D1F98. The helper passes 0xA56C to IOBufferStack::Free and clears the slot. DecFIGS CgsIOBufferStack.h:2093 declares DestroyIOBuffer<FilteredEntityData>, and BrnWorldModule.h:21 identifies the typed scratch record. The IOBufferStack.h:180 diagnostic, exact native BrnWorldModule body and all relocations agree."
+    },
+    "??$CreateIOBuffer@VFilteredEntityData@@@IOBufferStack@CgsModule@@QAA_NPAPAVFilteredEntityData@@PBD@Z": {
+      "symbol": "CgsModule::IOBufferStack::CreateIOBuffer<BrnWorld::FilteredEntityData>",
+      "x360_address": "0x827C3188",
+      "byte_match": true,
+      "evidence": "ARTIST WorldModule::GenerateDispatchLists at 0x827D1F98 acquires its FilteredEntityData scratch. The helper calls IOBufferStack::Alloc with its 0xA56C size and initializes its four list-count members at +0x4654, +0x46D8, +0x5104 and +0xA568. DecFIGS CgsIOBufferStack.h:2033 declares CreateIOBuffer<FilteredEntityData>. The reciprocal destroy at 0x827D2DDC and full native body and diagnostics agree."
+    },
+    "BrnWo": {
+      "symbol": "BrnWorld::PropEntityIO::InputBuffer_PrePhysics::GetPotentialContactQueue",
+      "x360_address": "0x822B92A0",
+      "byte_match": true,
+      "evidence": "ARTIST PropEntityModule::ProcessPotentialContacts 0x822FA554 consumes the potential-contact queue and PrePhysicsUpdate 0x82303148 checks its length. The getter returns InputBuffer_PrePhysics+0x10 after the read lock diagnostic at BrnPropEntityModuleIO.h:547. DecFIGS BrnPropEntityModuleIO.h:629 identifies the const OutPotentialContactQueue accessor. The exact native target is the const typed EventQueue<PotentialContact,2048> getter."
+    },
+    "BrnWorld": {
+      "symbol": "BrnWorld::PropEntityIO::OutputBuffer_PostPhysics::GetHitOverheadSignQueue",
+      "x360_address": "0x822B9C78",
+      "byte_match": true,
+      "evidence": "ARTIST PropZoneManager::UpdateInstance 0x822F1624 obtains the writable queue before adding a hit-overhead-sign event. Original type disambiguation uses the OutputBuffer_PostPhysics+0x7B0 return and the write-lock diagnostic at BrnPropEntityModuleIO.h:743. DecFIGS BrnPropEntityModuleIO.h:227 declares the mutable HitOverheadSignQueue getter. Native typed symbol, body, and every branch and data binding agree."
+    },
+    "BrnWorld::P": {
+      "symbol": "BrnWorld::PropEntityIO::OutputBuffer_PostPhysics::GetRecordHitPropQueue",
+      "x360_address": "0x822B9E70",
+      "byte_match": true,
+      "evidence": "ARTIST PropEntityModule::ProcessContacts calls at 0x822FAC58/0x822FACE8 for the record-hit-prop event path. The getter returns OutputBuffer_PostPhysics+0x160 and the original write-lock assertion is BrnPropEntityModuleIO.h:746. DecFIGS BrnPropEntityModuleIO.h:236 declares the mutable RecordHitPropQueue getter. The native typed record-hit-prop getter matches all code and data references."
+    },
+    "BrnGameState::GameStateModule": {
+      "symbol": "BrnGameState::GameStateModuleIO::PreWorldInputBuffer::GetNetworkToGameStateInterface",
+      "x360_address": "0x8231CED0",
+      "byte_match": true,
+      "evidence": "ARTIST BurnoutSkillzManager::PreWorldUpdate calls at 0x8234D534 for the network game-state road-rules input, with other typed uses in StreetManager::Update and ModeManager::PreWorldUpdate. The callee returns PreWorldInputBuffer+0x7B0 and uses the reading diagnostic at BrnGameStateModuleIO.h:140. DecFIGS BrnGameStateModuleIO.h:108 declares the const NetworkToGameStateInterface getter. Native typed result and exact relocations agree."
+    },
+    "BrnGameState::GameSta": {
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetTriggerEntityOutputInterface",
+      "x360_address": "0x82362A30",
+      "byte_match": true,
+      "evidence": "ARTIST TriggerQueryManager::PostWorldUpdate 0x82386C3C fetches the trigger-results interface for reading. It returns PostWorldInputBuffer+0x6E34 and binds the read-lock diagnostic at BrnGameStateModuleIO.h:207. DecFIGS BrnGameStateModuleIO.h:228 declares the const overload. The read-specific native typed getter and full relocation proof distinguish the write overload at 0x823B9450."
+    },
+    "BrnWorldIO:": {
+      "symbol": "BrnWorldIO::UpdateOutputBuffer::GetTrafficTypeResponseQueue",
+      "x360_address": "0x823B63F8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameModule::BridgeWorldToGameState at 0x823E53C0 consumes the World traffic-type response queue and transfers it to GameState. The getter returns UpdateOutputBuffer+0x25FE0 and the original read assertion uses BrnWorldModuleIO.h:585. DecFIGS BrnWorldModuleIO.h:676 declares the const TrafficTypeResponseQueue accessor. The matching typed native body and all branch/data bindings agree."
+    },
+    "BrnGameState::GameStateModu": {
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetTriggerEntityOutputInterface",
+      "x360_address": "0x823B9450",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameModule::BridgeWorldToGameState 0x823E5434 fetches the GameState trigger-results destination for writing. It returns PostWorldInputBuffer+0x6E34 with the write diagnostic at BrnGameStateModuleIO.h:208. DecFIGS BrnGameStateModuleIO.h:231 declares the mutable overload. Native typed return and original diagnostic bindings distinguish the const accessor at 0x82362A30."
+    },
+    "CgsModule::BaseEventQueue<c": {
+      "symbol": "CgsModule::BaseEventQueue<BrnGameState::GameStateModuleIO::CompletedFburnChallengesData>::GetEvent",
+      "x360_address": "0x82318998",
+      "byte_match": true,
+      "evidence": "ARTIST ChallengeManager::UpdateRemotePlayerSuccessStatus directly calls at 0x8234E2A8 on the incoming completed Freeburn challenge records. The original getter indexes 0x108-byte elements at 0x82318A2C and has the three const GetEvent diagnostics at CgsBaseEventQueue.h:272/274/275. DecFIGS CgsBaseEventQueue.h:9557 declares the specific const CompletedFburnChallengesData specialization. Native 0x108-byte payload, code and all call/data bindings agree."
+    },
+    "BrnNetwork::StatsRequestEve": {
+      "symbol": "CgsModule::BaseEventQueue<BrnNetwork::StatsRequestEvent>::GetEvent",
+      "x360_address": "0x8254D808",
+      "byte_match": true,
+      "evidence": "ARTIST NetworkPlayerStatsManager::CopyEvents at 0x8255A064 reads the stats-request queue; its 20-byte result carries the name and player ID. The original index multiply at 0x8254D898-0x8254D8A8 is exactly 20 bytes and the const diagnostics are CgsBaseEventQueue.h:272/274/275. DecFIGS CgsBaseEventQueue.h:10160 declares the const StatsRequestEvent specialization. The typed native symbol and strict relocation proof agree."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PreSimulationInputBuffer:": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PreSimulationInputBuffer::GetTimerStatusInterface",
+      "x360_address": "0x82587AA8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessBeforeSimulation at 0x8259A3F0 copies the two timer-status rows into its output interface. Return displacement +0x8 and the read-lock assertion BrnNetworkModuleIO.h:507 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:24 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetGuiEventQueue",
+      "x360_address": "0x823BB828",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::DoUpdate_NetworkPostSim at 0x823EE664 appends the GUI output queue into the network input using VariableEventQueue<18432,16>::Append at 0x823EE66C. Return displacement +0xD4E8 and the write-lock assertion BrnNetworkModuleIO.h:558 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:99 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBu": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetGuiEventQueue",
+      "x360_address": "0x8254EA28",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessAfterSimulation at 0x8259A9D4 uses the returned queue as the source of VariableEventQueue<18432,16>::Append at 0x8259A9E8. Return displacement +0xD4E8 and the read-lock assertion BrnNetworkModuleIO.h:566 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:102 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::Pos": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetGameActionQueue",
+      "x360_address": "0x823BB8D0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::BridgeGameStateToNetwork at 0x823E23C0 obtains the writable GameActionQueue destination for the GameState bridge. Return displacement +0x9D6C and the write-lock assertion BrnNetworkModuleIO.h:574 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:105 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetw": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetActiveRaceCarInterface",
+      "x360_address": "0x8254EC20",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessAfterSimulation at 0x8259A908 copies the original 0x28F0-byte active-race-car interface at 0x8259A91C. Return displacement +0x6C20 and the read-lock assertion BrnNetworkModuleIO.h:596 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:114 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostSimulationI": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetCrashNetworkOutputInterface",
+      "x360_address": "0x82587BF8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessAfterSimulation at 0x8259A958 feeds the original CrashingTrafficUpdateEvent append at 0x8259A970. Return displacement +0x95A0 and the read-lock assertion BrnNetworkModuleIO.h:603 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:117 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::P": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetTrafficNetworkOutputInterface",
+      "x360_address": "0x82587CA0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessAfterSimulation at 0x8259A940 passes the returned pointer as the RHS of TrafficNetworkOutputInterface::operator= at 0x8259A950. Return displacement +0x9510 and the read-lock assertion BrnNetworkModuleIO.h:610 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:120 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetPlayerVehicleControls",
+      "x360_address": "0x82587DF0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessAfterSimulation at 0x8259A924 copies the 0x3C-byte PlayerVehicleControls record at 0x8259A938. Return displacement +0x9D30 and the read-lock assertion BrnNetworkModuleIO.h:631 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:129 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostS": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetStatsInputInterface",
+      "x360_address": "0x8254ECC8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::NetworkPlayerStatsManager::ProcessAfterSimulation at 0x8255F604 checks the original lpInput->GetStatsInputInterface() assertion and fetches the stats-request queue. Return displacement +0x11CF8 and the read-lock assertion BrnNetworkModuleIO.h:687 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:132 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::PostSimulatio": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::PostSimulationInputBuffer::GetNetworkEventQueue",
+      "x360_address": "0x823BBB00",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::BridgeGameStateToNetwork at 0x823E2C58 obtains the writable post-simulation network-event queue before adding the bridged event. Return displacement +0x11E44 and the write-lock assertion BrnNetworkModuleIO.h:701 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:156 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::G": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetGameEventQueue",
+      "x360_address": "0x82587E98",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::BrnNetworkModule::ProcessBeforeSimulation at 0x8259A514 obtains the writable GameEventQueue, followed by the module GetGameEventQueue source call at 0x8259A520. Return displacement +0x2BA04 and the write-lock assertion BrnNetworkModuleIO.h:737 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:247 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::Outp": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetTakedownEventOutputQueue",
+      "x360_address": "0x8254EE18",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::NetworkAggressiveDrivingManager::HandleReceivingMessages at 0x8257041C stores the writable TakedownEventQueue pointer for the receiving-message loop. Return displacement +0x2C018 and the write-lock assertion BrnNetworkModuleIO.h:752 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:259 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::OutputBuff": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetGameDataRequestInterface",
+      "x360_address": "0x823BC3A8",
+      "byte_match": true,
+      "evidence": "ARTIST LoadingScriptedState::LoadNetworkModule at 0x823EF650 passes the read-only result into GameDataIO::InputBuffer::AppendRequestInterface<256> at 0x823EF65C. Return displacement +0x2C16C and the read-lock assertion BrnNetworkModuleIO.h:911 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:316 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::Out": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetNetworkToGuiInterface",
+      "x360_address": "0x823BC5A0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::BridgeNetworkToGui at 0x823E9534 receives the NetworkToGuiInterface read pointer in the Network-to-GUI bridge. Return displacement +0x2A158 and the read-lock assertion BrnNetworkModuleIO.h:964 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:334 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkMo": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetOnlineLobbyPlayerStatusInterface",
+      "x360_address": "0x823BC648",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::BridgeNetworkToGui at 0x823E9A20 receives the lobby-status interface, immediately used with the original BrnNetworkModuleOnlineLobbyPlayerStatusInterface.h diagnostic. Return displacement +0x2CC70 and the read-lock assertion BrnNetworkModuleIO.h:987 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:349 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::OutputBuffer:": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetNetworkEventQueue",
+      "x360_address": "0x8254F160",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::NetworkImageManager::OutputMugshotData at 0x82564ED8 adds the network output event using the returned queue at 0x82564EE8. Return displacement +0x2CF10 and the write-lock assertion BrnNetworkModuleIO.h:994 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:352 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::OutputB": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::OutputBuffer::GetNetworkEventQueue",
+      "x360_address": "0x823BC6F0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGame::BrnGameModule::TranslateNetworkEventsToWorld at 0x823CCF0C consumes the network output event queue in the World translation, with separate read calls from the GameState and GUI translators. Return displacement +0x2CF10 and the read-lock assertion BrnNetworkModuleIO.h:1001 identify the X360 owner and overload. DecFIGS BrnNetworkModuleIO.h:355 corroborates the declared interface. The native typed accessor at the frozen head matches all code and its assertion bindings."
+    },
+    "Br": {
+      "symbol": "CgsContainers::ObjectPool<BrnDirector::Camera::BehaviourManager::BehaviourHelper,28,BrnDirector::Camera::BehaviourHelperIndex>::FreeObject",
+      "file": "GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "x360_address": "0x821FC438",
+      "byte_match": true,
+      "evidence": "ARTIST BehaviourManager::ReleaseBehaviours calls this specialization at 0x8221FF84 and its XDK caller relocates to the same typed method. DecFIGS BrnBehaviourManager.h:99 and BrnBehaviourManager.cpp:296 declare the capacity-28 BehaviourHelper pool with a BehaviourHelperIndex and its FreeObject call. The 464-byte .pdata extent matches with 20 calls and 13 data references verified."
+    },
+    "BrnGameState::S": {
+      "symbol": "CgsContainers::Array<BrnGameState::StuntModeScoringOnline::MultiplierData,3>::Grow",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnStuntModeScoringOnline.cpp",
+      "x360_address": "0x82319A50",
+      "byte_match": true,
+      "evidence": "ARTIST StuntModeScoringOnline::BankMultiplier calls this specialization at 0x8232DE54 and its XDK caller relocates to the same typed method. Both callers pass the MultiplierData member at this+0x2478. ARTIST uses the count at +0x78, capacity three, and a 40-byte stride, corroborating the recovered type. DecFIGS CgsArray.h corroborates the container's member storage and count convention. The 280-byte .pdata extent matches with 11 calls and 9 data references verified."
+    },
+    "BrnGameState::GameStateModuleIO::SetUpAllEventStartsInterface::EventSta": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SetUpAllEventStartsInterface::EventStart,175>::Append",
+      "file": "GameSource/GameState/Interface_SetUpAllEventStarts.cpp",
+      "x360_address": "0x8235B7D8",
+      "byte_match": true,
+      "evidence": "ARTIST SetUpAllEventStartsInterface::AddEventStart calls this specialization at 0x823614E8 and its XDK caller relocates to the same typed method. DecFIGS BrnGameStateSharedIO.h:986 declares maEventStarts as Array<EventStart,175>. Both callers pass the on-stack EventStart with the vector and final halfword in the same locations. The 320-byte .pdata extent matches with 11 calls and 9 data references verified."
+    },
+    "CgsContainers::Array<cla": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::Event,175>::GetItem",
+      "file": "GameSource/GameState/BrnGameStateSharedIO.cpp",
+      "x360_address": "0x8235BB50",
+      "byte_match": true,
+      "evidence": "ARTIST SpecificGameModeEventInterface::AddEvent calls this specialization at 0x8236156C and its XDK caller relocates to the same typed method. DecFIGS BrnGameStateSharedIO.h:1007 declares maEvents as Array<Event,175>. The original and native call at caller offset +0x6C consumes the same count at +0x1E14 and compares the event ID at +0x28. The 264-byte .pdata extent matches with 11 calls and 9 data references verified."
+    },
+    "BrnGameState::Ga": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SoundTriggerAction,16>::GetItem",
+      "file": "GameSource/GameState/TriggerQueryManager/BrnTriggerQueryManager.cpp",
+      "x360_address": "0x8235FBE0",
+      "byte_match": true,
+      "evidence": "ARTIST SoundLogicModule::GetSoundTriggerAction calls this specialization at 0x826AFFF0, 0x826B0008 and 0x826B0020 and its XDK caller relocates to the same typed method. DecFIGS BrnSoundLogicModule.h:54/185 declares maTriggerActions and this API with SoundTriggerAction. ORIG and XDK caller offsets +0x68/+0x80/+0x98 carry the identical typed accessor after checking count at +0x200. The other original consumer is TriggerQueryManager::PreWorldUpdate at 0x8239F880 (DecFIGS BrnTriggerQueryManager.h:57). The 264-byte .pdata extent matches with 11 calls and 9 data references verified."
+    },
+    "CgsContainers::": {
+      "symbol": "CgsContainers::Array<BrnGameState::GameStateModuleIO::SetUpAllDriveThrusAction::DriveThruInfo,46>::GetItem",
+      "file": "GameSource/Game/GameBridgeGameStateToX.cpp",
+      "x360_address": "0x823AFEC8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameModule::TranslateGameActionsToGuiEvents calls this specialization at 0x823EB400 and its XDK caller relocates to the same typed method. DecFIGS BrnGameActions.h:5318 declares maDriveThrus as Array<DriveThruInfo,46>. The original and native caller retrieve the same const action element in the GUI translation branch, with the const COFF overload and its original diagnostic lines. The 272-byte .pdata extent matches with 11 calls and 9 data references verified."
+    },
+    "BrnSound::Module::SoundLogicModule::G": {
+      "symbol": "BrnSound::Module::SoundLogicModule::GetSoundTriggerAction",
+      "file": "GameSource/Sound/Module/LogicModule/BrnSoundLogicModule.cpp",
+      "x360_address": "0x826AFF88",
+      "byte_match": true,
+      "evidence": "ARTIST EnclosureControl::UpdateParams calls the lookup at 0x826F4FCC and 0x826F4FF4. Its native provider has both typed calls, and DecFIGS BrnSoundLogicModule.h:54/185 recovers the SoundTriggerAction member and lookup signature. The original and native lookup call the proven mutable array accessor at offsets +0x68/+0x80/+0x98. All eight calls and two diagnostic strings in the exact 184-byte body were independently verified."
+    },
+    "BrnTraffic::Br": {
+      "symbol": "CgsContainers::Array<BrnTraffic::BrnTrafficIO::TrafficDirectorEntity,32>::GetItem",
+      "file": "GameSource/Director/Camera/BrnCollisionPolicyAttachedToVehicle.cpp",
+      "x360_address": "0x821FB940",
+      "byte_match": true,
+      "evidence": "ARTIST BrnDirector::Camera::Utils::VehicleCollisionPredictor::Update directly calls 821FB940 from 822231F8, 82223210, 8222321C, 82223230, 82223740. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 538, 539 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnParticle::Native::": {
+      "symbol": "CgsContainers::Array<BrnParticle::Native::SimpleParticleBatch,13>::GetItem",
+      "file": "GameSource/Effects/Particles/Native/BrnSimpleParticleRenderer.cpp",
+      "x360_address": "0x8227C9D0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnParticle::Native::BrnSimpleParticleRenderer::Dispatch directly calls 8227C9D0 from 8228CC48. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 538, 539 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnTraffic::BrnTrafficI": {
+      "symbol": "CgsContainers::Array<BrnTraffic::BrnTrafficIO::NearMissData,16>::GetItem",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule_NearMissTailgate.cpp",
+      "x360_address": "0x822ACD88",
+      "byte_match": true,
+      "evidence": "ARTIST BrnWorld::RaceCarEntityModule::UpdateTrafficAndRaceCarNearMisses directly calls 822ACD88 from 822F5974. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 538, 539 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "??$AppendArray@$0CA@@?$Array@VOverheadSignScore@BrnGui@@$0CA@@CgsContainers@@QAAXABV01@@Z": {
+      "symbol": "CgsContainers::Array<BrnGui::OverheadSignScore,32>::AppendArray",
+      "file": "GameSource/Gui/Array_OverheadSignScore_32.cpp",
+      "x360_address": "0x822E5348",
+      "byte_match": true,
+      "evidence": "ARTIST WorldModule::BridgePropToOutput_PreScene directly calls 822E5348 from 827AF2F0. The native COFF for the same caller has a relocation to this AppendArray specialization, including the element and capacity in its decorated type. CgsArray.h lines 245, 246, 336 bind the diagnostic paths and expressions. All 248 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnWorld::R": {
+      "symbol": "CgsContainers::Array<BrnWorld::RaceCarEntityModuleIO::CarsInTheRaceData,8>::GetItem",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnScoringSystem_Standings.cpp",
+      "x360_address": "0x8231A960",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameState::ScoringSystem::UpdateRacePositions directly calls 8231A960 from 8232A768. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 538, 539 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnWorld::RaceCar": {
+      "symbol": "CgsContainers::Array<BrnWorld::RaceCarEntityModuleIO::CarsInTheRaceData,8>::GetItem",
+      "file": "GameSource/GameState/BrnGameStateModule.cpp",
+      "x360_address": "0x8235F8E8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameState::GameStateModule::CopyScoringDataToOutput directly calls 8235F8E8 from 8236CEF8. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 556, 557 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "??$AppendArray@$0CA@@?$Array@G$0CA@@CgsContainers@@QAAXABV01@@Z": {
+      "symbol": "CgsContainers::Array<unsigned short,32>::AppendArray",
+      "file": "GameShared/GameClasses/Containers/CgsArrayUnsignedShort32.cpp",
+      "x360_address": "0x82374258",
+      "byte_match": true,
+      "evidence": "ARTIST BrnGameState::TriggerQueryManager::PreWorldUpdate directly calls 82374258 from 8239F8B8. The native COFF for the same caller has a relocation to this AppendArray specialization, including the element and capacity in its decorated type. CgsArray.h lines 245, 246, 336 bind the diagnostic paths and expressions. All 248 bytes and every relocation of the typed callee are verified."
+    },
+    "??$AppendArray@$0DB@@?$Array@VLocalEventScoreUploadData@BrnNetwork@@$0DB@@CgsContainers@@QAAXABV01@@Z": {
+      "symbol": "CgsContainers::Array<BrnNetwork::LocalEventScoreUploadData,49>::AppendArray",
+      "file": "GameSource/Network/Managers/Array_LocalEventScoreUploadData_49.cpp",
+      "x360_address": "0x8255E940",
+      "byte_match": true,
+      "evidence": "ARTIST BrnNetwork::EventScoresManager::ProcessNetworkEvents directly calls 8255E940 from 825615D4. The native COFF for the same caller has a relocation to this AppendArray specialization, including the element and capacity in its decorated type. CgsArray.h lines 245, 246, 336 bind the diagnostic paths and expressions. All 248 bytes and every relocation of the typed callee are verified."
+    },
+    "??$AppendArray@$02@?$Array@I$02@CgsContainers@@QAAXABV01@@Z": {
+      "symbol": "CgsContainers::Array<unsigned int,3>::AppendArray",
+      "file": "GameShared/GameClasses/Containers/CgsArrayU32_3.cpp",
+      "x360_address": "0x826A7FB0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnSound::Module::RootSoundModule::Prepare directly calls 826A7FB0 from 826FB184. The native COFF for the same caller has a relocation to this AppendArray specialization, including the element and capacity in its decorated type. CgsArray.h lines 245, 246, 336 bind the diagnostic paths and expressions. All 248 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnTraffic::PhysicalVehicleInf": {
+      "symbol": "CgsContainers::Array<BrnTraffic::PhysicalVehicleInfo,33>::GetItem",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModule.cpp",
+      "x360_address": "0x8270BBC8",
+      "byte_match": true,
+      "evidence": "ARTIST BrnTraffic::TrafficEntityModule::UpdateParam_CheckIfNeedToSlow directly calls 8270BBC8 from 82738908, 82738978, 827389C4. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 538, 539 bind the diagnostic paths and expressions. All 272 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnTraffic::CollidableVehicleInfo": {
+      "symbol": "CgsContainers::Array<BrnTraffic::CollidableVehicleInfo4,16>::GetItem",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficDebugComponent.cpp",
+      "x360_address": "0x8270D260",
+      "byte_match": true,
+      "evidence": "ARTIST BrnTraffic::TrafficEntityModule::Avoidance_GetBestVehicleDirection directly calls 8270D260 from 8272C5A4. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 556, 557 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "BrnAI::AIModuleIO::ResetOnTra": {
+      "symbol": "CgsContainers::Array<BrnAI::AIModuleIO::ResetOnTrackRequest,35>::GetItem",
+      "file": "GameSource/World/AI/ResetOnTrack/BrnResetOnTrackManager.cpp",
+      "x360_address": "0x8276A4E0",
+      "byte_match": true,
+      "evidence": "ARTIST BrnAI::ResetOnTrackManager::PushResetOnTrackRequest directly calls 8276A4E0 from 82783D48, 82783D6C. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 556, 557 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "CgsSceneManager::LineTestInter": {
+      "symbol": "CgsContainers::Array<CgsSceneManager::LineTestIntersection,256>::GetItem",
+      "file": "GameShared/GameClasses/SceneManager/FineIntersectionTestModule/CgsFineIntersectionTestModule.cpp",
+      "x360_address": "0x828AE4B0",
+      "byte_match": true,
+      "evidence": "ARTIST CgsSceneManager::FineIntersectionTestModule::ComputeLineTestFine directly calls 828AE4B0 from 828C876C, 828C89BC, 828C8C18. The native COFF for the same caller has a relocation to this GetItem specialization, including the element and capacity in its decorated type. CgsArray.h lines 556, 557 bind the diagnostic paths and expressions. All 264 bytes and every relocation of the typed callee are verified."
+    },
+    "int,237>::Erase": {
+      "symbol": "CgsContainers::Array<unsigned int,237>::Erase",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x824F71D0",
+      "byte_match": true,
+      "evidence": "ARTIST EraseInstancesOf 824FBD30 calls this method at 824FBDA8 when a dirty-list resource ID matches. BrnGuiCache.cpp EnsureResourceIsLoaded and UnloadResource erase the typed ID from maRequestDirtyList. The native EraseInstancesOf body has the matching typed Erase relocation at +0x78. The X360 list has 237 u32 slots, while DecFIGS' corresponding BrnGuiUnity entry has 228."
+    },
+    "int,237>::EraseInstancesOf": {
+      "symbol": "CgsContainers::Array<unsigned int,237>::EraseInstancesOf",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x824FBD30",
+      "byte_match": true,
+      "evidence": "ARTIST StateLoadingHelper::EnsureResourceIsLoaded and UnloadResource call this specialization when retiring a resource ID. The native owners call maRequestDirtyList.EraseInstancesOf(lResource.muId) on the typed Array<u32,237>. Its call at 824FBDA8 binds the typed Erase helper at 824F71D0."
+    },
+    "__c": {
+      "symbol": "CgsContainers::Array<CgsContainers::LinkedListNode<BrnSound::Logic::ResourceRegistrar::RequestedResource> *,124>::GetItem",
+      "file": "GameSource/Sound/BrnResourceRegistrar.cpp",
+      "x360_address": "0x82690D58",
+      "byte_match": true,
+      "evidence": "The const GetItem caller at 826C60A0 sits inside the typed AppendArray instantiation at 826C5FC8. Its native COFF relocation names the same const getter. DecFIGS BrnSoundUnity records GetItem(uint32_t) and Array<LinkedListNode<ResourceRegistrar::RequestedResource>*,124>. The nonconst sibling differs in the asserted source lines and is not used here."
+    },
+    "??$AppendArray@$0HM@@?$Array@PAV?$LinkedListNode@URequestedResource@ResourceRegistrar@Logic@BrnSound@@@CgsContainers@@$": {
+      "symbol": "CgsContainers::Array<CgsContainers::LinkedListNode<BrnSound::Logic::ResourceRegistrar::RequestedResource> *,124>::AppendArray",
+      "file": "GameSource/Sound/BrnResourceRegistrar.cpp",
+      "x360_address": "0x826C5FC8",
+      "byte_match": true,
+      "evidence": "ARTIST ResourceRegistrar::ClearUnreferancedFiles calls this helper while retaining the remaining requested-node pointers. The source method uses Array<RequestedNode*,124> for the remainder, with the matching qualified RequestedResource element type independently recorded by DecFIGS BrnSoundUnity. ARTIST 826C60A0 calls the verified const accessor at 82690D58."
+    },
+    "renderengine:": {
+      "symbol": "CgsContainers::HashTable<unsigned int,renderengine::TextureState *,25>::GetInternal",
+      "file": "GameShared/GameClasses/Containers/CgsHashTableTextureState25.cpp",
+      "x360_address": "0x82852810",
+      "byte_match": true,
+      "evidence": "DecFIGS CgsGuiUnity declares HashTable<uint32_t,renderengine::TextureState*,25>::GetInternal. ARTIST 82852838 computes bucket modulo 25 and 828565B4 calls it with a zero bin-out pointer before returning the matched TextureState pointer field at node +0xC. CgsAptRenderHandler.h names the identical TextureStateTable specialization used by ResolveTextureState."
+    },
+    "CgsGui::EventInterpre": {
+      "symbol": "CgsContainers::HashTable<int,CgsGui::EventInterpreterModule::sMapEntry,7>::GetInternal",
+      "file": "GameShared/GameClasses/Gui/CgsHashTable_EventInterpreterModule_sMapEntry7.cpp",
+      "x360_address": "0x82852898",
+      "byte_match": true,
+      "evidence": "DecFIGS CgsGuiUnity records both HashTable<int32_t,CgsGui::EventInterpreterModule::sMapEntry,7>::GetInternal and its typed Remove caller. ARTIST Remove at 82856758 passes the key and the bin-out address, and the callee's bucket calculation at 828528A8–828528D4 is modulo seven. The existing native GetInternal object emits the same typed linked-list receiver and return."
+    },
+    "renderengine": {
+      "symbol": "CgsContainers::Array<CgsContainers::HashTableElement<unsigned int,renderengine::TextureState *>,256>::GetLength",
+      "file": "GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "x360_address": "0x8284D2E0",
+      "byte_match": true,
+      "evidence": "ARTIST AptRenderHandler::Render calls GetLength from 0x828597B4 and 0x828598F4 between the existing exact Append and GetItem specializations on the same receiver. Its native ResolveTextureState has the same typed boundaries and inlines the same GetLength count at +0x1000 and assertion at CgsArray.h:336, with matching instructions and diagnostic symbols. DecFIGS CgsGuiUnity.cpp:5499 declares this precise specialization. The 88-byte .pdata body matches with all three calls and two diagnostic data references verified."
+    },
+    "AptValue>::Shutdown": {
+      "symbol": "AptValueVector::Shutdown",
+      "x360_address": "0x82AE14F0",
+      "byte_match": true,
+      "evidence": "The original call at 0x82AE3AA4 uses the operand stack at offset zero. The 88-byte body calls the typed allocation pool and clears the same three stack fields. All native XDK instructions and address operands match."
+    },
+    "AptValue>::shutdown": {
+      "symbol": "AptValuePtrStack<AptValue>::shutdown",
+      "x360_address": "0x82AE15A0",
+      "byte_match": true,
+      "evidence": "ARTIST 0x82AE3AAC, 0x82AE3AB4, 0x82AE3ABC and 0x82AE3AC4 pass the four scoped AptValuePtrStack<AptValue> objects named by _AptActions.h. Their 88-byte typed teardown binds gpNonGCPoolManager at 0x8324D808 and DOGMA_PoolManager::Deallocate at 0x82AE1308."
+    },
+    "CgsGraphics::MoviePlayerCoreAllocator::`vector deleting destructor'": {
+      "x360_address": "0x827DBAC0",
+      "symbol": "CgsGraphics::MoviePlayerCoreAllocator::`scalar deleting destructor'",
+      "tu": "src/GameShared/GameClasses/Graphics/MoviePlayer/CgsMoviePlayer.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST MoviePlayer constructor installs MoviePlayerCoreAllocator vtable 820CE054, whose first slot is 827DBAC0. On native XDK the same vtable slot selects the vector deleting symbol whose same-class weak fallback is the 72-byte exact scalar body. The body installs base ICoreAllocator vtable 8200F5B4 before optional delete at 82C08FB0."
     }
   },
   "sdk_entry_groups": {
@@ -37365,6 +37791,27 @@
       "size": 156,
       "tu": "src/GameSource/Network/Managers/BrnNetworkPlayerStatsResults.cpp",
       "evidence": "Unnamed export beside the named overload GetPlayerStats(const char*) 0x82546CF8: asserts 'lPlayerID != CgsNetwork::K_INVALID_PLAYER_ID' at ../../../GameSource/Network/Managers/BrnNetworkPlayerStatsResults.cpp:176 and scans the record cache by player id. DWARF declares both overloads (DecFIGS BrnNetworkPlayerStatsResults.cpp dump, GetPlayerStats(NetworkPlayerID) and GetPlayerStats(const char*)). Our GetPlayerStats(NetworkPlayerID) (?GetPlayerStats@NetworkPlayerStatsResults@BrnNetwork@@QAAPAVNetworkPlayerStats@2@H@Z) is compare()-exact against this address."
+    },
+    "0x8241E430": {
+      "exported_name": "sub_8241E430",
+      "symbol": "BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::GetEvent",
+      "size": 152,
+      "tu": "src/GameSource/Gui/BrnGuiCache.cpp",
+      "evidence": "DWARF BrnGameStateSharedIO.h:919 `const Event* GetEvent(uint32_t) const`; ARTIST asserts \"luEventIndex < maEvents.GetLength()\" at BrnGameStateSharedIO.h:2014 (0x8241E48C) after the Array::GetLength check (CgsArray.h:336) and calls Array<Event,175>::GetItem 0x8241D4F8. Called by GuiCache::GetPresetEvent 0x8241E5C4 and GuiCache::GetPresetEventFromEventID 0x8241E644. Our header-inline COMDAT (BrnGuiCache.cpp object) is 152 B, identical apart from the call name to 0x8241D4F8 (exported as the truncated `CgsContainers::Arr`; see the next entry): it becomes byte-identical once that name lands."
+    },
+    "0x8241E5D0": {
+      "exported_name": "sub_8241E5D0",
+      "symbol": "BrnGui::GuiCache::GetPresetEventFromEventID",
+      "size": 424,
+      "tu": "src/GameSource/Gui/BrnGuiCache.cpp",
+      "evidence": "ARTIST streams \"Couldn't find preset event with ID \" with BrnGuiCache.cpp:4672 and asserts \"lpEvent\" at :4664 inside a walk over mEvents' count calling GetEvent 0x8241E430; its callers SelectRoutes::SetRouteFromPresetEvent, OnlineSelectRoute::SetActiveLandmarks / PlaceCursorOnLandmark / UpdateIconManager pass the preset event id (the tree's OnlineSelectRoute had an invented FindPresetEventById helper for it, retired). Our body (BrnGuiCache.cpp) matches all 424 bytes."
+    },
+    "0x825976A8": {
+      "symbol": "BrnNetwork::CameraX360::RequestFeed",
+      "exported_name": "sub_825976A8",
+      "size": 276,
+      "tu": "src/GameSource/Network/Managers/X360/BrnNetworkCameraX360.cpp",
+      "evidence": "ARTIST has four direct callers with a signed player ID: StateManager::OnFullConnection at 0x82560E7C, LeaveGameForOfflineGameFinishedCallback at 0x8256E810, ProcessGuiEvents at 0x825790EC and BrnNetworkManager::TriggerEventFromServerInterface at 0x825993BC. The callee reads the requested-player ID at +0x43B94, calls the integer ReleaseFeed overload at 0x825976DC and resets the request timer at +0x43B8C. It passes the supplied ID to IsLocalPlayer and scans the native 0x168-stride machine records. DecFIGS BrnNetworkCameraPS3.h:117 corroborates RequestFeed(int); the named ARTIST 0x8258B928 body is the independent no-arg overload. The current typed native integer overload matches all 276 bytes, eight direct branch relocations and the zero float at 0x82001CC0."
     }
   },
   "native_leaf_functions": {
@@ -38624,6 +39071,29 @@
       "call_site": "0x82585D10",
       "source": "src/GameShared/GameClasses/Development/DebugSystem/Core/CgsDebugComponent.cpp",
       "evidence": "Export hole (ppcdis): loads the debug singleton (0x83018EF4) +0x140, adds 0x110 (the VariableManager) and tail-branches to CgsDev::DebugUI::VariableManager::SetSelectCallback 0x82830478. It sits between CgsDev::DebugComponent::SetChangeCallback 0x828309E0 and CgsDev::DebugComponent::UnregisterVariable 0x82830A10, which have the same 20-byte shape and forward to the VariableManager method of their name, the order of CgsDebugComponent.cpp (SetChangeCallback, SetSelectCallback, UnregisterVariable). ARTIST callers call it where our source calls DebugComponent::SetSelectCallback: ScoreboardDebugComponent::HandleScoreboardHeadingEvent 0x82585D10 / 0x82585EC0 / 0x8258607C (the select callback of each registered heading); the state lane notes the same call in ProgressionDebugComponent::OnActivate. Our body is 56 B (GetUI() not inlined; core lane), so it pairs but does not match yet. Extent: five words (lis/lwz/lwz/addi/b 0x82830478) then a zero pad word before 0x82830A10."
+    },
+    "0x82B31350": {
+      "symbol": "HasherEnum",
+      "size": 156,
+      "tu": "vendor/dirtysdk/src/x360/lobbyhasher.cpp",
+      "caller": "0x82B1AFE8",
+      "call_site": "0x82B1B054",
+      "evidence": "DecFIGS lobbyhasher.c:745 names the original void pointer result and optional void pointer-to-pointer key. The exact LobbyApiGetUserInfo object relocates HasherEnum at both ARTIST call sites 82B1B054 and 82B1B08C. The original leaf matches all 156 native bytes and terminates at the blr at 82B313E8, before one alignment word and HasherCreate."
+    },
+    "0x827EA470": {
+      "caller": "0x82507A98",
+      "call_site": "0x82507F44",
+      "symbol": "CgsGraphics::MoviePlayer::Play",
+      "size": 24,
+      "tu": "src/GameShared/GameClasses/Graphics/MoviePlayer/CgsMoviePlayer.cpp",
+      "evidence": "ARTIST BrnGui::MovieManager::Update branches to 827EA470 from 82507F44. DecFIGS CgsMoviePlayer.h declares Play and names the compared state 6 as PREPARED and the resulting state 7 as PLAYING. The six native instructions match, and the next ARTIST method MoviePlayer::Stop begins at 827EA488."
+    },
+    "0x82C74120": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gSwizzleStoreConstants''",
+      "size": 584,
+      "crt_slot": "0x82CD3CC0",
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "evidence": "ARTIST registers this rwmath constructor in CRT slot 0x82CD3CC0. Its complete 584-byte body stores sixteen native vector lane masks at 0x8327F140. XDK emits the same instructions and original registration shape. Independent static dataflow verifies all 256 control bytes in original order, both before and after linking the sole mask-table operand."
     }
   },
   "sdk_archive_splits": {
