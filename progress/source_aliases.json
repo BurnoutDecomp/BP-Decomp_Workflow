@@ -22877,6 +22877,34 @@
       "x360_address": "0x828282B0",
       "byte_match": true,
       "evidence": "ARTIST receives the MenuItem reference and insertion item, asserts the original list preconditions, and uses MenuItem link offset 0x0C. The original call at 0x828283EC reaches the separately verified typed Remove. DecFIGS CgsDebugCollections.h:369 corroborates the signature. The native unity object matches all 356 bytes and every call and data operand."
+    },
+    "rw::audio::core::SndPlayer1::SndPlayer1ChunkPa": {
+      "symbol": "rw::audio::core::SndPlayer1::SndPlayer1ChunkParser",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/SndPlayer1.cpp",
+      "x360_address": "0x82BA3FF8",
+      "byte_match": true,
+      "evidence": "ARTIST PlayHandler and HandleSampleEnd pass the callback at 0x82BA3FF8 to the public Stream::QueueFile path overload; compare the load at 0x82BA43EC and call at 0x82BA4408. DecFIGS stream.h:181 corroborates the callback signature. The 136-byte native body restores the original byte copies through an aligned local word."
+    },
+    "BrnGameState::G": {
+      "symbol": "CgsModule::BaseEventQueue<BrnGameState::GameStateToGuiNewDirtyTrick>::GetEvent",
+      "file": "GameSource/Game/GameBridgeGameStateToX.cpp",
+      "evidence": "ARTIST TranslateGuiInterfaceToGuiEvents sends the first getter's payload to AddGuiEvent<GuiDirtyTrickNewEvent> at 0x823E1E3C. DecFIGS BrnGameStateToGuiIOInterfaces.h dump lines 20 and 23 identify the NewDirtyTrick queue. The native first-loop relocation identifies its exact specialization. DecFIGS CgsBaseEventQueue.h dump line 9624 declares this overload. The native XDK provider matches the entire 172-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "x360_address": "0x823AC338",
+      "byte_match": true
+    },
+    "BrnGameSt": {
+      "symbol": "CgsModule::BaseEventQueue<BrnGameState::GameStateToGuiTriggeredDirtyTrick>::GetEvent",
+      "file": "GameSource/Game/GameBridgeGameStateToX.cpp",
+      "evidence": "ARTIST TranslateGuiInterfaceToGuiEvents sends the second getter's payload to AddGuiEvent<GuiDirtyTrickTriggerEvent> at 0x823E1E90. DecFIGS BrnGameStateToGuiIOInterfaces.h dump lines 27 and 30 identify the TriggeredDirtyTrick queue. The native second-loop relocation identifies its exact specialization. DecFIGS CgsBaseEventQueue.h dump line 9691 declares this overload. The native XDK provider matches the entire 172-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "x360_address": "0x823AC3E8",
+      "byte_match": true
+    },
+    "CgsInput::InputI": {
+      "symbol": "CgsModule::BaseEventQueue<CgsInput::InputIO::StopRumbleEffectEvent>::GetEvent",
+      "file": "GameShared/GameClasses/Input/CgsInputModule.cpp",
+      "evidence": "ARTIST ProcessRumbleRequests passes the element result to InputPads::StopRumbleEvent at 0x828FFEE4, and the native caller's typed getter feeds the same operation. DecFIGS CgsInputModuleIO.h dump lines 627 and 630 name the four-slot StopRumbleEffectEvent queue. DecFIGS CgsBaseEventQueue.h dump line 10562 declares this overload. The native XDK provider matches the entire 172-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "x360_address": "0x828DFF58",
+      "byte_match": true
     }
   },
   "sdk_entry_groups": {
@@ -38531,6 +38559,54 @@
       "exported_name": "sub_82AE2C58",
       "native_symbol": "?GetBoundingRect@AptCIH@@QBAXPAUAptRect@@@Z",
       "evidence": "Five ARTIST call sites pass the AptCIH receiver in r3 and the AptRect output in r4. The calls include both dimension arms of 0x82AE2D10. The 184-byte span at 0x82AE2C58 seeds the empty bounds, passes the shared rendering context and identity matrix to the three-argument GetBoundingRect at 0x82AE2B30, and clears the unchanged sentinel. The native const one-argument overload matches the 184-byte body and resolves the same call and data operands."
+    },
+    "0x82BC09B0": {
+      "symbol": "rw::core::filesys::Stream::QueueFile",
+      "file": "SDKs/EATech/rwcore/filesys/stream.cpp",
+      "exported_name": "sub_82BC09B0",
+      "size": 20,
+      "native_symbol": "?QueueFile@Stream@filesys@core@rw@@QAAHPBD_JP6A?AW4ParseReturnValue@1234@PAXIH2P6A_N22@Z2PAI@Z2@Z",
+      "evidence": "DecFIGS stream.h:181 declares the public path overload of QueueFile and line 239 declares the private overload with an extra Handle pointer. ARTIST PlayHandler calls the 20-byte path overload from 0x82BA4408 and 0x82BA4484, and HandleSampleEnd calls it from 0x82BA6328 and 0x82BA640C. Its tail call at 0x82BC09C0 forwards the typed arguments with null r5 to the private QueueFile at 0x82BC04A0. XDK compiles the wrapper byte-for-byte in standalone and bulk-build filesystem objects."
+    },
+    "0x822AD660": {
+      "symbol": "CgsModule::BaseEventQueue<BrnWorld::TriggerEntityModuleIO::InRemoveTriggerEvent>::GetEvent",
+      "file": "GameSource/World/Trigger/BrnTriggerEntityModule.cpp",
+      "evidence": "DecFIGS BrnTriggerEntityModuleInputInterface.h dump lines 127 and 130 type the input queue. ARTIST ProcessRemoveTriggerEvents constructs the receiver at input +0x20010 and tests its length at +8 before passing that queue to 0x822D9B98; native uses the same offset, count field, and typed const relocation. DecFIGS CgsBaseEventQueue.h dump line 8552 declares this overload. The native XDK provider matches the entire 164-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "exported_name": "sub_822AD660",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VInRemoveTriggerEvent@TriggerEntityModuleIO@BrnWorld@@@CgsModule@@QBAABVInRemoveTriggerEvent@TriggerEntityModuleIO@BrnWorld@@H@Z"
+    },
+    "0x826908E8": {
+      "symbol": "CgsModule::BaseEventQueue<BrnPhysics::Deformation::DetachedPartNotificationEvent>::GetEvent",
+      "file": "GameSource/Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "The existing ARTIST extent at 0x826908E8 is called from ImportContactSpies<EventQueue<DetachedPartNotificationEvent,220> > at offset 0x48 and the native typed template calls the same exact getter at offset 0x48. The return pointer enters the detached-part specialization's contact import. DecFIGS CgsBaseEventQueue.h dump line 4261 declares this overload. The native XDK provider matches the entire 164-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "exported_name": null,
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@UDetachedPartNotificationEvent@Deformation@BrnPhysics@@@CgsModule@@QBAABUDetachedPartNotificationEvent@Deformation@BrnPhysics@@H@Z"
+    },
+    "0x82690990": {
+      "symbol": "CgsModule::BaseEventQueue<BrnPhysics::Deformation::BrokenJointNotificationEvent>::GetEvent",
+      "file": "GameSource/Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "ARTIST ImportContactSpies<EventQueue<BrokenJointNotificationEvent,10> > calls this getter at offset 0x48, and the native typed template calls its distinct BrokenJointNotificationEvent getter at the same offset. The return pointer enters the broken-joint specialization's contact import. DecFIGS CgsBaseEventQueue.h dump line 4328 declares this overload. The native XDK provider matches the entire 164-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "exported_name": "sub_82690990",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@UBrokenJointNotificationEvent@Deformation@BrnPhysics@@@CgsModule@@QBAABUBrokenJointNotificationEvent@Deformation@BrnPhysics@@H@Z"
+    },
+    "0x8279BCB0": {
+      "symbol": "CgsModule::BaseEventQueue<BrnGameState::GameStateModuleIO::RecordPropHitEvent>::GetEvent",
+      "file": "GameShared/GameClasses/Module/VariableEventQueue_1536_16.cpp",
+      "evidence": "ARTIST VariableEventQueue::Append<RecordPropHitEvent,220> calls this const getter at 0x827AECC4. Both original and native typed caller pass the returned RecordPropHitEvent pointer into the append with payload size 0x20, confirming the same specialization. DecFIGS CgsBaseEventQueue.h dump line 3792 declares this overload. The native XDK provider matches the entire 164-byte extent, with 11 verified direct calls and 4 verified data references.",
+      "exported_name": "sub_8279BCB0",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@URecordPropHitEvent@GameStateModuleIO@BrnGameState@@@CgsModule@@QBAABURecordPropHitEvent@GameStateModuleIO@BrnGameState@@H@Z"
+    },
+    "0x8229F668": {
+      "symbol": "CgsDev::StrStreamBase::operator<<",
+      "file": "GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
+      "evidence": "ARTIST GetTimeDiffWrapped16 calls the accessor at 0x82870B00 and 0x82870B10. Both native calls have the typed bool operator relocation at exactly the same offsets. The complete original and native bodies select matching true and false strings through the verified pointer slots and dispatch to the same virtual Append slot. DecFIGS CgsStrStream.h dump line 480 declares this overload. The native XDK provider matches the entire 92-byte extent, with 0 verified direct calls and 2 verified data references.",
+      "exported_name": "sub_8229F668",
+      "size": 92,
+      "native_symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@_N@Z"
     }
   },
   "native_leaf_functions": {
@@ -39942,6 +40018,13 @@
       "fallthrough": true,
       "tu": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/Variables/CgsVariable.cpp",
       "evidence": "The 300-byte export ends immediately before the bool-arm store at 82817F74. ARTIST tail-branches to Variable::OnChange from 82817F78, then emits the terminal blr. The next named routine at 82817F80 bounds the extent. The XDK bulk and standalone bodies reproduce all 312 bytes, with the original local jump table, float constant, and direct branch verified."
+    },
+    "0x82C73C70": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/TriangleVolume.cpp",
+      "crt_slot": "0x82CD3C50",
+      "evidence": "ARTIST CRT slot 0x82CD3C50 uniquely registers this existing 32-byte initializer. It loads FLT_EPSILON (0x34000000) from 0x82180554, splats it into the vector at 0x8327EF10, and is the only registered initializer of this shape writing that destination. TriangleVolume::GetNormal 0x82BB05A8..0x82BB05C8 reads the same vector. DecFIGS volume.h:37 declares rw::collision::VEC_EPSILON. The native TriangleVolume COFF .CRT$XCU relocation registers the same generated initializer and the initializer has identical instructions with both data relocations verified."
     }
   },
   "sdk_archive_splits": {
