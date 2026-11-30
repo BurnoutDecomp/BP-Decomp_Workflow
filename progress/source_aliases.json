@@ -17683,12 +17683,12 @@
       "evidence": "IDA kept only `BrnWorld::RaceCarEntityModuleIO::RCEntit`. At 0x82334670 in BrnGameState::ChallengeManager::UpdateBurnouts, the ARTIST branch targets 0x823101C0 and the native call relocation names ?GetBoostOutputInfoN@RCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@QBAPBUBoostOutputInfo@23@W4EActiveRaceCarIndex@@@Z. The aligned caller body and the original export identify the callee."
     },
     "BrnProgression::ProgressionData": {
-      "symbol": "CgsResource::ResourcePtr<BrnProgression::ProgressionData>::operator->",
-      "file": "GameSource/GameState/Progression/BrnProgressionManager.cpp",
+      "symbol": "CgsResource::ResourcePtr<BrnProgression::ProgressionData>::GetMemoryResource",
+      "file": "GameSource/Gui/BrnGuiWorldDataController.cpp",
       "x360_address": "0x82325790",
-      "byte_match": false,
+      "byte_match": true,
       "name_evidence": true,
-      "evidence": "IDA kept only `BrnProgression::ProgressionData`. At 0x8242885C in BrnGui::WorldDataController::GetProgressionData, the ARTIST branch targets 0x82325790 and the native call relocation names ??C?$ResourcePtr@UProgressionData@BrnProgression@@@CgsResource@@QBAPBUProgressionData@BrnProgression@@XZ. The aligned caller body and the original export identify the callee."
+      "evidence": "ARTIST WorldDataController::GetProgressionData passes this+0x444 (DecFIGS mpProgressionData) at 0x8242885C. The target's line-599 ResourcePtr assertion identifies const GetMemoryResource. The const operator-> asserts at line 563 and has its own ARTIST body at 0x82369020. The selected XDK provider matches all 160 bytes with six verified branches and seven verified data operands. The original 92-byte caller matches and reaches that provider."
     },
     "??$CreateIOBuffer@VInputBuffer_PreSim@ReplayIO@BrnReplays@@@IOBufferStack@CgsModule@@QAA_NPAPAVInputBuffer_PreSim@Repla": {
       "symbol": "CgsModule::IOBufferStack::CreateIOBuffer<BrnReplays::ReplayIO::InputBuffer_PreSim>",
@@ -23188,6 +23188,13 @@
       "byte_match": true,
       "file": "SDKs/EATech/Apt/BB_runtime.Apt.cpp",
       "evidence": "ARTIST typed AptScriptColour::AptScriptColour at 0x82AF0EE0 binds the class vtable at 0x82145C00, whose deleting slot +0x38 ends at 0x82AF58B8. DecFIGS 0xF4BDF8 independently names the class's D0 deleting destructor. XDK emits the class-specific scalar body and aliases its vector wrapper to that one address in the W82 production map and matching typed vtable slot. All 92 bytes and each call and data operand match. The ARTIST original body tests deleting bit 0 without an array destruction path."
+    },
+    "??$CreateIOBuffer@VCollisionGenerator@CgsCollision@CgsSceneManager@@@IOBufferStack@CgsModule@@QAA_NPAPAVCollisionGenera": {
+      "symbol": "CgsModule::IOBufferStack::CreateIOBuffer<CgsSceneManager::CgsCollision::CollisionGenerator>",
+      "file": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerModule.cpp",
+      "x360_address": "0x8259DD78",
+      "byte_match": true,
+      "evidence": "The 212-byte packed-unwind body and three original callers bind the typed IOBufferStack::CreateIOBuffer<CollisionGenerator> at 0x8259DD78, including ProcessFineQueries at 0x828D5740. ARTIST allocates 0x212400 bytes, stores the result through the output address, and calls BaseCollisionGenerator::Construct. DecFIGS CgsCollisionGenerator.h:382–391 corroborates the type and native COFF matches all 212 bytes, its branch targets, both assertion strings, the two assertion globals, and both StrStream vtables."
     }
   },
   "sdk_entry_groups": {
@@ -39120,6 +39127,20 @@
       "size": 160,
       "tu": "src/GameSource/World/EntityModules/PropEntityModule/BrnPropEntityDebugComponent.cpp",
       "evidence": "DecFIGS BrnPropZoneManager.cpp identifies the const typed PropPhysicsResourcePtr argument and calls GetMemoryResource. ARTIST UnloadZone preserves this argument in r21 and passes it at 0x82303834. The target's line-599 assertion names const GetMemoryResource and uses the absolute CgsResourcePtr header path."
+    },
+    "0x82285DB8": {
+      "exported_name": "sub_82285DB8",
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Deformation::StreamedDeformationSpec>::operator->",
+      "size": 160,
+      "tu": "src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule_Render.cpp",
+      "evidence": "DecFIGS ActiveRaceCarData.cpp identifies the const typed StreamedDeformationSpec resource argument and uses operator->. ARTIST calls at 0x8229B6F8 and 0x822D1720 dereference that typed argument through the target. The callee asserts at line 563 for const operator-> and uses the relative CgsResourcePtr header path."
+    },
+    "0x82533360": {
+      "exported_name": "sub_82533360",
+      "symbol": "ICE::ICETake::SetSubTake",
+      "size": 144,
+      "tu": "src/SDKs/Packages/ICE/ICEData.cpp",
+      "evidence": "ARTIST calls this signed-GUID overload solely from ICETake::SetParameter at 0x825341DC. It dispatches IResourceManager slot zero at 0x82533384. The ARTIST vtable at 0x820CEA3C and XDK ICEResourceMgr slots identify that overload. The function asserts at ICEData.cpp:2575 and the typed source matches all 144 bytes. DecFIGS ICEData.cpp:2572 corroborates the declaration."
     }
   },
   "native_leaf_functions": {
