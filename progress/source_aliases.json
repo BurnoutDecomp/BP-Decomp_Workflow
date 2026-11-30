@@ -620,7 +620,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Construct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
-        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp"
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "Attrib::Attribute::~Attribute": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -665,6 +666,9 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x3C calls the OutputBuffer method at 0x827E30E0. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 52 declares OutputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x28 calls the InputBuffer method at 0x827E3110. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 34 declares InputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations."
+      },
+      "alias_evidence": {
+        "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
       }
     },
     "0x829646E0": {
@@ -16655,12 +16659,11 @@
       "evidence": "IDA kept only `??$CreateIOBuffer@VArticulatedJointCreateBuffer@Vehicle@BrnPhysics@@@IOBufferStack@CgsModule@@QAA_NPAPAVArticulatedJoin` of the name CgsModule::IOBufferStack::CreateIOBuffer<BrnPhysics::Vehicle::ArticulatedJointCreateBuffer>. 1 caller whose bodies equal ours word for word outside their relocation fields call this address where ours call CgsModule::IOBufferStack::CreateIOBuffer<BrnPhysics::Vehicle::ArticulatedJointCreateBuffer> (BrnPhysics::Vehicle::PhysicalTrafficManager::AllocateInternalBuffers at 0x82615A00)."
     },
     "CgsContainers": {
-      "symbol": "CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyRecord,5>::GetItem",
-      "file": "GameSource/Sound/Vehicles/Environment/BrnStaticPassbyControl.cpp",
+      "symbol": "CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::PassbyRecord,5>::GetItem",
       "x360_address": "0x8268F658",
-      "byte_match": false,
-      "name_evidence": true,
-      "evidence": "IDA kept only `CgsContainers` of the name CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyRecord,5>::GetItem. 1 caller whose bodies equal ours word for word outside their relocation fields call this address where ours call CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyRecord,5>::GetItem (BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::Update at 0x8269AF88)."
+      "file": "GameShared/GameClasses/Containers/CgsArrayStaticPassbyRecord5.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST call 8269AF88 passes the PassbyHistory record array to GetItem. DecFIGS BrnStaticPassbyControl.h lines 175-184 name the original nested record and its five-entry array. This restores the owning declaration and keeps the native 32-byte record and 16-byte alignment. All 264 bytes, 11 direct targets and 9 assertion/data operands match the compiled template."
     },
     "CgsResource::BinaryFileResource>::UpdateUnload": {
       "symbol": "CgsSound::Playback::ContentLoader<CgsResource::BinaryFileResource>::UpdateUnload",
@@ -23231,6 +23234,26 @@
       "byte_match": true,
       "name_evidence": true,
       "evidence": "ARTIST PropZoneManager::UnloadZone 0x82303924 passes its PropPhysicsResourcePtr copy and indexes the returned PropPhysicsDataHeader. UpdateInstance also calls this specialization through its by-value wrapper. Its CgsResourcePtr.h assertion names line 563 for const operator->, distinct from UnloadZone's const GetMemoryResource at 0x822CA148 with line 599. The selected native XDK body matches 160 bytes with six verified branch targets and seven verified data operands."
+    },
+    "BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::Pa": {
+      "symbol": "CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::PassbyRecord,5>::Append",
+      "x360_address": "0x8268F450",
+      "file": "GameShared/GameClasses/Containers/CgsArrayStaticPassbyRecord5.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST call 8269B8EC passes the PassbyHistory record array to Append. DecFIGS BrnStaticPassbyControl.h lines 175-184 name the original nested record and its five-entry array. This restores the owning declaration and keeps the native 32-byte record and 16-byte alignment. All 312 bytes, 11 direct targets and 9 assertion/data operands match the compiled template."
+    },
+    "CgsSceneManager::OverlapCul": {
+      "symbol": "CgsSceneManager::OverlapCullingIO::InputBuffer::GetOverlappingPairQueue",
+      "file": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerBridgeFunctions.cpp",
+      "x360_address": "0x828B07E8",
+      "byte_match": true,
+      "evidence": "ARTIST branch 0x828BA5B0 supplies the typed overlap-culling buffer. The callee checks the write lock and streams CgsOverlapCullingModuleIO.h:91, then returns the queue at buffer + 0x4. DecFIGS corroborates the overload. The complete 164-byte emitted native body, six branch operands, both assertion strings, assertion globals and both StrStream vtables agree."
+    },
+    "rw::core::filesys::NullFileDriver::`vector deleting destructor'": {
+      "symbol": "rw::core::filesys::NullFileDriver::`scalar deleting destructor'",
+      "x360_address": "0x82BBD5E8",
+      "byte_match": true,
+      "evidence": "ARTIST vtable 0x821811E0 slot 0 names this scalar-deleting thunk. The body tests only delete flag bit 0, restores the DeviceDriver vtable 0x8209FEA8, and conditionally reaches scalar operator delete at 0x82C08FB0. The XDK vtable relocation's weak vector symbol defaults to the exact scalar definition emitted from src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp."
     }
   },
   "sdk_entry_groups": {
@@ -32173,10 +32196,10 @@
     },
     "0x8268F588": {
       "exported_name": "sub_8268F588",
-      "symbol": "CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyRecord,5>::Erase",
+      "symbol": "CgsContainers::Array<BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::PassbyRecord,5>::Erase",
       "size": 204,
       "file": "GameShared/GameClasses/Containers/CgsArrayStaticPassbyRecord5.cpp",
-      "evidence": "The native call relocation at ARTIST 0x8269AFA8 in BrnSound::Vehicles::Environment::StaticPassbyControl::PassbyHistory::Update identifies this Array specialization. The XDK compares exact and its assertions reference the same strings and streamed-message data."
+      "evidence": "ARTIST 8269AFA8 calls the five-record PassbyHistory array Erase member. DecFIGS BrnStaticPassbyControl.h lines 175-184 name the nested record owner. The native scoped specialization retains the original 204-byte body and all operand bindings."
     },
     "0x82685608": {
       "exported_name": null,
@@ -39191,6 +39214,104 @@
       "size": 164,
       "tu": "GameShared/GameClasses/System/Resource/CgsPoolModuleIO_OutputBuffer.cpp",
       "evidence": "ARTIST tests the read-lock bit, streams Not locked for reading at CgsPoolModuleIO.h:233, and returns the typed member at +0x4. Both ProcessInputBuffer branches at 82904E50 and 82904FD8 take the native read-locked queue. DecFIGS CgsPoolModuleIO.h:233 corroborates the const overload. The native provider matches all 164 bytes and every operand."
+    },
+    "0x82B42DB0": {
+      "symbol": "EA::Thread::Thread::GetGlobalRunnableClassUserWrapper",
+      "size": 12,
+      "evidence": "JobThread::Start calls this accessor at 82BC9F2C and passes its return in r7 to the IRunnable Begin overload at 82BC9F44. The leaf loads the class wrapper slot at 8324FF04, adjacent to the separately identified function wrapper at 8324FF00. The native getter binds the same class-wrapper symbol.",
+      "exported_name": "sub_82B42DB0",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp"
+    },
+    "0x82B43EC8": {
+      "symbol": "EA::Thread::RunnableFunctionInternal",
+      "size": 184,
+      "evidence": "The named function-based Thread::Begin materializes this address at 82B440A0/82B440A8 and passes it to _beginthreadex at 82B440B4. This worker calls either the function wrapper or the stored free runnable. The vendor PC EAThread implementation names that callback RunnableFunctionInternal, and the native callback matches 184 bytes.",
+      "exported_name": "sub_82B43EC8",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp"
+    },
+    "0x82B44248": {
+      "symbol": "EA::Thread::RunnableObjectInternal",
+      "size": 176,
+      "evidence": "The IRunnable Thread::Begin materializes this address at 82B44418/82B44420 and passes it to _beginthreadex at 82B4442C. The worker calls the object wrapper or executes IRunnable::Run at virtual offset +4. The vendor PC EAThread implementation names that callback RunnableObjectInternal, and the native callback matches 176 bytes.",
+      "exported_name": "sub_82B44248",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp"
+    },
+    "0x82B442F8": {
+      "symbol": "EA::Thread::Thread::Begin",
+      "size": 708,
+      "evidence": "JobThread::Start calls this overload at 82BC9F44 with the JobThread IRunnable object in r4, context in r5, ThreadParameters in r6 and a class wrapper in r7. It starts the distinct object-entry callback at 82B44248. DecFIGS eathread_thread.h declares the IRunnable overload. This identifies the direct call target without crediting its body.",
+      "exported_name": "sub_82B442F8",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp"
+    },
+    "0x828B0698": {
+      "exported_name": "sub_828B0698",
+      "symbol": "CgsSceneManager::OverlapCullingIO::InputBuffer::GetOverlappingPairQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsOverlapCullingModule.cpp",
+      "evidence": "ARTIST branch 0x828D03E8 supplies the typed overlap-culling buffer. The callee checks the read lock and streams CgsOverlapCullingModuleIO.h:87, then returns the queue at buffer + 0x4. DecFIGS corroborates the overload. The complete 164-byte emitted native body, six branch operands, both assertion strings, assertion globals and both StrStream vtables agree."
+    },
+    "0x828B0740": {
+      "exported_name": "sub_828B0740",
+      "symbol": "CgsSceneManager::OverlapCullingIO::InputBuffer::GetAddInternalVolumeQueue",
+      "size": 168,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsOverlapCullingModule.cpp",
+      "evidence": "ARTIST branch 0x828B546C supplies the typed overlap-culling buffer. The callee checks the read lock and streams CgsOverlapCullingModuleIO.h:88, then returns the queue at buffer + 0x40010. DecFIGS corroborates the overload. The complete 168-byte emitted native body, six branch operands, both assertion strings, assertion globals and both StrStream vtables agree."
+    },
+    "0x82C73EE0": {
+      "exported_name": "sub_82C73EE0",
+      "symbol": "rw::core::filesys::`dynamic initializer for 'gNullFileDriver''",
+      "size": 68,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "ARTIST CRT initialization slot 0x82CD3C98 names this SDK unity thunk for gNullFileDriver. The native relocations bind the original prefix literal 0x821811C0, object storage 0x8327F098, vtable 0x821811E0 and callback 0x82C75AD0. The final branch reaches atexit at 0x82C09120."
+    },
+    "0x82C75AD0": {
+      "exported_name": "sub_82C75AD0",
+      "symbol": "rw::core::filesys::`dynamic atexit destructor for 'gNullFileDriver''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "The ARTIST initializer at 0x82C73EE0 passes this callback to atexit. The exact XDK thunk restores the DeviceDriver vtable 0x8209FEA8 in the original global driver storage at 0x8327F098."
+    },
+    "0x82C73F28": {
+      "exported_name": "sub_82C73F28",
+      "symbol": "rw::core::filesys::`dynamic initializer for 'gDVDFileDriver''",
+      "size": 68,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "ARTIST CRT initialization slot 0x82CD3C9C names this SDK unity thunk for gDVDFileDriver. The native relocations bind the original prefix literal 0x821811C8, object storage 0x8327F084, vtable 0x82181230 and callback 0x82C75AE8. The final branch reaches atexit at 0x82C09120."
+    },
+    "0x82C75AE8": {
+      "exported_name": "sub_82C75AE8",
+      "symbol": "rw::core::filesys::`dynamic atexit destructor for 'gDVDFileDriver''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "The ARTIST initializer at 0x82C73F28 passes this callback to atexit. The exact XDK thunk restores the DeviceDriver vtable 0x8209FEA8 in the original global driver storage at 0x8327F084."
+    },
+    "0x82C73F70": {
+      "exported_name": "sub_82C73F70",
+      "symbol": "rw::core::filesys::`dynamic initializer for 'gCacheFileDriver''",
+      "size": 68,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "ARTIST CRT initialization slot 0x82CD3CA0 names this SDK unity thunk for gCacheFileDriver. The native relocations bind the original prefix literal 0x821811CC, object storage 0x8327F0AC, vtable 0x82181230 and callback 0x82C75B00. The final branch reaches atexit at 0x82C09120."
+    },
+    "0x82C73FB8": {
+      "exported_name": "sub_82C73FB8",
+      "symbol": "rw::core::filesys::`dynamic initializer for 'gNetworkFileDriver''",
+      "size": 68,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "ARTIST CRT initialization slot 0x82CD3CA4 names this SDK unity thunk for gNetworkFileDriver. The native relocations bind the original prefix literal 0x821811D4, object storage 0x8327F0C0, vtable 0x82181230 and callback 0x82C75B18. The final branch reaches atexit at 0x82C09120."
+    },
+    "0x82C75B18": {
+      "exported_name": "sub_82C75B18",
+      "symbol": "rw::core::filesys::`dynamic atexit destructor for 'gNetworkFileDriver''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "evidence": "The ARTIST initializer at 0x82C73FB8 passes this callback to atexit. The exact XDK thunk restores the DeviceDriver vtable 0x8209FEA8 in the original global driver storage at 0x8327F0C0."
+    },
+    "0x828FD278": {
+      "symbol": "CgsResource::PoolModule::DoUnacquireResourceRequest",
+      "exported_name": null,
+      "size": 148,
+      "tu": "GameShared/GameClasses/System/Resource/CgsPoolModule.cpp",
+      "evidence": "The sole ARTIST primary-text caller at 82904F4C is the pool request dispatcher slot 8, supplying the typed UnacquireResourceRequest and output buffer. The callee asserts lpOutputBuffer at CgsPoolModule.cpp:1427, copies event/user/pool and the 64-bit resource id, and posts the 24-byte UNACQUIRE response on tag 9. DecFIGS reports the CgsPoolModule.cpp:1423 declaration in CgsPoolModule.h and names the typed handler. The current XDK provider is 152 bytes and retains the same typed payload and response destination."
     }
   },
   "native_leaf_functions": {
@@ -40625,6 +40746,15 @@
       "caller": "0x82BB2D08",
       "call_site": "0x82BB317C",
       "evidence": "DecFIGS clusteredmeshbase.h:167 and clusteredmeshcluster_methods.h:605 identify the const mesh member and its inline size decoder. ARTIST BBoxOverlapQueryThis calls 0x828A9D90 at 0x82BB317C. The 160-byte body begins immediately after GetGroupAndSurfaceId and ends before Contact::Construct. The XDK reproduces all words and local branches, including group and surface width loads."
+    },
+    "0x82C75B00": {
+      "symbol": "rw::core::filesys::`dynamic atexit destructor for 'gCacheFileDriver''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp",
+      "caller": "0x82C73F70",
+      "refhi_site": "0x82C73FA0",
+      "reflo_site": "0x82C73FA8",
+      "evidence": "The ARTIST cache driver CRT initializer materializes this atexit callback before branching to atexit at 0x82C09120. It restores the DeviceDriver vtable 0x8209FEA8 in gCacheFileDriver at 0x8327F0AC and returns at 0x82C75B10. Single zero words bound the 20-byte leaf. The XDK SDK unity and driver TU emit identical bytes and bind the same two operands."
     }
   },
   "sdk_archive_splits": {

@@ -1,15 +1,16 @@
 {
  "blob": "a048f12e59f0c7d96b55243e1972b779607bb06f",
- "commit": "a40c0f3dfd2a42c5e3c49955cb6afda7c9d02607",
+ "commit": "eaaf2fa8877f5cd02285dd2d2035d0e0579c04e5",
  "compiled": true,
- "measured": "2026-11-30T16:59:29Z",
+ "measured": "2026-11-30T18:17:40Z",
  "schema": 1,
  "source": "src/SDKs/EATech/rwcore/filesys/xenonfiledriver.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 45,
+ "unpaired": 36,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "first_diff": 12, "name": "`vector constructor iterator'", "score": 70.6, "size": 64, "status": "nonmatching", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
+  {"artist": "82BBD5E8", "artist_size": 68, "data_unchecked": 1, "name": "rw::core::filesys::NullFileDriver::`scalar deleting destructor'", "score": 100.0, "size": 68, "status": "exact", "symbol": "??_GNullFileDriver@filesys@core@rw@@UAAPAXI@Z"},
   {"artist": "82BBDA20", "artist_size": 68, "data_unchecked": 1, "name": "rw::core::filesys::XenonFileDeviceDriver::`scalar deleting destructor'", "score": 100.0, "size": 68, "status": "exact", "symbol": "??_GXenonFileDeviceDriver@filesys@core@rw@@UAAPAXI@Z"},
   {"artist": "82BBDA68", "artist_size": 80, "data_unchecked": 1, "name": "rw::core::filesys::XenonFileDeviceDriver::Close", "score": 100.0, "size": 80, "status": "exact", "symbol": "?Close@XenonFileDeviceDriver@filesys@core@rw@@EAAXPAX@Z"},
   {"artist": "82BBDAB8", "artist_size": 140, "first_diff": 52, "name": "rw::core::filesys::XenonFileDeviceDriver::Read", "score": 89.9, "size": 136, "status": "nonmatching", "symbol": "?Read@XenonFileDeviceDriver@filesys@core@rw@@EAAIPAX0IPAUDeviceDriver@234@0@Z"},
@@ -25,6 +26,14 @@
   {"artist": "82BBE7A0", "artist_size": 204, "name": "rw::core::filesys::XenonFileDeviceDriver::Move", "score": 100.0, "size": 204, "status": "exact", "symbol": "?Move@XenonFileDeviceDriver@filesys@core@rw@@EAA_NPBD0@Z"},
   {"artist": "82BBE870", "artist_size": 332, "first_diff": 12, "name": "rw::core::filesys::XenonFileDeviceDriver::FindBegin", "score": 79.5, "size": 292, "status": "nonmatching", "symbol": "?FindBegin@XenonFileDeviceDriver@filesys@core@rw@@EAAPAXPBDPAUFindData@DeviceDriver@234@@Z"},
   {"artist": "82BBE9C0", "artist_size": 128, "name": "rw::core::filesys::XenonFileDeviceDriver::DirectoryCreate", "score": 100.0, "size": 128, "status": "exact", "symbol": "?DirectoryCreate@XenonFileDeviceDriver@filesys@core@rw@@EAA_NPBD@Z"},
-  {"artist": "82BBEA40", "artist_size": 124, "name": "rw::core::filesys::XenonFileDeviceDriver::DirectoryRemove", "score": 100.0, "size": 124, "status": "exact", "symbol": "?DirectoryRemove@XenonFileDeviceDriver@filesys@core@rw@@EAA_NPBD@Z"}
+  {"artist": "82BBEA40", "artist_size": 124, "name": "rw::core::filesys::XenonFileDeviceDriver::DirectoryRemove", "score": 100.0, "size": 124, "status": "exact", "symbol": "?DirectoryRemove@XenonFileDeviceDriver@filesys@core@rw@@EAA_NPBD@Z"},
+  {"artist": "82C73EE0", "artist_size": 68, "first_diff": 0, "name": "rw::core::filesys::`dynamic initializer for 'gNullFileDriver''", "score": 21.1, "size": 84, "status": "nonmatching", "symbol": "??__EgNullFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C73F28", "artist_size": 68, "first_diff": 0, "name": "rw::core::filesys::`dynamic initializer for 'gDVDFileDriver''", "score": 21.1, "size": 84, "status": "nonmatching", "symbol": "??__EgDVDFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C73F70", "artist_size": 68, "first_diff": 0, "name": "rw::core::filesys::`dynamic initializer for 'gCacheFileDriver''", "score": 21.1, "size": 84, "status": "nonmatching", "symbol": "??__EgCacheFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C73FB8", "artist_size": 68, "first_diff": 0, "name": "rw::core::filesys::`dynamic initializer for 'gNetworkFileDriver''", "score": 21.1, "size": 84, "status": "nonmatching", "symbol": "??__EgNetworkFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C75AD0", "artist_size": 20, "data_unchecked": 2, "name": "rw::core::filesys::`dynamic atexit destructor for 'gNullFileDriver''", "score": 100.0, "size": 20, "status": "exact", "symbol": "??__FgNullFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C75AE8", "artist_size": 20, "data_unchecked": 2, "name": "rw::core::filesys::`dynamic atexit destructor for 'gDVDFileDriver''", "score": 100.0, "size": 20, "status": "exact", "symbol": "??__FgDVDFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C75B00", "artist_size": 20, "data_unchecked": 2, "name": "rw::core::filesys::`dynamic atexit destructor for 'gCacheFileDriver''", "score": 100.0, "size": 20, "status": "exact", "symbol": "??__FgCacheFileDriver@filesys@core@rw@@YAXXZ"},
+  {"artist": "82C75B18", "artist_size": 20, "data_unchecked": 2, "name": "rw::core::filesys::`dynamic atexit destructor for 'gNetworkFileDriver''", "score": 100.0, "size": 20, "status": "exact", "symbol": "??__FgNetworkFileDriver@filesys@core@rw@@YAXXZ"}
  ]
 }
