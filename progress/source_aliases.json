@@ -3405,20 +3405,18 @@
       "evidence": "The truncated TablePolicy symbol performs the 96-entry-threshold collection table index lookup. The collection Find at 0x82806334 and RemoveCollection at 0x8280AE2C pass their 64-bit keys to this body."
     },
     "CgsAttribSys::AttribSysPackageAllocator>::DoC": {
-      "symbol": "Attrib::AttribListClearNodes",
-      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "const": false,
+      "symbol": "eastl::ListBase<Attrib::Class const *,CgsAttribSys::AttribSysPackageAllocator>::DoClear",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the class bag clear at 0x8280C9D4 from 0x8280C948. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:660 declaration and original 32-byte list / 12-byte node. The provider matches its entire 192-byte original extent, with native branches and allocator operands verified.",
       "x360_address": "0x828054B0",
-      "byte_match": true,
-      "evidence": "The XDK list helper matches the full 192-byte body including the native EASTL heap and sized free accounting."
+      "byte_match": true
     },
     "CgsAttribSys::AttribSysPackageAllocator>::DoF": {
-      "symbol": "Attrib::AttribListFreeNode",
-      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "const": false,
+      "symbol": "eastl::ListBase<Attrib::Class const *,CgsAttribSys::AttribSysPackageAllocator>::DoFreeNode",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the class node release at 0x8280FB44 from 0x8280FA70. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:645 declaration and original 32-byte list / 12-byte node. The provider matches its entire 172-byte original extent, with native branches and allocator operands verified.",
       "x360_address": "0x82803FC8",
-      "byte_match": true,
-      "evidence": "The XDK list helper matches the full 172-byte body including the native EASTL heap and sized free accounting."
+      "byte_match": true
     },
     "CgsAttribSys::AttribSysMemoryManager::GetAttribS": {
       "symbol": "CgsAttribSys::AttribSysMemoryManager::GetAttribSysAllocator",
@@ -23013,6 +23011,52 @@
       "symbol": "rw::collision::AABBox::Transform",
       "byte_match": true,
       "evidence": "The truncated ARTIST nominal export is called at 0x82BBBB18 and 0x82BBBBA0 by both AggregateVolume bounds entry points, with an AABBox return slot in r3, const cached box in r4 and affine transform pointer in r5. DecFIGS aabbox.h:351 gives the exact SDK member declaration and LegacySrc rwccore.h:174 provides the complete typed algorithm. The XDK reproduces all 276 bytes and the half-scale literal at 0x820F2708."
+    },
+    "CgsAttribSys::AttribSysPackageAllocator>": {
+      "symbol": "eastl::ListBase<Attrib::Collection const *,CgsAttribSys::AttribSysPackageAllocator>::DoFreeNode",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the collection node release at 0x8280E488 from 0x8280E3C0. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:645 declaration and original 32-byte list / 12-byte node. The provider matches its entire 172-byte original extent, with native branches and allocator operands verified.",
+      "x360_address": "0x82803F18",
+      "byte_match": true
+    },
+    "??$CollectGarbageBag@VCollection@Attrib@@@DatabasePrivate@Attrib@@SAXAAV?$list@PBVCollection@Attrib@@VAttribSysPackageA": {
+      "symbol": "Attrib::DatabasePrivate::CollectGarbageBag<Attrib::Collection>",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabaseprivate.cpp",
+      "evidence": "ARTIST Database::CollectGarbage passes the +0x6C Collection bag to 0x8280E3C0 at 0x8280E654. Its native counterpart has the matching typed CollectGarbageBag relocation. DecFIGS attribdatabase.cpp:81 and its typed list argument corroborate this scope.",
+      "x360_address": "0x8280E3C0",
+      "name_evidence": true
+    },
+    "CgsResource::ImportHashTableValue>::Initi": {
+      "symbol": "CgsContainers::LinearSOAHashTable<CgsResource::ImportHashTableValue,unsigned__int64>::Initialize",
+      "x360_address": "0x828EA3C8",
+      "file": "GameShared/GameClasses/System/Resource/CgsResourceImportHashTable.cpp",
+      "source": "src/GameShared/GameClasses/System/Resource/CgsResourceImportHashTable.cpp",
+      "name_evidence": true,
+      "evidence": "ARTIST ScratchPool::InitPool calls this address at 0x828F6C58 with the +0x208 import map, parallel key and value arrays and a 64-bit size. Its streamed check refers to CgsLinearSOAHashTable.h line 167, and its body assigns 64-bit length and sentinel words at +0/+8, parallel pointers at +0x10/+0x14, and clears eight-byte key slots. DecFIGS names the Initialize method and original 64-bit-key specialization in CgsLinearSOAHashTable.h and CgsResourceImportHashTable.h. The native object emits the same specialization."
+    },
+    "CgsResource::DeAllocatePoolModuleState::": {
+      "symbol": "CgsResource::DeAllocatePoolModuleState::Update",
+      "file": "GameShared/GameClasses/System/Resource/PoolModuleStates/CgsDeAllocatePoolModuleState.cpp",
+      "x360_address": "0x828DA830",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "The typed PoolModule call at 0x828F3908 uses the deallocation state receiver and dispatches its result. ARTIST 0x828DA830 reads the state and signed settle count and returns success, error or pend. DecFIGS CF0180 is the original DeAllocatePoolModuleState::Update declaration and body. Native XDK reproduces the 212-byte ARTIST state switch and its streamed diagnostic."
+    },
+    "CgsResource::LiveUpdatePoolModuleState::Up": {
+      "symbol": "CgsResource::LiveUpdatePoolModuleState::Update",
+      "file": "GameShared/GameClasses/System/Resource/PoolModuleStates/CgsLiveUpdatePoolModuleState.cpp",
+      "x360_address": "0x829066E0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ARTIST call at 0x82906E90 passes the live-update state and uses the result to select its 4-state switch. ARTIST 0x829066E0 is the state driver with FindPoolToUpdate, CheckListDependencies and CreateEntryListResource. DecFIGS CF32CC corroborates LiveUpdatePoolModuleState::Update; the ARTIST export retained the owner and a truncated method name."
+    },
+    "CgsResource::EmergencyFragPoolModu": {
+      "symbol": "CgsResource::EmergencyFragPoolModuleState::Update",
+      "file": "GameShared/GameClasses/System/Resource/PoolModuleStates/CgsEmergencyFragPoolModuleState.cpp",
+      "x360_address": "0x828FF980",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82901608 calls 0x828FF980 with the embedded emergency-fragmentation state and dispatches its result. DecFIGS CF1574 supplies EmergencyFragPoolModuleState::Update, with the corresponding typed state receiver. The ARTIST name at the call target truncates its owner."
     }
   },
   "sdk_entry_groups": {
@@ -26895,19 +26939,21 @@
     },
     "0x828091A8": {
       "exported_name": "sub_828091A8",
-      "symbol": "Attrib::AttribListAllocateNode<Attrib::Collection>",
       "size": 128,
-      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "evidence": "The Collection garbage queue calls this node allocation at 0x8280BF40. The explicit XDK instantiation compares exact over the full 128-byte unwind extent."
+      "native_symbol": "?DoCreateNode@?$list@PBUCollection@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@IAAPAU?$ListNode@PBUCollection@Attrib@@@2@ABQBUCollection@Attrib@@@Z",
+      "symbol": "eastl::list<Attrib::Collection const *,CgsAttribSys::AttribSysPackageAllocator>::DoCreateNode",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the node creation at 0x8280BF40 from 0x8280BEA8. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:1402 declaration and original 32-byte list / 12-byte node. The provider matches its entire 128-byte original extent, with native branches and allocator operands verified.",
+      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp"
     },
     "0x82809228": {
       "exported_name": "sub_82809228",
-      "symbol": "Attrib::AttribListAllocateNode<Attrib::Class>",
       "size": 128,
-      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
-      "evidence": "The Class garbage queue calls this node allocation at 0x8280C014. The explicit XDK instantiation compares exact over the full 128-byte unwind extent."
+      "native_symbol": "?DoCreateNode@?$list@PBVClass@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@IAAPAU?$ListNode@PBVClass@Attrib@@@2@ABQBVClass@Attrib@@@Z",
+      "symbol": "eastl::list<Attrib::Class const *,CgsAttribSys::AttribSysPackageAllocator>::DoCreateNode",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the node creation at 0x8280C014 from 0x8280BF78. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:1402 declaration and original 32-byte list / 12-byte node. The provider matches its entire 128-byte original extent, with native branches and allocator operands verified.",
+      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp"
     },
     "0x8280A248": {
       "exported_name": "sub_8280A248",
@@ -38816,6 +38862,24 @@
       "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Job *,6>::`scalar deleting destructor'",
       "size": 128,
       "evidence": "ARTIST Job::Clear at 0x82BCA1B0 and Job::~Job at 0x82BCB204 pass the overflow dependent node with the 0x18/0x1C link/count offsets. The XDK generates the matching recursive scalar deleting destructor; the pointer-bucket owner and destructor appear in DecFIGS."
+    },
+    "0x828053F0": {
+      "exported_name": "sub_828053F0",
+      "size": 192,
+      "native_symbol": "?DoClear@?$ListBase@PBUCollection@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@IAAXXZ",
+      "symbol": "eastl::ListBase<Attrib::Collection const *,CgsAttribSys::AttribSysPackageAllocator>::DoClear",
+      "file": "SDKs/EATech/include/EASTL/list.h",
+      "evidence": "ARTIST's typed garbage bag reaches the collection bag clear at 0x8280C9DC from 0x8280C948. W79 emits the same typed caller relocation, using the DecFIGS EASTL list.h:660 declaration and original 32-byte list / 12-byte node. The provider matches its entire 192-byte original extent, with native branches and allocator operands verified.",
+      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp"
+    },
+    "0x8280FA70": {
+      "exported_name": null,
+      "size": 236,
+      "native_symbol": "??$CollectGarbageBag@VClass@Attrib@@@DatabasePrivate@Attrib@@SAXAAV?$list@PBVClass@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@@Z",
+      "symbol": "Attrib::DatabasePrivate::CollectGarbageBag<Attrib::Class>",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
+      "evidence": "ARTIST Database::CollectGarbage passes the +0x8C Class bag to 0x8280FA70 at 0x8280E660. Its native counterpart has the matching typed CollectGarbageBag relocation. DecFIGS attribdatabase.cpp:81 and its typed list argument corroborate this scope.",
+      "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp"
     }
   },
   "native_leaf_functions": {
