@@ -23007,6 +23007,12 @@
       "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Job::Dependency,10>::`scalar deleting destructor'",
       "name_evidence": true,
       "evidence": "ARTIST Job::Clear and Job::~Job pass the overflow dependency node at offsets 0x140/0x144 in the existing 10-element list. The deleting body recurses through that exact layout, and the DecFIGS bucket declaration includes the destructor and class allocator."
+    },
+    "rw::collision::AAB": {
+      "x360_address": "0x828B6788",
+      "symbol": "rw::collision::AABBox::Transform",
+      "byte_match": true,
+      "evidence": "The truncated ARTIST nominal export is called at 0x82BBBB18 and 0x82BBBBA0 by both AggregateVolume bounds entry points, with an AABBox return slot in r3, const cached box in r4 and affine transform pointer in r5. DecFIGS aabbox.h:351 gives the exact SDK member declaration and LegacySrc rwccore.h:174 provides the complete typed algorithm. The XDK reproduces all 276 bytes and the half-scale literal at 0x820F2708."
     }
   },
   "sdk_entry_groups": {
