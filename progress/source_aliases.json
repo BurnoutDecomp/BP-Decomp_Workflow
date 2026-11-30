@@ -713,11 +713,13 @@
         "rw::core::filesys::DefaultCompletion": "src/SDKs/EATech/rwcore/filesys/asyncop.cpp",
         "EA::Jobs::EntryPoint::SetCodeRecycle": "src/SDKs/EATech/eajobs/entrypoint.cpp",
         "VP6_VPDeInitLibrary": "src/SDKs/EATech/include/Common/vp6/vp6_api.cpp",
-        "rw::audio::core::TimerHandle::~TimerHandle": "vendor/renderware/src/rw/audio/core/TimerHandle.cpp"
+        "rw::audio::core::TimerHandle::~TimerHandle": "vendor/renderware/src/rw/audio/core/TimerHandle.cpp",
+        "renderengine::MeshHelper::Release": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp"
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
-        "rw::audio::core::TimerHandle::~TimerHandle": "ARTIST AiffWriter, SndPlayer1_CgsStreamMod and ReverbModel1 destruct the embedded TimerHandle at this shared 4-byte return body. The separate Xbox 360 audio map declares an out-of-line TimerHandle destructor."
+        "rw::audio::core::TimerHandle::~TimerHandle": "ARTIST AiffWriter, SndPlayer1_CgsStreamMod and ReverbModel1 destruct the embedded TimerHandle at this shared 4-byte return body. The separate Xbox 360 audio map declares an out-of-line TimerHandle destructor.",
+        "renderengine::MeshHelper::Release": "ARTIST PfxHelper::Release branches from 0x82402F20 after loading its MeshHelper pointer at offset 4. The typed MeshHelper::Release provider matches the shared 4-byte blr at 0x82AD5078 with no relocations."
       }
     },
     "0x82579CC8": {
@@ -23261,6 +23263,39 @@
       "x360_address": "0x828B0890",
       "byte_match": true,
       "evidence": "ARTIST 0x828BA934 passes the overlap-culling output buffer to the const contact getter. The callee checks its read lock, streams CgsOverlapCullingModuleIO.h:128 and returns the contact queue at buffer + 0x10. DecFIGS names the const overload. The complete 164-byte body, six branch relocations and all seven data references agree."
+    },
+    "??$ScanForValidKey@VHashMap@Attrib@@@Attrib@@YA_KABVHashMap@0@I@Z": {
+      "symbol": "Attrib::ScanForValidKey<Attrib::HashMap>",
+      "x360_address": "0x82803CC0",
+      "byte_match": true,
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
+      "evidence": "The ARTIST export supplies this exact HashMap template specialization. Collection::NextKey calls the original body at 0x8280513C, 0x82805160, and 0x828051C4. DecFIGS attribhashmap.h:417 and :511 declare the hash-map bounds and occupancy accessors. W86 native AttribSys Unity emits the same 132 code bytes and the sole typed tail branch to HashMap::GetKeyAtIndex at 0x82802660."
+    },
+    "`private: bool __cdecl rw::audio::core::SeekTableParser::ParseChunkSection0": {
+      "x360_address": "0x82B6E880",
+      "symbol": "`rw::audio::core::SeekTableParser::ParseChunkSection0'::`2'::ChunkInfo::Read",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST ParseChunkSection0 calls 0x82B6E880 at 0x82B6F350 and 0x82B6F3F8 with the same destination and input roles. The native local ChunkInfo::Read(void*) matches all 132 bytes in standalone and production common objects, including the typed row copies."
+    },
+    "j_rw::shared_globals::internal::`anonymous namespace'::ShutdownOSGlobalSystem": {
+      "symbol": "rw::shared_globals::internal::`anonymous namespace'::`dynamic atexit destructor for 's_autoinitOSGlobalManager''",
+      "file": "vendor/renderware/src/rw/OSGlobalManager.cpp",
+      "x360_address": "0x82C75AC8",
+      "byte_match": true,
+      "evidence": "The same registered initializer passes this four-byte tail branch to atexit at 82C73EC8. The original branch independently resolves to ShutdownOSGlobalSystem at 82BBC918, and the compiler-generated exit thunk reaches that exact native provider."
+    },
+    "??$SafeRelease@VBlendState@renderengine@@@PfxHelper@postfx@graphics@rw@@QAAXAAPAVBlendState@renderengine@@@Z": {
+      "x360_address": "0x823FF480",
+      "symbol": "rw::graphics::postfx::PfxHelper::SafeRelease<renderengine::BlendState>",
+      "byte_match": true,
+      "evidence": "ARTIST carries the decorated SafeRelease specialization and the typed call from PfxHelper::Release at 0x82402E74. DecFIGS rwgpfxhelper.h corroborates the specialization. The native XDK emits all 120 bytes."
+    },
+    "??$SafeRelease@VDepthStencilState@renderengine@@@PfxHelper@postfx@graphics@rw@@QAAXAAPAVDepthStencilState@renderengine@": {
+      "x360_address": "0x823FF4F8",
+      "symbol": "rw::graphics::postfx::PfxHelper::SafeRelease<renderengine::DepthStencilState>",
+      "byte_match": true,
+      "evidence": "ARTIST carries the decorated SafeRelease specialization and the typed call from PfxHelper::Release at 0x82402F68. DecFIGS rwgpfxhelper.h corroborates the specialization. The native XDK emits all 120 bytes."
     }
   },
   "sdk_entry_groups": {
@@ -39340,6 +39375,48 @@
       "size": 236,
       "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/device.cpp",
       "evidence": "ARTIST callers 0x823F64DC and 0x828202B0 pass separate color and depth/stencil parameters and a TargetID. The body augments the depth/stencil mask with the named XDK color-target bits and uses D3DDevice_ClearF. DecFIGS device.h dump line 1141 corroborates the overload. Native XDK emission matches all 236 bytes."
+    },
+    "0x828AA218": {
+      "exported_name": "sub_828AA218",
+      "symbol": "CgsSceneManager::operator++",
+      "size": 92,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsOverlapGenerationModule.cpp",
+      "evidence": "ARTIST calls this typed OverlapGenerationModule::EPrepareStage postfix increment at 0x828CB710. The original stages use the existing enum layout, return the previous value, store the incremented value, and assert the stage limit at CgsOverlapGenerationModule.h:167. DecFIGS corroborates that overload. The native body matches all 92 bytes and all branch and data references."
+    },
+    "0x828AA278": {
+      "exported_name": "sub_828AA278",
+      "symbol": "CgsSceneManager::operator++",
+      "size": 92,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsOverlapGenerationModule.cpp",
+      "evidence": "ARTIST calls this typed OverlapGenerationModule::EReleaseStage postfix increment at 0x828CB7F0. The original stages use the existing enum layout, return the previous value, store the incremented value, and assert the stage limit at CgsOverlapGenerationModule.h:168. DecFIGS corroborates that overload. The native body matches all 92 bytes and all branch and data references."
+    },
+    "0x82C73A00": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'gThreadHandleTable''",
+      "size": 80,
+      "exported_name": "sub_82C73A00",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp",
+      "evidence": "ARTIST CRT slot 82CD0014 registers this body. It clears the 96-byte thread handle array at 8324FF10, initializes the critical section at 8324FF70, and registers the exit thunk at 82C75A40. SetCurrentThreadHandle independently binds the same table at 82B424FC/82B42504. The native generated initializer binds the table and callback identically."
+    },
+    "0x82C75A40": {
+      "symbol": "`anonymous namespace'::`dynamic atexit destructor for 'gThreadHandleTable''",
+      "size": 16,
+      "exported_name": "sub_82C75A40",
+      "tu": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp",
+      "evidence": "The registered initializer at 82C73A00 materializes this callback at 82C73A30/82C73A34 and passes it to atexit. The callback binds the same table at 8324FF10 and tail-calls its original DynamicThreadArray::CheckDynamicThreadArray with close-all true."
+    },
+    "0x82C73EB0": {
+      "symbol": "rw::shared_globals::internal::`anonymous namespace'::`dynamic initializer for 's_autoinitOSGlobalManager''",
+      "size": 44,
+      "exported_name": "sub_82C73EB0",
+      "tu": "vendor/renderware/src/rw/OSGlobalManager.cpp",
+      "evidence": "ARTIST CRT slot 82CD3C94 registers this initializer. Its direct call to InitOSGlobalSystem at 82BBD228 identifies the singleton owner, and it passes the shutdown thunk at 82C75AC8 directly to atexit."
+    },
+    "0x828AA338": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::operator++",
+      "size": 92,
+      "tu": "src/GameShared/GameClasses/SceneManager/FineIntersectionTestModule/CgsFineIntersectionTestModule.cpp",
+      "evidence": "ARTIST FineIntersectionTestModule::Release at 0x828AA798 passes the release-stage word at this + 0x59804 to this typed postfix increment. The 92-byte packed unwind body returns the old enum and asserts the updated stage bound at CgsFineIntersectionTestModule.h:138. DecFIGS names the release enum overload. The full native body, its three branch operands and both data references agree."
     }
   },
   "native_leaf_functions": {
