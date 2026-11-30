@@ -23001,6 +23001,12 @@
       "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::`scalar deleting destructor'",
       "name_evidence": true,
       "evidence": "Native branch at the same address recursively deletes the next Event node, then clears the link and size at offsets 0x100/0x104. DecFIGS detail/bucket_list_node.h corroborates the class-owned operator delete and destructor."
+    },
+    "destruct": {
+      "x360_address": "0x82BCAEC0",
+      "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Job::Dependency,10>::`scalar deleting destructor'",
+      "name_evidence": true,
+      "evidence": "ARTIST Job::Clear and Job::~Job pass the overflow dependency node at offsets 0x140/0x144 in the existing 10-element list. The deleting body recurses through that exact layout, and the DecFIGS bucket declaration includes the destructor and class allocator."
     }
   },
   "sdk_entry_groups": {
@@ -38798,6 +38804,12 @@
       "size": 72,
       "tu": "vendor:xbox-xdk",
       "evidence": "ARTIST calls this native performance counter at 0x82BCC320 and 0x82BCC360. Its 72-byte pdata extent matches xapilibi.lib obj\\xbox\\queryperformancecounter.obj byte-for-byte without relocations. The W75 universe already classifies this address as SDK-provided."
+    },
+    "0x82BCAF40": {
+      "exported_name": null,
+      "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Job *,6>::`scalar deleting destructor'",
+      "size": 128,
+      "evidence": "ARTIST Job::Clear at 0x82BCA1B0 and Job::~Job at 0x82BCB204 pass the overflow dependent node with the 0x18/0x1C link/count offsets. The XDK generates the matching recursive scalar deleting destructor; the pointer-bucket owner and destructor appear in DecFIGS."
     }
   },
   "native_leaf_functions": {
