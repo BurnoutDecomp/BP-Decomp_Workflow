@@ -892,9 +892,13 @@
     "0x82B42DC0": {
       "exported_name": "rw::movie::VideoRenderable::~VideoRenderable",
       "aliases": {
-        "EA::Thread::Thread::Thread": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp"
+        "EA::Thread::Thread::Thread": "src/SDKs/EATech/eathread/BrnEAThreadX360.cpp",
+        "EA::Jobs::Event::Event": "src/SDKs/EATech/eajobs/BB_runtime.job_manager.cpp"
       },
-      "evidence": "EA::Thread::Thread::Thread compares exact across 12 bytes and the aligned caller at 0x82BCAB6C targets this address."
+      "evidence_by_symbol": {
+        "EA::Thread::Thread::Thread": "EA::Thread::Thread::Thread compares exact across 12 bytes and the aligned caller at 0x82BCAB6C targets this address.",
+        "EA::Jobs::Event::Event": "The native default Event constructor is byte-identical across 12 bytes. ARTIST 82BCB154/82BCB15C and 82BCBB9C/82BCBBA4 materialize this exact callback as the fourth argument to the vector constructor for the 16-byte Event elements."
+      }
     },
     "0x82AD4F48": {
       "exported_name": "AptRenderItem::Manager_GetMask",
@@ -38898,6 +38902,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82BC7220": {
+      "symbol": "rw::core::stdc::StringCopy",
+      "size": 40,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "caller": "0x828DD500",
+      "call_site": "0x828DD634",
+      "evidence": "ARTIST DeviceMemFileSystem::Open calls this leaf at 0x828DD634 and 0x828DD644. DecFIGS DeviceMemFileSystem::Open (0xD045C0) names both calls as StringCopy and provides the corresponding SDK body at 0xE78B90. The Xbox 360 leaf from 0x82BC7220 through its return at 0x82BC7244 matches the native StringCopy definition byte for byte without relocations."
+    },
     "0x82C65C00": {
       "symbol": "`dynamic initializer for 'CgsSound::Logic::State::sTypeInfo''",
       "size": 12,
@@ -40313,6 +40325,14 @@
       "tu": "src/vendor/renderware/collision/TriangleVolume.cpp",
       "crt_slot": "0x82CD3C50",
       "evidence": "ARTIST CRT slot 0x82CD3C50 uniquely registers this existing 32-byte initializer. It loads FLT_EPSILON (0x34000000) from 0x82180554, splats it into the vector at 0x8327EF10, and is the only registered initializer of this shape writing that destination. TriangleVolume::GetNormal 0x82BB05A8..0x82BB05C8 reads the same vector. DecFIGS volume.h:37 declares rw::collision::VEC_EPSILON. The native TriangleVolume COFF .CRT$XCU relocation registers the same generated initializer and the initializer has identical instructions with both data relocations verified."
+    },
+    "0x828A9D90": {
+      "symbol": "rw::collision::ClusteredMesh::GetUnitSize",
+      "size": 160,
+      "tu": "src/vendor/renderware/collision/ClusteredMeshCluster.cpp",
+      "caller": "0x82BB2D08",
+      "call_site": "0x82BB317C",
+      "evidence": "DecFIGS clusteredmeshbase.h:167 and clusteredmeshcluster_methods.h:605 identify the const mesh member and its inline size decoder. ARTIST BBoxOverlapQueryThis calls 0x828A9D90 at 0x82BB317C. The 160-byte body begins immediately after GetGroupAndSurfaceId and ends before Contact::Construct. The XDK reproduces all words and local branches, including group and surface width loads."
     }
   },
   "sdk_archive_splits": {
