@@ -39417,6 +39417,13 @@
       "size": 92,
       "tu": "src/GameShared/GameClasses/SceneManager/FineIntersectionTestModule/CgsFineIntersectionTestModule.cpp",
       "evidence": "ARTIST FineIntersectionTestModule::Release at 0x828AA798 passes the release-stage word at this + 0x59804 to this typed postfix increment. The 92-byte packed unwind body returns the old enum and asserts the updated stage bound at CgsFineIntersectionTestModule.h:138. DecFIGS names the release enum overload. The full native body, its three branch operands and both data references agree."
+    },
+    "0x828AA0F8": {
+      "exported_name": "sub_828AA0F8",
+      "symbol": "CgsSceneManager::operator++",
+      "size": 92,
+      "tu": "src/GameShared/GameClasses/SceneManager/SpatialPartitionModule/CgsSpatialPartitionManager.cpp",
+      "evidence": "The three original Release calls at 0x828AA8B8, 0x828AA8FC and 0x828AA908 bind the 32-bit release stage at manager + 4 to this typed postfix operator. Its original 92-byte body stores the incremented enum, returns the earlier one, and emits CgsSpatialPartitionManager.h line 229 only if the stage exceeds DONE. The native body and all branch and data operands match; DecFIGS corroborates the overload."
     }
   },
   "native_leaf_functions": {
