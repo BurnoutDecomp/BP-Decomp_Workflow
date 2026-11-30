@@ -1503,9 +1503,10 @@
     "0x82ADBCE0": {
       "exported_name": "*>::add",
       "aliases": [
-        "AptAnimationTargetSet::add"
+        "AptValueSet<AptCIH *>::add",
+        "AptValueSet<AptValue *>::add"
       ],
-      "evidence": "The Key callback passes the original listener set at animation target +0x10 and AptValue operand to this method. The matching set declaration corroborates the operation."
+      "evidence": "AptKey::sMethod_addListener (0x82ADC79C) and AptCIH::objectMemberSet (0x82B0AAFC) call the same original body with animation target set receivers +0x10 and +0x18. The typed native Add instantiations also share one linked extent and retain the bounded probe guard."
     },
     "0x826D82D8": {
       "exported_name": "CgsSound::Playback::GenericRwacMasterVoice::GetCpuTicks",
@@ -3513,7 +3514,7 @@
       "const": true,
       "x360_address": "0x828063C0",
       "byte_match": true,
-      "evidence": "The class-table wrapper calls this bucket-index lookup at 0x828064E4 with the 64-bit class key."
+      "evidence": "The class-table wrapper calls this bucket-index lookup at 0x828064E4 with the 64-bit class key. DecFIGS vechashmap.h:252 attests the const typed lookup and :362 attests Node::MaxSearch. The call at 0x828064E4 passes the full Class key. ARTIST hashes the low 32 bits, compares all 64 bits, bounds the probe by the home bucket length, and reloads the sentinel for the line 263 invariant diagnostic. All native instructions and original relocation targets were checked."
     },
     "Attrib::Class::TablePolicy,": {
       "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::Find",
@@ -3537,7 +3538,7 @@
       "const": true,
       "x360_address": "0x82806210",
       "byte_match": true,
-      "evidence": "The truncated TablePolicy symbol performs the 96-entry-threshold collection table index lookup. The collection Find at 0x82806334 and RemoveCollection at 0x8280AE2C pass their 64-bit keys to this body."
+      "evidence": "The truncated TablePolicy symbol performs the 96-entry-threshold collection table index lookup. The collection Find at 0x82806334 and RemoveCollection at 0x8280AE2C pass their 64-bit keys to this body. DecFIGS vechashmap.h:252 attests the const typed lookup and :362 attests Node::MaxSearch. The call at 0x82806334 passes the full Collection key. ARTIST hashes the low 32 bits, compares all 64 bits, bounds the probe by the home bucket length, and reloads the sentinel for the line 263 invariant diagnostic. All native instructions and original relocation targets were checked."
     },
     "CgsAttribSys::AttribSysPackageAllocator>::DoC": {
       "symbol": "eastl::ListBase<Attrib::Class const *,CgsAttribSys::AttribSysPackageAllocator>::DoClear",
@@ -19876,10 +19877,10 @@
       "evidence": "The reference SDK object map gives the native System::New2<Voice> member instantiation. The ARTIST caller (Voice::CreateInstance at 0x82B6EC50) passes its output slot, size and alignment. Native COFF matches the complete 124-byte allocator and construction body."
     },
     "*>::remove": {
-      "symbol": "AptAnimationTargetSet::remove",
+      "symbol": "AptValueSet<AptValue *>::remove",
       "x360_address": "0x82ADBC28",
       "byte_match": true,
-      "evidence": "Original AptValue listener set call, typed set declaration's integer return and verified 184-byte ARTIST body with Release vtable slot 1."
+      "evidence": "AptKey::sMethod_removeListener (0x82ADC848) and AptCIH::ClearCIH (0x82AF60C4) pass the animation target listener set at +0x10. The typed AptValue pointer set matches the 184-byte Release body through the distinct selected native listener provider."
     },
     "CgsGraphics::Basic2dColouredTexturedVertex>::BeginRendering": {
       "symbol": "CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredTexturedVertex>::BeginRendering",
@@ -23508,6 +23509,15 @@
       "byte_match": true,
       "name_evidence": true,
       "evidence": "ARTIST original caller 828CE328 uses the returned member at +0x4020. DecFIGS CgsFineIntersectionTestModuleIO.h:192 names the mutable typed accessor. The original 164-byte body tests the write-lock bit and emits the same line-192 stream diagnostic. Production COFF matches the full body, all branch targets and all data operands."
+    },
+    "CgsResource::ResourceIO::InputBuffer": {
+      "x360_address": "0x828E1190",
+      "name_evidence": true,
+      "byte_match": true,
+      "symbol": "CgsResource::ResourceIO::InputBuffer::GetResourceQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/System/Resource/CgsResourceModuleIO.cpp",
+      "evidence": "DecFIGS CgsResourceModuleIO.h:33 declares the const queue getter. The original ResourceModule::ProcessResourceRequests passes the const resource input at 0x82907294 and 0x82907558. ARTIST 828E11A4 checks the read-lock bit, and 828E1228 returns the embedded 16384-byte request queue at InputBuffer+4."
     }
   },
   "sdk_entry_groups": {
@@ -39705,6 +39715,99 @@
       "symbol": "CgsGui::operator++",
       "tu": "src/GameShared/GameClasses/Gui/Model/CgsEventInterpreterModule.cpp",
       "evidence": "ARTIST Release calls the typed EventInterpreterReleaseStage postfix operator at 82847B64 and 82847B8C. DecFIGS CgsEventInterpreterModule.h:304 supplies the signature. The original signed stage comparison and header diagnostic match the full native 92-byte body."
+    },
+    "0x8282F910": {
+      "symbol": "CgsDev::DebugInterface::SetRange",
+      "size": 76,
+      "exported_name": null,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x82302398",
+      "call_site": "0x8230260C",
+      "evidence": "ARTIST passes the same registered signed integer pointer from 823025F8 and immediate bounds 0 and 15 at 8230260C. The body tags both bounds as signed integers and forwards them through GetUI to DebugUI::VariableManager::SetRange. DecFIGS CgsDebugInterface.h declares the signed int32_t overload. The selected native CgsDevelopmentUnity object matches all 76 bytes and four function operands."
+    },
+    "0x8282F9B8": {
+      "symbol": "CgsDev::DebugInterface::SetStep",
+      "size": 84,
+      "exported_name": "sub_8282F9B8",
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x82302398",
+      "call_site": "0x823026CC",
+      "evidence": "ARTIST sets a signed integer range at 823026BC and passes the same registered pointer and integer step 25 at 823026CC. The callee tags the step as signed and forwards it through GetUI to DebugUI::VariableManager::SetStep. DecFIGS CgsDebugInterface.h declares the int32_t overload. The selected native CgsDevelopmentUnity object matches all 84 bytes and both function operands."
+    },
+    "0x8282E370": {
+      "symbol": "CgsDev::DebugInterface::RegisterVariable",
+      "size": 68,
+      "exported_name": null,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x82302398",
+      "call_site": "0x8230275C",
+      "evidence": "At 8230275C ARTIST passes a typed floating-point variable with its path and name. The ARTIST body builds a Variable with float tag 5 and forwards it through GetUI to DebugUI::VariableManager::RegisterVariable. DecFIGS CgsDebugInterface.h declares the float32_t pointer overload. The selected native CgsDevelopmentUnity object matches all 68 bytes and four function operands."
+    },
+    "0x8282E3B8": {
+      "symbol": "CgsDev::DebugInterface::RegisterVariable",
+      "size": 68,
+      "exported_name": "sub_8282E3B8",
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x82302398",
+      "call_site": "0x823025F8",
+      "evidence": "ARTIST registers the same pointer passed to signed integer SetRange immediately afterwards at 8230260C. The body builds a Variable with signed int pointer tag 6 and forwards it through GetUI to DebugUI::VariableManager::RegisterVariable. DecFIGS CgsDebugInterface.h declares the int32_t pointer overload. The selected native CgsDevelopmentUnity object matches all 68 bytes and four function operands."
+    },
+    "0x82203E98": {
+      "symbol": "CgsDev::StrStreamBase::operator<<",
+      "size": 76,
+      "exported_name": "sub_82203E98",
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsDispatcher.cpp",
+      "caller": "0x82695F50",
+      "call_site": "0x826960E8",
+      "evidence": "ARTIST Allocator::Header::SanityCheck streams pointers at 826960E8 and 8269615C. The 76-byte typed overload saves the print mode, selects hexadecimal, calls the unsigned stream operator, then restores the saved mode. DecFIGS CgsStrStream.h declares the void* overload and corroborates the saved print mode local. Native static linking selects the CgsDispatcher COMDAT and both native SanityCheck branches reach that provider."
+    },
+    "0x82ADBD50": {
+      "symbol": "AptValueSet<AptCIH *>::remove",
+      "exported_name": "sub_82ADBD50",
+      "size": 184,
+      "tu": "src/SDKs/EATech/include/Apt/AptAnimationTarget.cpp",
+      "evidence": "AptCIH::ClearCIH (0x82AF6074) and AptCIH::objectMemberSet (0x82B0ABD4) pass an AptCIH pointer and the input set at animation target +0x18. The separately linked 184-byte input remove body matches all bytes, including the Release call at vtable offset +4."
+    },
+    "0x82C44F50": {
+      "symbol": "RealmcCore::MemcardState::GetHiddenMessages",
+      "size": 84,
+      "exported_name": null,
+      "tu": "src/SDKs/Realmc/RealmcMemcardState.cpp",
+      "caller": "0x82B54D80",
+      "call_site": "0x82B54E6C",
+      "evidence": "The original Xenon message-clear handler passes its MemcardState pointer and tests masks 0x200 and 0x2000 after calls at 82B54E6C and 82B54ED0. The body locks with the four-byte EAThread kTimeoutNone value 0xFFFFFFFF, reads the hidden-mask word at this+0x48, then unlocks. The selected native RealmcMemcardState provider matches all 84 bytes, both mutex calls and the actual linked timeout constant. Both native handler branches reach it."
+    },
+    "0x8288C070": {
+      "symbol": "CgsNetwork::NetworkAdapterX360::SetServerType",
+      "size": 88,
+      "exported_name": null,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "vtable": "0x820CF198",
+      "slot": 0,
+      "evidence": "The original NetworkManager constructor materializes vtable 820CF198 at 827E3F50/827E3F5C and installs it at +0x1C, the typed embedded NetworkAdapterX360 field. Its sole slot contains 8288C070. The 88-byte body compares and stores the server-type enum at +0x18, updates the two connection flags and calls NetConnDisconnect, NetConnShutdown and StartupNetworking. The selected native vtable's only slot and the corresponding constructor relocation bind the verified native implementation."
+    },
+    "0x828B9DA8": {
+      "symbol": "CgsSceneManager::EntityManager::GetEntityIdByIndex",
+      "size": 100,
+      "exported_name": null,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerModule.cpp",
+      "caller": "0x828D38C0",
+      "call_site": "0x828D3D38",
+      "evidence": "The original ProcessLineTestNearest passes the embedded EntityManager, uint16_t entity index and an EntityId return slot. The callee asserts the 10000-entity bound from CgsEntityManager.h:301, indexes the typed scene entity ObjectPool and copies its first EntityId word. The linked native SceneManagerModule provider matches all 100 bytes, all six function operands and both original diagnostic strings. The native typed caller still branches to this provider."
+    },
+    "0x8284E678": {
+      "exported_name": null,
+      "size": 164,
+      "symbol": "CgsGui::EventInterpreterModuleIO::OutputBuffer::GetResourceEventQueue",
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsEventInterpreterModuleIO_OutputBuffer.cpp",
+      "evidence": "ARTIST ProcessOutEvents calls this getter at 8285E424 before appending the typed 4096-byte resource queue record. DecFIGS CgsEventInterpreterModuleIO.h:82 names the mutable overload. The body tests write bit 3 and returns the queue at offset 0x4814 with the original line-194 diagnostic."
+    },
+    "0x826A3930": {
+      "exported_name": null,
+      "symbol": "SpliceSample::StartVoice",
+      "size": 288,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/Splicer/internal/SpliceObjects.cpp",
+      "evidence": "Slot 0 of the mono sample vtable at 0x820ADB80 points to 0x826A3930. The body streams the mono sample diagnostic before the typed pool allocation and CreateMonoVoice fallback. DecFIGS SpliceObjects.h declares the virtual mono member, mirrored by the named stereo override at 0x826A3F98. The native owner matches the full ARTIST extent and all operands."
     }
   },
   "native_leaf_functions": {
