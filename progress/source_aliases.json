@@ -708,10 +708,12 @@
         "MassiveAdClient3::MassiveLog": "src/SDKs/Packages/MassiveAd/MassiveAdClient3ClientCore.cpp",
         "rw::core::filesys::DefaultCompletion": "src/SDKs/EATech/rwcore/filesys/asyncop.cpp",
         "EA::Jobs::EntryPoint::SetCodeRecycle": "src/SDKs/EATech/eajobs/entrypoint.cpp",
-        "VP6_VPDeInitLibrary": "src/SDKs/EATech/include/Common/vp6/vp6_api.cpp"
+        "VP6_VPDeInitLibrary": "src/SDKs/EATech/include/Common/vp6/vp6_api.cpp",
+        "rw::audio::core::TimerHandle::~TimerHandle": "vendor/renderware/src/rw/audio/core/TimerHandle.cpp"
       },
       "call_evidence": {
-        "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary."
+        "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
+        "rw::audio::core::TimerHandle::~TimerHandle": "ARTIST AiffWriter, SndPlayer1_CgsStreamMod and ReverbModel1 destruct the embedded TimerHandle at this shared 4-byte return body. The separate Xbox 360 audio map declares an out-of-line TimerHandle destructor."
       }
     },
     "0x82579CC8": {
@@ -2229,6 +2231,13 @@
     }
   },
   "functions": {
+    "rw::audio::core::ReverbModel1::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::ReverbModel1::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/ReverbModel1.cpp",
+      "x360_address": "0x82B9EA48",
+      "byte_match": true,
+      "evidence": "ARTIST vtable 0x8217F59C slot 3 points to 0x82B9EA48, which calls the ordinary ReverbModel1 destructor and tests only deletion flag 1. The native Xbox 360 map names the scalar deleting destructor and the generated COFF matches all 76 bytes."
+    },
     "rw::audio::core::SampleCapture::GetPpuTicksEvent": {
       "symbol": "rw::audio::core::AiffWriter::GetPpuTicksEvent",
       "file": "vendor/renderware/src/rw/audio/core/AiffWriter.cpp",
@@ -23057,6 +23066,12 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST 0x82901608 calls 0x828FF980 with the embedded emergency-fragmentation state and dispatches its result. DecFIGS CF1574 supplies EmergencyFragPoolModuleState::Update, with the corresponding typed state receiver. The ARTIST name at the call target truncates its owner."
+    },
+    "rw::collision::AA": {
+      "x360_address": "0x82BB17E0",
+      "symbol": "rw::collision::ClusteredMesh::GetUnitBBox",
+      "byte_match": true,
+      "evidence": "DecFIGS clusteredmeshbase.h:233 and LegacySrc rwccore.h:4659 name the const ClusteredMesh member. ARTIST BBoxOverlapQueryThis calls at 0x82BB3098 with the AABBox return slot, mesh, cluster index and unit offset. Archived Get3Vertices and Get4Vertices (rwccore.h:4267, 4392) reproduce the decoded rows and native min/max stores in all 872 bytes."
     }
   },
   "sdk_entry_groups": {
