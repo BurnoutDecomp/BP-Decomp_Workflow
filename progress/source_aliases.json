@@ -604,7 +604,11 @@
         "BrnNetwork::NetworkPlayerStatsManager::OnGameStart": "src/GameSource/Network/Managers/BrnNetworkPlayerStatsManager.cpp",
         "BrnReplays::SoundSerialiser::Destruct": "src/GameSource/Replays/Serialisers/BrnReplaySoundSerialiser.cpp",
         "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "src/GameSource/Network/Debug Components/BrnNetworkImageManagerDebugComponent.cpp",
-        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "src/GameSource/Network/Managers/X360/BrnNetworkCameraX360.cpp"
+        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "src/GameSource/Network/Managers/X360/BrnNetworkCameraX360.cpp",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Construct": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -644,7 +648,11 @@
         "BrnNetwork::NetworkPlayerStatsManager::OnGameStart": "The fold body is a bare blr; each native is an empty body, exact at the address (measured in src/GameSource/Unity/BrnNetworkManagerUnity.cpp for the two managers). Callers: NetworkImageManager::GetCompressedTexture 0x8256BC38 and ProcessBeforeSimulation 0x8256F6E8 (ImageManagerDebugComponent::PreWorldUpdate), BrnNetworkManager::OnGameFinish 0x82582070 (LiveRevengeManager::OnGameFinish), BrnNetworkManager::OnGameStart 0x82588980 (NetworkPlayerStatsManager::OnGameStart).",
         "BrnReplays::SoundSerialiser::Destruct": "The fold body 0x8284CB38 is a bare blr; the native SoundSerialiser::Destruct is an empty body (4-byte blr, no relocations). SoundSerialiser is X360-only (no DWARF); its DWARF siblings GameModuleSerialiser::Destruct (BrnReplayGameModuleSerialiser.cpp:51, PS3 0x7B6864) and RaceCarEntitySerialiser::Destruct (cpp:52, PS3 0x7B6858) are public, out of line and empty (bare blr), as is BaseSerialiser::Destruct (cpp:79, PS3 0x7B6850). ARTIST BrnSound::Module::SoundLogicModule::Destruct 0x82697850 calls 0x8284CB38 at 0x82697870 with r3 = this+0x13600 = mSoundSerialiser (the member SoundLogicModule::Construct builds with SoundSerialiser::Construct 0x8264C9F8), right after ModuleSingleBuffered::Destruct. With the alias SoundLogicModule::Destruct (76 B) is exact: in the physnd tree its only difference is this call's name (score 94.7, wrong call at +0x20 = SoundSerialiser::Destruct vs the fold's exported name).",
         "BrnNetwork::ImageManagerDebugComponent::SetImageToEncode": "ICF fold of the empty-body `blr` (4 B) already aliased at this address. ARTIST BrnNetwork::NetworkImageManager::GetCompressedTexture 0x8256BC38 calls 0x8284CB38 at 0x8256BD78 with r3 = this+0x217C (mDebugComponent) and r4 = the texture's +0x14 (lpTexture->GetTexture()), exactly where our GetCompressedTexture calls mDebugComponent.SetImageToEncode(lpTexture->GetTexture()); our SetImageToEncode is the same 4-byte blr with no relocations. D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
-        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "ARTIST CameraX360::AddPlayer materializes the address 0x8284CB38 in r9 at 0x82592408/0x82592410 and passes it as the delivered callback of RegisterMessageType(type 22, size 44) at 0x8259242C. The aligned native AddPlayer REFHI/REFLO pair binds CameraX360::_RequestResponseMessageDeliveredCallback in the same argument slot. DecFIGS BrnNetworkCameraPS3.h:303 corroborates its callback signature. The typed native body and the shared ARTIST return both have the same four bytes with no relocations. The address is already credited and this alias adds no bytes."
+        "BrnNetwork::CameraX360::_RequestResponseMessageDeliveredCallback": "ARTIST CameraX360::AddPlayer materializes the address 0x8284CB38 in r9 at 0x82592408/0x82592410 and passes it as the delivered callback of RegisterMessageType(type 22, size 44) at 0x8259242C. The aligned native AddPlayer REFHI/REFLO pair binds CameraX360::_RequestResponseMessageDeliveredCallback in the same argument slot. DecFIGS BrnNetworkCameraPS3.h:303 corroborates its callback signature. The typed native body and the shared ARTIST return both have the same four bytes with no relocations. The address is already credited and this alias adds no bytes.",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x38 calls the InputBuffer method at 0x827E30A8. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 25 declares InputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x3C calls the OutputBuffer method at 0x827E30E0. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 52 declares OutputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x28 calls the InputBuffer method at 0x827E3110. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 34 declares InputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations."
       }
     },
     "0x829646E0": {
@@ -851,12 +859,20 @@
         "BrnNetwork::EventScoresManager::Prepare": "src/GameSource/Network/Managers/BrnEventScoresManager.cpp",
         "BrnNetwork::TeamSelectionManager::Prepare": "src/GameSource/Network/Managers/BrnNetworkTeamSelectionManager.cpp",
         "BrnNetwork::ImageManagerDebugComponent::Prepare": "src/GameSource/Network/Debug Components/BrnNetworkImageManagerDebugComponent.cpp",
-        "BrnNetwork::LiveRevengeDebugComponent::Prepare": "src/GameSource/Network/Debug Components/BrnNetworkLiveRevengeDebugComponent.cpp"
+        "BrnNetwork::LiveRevengeDebugComponent::Prepare": "src/GameSource/Network/Debug Components/BrnNetworkLiveRevengeDebugComponent.cpp",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Prepare": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp"
       },
       "evidence": "CgsNetwork::ServerInterfaceCustomCommands::Prepare compares exact across 8 bytes and the aligned caller at 0x8258378C targets this address. CgsNetwork::ServerInterfaceCustomCommands::Release compares exact across 8 bytes and the aligned caller at 0x82583824 targets this address. BrnNetwork::LiveRevengeDebugComponent::Release compares exact across 8 bytes and the aligned caller at 0x8255AB10 targets this address. The inherited GraphicsSpecResourceType DeSerialise slots at 0x820A1648 and 0x820A1678 are the same linked address. The eight-byte original CgsResource::Type::DeSerialise and the typed particle resource caller were verified. ARTIST BufferedDispatchFrame vtable 0x820D5174 slots +4/+8 point to 0x82C296C8. DecFIGS CgsBufferedDispatchFrame.h:77/95 lists the Prepare and Release slots, and both native providers match return true exactly. BrnNetwork::TeamSelectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE30. BrnNetwork::EventScoresManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE70. BrnNetwork::ChallengeSuccessManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DEB0. BrnNetwork::NetworkDirtyTrickManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DFCC. BrnNetwork::NetworkAggressiveDrivingManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E00C. BrnNetwork::TrafficManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E068. BrnNetwork::StandingsManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E084. BrnNetwork::ConnectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E16C. BrnNetwork::ConnectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AEA4. BrnNetwork::StandingsManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AF84. BrnNetwork::NetworkAggressiveDrivingManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B008. BrnNetwork::NetworkDirtyTrickManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B04C. BrnNetwork::ChallengeSuccessManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B184. BrnNetwork::EventScoresManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B1C4. BrnNetwork::TeamSelectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B204.",
       "call_evidence": {
         "BrnNetwork::ImageManagerDebugComponent::Prepare": "Both bodies are `return true;` (li r3,1; blr: the 8 bytes at 0x82C296C8). BrnNetwork::NetworkImageManager::Prepare (0x8255D978, 164 B) calls 0x82C296C8 at 0x8255D990 where ours calls mDebugComponent.Prepare(lpHeapMalloc) (ImageManagerDebugComponent::Prepare); it is byte-identical apart from that call (record calls_wrong at +24), so the alias makes it exact. BrnNetwork::LiveRevengeManager::Prepare (0x8255A8B8) calls 0x82C296C8 at 0x8255AA10 where ours calls mDebugComponent.Prepare() (LiveRevengeDebugComponent::Prepare); its sibling LiveRevengeDebugComponent::Release is already an alias of this fold.",
-        "BrnNetwork::LiveRevengeDebugComponent::Prepare": "Both bodies are `return true;` (li r3,1; blr: the 8 bytes at 0x82C296C8). BrnNetwork::NetworkImageManager::Prepare (0x8255D978, 164 B) calls 0x82C296C8 at 0x8255D990 where ours calls mDebugComponent.Prepare(lpHeapMalloc) (ImageManagerDebugComponent::Prepare); it is byte-identical apart from that call (record calls_wrong at +24), so the alias makes it exact. BrnNetwork::LiveRevengeManager::Prepare (0x8255A8B8) calls 0x82C296C8 at 0x8255AA10 where ours calls mDebugComponent.Prepare() (LiveRevengeDebugComponent::Prepare); its sibling LiveRevengeDebugComponent::Release is already an alias of this fold."
+        "BrnNetwork::LiveRevengeDebugComponent::Prepare": "Both bodies are `return true;` (li r3,1; blr: the 8 bytes at 0x82C296C8). BrnNetwork::NetworkImageManager::Prepare (0x8255D978, 164 B) calls 0x82C296C8 at 0x8255D990 where ours calls mDebugComponent.Prepare(lpHeapMalloc) (ImageManagerDebugComponent::Prepare); it is byte-identical apart from that call (record calls_wrong at +24), so the alias makes it exact. BrnNetwork::LiveRevengeManager::Prepare (0x8255A8B8) calls 0x82C296C8 at 0x8255AA10 where ours calls mDebugComponent.Prepare() (LiveRevengeDebugComponent::Prepare); its sibling LiveRevengeDebugComponent::Release is already an alias of this fold.",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Prepare": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x30 calls the InputBuffer method at 0x827E3168. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 28 declares InputBuffer::Prepare and its native linked body matches all 8 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x30 calls the OutputBuffer method at 0x827E3184. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 55 declares OutputBuffer::Prepare and its native linked body matches all 8 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::InputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the InputBuffer method at 0x827E31D8. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 31 declares InputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the OutputBuffer method at 0x827E31F4. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 58 declares OutputBuffer::Release and its native linked body matches all 8 bytes without relocations."
       }
     },
     "0x82B42DC0": {
@@ -22905,6 +22921,34 @@
       "evidence": "ARTIST ProcessRumbleRequests passes the element result to InputPads::StopRumbleEvent at 0x828FFEE4, and the native caller's typed getter feeds the same operation. DecFIGS CgsInputModuleIO.h dump lines 627 and 630 name the four-slot StopRumbleEffectEvent queue. DecFIGS CgsBaseEventQueue.h dump line 10562 declares this overload. The native XDK provider matches the entire 172-byte extent, with 11 verified direct calls and 4 verified data references.",
       "x360_address": "0x828DFF58",
       "byte_match": true
+    },
+    "BrnGame::BrnG": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::CreateInputDataStructure",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x38 carries this method at 0x827E3090, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 80 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "x360_address": "0x827E3090",
+      "byte_match": true
+    },
+    "BrnGame::BrnGameModuleIO::InputBuffer,cla": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::DestroyInputDataStructure",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x28 carries this method at 0x827E3100, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 86 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "x360_address": "0x827E3100",
+      "byte_match": true
+    },
+    "BrnWorld::PVS": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::CreateInputDataStructure",
+      "file": "GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "The typed BrnWorld::PVSModule vtable at 0x820D1190 has 4 independent original method anchors. Its slot +0x38 carries this method at 0x827E4110, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 31 declares the method in the original specialization.",
+      "x360_address": "0x827E4110",
+      "byte_match": true
+    },
+    "BrnPhysics::Props::Prop": {
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader>::operator->",
+      "file": "GameSource/Effects/Props/PropCollisions.cpp",
+      "evidence": "ARTIST BuildPropToMaterialTable at 0x822886AC and the native caller use the same typed resource pointer relocation with five matching surrounding instructions. DecFIGS CgsResourcePtr.h dump line 521 declares the mutable operator. The W73 native linker selects that same PropCollisions object. Its 160-byte body matches, including the relative CgsResourcePtr assertion file, line 544, and all calls and data references.",
+      "x360_address": "0x822868E0",
+      "byte_match": true
     }
   },
   "sdk_entry_groups": {
@@ -38607,6 +38651,62 @@
       "exported_name": "sub_8229F668",
       "size": 92,
       "native_symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@_N@Z"
+    },
+    "0x827E30C8": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::CreateOutputDataStructure",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x3C carries this method at 0x827E30C8, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 83 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "exported_name": null,
+      "size": 52,
+      "native_symbol": "?CreateOutputDataStructure@?$ModuleSingleBufferedTemplate@UInputBuffer@BrnGameModuleIO@BrnGame@@UOutputBuffer@23@@CgsModule@@MAAPAUDataStructure@2@XZ"
+    },
+    "0x827E3128": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::DestroyOutputDataStructure",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x2C carries this method at 0x827E3128, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 89 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "exported_name": "sub_827E3128",
+      "size": 40,
+      "native_symbol": "?DestroyOutputDataStructure@?$ModuleSingleBufferedTemplate@UInputBuffer@BrnGameModuleIO@BrnGame@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@@Z"
+    },
+    "0x827E3150": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::PrepareDataStructures",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x30 carries this method at 0x827E3150, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 92 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "exported_name": "sub_827E3150",
+      "size": 112,
+      "native_symbol": "?PrepareDataStructures@?$ModuleSingleBufferedTemplate@UInputBuffer@BrnGameModuleIO@BrnGame@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@0@Z"
+    },
+    "0x827E31C0": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnGame::BrnGameModuleIO::InputBuffer,BrnGame::BrnGameModuleIO::OutputBuffer>::ReleaseDataStructures",
+      "file": "GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "The typed BrnGame::BrnGameModule vtable at 0x820D14A8 has 5 independent original method anchors. Its slot +0x34 carries this method at 0x827E31C0, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 95 declares the method in the original specialization. The corresponding input and output buffer methods are independently bound to existing ARTIST folded bodies.",
+      "exported_name": "sub_827E31C0",
+      "size": 112,
+      "native_symbol": "?ReleaseDataStructures@?$ModuleSingleBufferedTemplate@UInputBuffer@BrnGameModuleIO@BrnGame@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@0@Z"
+    },
+    "0x827E4180": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::DestroyInputDataStructure",
+      "file": "GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "The typed BrnWorld::PVSModule vtable at 0x820D1190 has 4 independent original method anchors. Its slot +0x28 carries this method at 0x827E4180, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 37 declares the method in the original specialization.",
+      "exported_name": "sub_827E4180",
+      "size": 40,
+      "native_symbol": "?DestroyInputDataStructure@?$ModuleSingleBufferedTemplate@UInputBuffer@PVSIO@BrnWorld@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@@Z"
+    },
+    "0x827E41A8": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::DestroyOutputDataStructure",
+      "file": "GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "The typed BrnWorld::PVSModule vtable at 0x820D1190 has 4 independent original method anchors. Its slot +0x2C carries this method at 0x827E41A8, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 40 declares the method in the original specialization.",
+      "exported_name": "sub_827E41A8",
+      "size": 40,
+      "native_symbol": "?DestroyOutputDataStructure@?$ModuleSingleBufferedTemplate@UInputBuffer@PVSIO@BrnWorld@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@@Z"
+    },
+    "0x827E41D0": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::PrepareDataStructures",
+      "file": "GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "The typed BrnWorld::PVSModule vtable at 0x820D1190 has 4 independent original method anchors. Its slot +0x30 carries this method at 0x827E41D0, and that slot has the same typed relocation in W73. DecFIGS CgsModuleSingleBufferedTemplate.h dump line 43 declares the method in the original specialization.",
+      "exported_name": "sub_827E41D0",
+      "size": 112,
+      "native_symbol": "?PrepareDataStructures@?$ModuleSingleBufferedTemplate@UInputBuffer@PVSIO@BrnWorld@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@0@Z"
     }
   },
   "native_leaf_functions": {
