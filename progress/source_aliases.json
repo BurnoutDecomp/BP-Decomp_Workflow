@@ -38899,6 +38899,22 @@
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp",
       "evidence": "ARTIST Database::CollectGarbage passes the +0x8C Class bag to 0x8280FA70 at 0x8280E660. Its native counterpart has the matching typed CollectGarbageBag relocation. DecFIGS attribdatabase.cpp:81 and its typed list argument corroborate this scope.",
       "tu": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribdatabase.cpp"
+    },
+    "0x828259B8": {
+      "exported_name": "sub_828259B8",
+      "size": 528,
+      "native_symbol": "?GpuTimerCallback@?A0x@CgsDev@@YAXK@Z",
+      "symbol": "CgsDev::`anonymous namespace'::GpuTimerCallback",
+      "file": "GameShared/GameClasses/Development/PerfMon/Gpu/X360/CgsPerfMonGpuX360.cpp",
+      "tu": "GameShared/GameClasses/Development/PerfMon/Gpu/PS3/CgsPerfMonGpuPS3.cpp",
+      "evidence": "ARTIST PerfMonGpu::StartProfiling and StopProfiling load this callback at 0x82825DC4 and 0x82825E3C and supply it to the native D3DDevice InsertCallback entry. The existing CgsDevelopmentUnity provider matches all 528 bytes, including four callback switch destinations, the shared GPU timer bank, diagnostic mutex and file. Both native registered addresses and all seven direct branches were verified in the linked image."
+    },
+    "0x82BA7E98": {
+      "exported_name": "sub_82BA7E98",
+      "symbol": "rw::core::arena::DefaultRuntimeUnfixRefixAtoms::At",
+      "size": 16,
+      "tu": "vendor/renderware/src/rw/core/arena/DefaultRuntimeAtoms.cpp",
+      "evidence": "ARTIST 0x8217FFFC is the runtime unfix/refix atom vtable. Its name-to-id slot at 0x82180000 points to 0x82BA7E98, next to the independently named id-to-name overload. DecFIGS unfixrefixatoms.h:89 declares the typed name overload. This body keeps the name in r5 until the tail call to StaticAtomTable::At(const char*) and uses globalAtomTable at 0x832BE208. The existing native method reproduces all 16 bytes with the two data halves and the tail branch bound."
     }
   },
   "native_leaf_functions": {
