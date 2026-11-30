@@ -22843,6 +22843,34 @@
       "evidence": "ARTIST and native GetTakedownTypeFromTrafficVehicleIndex have the typed queue call at offset 0x30 with six neighboring instructions identical. DecFIGS BrnTakedownManager.h dump lines 195 and 198 and BrnTrafficEntityModuleIO.h dump line 65 resolve the const TrafficTypeResponse queue argument. The const accessor is declared in the DecFIGS CgsBaseEventQueue.h dump at line 8753. Both native XDK objects match all 164 bytes, 11 calls and 4 data references.",
       "x360_address": "0x8235D428",
       "byte_match": true
+    },
+    "BrnAI::AIModuleIO::": {
+      "symbol": "CgsModule::BaseEventQueue<BrnAI::AIModuleIO::ResetOnTrackResult>::GetEvent",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule_ResetPump.cpp",
+      "evidence": "ARTIST ProcessResetOnTrackResultQueue calls this accessor in the first loop at 0x822F4618 and reads the returned car index at +0x24. The native first-loop relocation is typed to ResetOnTrackResult and reads the same field. DecFIGS BrnAIModuleResultInterface.h dump line 108 identifies the first queue. CgsBaseEventQueue.h dump lines 6106 and 6140 declare the specialization and accessor. Existing native XDK objects at both pins match the 172-byte original extent and bind its 11 call and 4 data references.",
+      "x360_address": "0x822AC500",
+      "byte_match": true
+    },
+    "BrnAI::AIModuleIO:": {
+      "symbol": "CgsModule::BaseEventQueue<BrnAI::AIModuleIO::PlaceOnTrackRequest>::GetEvent",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule_ResetPump.cpp",
+      "evidence": "ARTIST ProcessResetOnTrackResultQueue calls this accessor in the second loop at 0x822F4770 and reads the returned car index at +0x20. The native second-loop relocation is typed to PlaceOnTrackRequest and reads the same field. DecFIGS BrnAIModuleResultInterface.h dump line 116 identifies the second queue. CgsBaseEventQueue.h dump lines 6173 and 6207 declare the specialization and accessor. Existing native XDK objects at both pins match the 172-byte original extent and bind its 11 call and 4 data references.",
+      "x360_address": "0x822AC5B0",
+      "byte_match": true
+    },
+    "BrnNetwork::Net": {
+      "symbol": "CgsModule::BaseEventQueue<BrnNetwork::NetworkToGuiLiveRevengeUpdate>::GetEvent",
+      "file": "GameSource/Game/GameBridgeNetworkToX.cpp",
+      "evidence": "ARTIST TranslateNetworkInterfaceToGuiEvents passes its incoming NetworkToGuiInterface pointer directly to the call at 0x823DF96C after reading the queue count at +8. The native caller uses the same const parameter and forwards it to the typed relocation for the first queue. DecFIGS BrnNetworkToGuiIOInterfaces.h dump lines 15 and 18 identify that queue's event type. CgsBaseEventQueue.h dump lines 10260 and 10294 declare the specialization and accessor. Existing native XDK objects at both pins match the 164-byte original extent and bind its 11 call and 4 data references.",
+      "x360_address": "0x823AC498",
+      "byte_match": true
+    },
+    "C": {
+      "symbol": "CgsResource::ResourcePtr<CgsContainers::Dictionary<ICE::ICETakeData> >::ResourcePtr<CgsContainers::Dictionary<ICE::ICETakeData> >",
+      "file": "GameSource/Resource/BrnGameDataModule.cpp",
+      "evidence": "ARTIST PrepareICEList at 0x8266D128 constructs the resource pointer temporary from a handle and forwards the same stack slot to ICEList::AddListResource. The native caller has this exact constructor relocation followed by the typed AddListResource. DecFIGS CgsResourcePtr.h dump lines 309 and 321 declare the dictionary specialization and its ResourceHandle constructor. CgsResourcePtr.h dump lines 309 and 321 declare the specialization and accessor. Existing native XDK objects at both pins match the 84-byte original extent and bind its 1 call and 0 data references.",
+      "x360_address": "0x82665F28",
+      "byte_match": true
     }
   },
   "sdk_entry_groups": {
@@ -38443,6 +38471,38 @@
       "exported_name": "sub_822ACE90",
       "size": 264,
       "native_symbol": "?GetItem@?$Array@UNearMissData@BrnTrafficIO@BrnTraffic@@$07@CgsContainers@@QBAABUNearMissData@BrnTrafficIO@BrnTraffic@@I@Z"
+    },
+    "0x825BBB40": {
+      "symbol": "CgsModule::BaseEventQueue<BrnPhysics::Vehicle::SetRaceCarCullingGroupEvent>::GetEvent",
+      "file": "GameSource/Physics/VehicleManager/BrnVehicleManager.cpp",
+      "evidence": "ARTIST ProcessCollisionEvents passes its second queue at input +0x202FC to the call at 0x825E8FC4. DecFIGS BrnVehicleInputInterface.h dump lines 54 and 57 declare the culling queue, distinct from the collision queue in the first loop. Native code uses the const culling queue relocation. CgsBaseEventQueue.h dump lines 6642 and 6676 declare the specialization and accessor. Existing native XDK objects at both pins match the 164-byte original extent and bind its 11 call and 4 data references.",
+      "exported_name": "sub_825BBB40",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VSetRaceCarCullingGroupEvent@Vehicle@BrnPhysics@@@CgsModule@@QBAABVSetRaceCarCullingGroupEvent@Vehicle@BrnPhysics@@H@Z"
+    },
+    "0x825BBA98": {
+      "symbol": "CgsModule::BaseEventQueue<BrnPhysics::Vehicle::SetRaceCarCollisionEvent>::GetEvent",
+      "file": "GameSource/Physics/VehicleManager/BrnVehicleManager.cpp",
+      "evidence": "ARTIST ProcessCollisionEvents passes its first queue at input +0x202A0 to the call at 0x825E8F60. DecFIGS BrnVehicleInputInterface.h dump lines 47 and 50 declare the collision queue. The native caller has a distinct const collision queue relocation. CgsBaseEventQueue.h dump lines 6575 and 6609 declare the specialization and accessor. Existing native XDK objects at both pins match the 164-byte original extent and bind its 11 call and 4 data references.",
+      "exported_name": "sub_825BBA98",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VSetRaceCarCollisionEvent@Vehicle@BrnPhysics@@@CgsModule@@QBAABVSetRaceCarCollisionEvent@Vehicle@BrnPhysics@@H@Z"
+    },
+    "0x82769B00": {
+      "symbol": "CgsModule::BaseEventQueue<BrnAI::AIModuleIO::ResetOnTrackRequest>::GetEvent",
+      "file": "GameSource/World/AI/BrnAIModule_ResetPump.cpp",
+      "evidence": "ARTIST AIModule::ProcessRequestInterface at 0x8278A7F4 and the native caller use the same typed queue operation with four matching neighboring instructions. DecFIGS BrnAIModuleRequestInterface.h dump lines 48 and 52 identify the ResetOnTrackRequest queue. CgsBaseEventQueue.h dump lines 3222 and 3256 declare the specialization and accessor. Existing native XDK objects at both pins match the 164-byte original extent and bind its 11 call and 4 data references.",
+      "exported_name": "sub_82769B00",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VResetOnTrackRequest@AIModuleIO@BrnAI@@@CgsModule@@QBAABVResetOnTrackRequest@AIModuleIO@BrnAI@@H@Z"
+    },
+    "0x8268E990": {
+      "symbol": "CgsModule::BaseEventQueue<BrnSound::Module::Io::SoundWorldLoadEvent>::GetEvent",
+      "file": "SharedClasses/Sound/World/BrnSoundWorldScene.cpp",
+      "evidence": "ARTIST SoundWorldScene::Update at 0x826E64E0 and the native caller use the same typed SoundWorldLoadEvent accessor with five matching neighboring instructions. CgsBaseEventQueue.h dump lines 9054 and 9088 declare the specialization and accessor. Existing native XDK objects at both pins match the 164-byte original extent and bind its 11 call and 4 data references.",
+      "exported_name": "sub_8268E990",
+      "size": 164,
+      "native_symbol": "?GetEvent@?$BaseEventQueue@VSoundWorldLoadEvent@Io@Module@BrnSound@@@CgsModule@@QBAABVSoundWorldLoadEvent@Io@Module@BrnSound@@H@Z"
     }
   },
   "native_leaf_functions": {
@@ -39836,6 +39896,24 @@
       "caller": "0x82B40030",
       "call_site": "0x82B40150",
       "evidence": "DecFIGS DirtySDK 5.5.3 core/source/dirtysock/dirtynet.c:74 names the two-sockaddr compare and the signed length local. ARTIST CommUDPConnect at 82B40150 passes two stack sockaddr values and calls this body. ARTIST independently calls it at 82B3A408 and 82B3ED50. Native XDK inline memcmp matches the whole 100-byte leaf including unsigned byte difference, six IPv4 versus fourteen generic payload bytes, final return, and following padding."
+    },
+    "0x82817D10": {
+      "exported_name": "CgsDev::DebugUI::Variable::Increment",
+      "symbol": "CgsDev::DebugUI::Variable::Increment",
+      "previous_size": 300,
+      "size": 312,
+      "fallthrough": true,
+      "tu": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/Variables/CgsVariable.cpp",
+      "evidence": "The 300-byte export ends immediately before the bool-arm store at 82817E3C. ARTIST tail-branches to Variable::OnChange from 82817E40, then emits the terminal blr. The next named routine at 82817E48 bounds the extent. The XDK bulk and standalone bodies reproduce all 312 bytes, with the original local jump table, float constant, and direct branch verified."
+    },
+    "0x82817E48": {
+      "exported_name": "CgsDev::DebugUI::Variable::Decrement",
+      "symbol": "CgsDev::DebugUI::Variable::Decrement",
+      "previous_size": 300,
+      "size": 312,
+      "fallthrough": true,
+      "tu": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/Variables/CgsVariable.cpp",
+      "evidence": "The 300-byte export ends immediately before the bool-arm store at 82817F74. ARTIST tail-branches to Variable::OnChange from 82817F78, then emits the terminal blr. The next named routine at 82817F80 bounds the extent. The XDK bulk and standalone bodies reproduce all 312 bytes, with the original local jump table, float constant, and direct branch verified."
     }
   },
   "sdk_archive_splits": {

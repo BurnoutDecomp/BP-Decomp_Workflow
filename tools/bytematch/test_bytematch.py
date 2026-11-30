@@ -1152,6 +1152,13 @@ def test_exported_native_leaf_can_recover_a_fallthrough_tail():
     # ... except the XDK's dead epilogue blr right after a closing bctr.
     epilogue = body + [BLR]
     assert recover(epilogue, {**proof, "size": 4 * len(epilogue)}).size(leaf) == (24, "native_leaf")
+    # A direct tail call to the following known function can leave the same blr.
+    direct_tail = body[:4] + [0x48000008, BLR]  # b from +16 to known Next at +24
+    direct_proof = {**proof, "size": 24}
+    assert recover(direct_tail, direct_proof).size(leaf) == (24, "native_leaf")
+    with pytest.raises(ValueError, match="does not fall through"):
+        recover(body[:4] + [0x4800000C, BLR], direct_proof)
+
     after_blr = body[:4] + [BLR, BLR]
     with pytest.raises(ValueError, match="does not fall through"):
         recover(after_blr, {**proof, "size": 4 * len(after_blr)})

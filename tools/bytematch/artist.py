@@ -598,9 +598,14 @@ class Artist:
             return False
         if unconditional(last) and not reached_before(cut):
             return False
-        # The XDK closes a switch whose arms all tail-call through ctr with a dead epilogue blr
-        # right after the last bctr; that one unreached word is the function's own.
-        dead_epilogue = len(body) - 1 if body[-1] == BLR and body[-2] == BCTR else None
+        # The XDK leaves a final blr after an exhaustive switch's tail call.
+        # A direct tail call must reach an independent function boundary.
+        closing = body[-2]
+        direct_tail = False
+        if (closing & 0xFC000003) == 0x48000000:
+            destination = branch_target(closing, end - 8, 0x03FFFFFC)
+            direct_tail = destination in occupied and not address <= destination < end
+        dead_epilogue = len(body) - 1 if body[-1] == BLR and (closing == BCTR or direct_tail) else None
         if any(unconditional(body[index - 1]) and not reached_before(index) and index != dead_epilogue
                for index in range(cut + 1, len(body))):
             return False
