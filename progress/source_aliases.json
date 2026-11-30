@@ -714,12 +714,14 @@
         "EA::Jobs::EntryPoint::SetCodeRecycle": "src/SDKs/EATech/eajobs/entrypoint.cpp",
         "VP6_VPDeInitLibrary": "src/SDKs/EATech/include/Common/vp6/vp6_api.cpp",
         "rw::audio::core::TimerHandle::~TimerHandle": "vendor/renderware/src/rw/audio/core/TimerHandle.cpp",
-        "renderengine::MeshHelper::Release": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp"
+        "renderengine::MeshHelper::Release": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp",
+        "renderengine::TextureState::GetParameters": "src/SDKs/RenderEngineClub/MAIN/components/src/states/samplerstate.cpp"
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
         "rw::audio::core::TimerHandle::~TimerHandle": "ARTIST AiffWriter, SndPlayer1_CgsStreamMod and ReverbModel1 destruct the embedded TimerHandle at this shared 4-byte return body. The separate Xbox 360 audio map declares an out-of-line TimerHandle destructor.",
-        "renderengine::MeshHelper::Release": "ARTIST PfxHelper::Release branches from 0x82402F20 after loading its MeshHelper pointer at offset 4. The typed MeshHelper::Release provider matches the shared 4-byte blr at 0x82AD5078 with no relocations."
+        "renderengine::MeshHelper::Release": "ARTIST PfxHelper::Release branches from 0x82402F20 after loading its MeshHelper pointer at offset 4. The typed MeshHelper::Release provider matches the shared 4-byte blr at 0x82AD5078 with no relocations.",
+        "renderengine::TextureState::GetParameters": "ARTIST MaterialAssembly::UsesTexture at 0x827E6854 passes the const TextureState and its default-constructed Parameters by reference. DecFIGS states.h declares that const getter. The typed compiled provider matches the shared four-byte return."
       }
     },
     "0x82579CC8": {
@@ -23364,7 +23366,8 @@
       "symbol": "Attrib::CollectionHashMap::RebuildTable",
       "x360_address": "0x82806828",
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
-      "evidence": "The typed ARTIST Collection map Add passes the receiver and arguments to this RebuildTable at 0x8280895C. DecFIGS vechashmap.h corroborates the exact VecHashMap<Collection,true,96u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+      "evidence": "The typed ARTIST Collection map Add passes the receiver and arguments to this RebuildTable at 0x8280895C. DecFIGS vechashmap.h corroborates the exact VecHashMap<Collection,true,96u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation. DecFIGS vechashmap.h:476 declares the Collection map's RebuildTable. The W91 typed Collection Add targets 0x82806828 at 0x8280895C. Original branches free an empty non-fixed table or allocate and copy the live buckets. All native instructions and original relocation targets were checked.",
+      "byte_match": true
     },
     "Attrib::Class::TablePolicy,1,96>::Add": {
       "byte_match": true,
@@ -23385,7 +23388,8 @@
       "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::RebuildTable",
       "x360_address": "0x82806928",
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
-      "evidence": "The typed ARTIST Class map Add passes the receiver and arguments to this RebuildTable at 0x8280AB74. DecFIGS vechashmap.h corroborates the exact VecHashMap<Class,false,16u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+      "evidence": "The typed ARTIST Class map Add passes the receiver and arguments to this RebuildTable at 0x8280AB74. DecFIGS vechashmap.h corroborates the exact VecHashMap<Class,false,16u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation. DecFIGS vechashmap.h:476 declares the Class map's RebuildTable. The W91 typed Class Add targets 0x82806928 at 0x8280AB74. Its original resize loop uses the same policy with the independent 16-collision threshold. All native instructions and original relocation targets were checked.",
+      "byte_match": true
     },
     "Attrib::Class::TablePolicy,0,16>::Add": {
       "byte_match": true,
@@ -23393,6 +23397,34 @@
       "x360_address": "0x8280AAE8",
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
       "evidence": "ARTIST uses the Class map's independent typed InternalAdd and RebuildTable and VecHashMap assertion at line 204. DecFIGS vechashmap.h:199 declares Add and attribprivate.h:157 names the shared class TablePolicy growth requests. Native XDK matches all 172 bytes with each original call, immediate and diagnostic operand."
+    },
+    "Attrib::TableFreeFunc": {
+      "symbol": "Attrib::Class::TablePolicy::Free",
+      "x360_address": "0x82802848",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS attribprivate.h:156 declares Free. Both original typed RebuildTable release branches call 0x82802848. ARTIST GetAttribSysAllocator independently returns 0x83011B94. Free advances that receiver's original accounting field at +0x10. All native instructions and original relocation targets were checked."
+    },
+    "Attrib::Class::TablePolicy,1,96>::Copy": {
+      "symbol": "Attrib::CollectionHashMap::CopyFromOldTable",
+      "x360_address": "0x828066F0",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "name_evidence": true,
+      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806910, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body."
+    },
+    "Attrib::Class::TablePolicy,0,16>::CopyFromO": {
+      "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::CopyFromOldTable",
+      "x360_address": "0x82808D30",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "name_evidence": true,
+      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806A10, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body."
+    },
+    "CgsResource::IntelliFragPoolModuleStat": {
+      "x360_address": "0x828FF7F8",
+      "symbol": "CgsResource::IntelliFragPoolModuleState::Update",
+      "name_evidence": true,
+      "evidence": "ARTIST PoolModule::UpdateIntelliFrag at 0x82901410 passes its IntelliFragPoolModuleState member at +0x19BC0. DecFIGS CgsIntelliFragPoolModuleState.h declares Update returning EIntelliFragResult. ARTIST 0x828FF7F8 dispatches the same typed state and calls BaseDefragPoolModuleState::BeginDefragment and DoFinalAllocations. The native state owner matches all 392 bytes with its original nested-loop bounds and diagnostics.",
+      "byte_match": true
     }
   },
   "sdk_entry_groups": {
@@ -39544,6 +39576,13 @@
       "exported_name": "sub_82BC7470",
       "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
       "evidence": "ARTIST ConvertI64ToA calls this decimal writer at 82BC78A4 with the positive quotient divided by ten. The writer recursively emits a higher digit before storing its remainder plus ASCII zero, all in signed 64-bit arithmetic. Its production source provider matches the full 92-byte body including its recursive branch operand."
+    },
+    "0x8284FB48": {
+      "exported_name": null,
+      "symbol": "CgsGui::EventInterpreterModuleIO::InputBuffer::GetEventQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsEventInterpreterModuleIO.cpp",
+      "evidence": "ARTIST Update calls this body twice at 8285F69C and 8285F6B8 with its typed input buffer. DecFIGS CgsEventInterpreterModuleIO.h:49 supplies the mutable return type. The body checks the original read bit and returns the queue at offset 4."
     }
   },
   "native_leaf_functions": {
