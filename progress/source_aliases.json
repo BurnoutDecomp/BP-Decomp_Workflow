@@ -22815,6 +22815,34 @@
       "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
       "byte_match": true,
       "evidence": "ARTIST SFILTER_unpackxafinit installs this cursor callback in VoiceStartParams at +0x24. The typed XaFilter callback reads its cursor at +0x28 and emits the same eight bytes."
+    },
+    "BrnResource::ChallengeL": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::ChallengeListResource>::operator->",
+      "file": "SharedClasses/DataLists/CgsResourcePtr_DataListResources.cpp",
+      "evidence": "ARTIST GetChallengeData at 0x8232613C dereferences a 32-byte slot of the typed ChallengeListResource array declared in DecFIGS ChallengeList.h dump lines 36 and 61. The native caller has the typed const operator relocation and the same 32-byte slot stride, +4 resource operand, and 0xD8 entry stride. DecFIGS CgsResourcePtr.h dump line 100 declares the const specialization, and the ARTIST assertion carries line 563. Existing W68 and pending native XDK objects emit the same 160 bytes with 6 verified calls and 7 verified data references.",
+      "x360_address": "0x82324D20",
+      "byte_match": true
+    },
+    "BrnResource::ChallengeListRes": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::ChallengeListResource>::operator->",
+      "file": "SharedClasses/DataLists/CgsResourcePtr_DataListResources.cpp",
+      "evidence": "ARTIST AddListResource passes its typed mutable input reference r4 through r29 into the branch at 0x8267B638; the native caller does the same and relocates to this specialization. DecFIGS ChallengeList.h dump line 55 declares that input, CgsResourcePtr.h dump line 580 declares the mutable operator, and the ARTIST assertion carries line 544. Existing W68 and pending native XDK objects emit the same 160 bytes with 6 verified calls and 7 verified data references.",
+      "x360_address": "0x82678E40",
+      "byte_match": true
+    },
+    "BrnTraffic::B": {
+      "symbol": "CgsModule::BaseEventQueue<BrnTraffic::BrnTrafficIO::ActivateHullEvent>::GetEvent",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModule.cpp",
+      "evidence": "ARTIST and native HandleIncomingNetworkData call the input-interface getter at offsets 0x58 and 0x74 and pass the returned queue at +0 to the call at offset 0xB4. Both read its length at +8 before calling. DecFIGS BrnTrafficNetworkInterfaces.h dump lines 17 and 21 declare the queue's ActivateHullEvent type. The const accessor is declared in the DecFIGS CgsBaseEventQueue.h dump at line 8284. Both native XDK objects match all 172 bytes, 11 calls and 4 data references.",
+      "x360_address": "0x82709B50",
+      "byte_match": true
+    },
+    "BrnTraffic:": {
+      "symbol": "CgsModule::BaseEventQueue<BrnTraffic::BrnTrafficIO::TrafficTypeResponse>::GetEvent",
+      "file": "GameSource/GameState/TakedownManager/BrnTakedownManager.cpp",
+      "evidence": "ARTIST and native GetTakedownTypeFromTrafficVehicleIndex have the typed queue call at offset 0x30 with six neighboring instructions identical. DecFIGS BrnTakedownManager.h dump lines 195 and 198 and BrnTrafficEntityModuleIO.h dump line 65 resolve the const TrafficTypeResponse queue argument. The const accessor is declared in the DecFIGS CgsBaseEventQueue.h dump at line 8753. Both native XDK objects match all 164 bytes, 11 calls and 4 data references.",
+      "x360_address": "0x8235D428",
+      "byte_match": true
     }
   },
   "sdk_entry_groups": {
@@ -38392,6 +38420,29 @@
         "archive_symbol": "_time64"
       },
       "evidence": "ARTIST ds_timeinsecs branches from 0x82B30488 to this 100-byte unwind extent. The native caller names _time64 and libcMT.lib time64.obj matches all instructions and its only relocation, the call at 0x82C108E0 to GetSystemTimeAsFileTime at 0x82C20B00. The published universe already credits this archive body."
+    },
+    "0x8290EED8": {
+      "exported_name": null,
+      "symbol": "cLionParticleEffect::Remap",
+      "size": 76,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/include/LionParticleEffect.cpp",
+      "evidence": "The original BinSave call at 0x829144E0 targets the disjoint 76-byte .pdata extent at 0x8290EED8. The BinSave outgoing and cParticleDescriptor::Remap incoming ARTIST export edges both name cLionParticleEffect::Remap. This body tests its receiver, follows +0x04 and +0x54, and calls cParticleDescriptor::Remap at 0x8290EF04 with the serialiser argument. DecFIGS LionParticleEffect.h:41 and LionParticleEffect.cpp:344 corroborate the original signature and owner. The XDK Lion unity has the same 76 bytes with a verified call relocation."
+    },
+    "0x82369020": {
+      "symbol": "CgsResource::ResourcePtr<BrnProgression::ProgressionData>::operator->",
+      "file": "GameSource/GameState/Progression/BrnProgressionDebugComponent.cpp",
+      "evidence": "ARTIST PlayerHasFinishedLastRank at 0x8237019C and native code reach the accessor at the same function offset with six identical surrounding instructions. The native relocation names the const specialization; DecFIGS BrnProgressionManager.h dump line 113 declares the typed member, and CgsResourcePtr.h dump lines 1291 and 1475 declare the const operator. The original assert carries line 563. Existing W68 and pending native XDK objects emit the same 160 bytes with 6 verified calls and 7 verified data references.",
+      "exported_name": "sub_82369020",
+      "size": 160,
+      "native_symbol": "??C?$ResourcePtr@UProgressionData@BrnProgression@@@CgsResource@@QBAPBUProgressionData@BrnProgression@@XZ"
+    },
+    "0x822ACE90": {
+      "symbol": "CgsContainers::Array<BrnTraffic::BrnTrafficIO::NearMissData,8>::GetItem",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule_NearMissTailgate.cpp",
+      "evidence": "ARTIST and native UpdateTrafficAndRaceCarNearMisses call the accessor at offset 0x188 with four neighboring instructions identical. DecFIGS BrnTrafficToRaceCarInterface.h dump lines 42 and 45 identify the eight-element NearMissData collection. The const accessor is declared in the DecFIGS CgsArray.h dump at line 4038. Both native XDK objects match all 264 bytes, 11 calls and 9 data references.",
+      "exported_name": "sub_822ACE90",
+      "size": 264,
+      "native_symbol": "?GetItem@?$Array@UNearMissData@BrnTrafficIO@BrnTraffic@@$07@CgsContainers@@QBAABUNearMissData@BrnTrafficIO@BrnTraffic@@I@Z"
     }
   },
   "native_leaf_functions": {
