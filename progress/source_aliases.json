@@ -23335,6 +23335,64 @@
       "x360_address": "0x828529D8",
       "byte_match": true,
       "evidence": "The mangled export names a 65536-byte destination and 32768-byte source with alignment 16. ARTIST calls the 32768/16 source GetFirstEvent and GetNextEvent and the 65536/16 destination AddEventSafe. Both native providers match the 268-byte body and all branch and data operands."
+    },
+    "CgsSceneManager::SpatialPartitionIO::InputBuffer": {
+      "symbol": "CgsSceneManager::SpatialPartitionIO::InputBuffer_Update::GetSpatialPartitionUpdateQueue",
+      "file": "GameShared/GameClasses/SceneManager/SpatialPartitionModule/CgsSpatialPartitionManagerIO.cpp",
+      "x360_address": "0x828AFD98",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST tests original read-lock bit 4, streams the line-189 diagnostic, then returns the embedded 4-byte-offset update queue. DecFIGS CgsSpatialPartitionManagerIO.h:189 identifies InputBuffer_Update::GetSpatialPartitionUpdateQueue() const. Native COFF matches the 164-byte body, save/restoration edges, and all data operands."
+    },
+    "CgsSceneManager::SpatialPartitionIO::OutputBuff": {
+      "symbol": "CgsSceneManager::SpatialPartitionIO::OutputBuffer::GetCoarseResultBuffer",
+      "file": "GameShared/GameClasses/SceneManager/SpatialPartitionModule/CgsSpatialPartitionManagerIO.cpp",
+      "x360_address": "0x828AFE40",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST tests original write-lock bit 3, streams the line-222 diagnostic, then returns the embedded 0x5014 result buffer. DecFIGS CgsSpatialPartitionManagerIO.h:222 identifies OutputBuffer::GetCoarseResultBuffer(). The original coarse-volume and frustum callers resolve to this 164-byte body. Native COFF matches the full body and all branch and data operands."
+    },
+    "Attrib::Class::TablePolicy,1,96>::Inte": {
+      "name_evidence": true,
+      "symbol": "Attrib::CollectionHashMap::InternalAdd",
+      "x360_address": "0x82806570",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "The typed ARTIST Collection map Add passes the receiver and arguments to this InternalAdd at 0x828088E8. DecFIGS vechashmap.h corroborates the exact VecHashMap<Collection,true,96u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+    },
+    "Attrib::Class::TablePolicy,1,96>::Rebu": {
+      "name_evidence": true,
+      "symbol": "Attrib::CollectionHashMap::RebuildTable",
+      "x360_address": "0x82806828",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "The typed ARTIST Collection map Add passes the receiver and arguments to this RebuildTable at 0x8280895C. DecFIGS vechashmap.h corroborates the exact VecHashMap<Collection,true,96u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+    },
+    "Attrib::Class::TablePolicy,1,96>::Add": {
+      "byte_match": true,
+      "symbol": "Attrib::CollectionHashMap::Add",
+      "x360_address": "0x828088D0",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "ARTIST uses the Collection map's independent typed InternalAdd and RebuildTable and VecHashMap assertion at line 204. DecFIGS vechashmap.h:199 declares Add and attribprivate.h:157 names the shared class TablePolicy growth requests. Native XDK matches all 172 bytes with each original call, immediate and diagnostic operand."
+    },
+    "Attrib::Class::TablePolicy,0,16>::InternalA": {
+      "name_evidence": true,
+      "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::InternalAdd",
+      "x360_address": "0x82808BB0",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "The typed ARTIST Class map Add passes the receiver and arguments to this InternalAdd at 0x8280AB00. DecFIGS vechashmap.h corroborates the exact VecHashMap<Class,false,16u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+    },
+    "Attrib::Class::TablePolicy,0,16>::RebuildTa": {
+      "name_evidence": true,
+      "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::RebuildTable",
+      "x360_address": "0x82806928",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "The typed ARTIST Class map Add passes the receiver and arguments to this RebuildTable at 0x8280AB74. DecFIGS vechashmap.h corroborates the exact VecHashMap<Class,false,16u> member and signature. The existing native Add has a relocation at the corresponding offset to the same typed operation."
+    },
+    "Attrib::Class::TablePolicy,0,16>::Add": {
+      "byte_match": true,
+      "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::Add",
+      "x360_address": "0x8280AAE8",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
+      "evidence": "ARTIST uses the Class map's independent typed InternalAdd and RebuildTable and VecHashMap assertion at line 204. DecFIGS vechashmap.h:199 declares Add and attribprivate.h:157 names the shared class TablePolicy growth requests. Native XDK matches all 172 bytes with each original call, immediate and diagnostic operand."
     }
   },
   "sdk_entry_groups": {
@@ -39479,6 +39537,13 @@
       "size": 252,
       "tu": "src/GameShared/GameClasses/System/Resource/CgsBaseResourcePtr.cpp",
       "evidence": "DecFIGS CgsResourceBasePool.h:112 declares the stream overload for const Entry&. ARTIST CheckListDependencies calls it at 0x828FF3CC with the linked entry at Entry+0x40, and 0x828E3678 calls it with the same typed BaseResourcePtr handle source at +0x18. The native XDK emits all 252 bytes and reproduces the cached type ID, the resource handle load, all five verified call relocations, five data strings and five StrStreamBase::Append slot dispatches."
+    },
+    "0x82BC7470": {
+      "symbol": "rw::core::stdc::`anonymous namespace'::AppendDecimalDigits",
+      "size": 92,
+      "exported_name": "sub_82BC7470",
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "ARTIST ConvertI64ToA calls this decimal writer at 82BC78A4 with the positive quotient divided by ten. The writer recursively emits a higher digit before storing its remainder plus ASCII zero, all in signed 64-bit arithmetic. Its production source provider matches the full 92-byte body including its recursive branch operand."
     }
   },
   "native_leaf_functions": {
