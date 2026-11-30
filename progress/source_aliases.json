@@ -16,6 +16,13 @@
     }
   },
   "folded_functions": {
+    "0x82BA1710": {
+      "exported_name": "rw::audio::core::Gain::`scalar deleting destructor'",
+      "aliases": [
+        "rw::audio::core::Gain::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at the same address."
+    },
     "0x82BA1C68": {
       "exported_name": "rw::audio::core::Resample::`scalar deleting destructor'",
       "aliases": [
@@ -2335,6 +2342,12 @@
     }
   },
   "functions": {
+    "rw::audio::core::Gain::`vector deleting destructor'": {
+      "x360_address": "0x82BA1710",
+      "symbol": "rw::audio::core::Gain::`scalar deleting destructor'",
+      "byte_match": true,
+      "evidence": "ARTIST Gain table 0x8217F3D4 binds slot 3 to its deleting body. The body reinstalls the PlugIn table and only tests deleting flag bit 0. The native Gain vtable binds a weak vector alias to the exact scalar method. The independent Xbox 360 audio archive reports the same owner and 68-byte extent."
+    },
     "rw::audio::core::Resample::`vector deleting destructor'": {
       "x360_address": "0x82BA1C68",
       "symbol": "rw::audio::core::Resample::`scalar deleting destructor'",
@@ -23538,6 +23551,21 @@
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/attribsysallochooks.cpp",
       "byte_match": true,
       "evidence": "DecFIGS attribsys.h:202 independently declares the void return, sized block and diagnostic tag. ARTIST updates the shared allocation census before testing block and size, then calls the checked package allocator and forwards all three operands. All native instructions and original relocation targets were checked."
+    },
+    "Attrib::Attrib_RefSpec_TypeHandler::`vector deleting destructor'": {
+      "symbol": "Attrib::Attrib_RefSpec_TypeHandler::`scalar deleting destructor'",
+      "x360_address": "0x821F0308",
+      "file": "GameSource/AttribSys/Generated/codegen.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST RefSpec handler vtable 0x82000CEC binds slot 0 to this 80-byte deleting entry. DecFIGS Generated/codegen.cpp attests the empty derived virtual destructor. XDK's slot 0 vector-deleting symbol is a weak external with the exact scalar-deleting body as its fallback. It calls the original ITypeHandler destructor and global operator delete."
+    },
+    "Attrib::Collection::GetData": {
+      "symbol": "Attrib::Collection::GetData",
+      "x360_address": "0x82804FD0",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribcollection.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "ARTIST GetNode writes the owning Collection output on all three returns, then GetData checks for a found node before using the output. The original source/assertion path and line 211 are restored. The scalar call at 0x828050A8 binds the typed Node::GetPointer provider at 0x828045B0, independently corroborated by the 0x82805B38 and 0x82805C14 callers and DecFIGS attribcollection.cpp."
     }
   },
   "sdk_entry_groups": {
@@ -39842,6 +39870,90 @@
       "size": 232,
       "tu": "src/GameShared/GameClasses/Graphics/CgsShaderConstantTable.cpp",
       "evidence": "DecFIGS CgsShaderConstants.h declares the const Matrix44Affine pointer overload. ARTIST CgsGraphics::Model::SetupShaderConstantsForInstancing calls this exact overload at 0x827FBDA8. The native body checks the slot at CgsShaderConstants.h:508 and walks the registered matrix count. The original four-row transfer and dispatch allocation call match."
+    },
+    "0x82C759D0": {
+      "symbol": "`dynamic atexit destructor for 'StringPool::saConstant''",
+      "size": 80,
+      "exported_name": "sub_82C759D0",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The original CRT initializer at 82C71EE0 registers 82C759D0 at 82C71F04/82C71F08. This 80-byte body walks all 88 EAStringC entries in StringPool::saConstant in reverse, calling DecreaseInternalRefCount. Actual native linking binds the same typed string array, refcount target, and live atexit registration."
+    },
+    "0x82C73898": {
+      "symbol": "`dynamic initializer for 'MutexAptLoader''",
+      "size": 60,
+      "exported_name": "sub_82C73898",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BF8",
+      "evidence": "The original CRT entry at 82CD3BF8 selects 82C73898. It constructs the AptLoader mutex 8324E6E8, independently loaded by AptLoader::findFile at 82AE4FC8/82AE4FD0 and passed to Mutex::Lock, then registers its teardown at 82C75980. The actual native CRT slot, mutex storage, constructor call, atexit and teardown operands all bind the corresponding typed owners."
+    },
+    "0x82C75980": {
+      "symbol": "`dynamic atexit destructor for 'MutexAptLoader''",
+      "size": 12,
+      "exported_name": "sub_82C75980",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The original registered callback 82C75980 reloads the same 8324E6E8 storage that AptLoader::findFile locks and tail-branches to the folded EA::Thread::Mutex destructor at 82AD5078. The actual native callback is attached to the live loader-mutex registration and selects the corresponding native mutex destructor."
+    },
+    "0x82C71E70": {
+      "symbol": "`dynamic initializer for 'gAptSortOnField''",
+      "size": 12,
+      "exported_name": "sub_82C71E70",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BC0",
+      "evidence": "The original CRT slot 82CD3BC0 selects this 12-byte body, which registers the verified gAptSortOnField callback 82C759C0 through atexit. The actual native CRT slot, callback and atexit operands select the corresponding functions."
+    },
+    "0x82C73878": {
+      "symbol": "`dynamic initializer for 'gstrTempString''",
+      "size": 12,
+      "exported_name": "sub_82C73878",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BF0",
+      "evidence": "The original CRT slot 82CD3BF0 selects this 12-byte initializer, which registers the gstrTempString callback 82C75A20. The actual native CRT slot, callback and atexit operands select the corresponding bodies."
+    },
+    "0x82C75A20": {
+      "symbol": "`dynamic atexit destructor for 'gstrTempString''",
+      "size": 12,
+      "exported_name": "sub_82C75A20",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The original gstrTempString initializer attaches this callback to atexit. It loads the same string at 82F733B0 that AptActionInterpreter::_FunctionAptActionPushStringGetVar addresses at 82B05674/82B0567C and tail-branches to EAStringC::DecreaseInternalRefCount. Actual native static linking proves the typed string and target."
+    },
+    "0x82C6CBA0": {
+      "symbol": "CgsDev::Log::`anonymous namespace'::`dynamic initializer for 'gDefaultDebugOutput''",
+      "size": 64,
+      "exported_name": "sub_82C6CBA0",
+      "tu": "src/GameShared/GameClasses/Development/Log/CgsLogOutput.cpp",
+      "crt_slot": "0x82CD2BE0",
+      "evidence": "The original CRT slot 82CD2BE0 selects the initializer for 82F31918, the destination of the gpDebugPrint pointer at 82F31904. Typed debug queue logging reads that pointer at 82230CFC. The initializer resets the stream and installs the LogOutput vtable. Actual native linking binds the typed object, gpDebugPrint, the vtable's reset/append targets and the live CRT slot."
+    },
+    "0x82C6CBE0": {
+      "symbol": "CgsDev::Log::`anonymous namespace'::`dynamic initializer for 'gDefaultAssertOutput''",
+      "size": 64,
+      "exported_name": "sub_82C6CBE0",
+      "tu": "src/GameShared/GameClasses/Development/Log/CgsLogOutput.cpp",
+      "crt_slot": "0x82CD2BE4",
+      "evidence": "The original CRT slot 82CD2BE4 selects the initializer for 82F31920, the destination of the gpAssertPrint pointer at 82F31910. CgsDev::Assert::PrintStringed reads that pointer at 82815944. The initializer resets the stream and installs the LogOutput vtable. Actual native linking binds the typed object, gpAssertPrint, the vtable's reset/append targets and the live CRT slot."
+    },
+    "0x82C6F908": {
+      "symbol": "`dynamic initializer for 'CgsSystem::HardwareInit::mJobManager''",
+      "size": 52,
+      "exported_name": "sub_82C6F908",
+      "tu": "src/GameShared/GameClasses/System/PS3/CgsHardwareInitPS3.cpp",
+      "crt_slot": "0x82CD2FA8",
+      "evidence": "The original CRT slot selects the constructor of HardwareInit's JobScheduler at 830EA650. InitializeHardware independently materializes that same scheduler at 828E06C4/828E06CC before the profiling and initialize calls. The actual native link binds its constructor, teardown callback, atexit and live CRT slot."
+    },
+    "0x82C757A0": {
+      "symbol": "`dynamic atexit destructor for 'CgsSystem::HardwareInit::mJobManager''",
+      "size": 12,
+      "exported_name": "sub_82C757A0",
+      "tu": "src/GameShared/GameClasses/System/PS3/CgsHardwareInitPS3.cpp",
+      "evidence": "The original scheduler initializer registers this callback at 82C6F920/82C6F924. It loads the identical static JobScheduler object and tail-branches to the typed JobScheduler destructor. Both linked operands and the live native registration match."
+    },
+    "0x82C6F940": {
+      "symbol": "`dynamic initializer for 'CgsSystem::HardwareInit::mJobManagerAllocator''",
+      "size": 80,
+      "exported_name": "sub_82C6F940",
+      "tu": "src/GameShared/GameClasses/System/PS3/CgsHardwareInitPS3.cpp",
+      "crt_slot": "0x82CD2FAC",
+      "evidence": "The original CRT slot selects HardwareInit's HeapMallocCoreAllocator at 82F34160 and constructs its GeneralAllocator at +0xC. InitializeHardware independently passes the same object to SetAllocator after its Construct call. The actual native link binds the corresponding typed storage, constructor, CRT slot and atexit callback. The native teardown callback uses the out-of-line HeapMallocCoreAllocator destructor. Its original callback body is outside this exact extent."
     }
   },
   "native_leaf_functions": {
@@ -41300,6 +41412,30 @@
       "caller": "0x821F0478",
       "call_site": "0x821F0490",
       "evidence": "ARTIST Attrib::Alloc calls the leaf at 0x821F0490 with the requested size and true. RefSpec TypeHandler::Clone calls the same leaf at 0x821F052C with 24 and true. DecFIGS attribsupport.cpp:12 declares void AllocationAccounting(size_t, bool). Its local branches stay inside 0x82803490–0x828034CB, the conditional and final returns are at 0x828034C0 and 0x828034C8, and each neighbouring pdata extent is separated by one padding word. Both native providers are fully exact and their sole relocated address binds the census at 0x83011BF8."
+    },
+    "0x82C71EE0": {
+      "symbol": "`dynamic initializer for 'StringPool::saConstant''",
+      "size": 48,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BD0",
+      "evidence": "The original CRT table entry at 82CD3BD0 selects a 48-byte tail-call body ending before the next table entry at 82C71F10. It fills the 88 StringPool::saConstant entries at 8324E580 with EAStringC empty data at 82F72FF8 and registers the matching atexit callback 82C759D0. The linked native CRT entry, both globals, callback operand and atexit branch bind the corresponding verified owners."
+    },
+    "0x82C759C0": {
+      "symbol": "`dynamic atexit destructor for 'gAptSortOnField''",
+      "size": 12,
+      "caller": "0x82C71E70",
+      "refhi_site": "0x82C71E70",
+      "reflo_site": "0x82C71E74",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The original CRT initializer at 82C71E70 registers this exact three-instruction callback. It loads the string in gAptSortOnField at 82F73384, previously selected by AptArray::defaultSortOnCompareFunc at 82AE70C0/82AE70C8, and tail-branches to EAStringC::DecreaseInternalRefCount. The native sort comparator and teardown both bind the same statically initialized EAStringC in the actual link."
+    },
+    "0x828045B0": {
+      "symbol": "Attrib::Node::GetPointer",
+      "size": 92,
+      "tu": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
+      "caller": "0x82804FD0",
+      "call_site": "0x828050A8",
+      "evidence": "ARTIST Collection::GetData and Attribute::Attribute call this leaf at 0x828050A8 and 0x82805B38. Attribute::GetInternalPointer tail-branches at 0x82805C14. Each passes the Node, layout base and owning Collection. DecFIGS attribhashmap.h:289 declares the const member returning the writable value pointer. The three conditional branches stay within 0x828045B0–0x8280460B and each of the four cases returns within it. The body starts where Array::GetData ends and a single padding word separates it from Node::GetCount. Both native providers match all 92 bytes without relocations."
     }
   },
   "sdk_archive_splits": {
