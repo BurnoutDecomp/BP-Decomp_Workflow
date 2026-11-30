@@ -23195,6 +23195,42 @@
       "x360_address": "0x8259DD78",
       "byte_match": true,
       "evidence": "The 212-byte packed-unwind body and three original callers bind the typed IOBufferStack::CreateIOBuffer<CollisionGenerator> at 0x8259DD78, including ProcessFineQueries at 0x828D5740. ARTIST allocates 0x212400 bytes, stores the result through the output address, and calls BaseCollisionGenerator::Construct. DecFIGS CgsCollisionGenerator.h:382–391 corroborates the type and native COFF matches all 212 bytes, its branch targets, both assertion strings, the two assertion globals, and both StrStream vtables."
+    },
+    "CgsResource::PoolIO::OutputBuffer::Ge": {
+      "symbol": "CgsResource::PoolIO::OutputBuffer::GetPoolResourceRequestQueue",
+      "x360_address": "0x828E1B50",
+      "file": "GameShared/GameClasses/System/Resource/CgsPoolModuleIO_OutputBuffer.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST tests the read-lock bit, streams Not locked for reading at CgsPoolModuleIO.h:263, and returns the typed member at +0x2014. ProcessPoolResourceRequests targets it at 82901A04 before reading that queue; the distinct non-const getter at 828E1CA0 uses the write lock. DecFIGS CgsPoolModuleIO.h:263 corroborates the const overload. The native provider matches all 164 bytes and every operand."
+    },
+    "AptSingleListPolicy>::PushFront": {
+      "x360_address": "0x82AEC3A0",
+      "symbol": "CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::PushFront",
+      "file": "SDKs/EATech/include/Apt/CommonSense/SingleList/SingleList.h",
+      "name_evidence": true,
+      "evidence": "ARTIST call 82AEEB48 passes the typed AptFile list at AptLoader offset zero to PushFront. The CommonSense list declaration and the eight-byte node layout corroborate the Apt allocation policy."
+    },
+    "AptSingleListPolicy>::PopFront": {
+      "x360_address": "0x82AEC418",
+      "symbol": "CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::PopFront",
+      "file": "SDKs/EATech/include/Apt/CommonSense/SingleList/SingleList.h",
+      "name_evidence": true,
+      "evidence": "ARTIST call 82AFF9D0 passes the typed AptFile list at AptLoader offset zero to PopFront. The CommonSense list declaration and the eight-byte node layout corroborate the Apt allocation policy."
+    },
+    "AptSingleListPolicy>::Erase": {
+      "x360_address": "0x82AEC470",
+      "symbol": "CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::Erase",
+      "file": "SDKs/EATech/include/Apt/CommonSense/SingleList/SingleList.h",
+      "name_evidence": true,
+      "evidence": "ARTIST call 82AFF9B0 passes the typed AptFile list at AptLoader offset zero to Erase. The CommonSense list declaration and the eight-byte node layout corroborate the Apt allocation policy."
+    },
+    "BrnPhysics::Props": {
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader>::operator->",
+      "file": "GameSource/World/EntityModules/PropEntityModule/BrnPropZoneManager.cpp",
+      "x360_address": "0x822CA0A8",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST PropZoneManager::UnloadZone 0x82303924 passes its PropPhysicsResourcePtr copy and indexes the returned PropPhysicsDataHeader. UpdateInstance also calls this specialization through its by-value wrapper. Its CgsResourcePtr.h assertion names line 563 for const operator->, distinct from UnloadZone's const GetMemoryResource at 0x822CA148 with line 599. The selected native XDK body matches 160 bytes with six verified branch targets and seven verified data operands."
     }
   },
   "sdk_entry_groups": {
@@ -39141,6 +39177,20 @@
       "size": 144,
       "tu": "src/SDKs/Packages/ICE/ICEData.cpp",
       "evidence": "ARTIST calls this signed-GUID overload solely from ICETake::SetParameter at 0x825341DC. It dispatches IResourceManager slot zero at 0x82533384. The ARTIST vtable at 0x820CEA3C and XDK ICEResourceMgr slots identify that overload. The function asserts at ICEData.cpp:2575 and the typed source matches all 144 bytes. DecFIGS ICEData.cpp:2572 corroborates the declaration."
+    },
+    "0x82837E08": {
+      "symbol": "EA::GameTalk::GameTalkMessage::GetKeyContent",
+      "size": 128,
+      "exported_name": "sub_82837E08",
+      "tu": "SDKs/EA/GameTalk/GameTalk.cpp",
+      "evidence": "ARTIST accesses GameTalkMessage key table +8 and signed count +0xC, calls EA::GameTalk::StrIEqual for each entry and returns the matching content +8. Named resource and AttribSys handlers pass their GameTalkMessage and key literals at 828DAF88 and 8280FF9C. The native SDK provider matches all 128 bytes and four direct branch targets."
+    },
+    "0x828E1958": {
+      "symbol": "CgsResource::PoolIO::InputBuffer::GetPoolInputQueue",
+      "exported_name": null,
+      "size": 164,
+      "tu": "GameShared/GameClasses/System/Resource/CgsPoolModuleIO_OutputBuffer.cpp",
+      "evidence": "ARTIST tests the read-lock bit, streams Not locked for reading at CgsPoolModuleIO.h:233, and returns the typed member at +0x4. Both ProcessInputBuffer branches at 82904E50 and 82904FD8 take the native read-locked queue. DecFIGS CgsPoolModuleIO.h:233 corroborates the const overload. The native provider matches all 164 bytes and every operand."
     }
   },
   "native_leaf_functions": {
