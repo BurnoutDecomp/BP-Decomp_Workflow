@@ -1462,21 +1462,34 @@ def test_attested_native_exception_scope_requires_matching_metadata(monkeypatch)
     flags = 0xC0000206, 0x40000100
     pdata = struct.pack(">4I", begin, flags[0], funclet, flags[1])
     monkeypatch.setattr(artist, "PDATA_END", PDATA_START + len(pdata))
+    predecessor = begin - 20
     proof = {"symbol": "Scoped", "native_symbol": "Scoped", "primary_size": 8,
-             "funclets": {f"0x{funclet:08X}": 4}}
+             "funclets": {f"0x{funclet:08X}": 4},
+             "preceding_leaf": {"address": f"0x{predecessor:08X}", "symbol": "GetPriority", "size": 8}}
     code = struct.pack(">3I", 0x38600001, BLR, BLR)
     image = {
         PDATA_START: pdata,
         begin - 8: struct.pack(">II", handler, table),
+        predecessor: struct.pack(">3I", 0x38600000, BLR, 0),
         begin: code,
         table: struct.pack(">I", 1),
         table + 4: struct.pack(">4I", begin, begin + 4, funclet, begin + 4),
     }
-    art = Artist(pack={f"0x{begin:08X}": {"name": "Scoped", "n": 2, "native_exception": proof},
-                       f"0x{handler:08X}": {"name": "__C_specific_handler", "n": 1}},
-                 read=lambda addr, size: image[addr][:size])
+    pack = {f"0x{begin:08X}": {"name": "Scoped", "n": 2, "native_exception": proof},
+            f"0x{handler:08X}": {"name": "__C_specific_handler", "n": 1},
+            f"0x{predecessor:08X}": {"name": "GetPriority", "n": 5}}
+    art = Artist(pack=pack, read=lambda addr, size: image[addr][:size])
     art.include_unlisted_unwind_functions()
     assert art.size(begin) == (12, "native_exception") and funclet not in art.names
+    assert art.size(predecessor) == (8, "native_leaf")
+    before = image[predecessor]
+    broken = dict(image)
+    broken[predecessor] = before[:-4] + struct.pack(">I", 0x38600001)
+    with pytest.raises(ValueError, match="invalid preceding leaf tail"):
+        Artist(pack=pack, read=lambda addr, size: broken[addr][:size])
+    broken[predecessor] = struct.pack(">I", 0x4800000C) + before[4:]
+    with pytest.raises(ValueError, match="branch into its prefix"):
+        Artist(pack=pack, read=lambda addr, size: broken[addr][:size])
 
     handler_symbol, table_symbol, owner = 1, 2, 3
     obj = SimpleNamespace(sections={}, symbols={

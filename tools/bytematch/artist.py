@@ -325,6 +325,30 @@ class Artist:
             unwind = {start - address: flags for start, flags in linked if address <= start < end}
             if unwind.keys() != {0, *(fragment - address for fragment in funclets)}:
                 raise ValueError(f"Native exception function {address:08X} has unexpected unwind entries")
+            if preceding_leaf := proof.get("preceding_leaf"):
+                from compare import branch_target
+
+                leaf = int(preceding_leaf["address"], 16)
+                size = preceding_leaf["size"]
+                padding = address - 8 - leaf - size
+                if (self.name_at(leaf) != preceding_leaf["symbol"]
+                        or self.size(leaf) != (address - leaf, "ida")
+                        or size <= 0 or (leaf | size | padding) % 4 or not 0 <= padding < 16):
+                    raise ValueError(f"Native exception function {address:08X} has an incompatible preceding leaf")
+                body = self.bytes(leaf, size + padding)
+                suffix = body[size - 4:]
+                if suffix != struct.pack(">I", BLR) + bytes(padding):
+                    raise ValueError(f"Native exception function {address:08X} has an invalid preceding leaf tail")
+                discarded = range(leaf + size, address)
+                for offset, (word,) in enumerate(struct.iter_unpack(">I", body[:size])):
+                    opcode = word >> 26
+                    if opcode in (16, 18):
+                        mask = 0xFFFC if opcode == 16 else 0x03FFFFFC
+                        target = branch_target(word, leaf + 4 * offset, mask)
+                        if target in discarded:
+                            raise ValueError(f"Native exception function {address:08X} has a branch into its prefix")
+                self.leaf_extents[leaf] = (size, "native_leaf")
+                occupied[leaf] = size
             self.native_exception_scopes[address] = NativeExceptionScope(proof["native_symbol"], unwind, table)
             for fragment in funclets:
                 self.names.pop(fragment, None)

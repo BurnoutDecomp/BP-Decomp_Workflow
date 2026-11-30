@@ -6,11 +6,23 @@
       "symbol": "EA::Thread::Thread::SetName",
       "native_symbol": "?SetName@Thread@1EA@@QAAXPBD@Z",
       "primary_size": 184,
+      "preceding_leaf": {
+        "address": "0x82B42FD8",
+        "symbol": "EA::Thread::Thread::GetPriority",
+        "size": 28
+      },
       "funclets": {"0x82B430B8": 12},
       "evidence": "The original __C_specific_handler table at 0x821BA920 attaches the filter at 0x82B430B8. Both extents are already catalogued and independently bounded by packed unwind records."
     }
   },
   "folded_functions": {
+    "0x82B96840": {
+      "exported_name": "rw::audio::core::AiffWriter::GetPpuTicksEvent",
+      "aliases": [
+        "rw::audio::core::SampleCapture::GetPpuTicksEvent"
+      ],
+      "evidence": "Keep the ARTIST-exported folded owner available for call binding at 0x82B96840."
+    },
     "0x82BA7AD8": {
       "exported_name": "rw::audio::core::XasEnc::`scalar deleting destructor'",
       "aliases": {
@@ -2217,6 +2229,13 @@
     }
   },
   "functions": {
+    "rw::audio::core::SampleCapture::GetPpuTicksEvent": {
+      "symbol": "rw::audio::core::AiffWriter::GetPpuTicksEvent",
+      "file": "vendor/renderware/src/rw/audio/core/AiffWriter.cpp",
+      "x360_address": "0x82B96840",
+      "byte_match": true,
+      "evidence": "ARTIST AiffWriter vtable 0x8217F308 slot 2 points at this shared 8-byte leaf. It loads timer ticks at +0x34, through the TimerHandle at +0x24. A separate Xbox 360 audio map confirms the unsigned const virtual member and native COFF matches all 8 bytes."
+    },
     "CgsResource::BinaryFileResource>::PurgeLoadData": {
       "symbol": "CgsSound::Playback::ContentLoader<CgsResource::BinaryFileResource>::PurgeLoadData",
       "x360_address": "0x826AADE8",
@@ -7914,13 +7933,6 @@
       "x360_address": "0x82B67D10",
       "byte_match": true,
       "evidence": "The definition's ARTIST annotation is at vendor/renderware/src/rw/audio/core/DelayFilter.cpp:33. The existing native body compares exact across the full 44-byte ARTIST extent."
-    },
-    "rw::audio::core::AllPassFilter::AllPassFilter": {
-      "symbol": "rw::audio::core::AllPassFilter::AllPassFilter_ctor",
-      "file": "vendor/renderware/src/rw/audio/core/ReverbFilters.cpp",
-      "x360_address": "0x82B6C3D8",
-      "byte_match": true,
-      "evidence": "The definition's ARTIST annotation is at vendor/renderware/src/rw/audio/core/ReverbFilters.cpp:43. The existing native body compares exact across the full 44-byte ARTIST extent."
     },
     "AptCIH::PreDestroy": {
       "symbol": "AptCIH_PreDestroyHook",
@@ -22977,6 +22989,18 @@
       "evidence": "ARTIST caller 822EB168 branches at 0x822EB210 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnRaceCarStreamer.h dump line 53 corroborates the receiver and CgsResourcePtr.h dump line 403 declares the overload. Original ASSERT line 544 loads the historical header path at 0x8201AE48. The W74 linked owner is ActiveRaceCarData-49d2ca3f.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
       "byte_match": true,
       "x360_address": "0x822C7708"
+    },
+    "EA::Jobs::Event,10>::`scalar deleting destructor'": {
+      "x360_address": "0x82BCAFC0",
+      "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,10>::`scalar deleting destructor'",
+      "name_evidence": true,
+      "evidence": "Native branch at the same address recursively deletes the next Event node, then clears the link and size at offsets 0xa0/0xa4. DecFIGS detail/bucket_list_node.h corroborates the class-owned operator delete and destructor."
+    },
+    "EA::Jobs::Event,16>::`scalar deleting destructor'": {
+      "x360_address": "0x82BCB040",
+      "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::`scalar deleting destructor'",
+      "name_evidence": true,
+      "evidence": "Native branch at the same address recursively deletes the next Event node, then clears the link and size at offsets 0x100/0x104. DecFIGS detail/bucket_list_node.h corroborates the class-owned operator delete and destructor."
     }
   },
   "sdk_entry_groups": {
@@ -38767,6 +38791,13 @@
       "exported_name": null,
       "size": 160,
       "native_symbol": "??C?$ResourcePtr@UAttribSysVaultResource@CgsResource@@@CgsResource@@QAAPAUAttribSysVaultResource@1@XZ"
+    },
+    "0x82926EC8": {
+      "exported_name": null,
+      "symbol": "QueryPerformanceCounter",
+      "size": 72,
+      "tu": "vendor:xbox-xdk",
+      "evidence": "ARTIST calls this native performance counter at 0x82BCC320 and 0x82BCC360. Its 72-byte pdata extent matches xapilibi.lib obj\\xbox\\queryperformancecounter.obj byte-for-byte without relocations. The W75 universe already classifies this address as SDK-provided."
     }
   },
   "native_leaf_functions": {
