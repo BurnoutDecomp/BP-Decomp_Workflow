@@ -16,6 +16,13 @@
     }
   },
   "folded_functions": {
+    "0x82BA1C68": {
+      "exported_name": "rw::audio::core::Resample::`scalar deleting destructor'",
+      "aliases": [
+        "rw::audio::core::Resample::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at the same address."
+    },
     "0x826FAAB8": {
       "exported_name": "CgsSound::Logic::StateManager::`scalar deleting destructor'",
       "aliases": [
@@ -2328,6 +2335,12 @@
     }
   },
   "functions": {
+    "rw::audio::core::Resample::`vector deleting destructor'": {
+      "x360_address": "0x82BA1C68",
+      "symbol": "rw::audio::core::Resample::`scalar deleting destructor'",
+      "byte_match": true,
+      "evidence": "ARTIST Resample table 0x8217F504 binds slot 3 to its deleting body. The body reinstalls the PlugIn table and only tests deleting flag bit 0. The native Resample vtable binds a weak vector alias to the exact scalar method. The independent Xbox 360 audio archive reports the same owner and 68-byte extent."
+    },
     "CgsSound::Logic::StateManager::`vector deleting destructor'": {
       "symbol": "CgsSound::Logic::StateManager::`scalar deleting destructor'",
       "x360_address": "0x826FAAB8",
@@ -23518,6 +23531,13 @@
       "size": 164,
       "tu": "src/GameShared/GameClasses/System/Resource/CgsResourceModuleIO.cpp",
       "evidence": "DecFIGS CgsResourceModuleIO.h:33 declares the const queue getter. The original ResourceModule::ProcessResourceRequests passes the const resource input at 0x82907294 and 0x82907558. ARTIST 828E11A4 checks the read-lock bit, and 828E1228 returns the embedded 16384-byte request queue at InputBuffer+4."
+    },
+    "Attrib::Free": {
+      "symbol": "Attrib::Free",
+      "x360_address": "0x82804270",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/attribsysallochooks.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS attribsys.h:202 independently declares the void return, sized block and diagnostic tag. ARTIST updates the shared allocation census before testing block and size, then calls the checked package allocator and forwards all three operands. All native instructions and original relocation targets were checked."
     }
   },
   "sdk_entry_groups": {
@@ -39808,6 +39828,20 @@
       "size": 288,
       "tu": "src/GameShared/GameClasses/Sound/Playback/Splicer/internal/SpliceObjects.cpp",
       "evidence": "Slot 0 of the mono sample vtable at 0x820ADB80 points to 0x826A3930. The body streams the mono sample diagnostic before the typed pool allocation and CreateMonoVoice fallback. DecFIGS SpliceObjects.h declares the virtual mono member, mirrored by the named stereo override at 0x826A3F98. The native owner matches the full ARTIST extent and all operands."
+    },
+    "0x827BAE60": {
+      "exported_name": "sub_827BAE60",
+      "symbol": "ShaderConstantTable::SetShaderConstantArrayData",
+      "size": 204,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsShaderConstantTable.cpp",
+      "evidence": "DecFIGS CgsShaderConstants.h declares the const Matrix44 pointer overload. ARTIST BrnWorld::ShadowMap::SetConstants calls this exact overload at 0x827C19A8. The native body checks the slot at CgsShaderConstants.h:526 and walks the registered matrix count. The original four-row transfer and dispatch allocation call match."
+    },
+    "0x827FB918": {
+      "exported_name": "sub_827FB918",
+      "symbol": "ShaderConstantTable::SetShaderConstantArrayData",
+      "size": 232,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsShaderConstantTable.cpp",
+      "evidence": "DecFIGS CgsShaderConstants.h declares the const Matrix44Affine pointer overload. ARTIST CgsGraphics::Model::SetupShaderConstantsForInstancing calls this exact overload at 0x827FBDA8. The native body checks the slot at CgsShaderConstants.h:508 and walks the registered matrix count. The original four-row transfer and dispatch allocation call match."
     }
   },
   "native_leaf_functions": {
@@ -41251,6 +41285,21 @@
       "refhi_site": "0x82C73FA0",
       "reflo_site": "0x82C73FA8",
       "evidence": "The ARTIST cache driver CRT initializer materializes this atexit callback before branching to atexit at 0x82C09120. It restores the DeviceDriver vtable 0x8209FEA8 in gCacheFileDriver at 0x8327F0AC and returns at 0x82C75B10. Single zero words bound the 20-byte leaf. The XDK SDK unity and driver TU emit identical bytes and bind the same two operands."
+    },
+    "0x82C5A498": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SURFACE_ROUGHNESS_SCALE''",
+      "size": 40,
+      "tu": "GameSource/Unity/../Physics/VehicleManager/VehiclePhysics/VehiclePhysics.cpp",
+      "crt_slot": "0x82CD1534",
+      "evidence": "ARTIST _cinit at 0x82934620 invokes the registered CRT leaf through slot 0x82CD1534 at its 0x829346E8 indirect call. The extent ends with blr at 0x82C5A4BC and the next function starts at 0x82C5A4C0. It splats the binary32 scalar 0x3E4CCCCD from 0x82004744 and stores all four lanes to 0x82FB9220, which GetSurfaceRoughness reads at 0x825D5424. Native VehiclePhysics.cpp registers the compiler-generated initializer for KVF_SURFACE_ROUGHNESS_SCALE in .CRT$XCU. It reproduces all 40 bytes and both data relocations."
+    },
+    "0x82803490": {
+      "symbol": "Attrib::AllocationAccounting",
+      "size": 60,
+      "tu": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribsupport.cpp",
+      "caller": "0x821F0478",
+      "call_site": "0x821F0490",
+      "evidence": "ARTIST Attrib::Alloc calls the leaf at 0x821F0490 with the requested size and true. RefSpec TypeHandler::Clone calls the same leaf at 0x821F052C with 24 and true. DecFIGS attribsupport.cpp:12 declares void AllocationAccounting(size_t, bool). Its local branches stay inside 0x82803490–0x828034CB, the conditional and final returns are at 0x828034C0 and 0x828034C8, and each neighbouring pdata extent is separated by one padding word. Both native providers are fully exact and their sole relocated address binds the census at 0x83011BF8."
     }
   },
   "sdk_archive_splits": {
