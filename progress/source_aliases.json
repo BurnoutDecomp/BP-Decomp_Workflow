@@ -23254,6 +23254,13 @@
       "x360_address": "0x82BBD5E8",
       "byte_match": true,
       "evidence": "ARTIST vtable 0x821811E0 slot 0 names this scalar-deleting thunk. The body tests only delete flag bit 0, restores the DeviceDriver vtable 0x8209FEA8, and conditionally reaches scalar operator delete at 0x82C08FB0. The XDK vtable relocation's weak vector symbol defaults to the exact scalar definition emitted from src/SDKs/EATech/rwcore/filesys/BB_filesys.cpp."
+    },
+    "CgsSceneManager::OverlapCulli": {
+      "symbol": "CgsSceneManager::OverlapCullingIO::OutputBuffer::GetContactQueue",
+      "file": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerBridgeFunctions.cpp",
+      "x360_address": "0x828B0890",
+      "byte_match": true,
+      "evidence": "ARTIST 0x828BA934 passes the overlap-culling output buffer to the const contact getter. The callee checks its read lock, streams CgsOverlapCullingModuleIO.h:128 and returns the contact queue at buffer + 0x10. DecFIGS names the const overload. The complete 164-byte body, six branch relocations and all seven data references agree."
     }
   },
   "sdk_entry_groups": {
@@ -39312,6 +39319,27 @@
       "size": 148,
       "tu": "GameShared/GameClasses/System/Resource/CgsPoolModule.cpp",
       "evidence": "The sole ARTIST primary-text caller at 82904F4C is the pool request dispatcher slot 8, supplying the typed UnacquireResourceRequest and output buffer. The callee asserts lpOutputBuffer at CgsPoolModule.cpp:1427, copies event/user/pool and the 64-bit resource id, and posts the 24-byte UNACQUIRE response on tag 9. DecFIGS reports the CgsPoolModule.cpp:1423 declaration in CgsPoolModule.h and names the typed handler. The current XDK provider is 152 bytes and retains the same typed payload and response destination."
+    },
+    "0x828B0938": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::OverlapCullingIO::OutputBuffer::GetContactQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsOverlapCullingModule.cpp",
+      "evidence": "Raw ARTIST branches at 0x828C1B2C and 0x828C1C88 from OverlapCullingModule::DoPairQuery bind the mutable contact queue getter. The existing packed unwind extent checks the write lock at CgsOverlapCullingModuleIO.h:129 and returns this+0x10. Demangled original owner and overload agree with the DecFIGS declaration and the complete 164-byte native body. All six branch and seven data operands are verified."
+    },
+    "0x82B61D78": {
+      "exported_name": "sub_82B61D78",
+      "symbol": "renderengine::Device::Clear",
+      "size": 160,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/device.cpp",
+      "evidence": "ARTIST sole caller 0x823F7B00 supplies the packed 12-byte depth/stencil parameters. At 0x82B61E0C, the body calls D3DDevice_Clear with no color, reading the flags, depth and stencil at offsets 0, 4 and 8. DecFIGS device.h dump line 1138 corroborates the overload. Native XDK emission matches all 160 bytes."
+    },
+    "0x82B61E18": {
+      "exported_name": "sub_82B61E18",
+      "symbol": "renderengine::Device::Clear",
+      "size": 236,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/device.cpp",
+      "evidence": "ARTIST callers 0x823F64DC and 0x828202B0 pass separate color and depth/stencil parameters and a TargetID. The body augments the depth/stencil mask with the named XDK color-target bits and uses D3DDevice_ClearF. DecFIGS device.h dump line 1141 corroborates the overload. Native XDK emission matches all 236 bytes."
     }
   },
   "native_leaf_functions": {
