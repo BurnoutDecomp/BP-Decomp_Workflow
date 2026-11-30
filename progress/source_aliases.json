@@ -22871,6 +22871,12 @@
       "evidence": "ARTIST PrepareICEList at 0x8266D128 constructs the resource pointer temporary from a handle and forwards the same stack slot to ICEList::AddListResource. The native caller has this exact constructor relocation followed by the typed AddListResource. DecFIGS CgsResourcePtr.h dump lines 309 and 321 declare the dictionary specialization and its ResourceHandle constructor. CgsResourcePtr.h dump lines 309 and 321 declare the specialization and accessor. Existing native XDK objects at both pins match the 84-byte original extent and bind its 1 call and 0 data references.",
       "x360_address": "0x82665F28",
       "byte_match": true
+    },
+    "CgsDev::DebugUI::MenuItem>::AddAfter": {
+      "symbol": "CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::MenuItem>::AddAfter",
+      "x360_address": "0x828282B0",
+      "byte_match": true,
+      "evidence": "ARTIST receives the MenuItem reference and insertion item, asserts the original list preconditions, and uses MenuItem link offset 0x0C. The original call at 0x828283EC reaches the separately verified typed Remove. DecFIGS CgsDebugCollections.h:369 corroborates the signature. The native unity object matches all 356 bytes and every call and data operand."
     }
   },
   "sdk_entry_groups": {
@@ -38503,6 +38509,28 @@
       "exported_name": "sub_8268E990",
       "size": 164,
       "native_symbol": "?GetEvent@?$BaseEventQueue@VSoundWorldLoadEvent@Io@Module@BrnSound@@@CgsModule@@QBAABVSoundWorldLoadEvent@Io@Module@BrnSound@@H@Z"
+    },
+    "0x828212B0": {
+      "exported_name": null,
+      "symbol": "CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::MenuItem>::Remove",
+      "size": 296,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "The direct ARTIST call at 0x828283EC receives the MenuItem list and the item to move. The original stores use MenuItem link offset 0x0C and all three list removal diagnostics. DecFIGS CgsDebugCollections.h:389 corroborates the owner. The native COFF Remove specialization matches all 296 bytes and all operands."
+    },
+    "0x82867A00": {
+      "exported_name": "sub_82867A00",
+      "symbol": "CgsMemory::DataStreamCommandReader::ReadCommands",
+      "size": 232,
+      "evidence": "ARTIST RelocatorJob::ExecuteTestHijacks calls this entry at 0x82AD2A60 and 0x82AD2BD0 with the reader, batch buffer, batch limit, count output and null index output. DecFIGS CgsDataStreamCommandReader.h identifies ReadCommands with those arguments and its result enum. The matching XDK body confirms the reservation loop and XMemCpy call across the existing 232-byte extent.",
+      "tu": "class:CgsMemory::DataStreamCommandReader"
+    },
+    "0x82AE2C58": {
+      "symbol": "AptCIH::GetBoundingRect",
+      "file": "SDKs/EATech/include/Apt/AptCIHBehaviour.cpp",
+      "size": 184,
+      "exported_name": "sub_82AE2C58",
+      "native_symbol": "?GetBoundingRect@AptCIH@@QBAXPAUAptRect@@@Z",
+      "evidence": "Five ARTIST call sites pass the AptCIH receiver in r3 and the AptRect output in r4. The calls include both dimension arms of 0x82AE2D10. The 184-byte span at 0x82AE2C58 seeds the empty bounds, passes the shared rendering context and identity matrix to the three-argument GetBoundingRect at 0x82AE2B30, and clears the unchanged sentinel. The native const one-argument overload matches the 184-byte body and resolves the same call and data operands."
     }
   },
   "native_leaf_functions": {
