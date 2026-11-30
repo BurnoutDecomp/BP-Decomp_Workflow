@@ -22794,6 +22794,27 @@
       "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
       "byte_match": true,
       "evidence": "ARTIST AEMS update dispatch index 37 at 0x82F87E54 points to this function. The same indexed native callback in sndaems.cpp emits the full 20-byte ARTIST body with no relocations."
+    },
+    "SFILTER_unpackmtfrestore": {
+      "symbol": "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::MicroTalkFilter>",
+      "x360_address": "0x82B7F540",
+      "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST SFILTER_unpackmtfinit installs this MicroTalk restore callback at filter header +4. The native callback loads the decoder at +0x28 and releases it through Snd::gpfnSndFree at 0x83277834. Its full 32-byte body and allocator operand agree."
+    },
+    "SFILTER_unpackxalfrestore": {
+      "symbol": "Snd9::Mix::RestoreXa<Snd9::Mix::LoopXaFilter>",
+      "x360_address": "0x82B7F560",
+      "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST SFILTER_unpackxafinit, SFILTER_unpackxalfinit, and SFILTER_unpackmtlfinit share this restore callback at filter header +4. Each native +0x1C decoder release emits the same 32 bytes and resolves Snd::gpfnSndFree at 0x83277834."
+    },
+    "SFILTER_unpackgetframexaf": {
+      "symbol": "Snd9::Mix::ReadCursor<Snd9::Mix::XaFilter>",
+      "x360_address": "0x82AD5F20",
+      "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+      "byte_match": true,
+      "evidence": "ARTIST SFILTER_unpackxafinit installs this cursor callback in VoiceStartParams at +0x24. The typed XaFilter callback reads its cursor at +0x28 and emits the same eight bytes."
     }
   },
   "sdk_entry_groups": {
