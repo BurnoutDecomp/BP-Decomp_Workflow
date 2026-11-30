@@ -16,6 +16,41 @@
     }
   },
   "folded_functions": {
+    "0x826FAAB8": {
+      "exported_name": "CgsSound::Logic::StateManager::`scalar deleting destructor'",
+      "aliases": [
+        "CgsSound::Logic::StateManager::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at this address."
+    },
+    "0x826AB548": {
+      "exported_name": "CgsSound::MemBase::`scalar deleting destructor'",
+      "aliases": [
+        "CgsSound::MemBase::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at this address."
+    },
+    "0x826DC378": {
+      "exported_name": "CgsSound::Logic::Content::`scalar deleting destructor'",
+      "aliases": [
+        "CgsSound::Logic::Content::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at this address."
+    },
+    "0x82692A70": {
+      "exported_name": "CgsSound::Playback::Content::`scalar deleting destructor'",
+      "aliases": [
+        "CgsSound::Playback::Content::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at this address."
+    },
+    "0x826C7F58": {
+      "exported_name": "CgsSound::Playback::PlayerVoice::`scalar deleting destructor'",
+      "aliases": [
+        "CgsSound::Playback::PlayerVoice::`vector deleting destructor'"
+      ],
+      "evidence": "Evaluated after the named source alias. Preserve the ARTIST vector label for call binding at this address."
+    },
     "0x82B96840": {
       "exported_name": "rw::audio::core::AiffWriter::GetPpuTicksEvent",
       "aliases": [
@@ -2292,6 +2327,36 @@
     }
   },
   "functions": {
+    "CgsSound::Logic::StateManager::`vector deleting destructor'": {
+      "symbol": "CgsSound::Logic::StateManager::`scalar deleting destructor'",
+      "x360_address": "0x826FAAB8",
+      "byte_match": true,
+      "evidence": "The primary table at 0x820B66E4 binds slot 0 to this owner. The body tests only deleting flag bit 0. Native scalar and vector symbols resolve to the same body in the W92 production map, with all code and operands verified."
+    },
+    "CgsSound::MemBase::`vector deleting destructor'": {
+      "symbol": "CgsSound::MemBase::`scalar deleting destructor'",
+      "x360_address": "0x826AB548",
+      "byte_match": true,
+      "evidence": "The primary table at 0x820AA820 binds slot 0 to this owner. The body tests only deleting flag bit 0. Native scalar and vector symbols resolve to the same body in the W92 production map, with all code and operands verified."
+    },
+    "CgsSound::Logic::Content::`vector deleting destructor'": {
+      "symbol": "CgsSound::Logic::Content::`scalar deleting destructor'",
+      "x360_address": "0x826DC378",
+      "byte_match": true,
+      "evidence": "The primary table at 0x820B3250 binds slot 0 to this owner. The body tests only deleting flag bit 0. Native scalar and vector symbols resolve to the same body in the W92 production map, with all code and operands verified."
+    },
+    "CgsSound::Playback::Content::`vector deleting destructor'": {
+      "symbol": "CgsSound::Playback::Content::`scalar deleting destructor'",
+      "x360_address": "0x82692A70",
+      "byte_match": true,
+      "evidence": "The primary table at 0x820AAA48 binds slot 0 to this owner. The body tests only deleting flag bit 0. Native scalar and vector symbols resolve to the same body in the W92 production map, with all code and operands verified."
+    },
+    "CgsSound::Playback::PlayerVoice::`vector deleting destructor'": {
+      "symbol": "CgsSound::Playback::PlayerVoice::`scalar deleting destructor'",
+      "x360_address": "0x826C7F58",
+      "byte_match": true,
+      "evidence": "The primary table at 0x820B3608 binds slot 0 to this owner. The body tests only deleting flag bit 0. Native scalar and vector symbols resolve to the same body in the W92 production map, with all code and operands verified."
+    },
     "rw::audio::core::ReverbModel1::`vector deleting destructor'": {
       "symbol": "rw::audio::core::ReverbModel1::`scalar deleting destructor'",
       "file": "vendor/renderware/src/rw/audio/core/plugins/ReverbModel1.cpp",
@@ -23410,14 +23475,16 @@
       "x360_address": "0x828066F0",
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
       "name_evidence": true,
-      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806910, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body."
+      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806910, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body. DecFIGS vechashmap.h:349 declares the bucket default constructor. ARTIST placement-constructs its buckets, reinserts valid entries at 0x82806780 and uses its checked sized allocator to release the old storage when requested. All native instructions and original relocation targets were checked.",
+      "byte_match": true
     },
     "Attrib::Class::TablePolicy,0,16>::CopyFromO": {
       "symbol": "VecHashMap_Attrib_Class_TablePolicy_0_16::CopyFromOldTable",
       "x360_address": "0x82808D30",
       "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/vechashmap.cpp",
       "name_evidence": true,
-      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806A10, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body."
+      "evidence": "DecFIGS vechashmap.h:459 declares this CopyFromOldTable. The now exact typed RebuildTable calls it at 0x82806A10, passing old bucket storage, old count and the release flag. Identity is established independently of the uncredited body. DecFIGS vechashmap.h:349 declares the bucket default constructor. ARTIST placement-constructs its buckets, reinserts valid entries at 0x82808DC0 and uses its checked sized allocator to release the old storage when requested. All native instructions and original relocation targets were checked.",
+      "byte_match": true
     },
     "CgsResource::IntelliFragPoolModuleStat": {
       "x360_address": "0x828FF7F8",
@@ -23425,6 +23492,22 @@
       "name_evidence": true,
       "evidence": "ARTIST PoolModule::UpdateIntelliFrag at 0x82901410 passes its IntelliFragPoolModuleState member at +0x19BC0. DecFIGS CgsIntelliFragPoolModuleState.h declares Update returning EIntelliFragResult. ARTIST 0x828FF7F8 dispatches the same typed state and calls BaseDefragPoolModuleState::BeginDefragment and DoFinalAllocations. The native state owner matches all 392 bytes with its original nested-loop bounds and diagnostics.",
       "byte_match": true
+    },
+    "CgsSceneManager::FineInte": {
+      "symbol": "CgsSceneManager::FineIntersectionTestIO::OutputBuffer::GetLineTestIntersectionArray",
+      "file": "GameShared/GameClasses/SceneManager/FineIntersectionTestModule/CgsFineIntersectionTestModuleIO.cpp",
+      "x360_address": "0x828B09E0",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST original caller 828CDCD0 uses the returned member at +0x10. DecFIGS CgsFineIntersectionTestModuleIO.h:191 names the mutable typed accessor. The original 164-byte body tests the write-lock bit and emits the same line-191 stream diagnostic. Production COFF matches the full body, all branch targets and all data operands."
+    },
+    "CgsSceneManager::FineIntersectionTestIO::OutputBuffe": {
+      "symbol": "CgsSceneManager::FineIntersectionTestIO::OutputBuffer::GetEntityBuffer",
+      "file": "GameShared/GameClasses/SceneManager/FineIntersectionTestModule/CgsFineIntersectionTestModuleIO.cpp",
+      "x360_address": "0x828B0A88",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "ARTIST original caller 828CE328 uses the returned member at +0x4020. DecFIGS CgsFineIntersectionTestModuleIO.h:192 names the mutable typed accessor. The original 164-byte body tests the write-lock bit and emits the same line-192 stream diagnostic. Production COFF matches the full body, all branch targets and all data operands."
     }
   },
   "sdk_entry_groups": {
@@ -39583,6 +39666,45 @@
       "size": 164,
       "tu": "src/GameShared/GameClasses/Gui/Model/CgsEventInterpreterModuleIO.cpp",
       "evidence": "ARTIST Update calls this body twice at 8285F69C and 8285F6B8 with its typed input buffer. DecFIGS CgsEventInterpreterModuleIO.h:49 supplies the mutable return type. The body checks the original read bit and returns the queue at offset 4."
+    },
+    "0x827F94E8": {
+      "exported_name": "sub_827F94E8",
+      "symbol": "CgsGraphics::Camera::Construct",
+      "size": 36,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsCamera.cpp",
+      "evidence": "DecFIGS CgsCamera.h declares the no-argument and four-float overloads. Three original sites call the no-argument decorated symbol in exact native caller bodies at 0x8284F448, 0x828573B8 and 0x82858DCC. The 36-byte body tail-branches to the four-float overload at 0x827F0A08. The three linked data operands select FOV, aspect and the consecutive near/far pair and match the pinned object values and layout."
+    },
+    "0x8287C618": {
+      "symbol": "CgsNetwork::ServerInterfaceUsersets::IsPlayerInOurUserset",
+      "size": 128,
+      "exported_name": "sub_8287C618",
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "caller": "0x82566860",
+      "call_site": "0x82566958",
+      "evidence": "The original ConnectionManager caller passes the userset component and the player-name pointer at stack +0x94. The 128-byte body reads the list at component +0x18, compares each row's name at +4 via LobbyNameCmp and has exact calls to the folded DispListCount leaf and DispListIndex. DecFIGS CgsServerInterfaceUsersets.h declares separate const char* and NetworkPlayerID overloads. The linked native CgsNetworkUnity object selects the const char* overload and the corresponding public caller branches to it."
+    },
+    "0x82B1E4D8": {
+      "symbol": "_GameManagerPersInPlayRecord",
+      "size": 108,
+      "exported_name": "sub_82B1E4D8",
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "caller": "0x82B1E848",
+      "call_site": "0x82B1E880",
+      "evidence": "ARTIST branches at 82B1E880, 82B1E914 and 82B1EA84 match both record passes of _GameManagerUpdateGame and the host-change branch of _GameManagerEventGame. The 108-byte leaf reads LobbyApiPlayT::iCount at +0x28C and compares byte strings from +0x298 with a 0xA4 opponent stride. DecFIGS lobbygamemanager.c:496 corroborates the exact helper and record/persona parameters. The selected native gamemanager object matches every body word and all three linked caller branches reach the same provider."
+    },
+    "0x82AF1208": {
+      "exported_name": null,
+      "size": 88,
+      "symbol": "AptObject::operator delete",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST AptScriptFunctionBase deleting destructor calls the sized AptObject deallocator at 82AF5B44. AptObject.h declares the sized overload. The same 88-byte native body is selected in the linked image and reaches DOGMA_PoolManager::Deallocate and _AptValueGC_MemItem::SetIsAllocated with the original pool pointer and size-field selector."
+    },
+    "0x82847130": {
+      "exported_name": "sub_82847130",
+      "size": 92,
+      "symbol": "CgsGui::operator++",
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsEventInterpreterModule.cpp",
+      "evidence": "ARTIST Release calls the typed EventInterpreterReleaseStage postfix operator at 82847B64 and 82847B8C. DecFIGS CgsEventInterpreterModule.h:304 supplies the signature. The original signed stage comparison and header diagnostic match the full native 92-byte body."
     }
   },
   "native_leaf_functions": {
