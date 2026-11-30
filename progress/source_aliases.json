@@ -23296,6 +23296,45 @@
       "symbol": "rw::graphics::postfx::PfxHelper::SafeRelease<renderengine::DepthStencilState>",
       "byte_match": true,
       "evidence": "ARTIST carries the decorated SafeRelease specialization and the typed call from PfxHelper::Release at 0x82402F68. DecFIGS rwgpfxhelper.h corroborates the specialization. The native XDK emits all 120 bytes."
+    },
+    "CgsAttribSys::Attri": {
+      "native_symbol": "??A?$vector@PBUTypeDesc@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@QAAAAPBUTypeDesc@Attrib@@I@Z",
+      "symbol": "eastl::vector<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::operator[]",
+      "file": "SDKs/EATech/include/EASTL/vector.h",
+      "evidence": "DecFIGS vector.h:659 names the const Attrib::TypeDesc* and CgsAttribSys::AttribSysPackageAllocator specialization and the original member. ARTIST calls the original body at 0x82807928, 0x82807A58. The real native typed body matches all 120 bytes and every call and data operand.",
+      "x360_address": "0x82803D48",
+      "byte_match": true
+    },
+    "CgsAttribSys": {
+      "native_symbol": "?DoAllocate@?$VectorBase@PBUTypeDesc@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@IAAPAPBUTypeDesc@Attrib@@I@Z",
+      "symbol": "eastl::VectorBase<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::DoAllocate",
+      "file": "SDKs/EATech/include/EASTL/vector.h",
+      "evidence": "DecFIGS vector.h:345 names the const Attrib::TypeDesc* and CgsAttribSys::AttribSysPackageAllocator specialization and the original member. ARTIST calls the original body at 0x8280C288. The real native typed body matches all 188 bytes and every call and data operand.",
+      "x360_address": "0x82809048",
+      "byte_match": true
+    },
+    "CgsGui::EventInterpreterModule::sMapEntry,7>::Insert": {
+      "symbol": "CgsContainers::HashTable<int,CgsGui::EventInterpreterModule::sMapEntry,7>::Insert",
+      "file": "src/GameShared/GameClasses/Gui/CgsHashTable_EventInterpreterModule_sMapEntry7.cpp",
+      "x360_address": "0x828565E0",
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "ARTIST call 0x82856D80 in the priority observer uses the embedded seven-bin event override table and its typed element pointer. DecFIGS CgsHashTable.h:216 declares the specialization and its Insert method. The matching observer calls the existing native specialization. The native specialization also matches the entire original extent with all call and data operands."
+    },
+    "CgsGui::EventInterpreterModule::sMapEntry,7>::Remove": {
+      "symbol": "CgsContainers::HashTable<int,CgsGui::EventInterpreterModule::sMapEntry,7>::Remove",
+      "file": "src/GameShared/GameClasses/Gui/CgsHashTable_EventInterpreterModule_sMapEntry7.cpp",
+      "x360_address": "0x82856708",
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "ARTIST call 0x82856EB0 in the priority observer uses the embedded seven-bin event override table and its signed event key. DecFIGS CgsHashTable.h:216 declares the specialization and its Remove method. The matching observer calls the existing native specialization. The native specialization also matches the entire original extent with all call and data operands."
+    },
+    "??$AppendSafe@$0IAAA@$0BA@@?$VariableEventQueue@$0BAAAA@$0BA@@CgsModule@@QAA_NABV?$VariableEventQueue@$0IAAA@$0BA@@1@@Z": {
+      "symbol": "CgsModule::VariableEventQueue<65536,16>::AppendSafe<32768,16>",
+      "file": "src/GameShared/GameClasses/Gui/View/CgsGuiViewModule_AddViewState_Inst.cpp",
+      "x360_address": "0x828529D8",
+      "byte_match": true,
+      "evidence": "The mangled export names a 65536-byte destination and 32768-byte source with alignment 16. ARTIST calls the 32768/16 source GetFirstEvent and GetNextEvent and the 65536/16 destination AddEventSafe. Both native providers match the 268-byte body and all branch and data operands."
     }
   },
   "sdk_entry_groups": {
@@ -39424,6 +39463,22 @@
       "size": 92,
       "tu": "src/GameShared/GameClasses/SceneManager/SpatialPartitionModule/CgsSpatialPartitionManager.cpp",
       "evidence": "The three original Release calls at 0x828AA8B8, 0x828AA8FC and 0x828AA908 bind the 32-bit release stage at manager + 4 to this typed postfix operator. Its original 92-byte body stores the incremented enum, returns the earlier one, and emits CgsSpatialPartitionManager.h line 229 only if the stage exceeds DONE. The native body and all branch and data operands match; DecFIGS corroborates the overload."
+    },
+    "0x82805348": {
+      "native_symbol": "?DoFree@?$VectorBase@PBUTypeDesc@Attrib@@VAttribSysPackageAllocator@CgsAttribSys@@@eastl@@IAAXPAPBUTypeDesc@Attrib@@I@Z",
+      "symbol": "eastl::VectorBase<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::DoFree",
+      "file": "SDKs/EATech/include/EASTL/vector.h",
+      "evidence": "DecFIGS vector.h:359 names the const Attrib::TypeDesc* and CgsAttribSys::AttribSysPackageAllocator specialization and the original member. ARTIST calls the original body at 0x8280C2B0. The real native typed body matches all 164 bytes and every call and data operand.",
+      "exported_name": "sub_82805348",
+      "size": 164,
+      "tu": "GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp"
+    },
+    "0x828E0A10": {
+      "exported_name": "sub_828E0A10",
+      "symbol": "CgsResource::operator<<",
+      "size": 252,
+      "tu": "src/GameShared/GameClasses/System/Resource/CgsBaseResourcePtr.cpp",
+      "evidence": "DecFIGS CgsResourceBasePool.h:112 declares the stream overload for const Entry&. ARTIST CheckListDependencies calls it at 0x828FF3CC with the linked entry at Entry+0x40, and 0x828E3678 calls it with the same typed BaseResourcePtr handle source at +0x18. The native XDK emits all 252 bytes and reproduces the cached type ID, the resource handle load, all five verified call relocations, five data strings and five StrStreamBase::Append slot dispatches."
     }
   },
   "native_leaf_functions": {
