@@ -66,12 +66,19 @@ paths), and, for every extra line, which helper or earlier model edited which fi
 |---|---|
 | `claude-<family>-<major>[-<minor>]` | `Co-Authored-By: Claude <Family> <major>[.<minor>] <noreply@anthropic.com>` |
 | `gpt-<version>[-<variant>]` | `Co-Authored-By: Codex GPT-<version>[ <Variant>] <noreply@openai.com>` |
+| `gemini-<version>[-<variant>]` | `Co-Authored-By: Antigravity Gemini <version>[ <Variant>] <200291788+gemini-code-assist@users.noreply.github.com>` |
 
 - The version and the variant are part of the name: `Claude Opus 5.5`, `Codex GPT-6.2 Sol`,
-  `Codex GPT-6 Luna`. `Codex GPT-6`, `Claude` or `Codex` alone are wrong.
-- `work trailer --model <id>` prints the line for any id of those forms. An id it cannot label
-  (another tool, another vendor) first gets a rule in `LABELS` in `tools/work/trailer.py`;
-  until then write `Co-Authored-By: <Tool> <exact model> <vendor noreply address>`.
+  `Codex GPT-6 Luna`, `Antigravity Gemini 4 Hydrogen (High)`. `Codex GPT-6`, `Claude`, `Codex`,
+  or `Gemini` alone are wrong.
+- For Antigravity / Gemini, use `<200291788+gemini-code-assist@users.noreply.github.com>` (never
+  an unregistered vendor domain): GitHub links that noreply address to the registered
+  `gemini-code-assist` account in the commit header while keeping the full model
+  name/version/variant in the commit body.
+- `work trailer --model <id>` prints the line for any id of those forms (including
+  `gemini-4-hydrogen-high`). An id it cannot label (another tool, another vendor) first gets a
+  rule in `LABELS` in `tools/work/trailer.py`; until then write
+  `Co-Authored-By: <Tool> <exact model> <vendor noreply address>`.
 
 ## Special cases
 

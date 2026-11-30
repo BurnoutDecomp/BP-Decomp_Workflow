@@ -39,6 +39,17 @@ import sys
 import time
 from datetime import datetime, timezone
 
+def _format_gemini(m) -> tuple[str, str]:
+    parts = [p for p in (m[2] or "").split("-") if p]
+    if len(parts) >= 2 and parts[-1] in ("high", "medium", "low"):
+        effort = f"({parts[-1].title()})"
+        variant = " ".join([p.title() for p in parts[:-1]] + [effort])
+    else:
+        variant = " ".join(p.title() for p in parts)
+    label = f"Antigravity Gemini {m[1]}" + (f" {variant}" if variant else "")
+    return label, "200291788+gemini-code-assist@users.noreply.github.com"
+
+
 LABELS = (
     (re.compile(r"claude-([a-z]+)-(\d+)(?:-(\d{1,2}))?(?:-\d{8})?"),
      lambda m: ("Claude {} {}{}".format(m[1].title(), m[2], "." + m[3] if m[3] else ""),
@@ -46,6 +57,7 @@ LABELS = (
     (re.compile(r"gpt-(\d+(?:\.\d+)?)(?:-([a-z]+))?"),
      lambda m: ("Codex GPT-{}{}".format(m[1], " " + m[2].title() if m[2] else ""),
                 "noreply@openai.com")),
+    (re.compile(r"gemini-(\d+(?:\.\d+)?)(?:-([a-z0-9-]+))?"), _format_gemini),
 )
 TAIL_BYTES = 4 << 20          # the newest records sit at the end of a log: read that part first
 CODEX_RECENT_S = 12 * 3600    # a Codex log whose last record is this recent counts as a live session
