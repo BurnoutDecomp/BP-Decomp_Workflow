@@ -22949,6 +22949,34 @@
       "evidence": "ARTIST BuildPropToMaterialTable at 0x822886AC and the native caller use the same typed resource pointer relocation with five matching surrounding instructions. DecFIGS CgsResourcePtr.h dump line 521 declares the mutable operator. The W73 native linker selects that same PropCollisions object. Its 160-byte body matches, including the relative CgsResourcePtr assertion file, line 544, and all calls and data references.",
       "x360_address": "0x822868E0",
       "byte_match": true
+    },
+    "BrnResource::VehicleListR": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::VehicleListResource>::operator->",
+      "file": "SharedClasses/DataLists/VehicleList.cpp",
+      "evidence": "ARTIST caller 822187E0 branches at 0x8221889C with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS VehicleList.h dump line 40 corroborates the receiver and CgsResourcePtr.h dump line 100 declares the overload. Original ASSERT line 563 loads the historical header path at 0x82007258. The W74 linked owner is VehicleList-908363c7.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "byte_match": true,
+      "x360_address": "0x82210B08"
+    },
+    "BrnWorld::EnvironmentS": {
+      "symbol": "CgsResource::ResourcePtr<BrnWorld::EnvironmentSettings::Dictionary>::GetMemoryResource",
+      "file": "GameSource/World/DebugComponents/BrnSkyDebugComponent.cpp",
+      "evidence": "ARTIST caller 827C4EA0 branches at 0x827C4EF4 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnEnvironmentManager.h dump line 196 corroborates the receiver and CgsResourcePtr.h dump line 2221 declares the overload. Original ASSERT line 581 loads the historical header path at 0x8201AE48. The W74 linked owner is BrnSkyDebugComponent-40c133db.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "byte_match": true,
+      "x360_address": "0x827C3048"
+    },
+    "BrnWorld::EnvironmentSettings::EnvironmentManager::ResourcePointerAssertThingy": {
+      "symbol": "CgsResource::ResourcePtr<BrnWorld::EnvironmentSettings::TimeLine>::GetMemoryResource",
+      "file": "GameSource/World/EnvironmentManager/BrnEnvironmentManager.cpp",
+      "evidence": "ARTIST caller 827D35C0 branches at 0x827D3660 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnEnvironmentManager.h dump line 214 corroborates the receiver and CgsResourcePtr.h dump line 2280 declares the overload. Original ASSERT line 581 loads the historical header path at 0x8201AE48. The W74 linked owner is BrnEnvironmentManager-e0b422fb.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "byte_match": true,
+      "x360_address": "0x827C30E8"
+    },
+    "BrnPhysics::Def": {
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Deformation::StreamedDeformationSpec>::operator->",
+      "file": "GameSource/Effects/ActiveRaceCarData.cpp",
+      "evidence": "ARTIST caller 822EB168 branches at 0x822EB210 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnRaceCarStreamer.h dump line 53 corroborates the receiver and CgsResourcePtr.h dump line 403 declares the overload. Original ASSERT line 544 loads the historical header path at 0x8201AE48. The W74 linked owner is ActiveRaceCarData-49d2ca3f.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "byte_match": true,
+      "x360_address": "0x822C7708"
     }
   },
   "sdk_entry_groups": {
@@ -38707,6 +38735,38 @@
       "exported_name": "sub_827E41D0",
       "size": 112,
       "native_symbol": "?PrepareDataStructures@?$ModuleSingleBufferedTemplate@UInputBuffer@PVSIO@BrnWorld@@UOutputBuffer@23@@CgsModule@@MAA_NPAUDataStructure@2@0@Z"
+    },
+    "0x82678EE0": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::VehicleListResource>::operator->",
+      "file": "SharedClasses/DataLists/VehicleList.cpp",
+      "evidence": "ARTIST caller 8267B158 branches at 0x8267B1F8 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS VehicleList.h dump line 65 corroborates the receiver and CgsResourcePtr.h dump line 97 declares the overload. Original ASSERT line 544 loads the historical header path at 0x82007258. The W74 linked owner is VehicleList-908363c7.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "exported_name": "sub_82678EE0",
+      "size": 160,
+      "native_symbol": "??C?$ResourcePtr@VVehicleListResource@BrnResource@@@CgsResource@@QAAPAVVehicleListResource@BrnResource@@XZ"
+    },
+    "0x8246E398": {
+      "symbol": "CgsResource::ResourcePtr<BrnFlapt::FlaptFile>::operator->",
+      "file": "GameSource/Gui/Flapt/BrnFlaptFileInstance.cpp",
+      "evidence": "ARTIST caller 82471820 branches at 0x82471874 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnFlaptFileInstance.h dump line 8 corroborates the receiver and CgsResourcePtr.h dump line 1229 declares the overload. Original ASSERT line 544 loads the historical header path at 0x8201AE48. The W74 linked owner is BrnFlaptFileInstance-07132107.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "exported_name": "sub_8246E398",
+      "size": 160,
+      "native_symbol": "??C?$ResourcePtr@UFlaptFile@BrnFlapt@@@CgsResource@@QAAPAUFlaptFile@BrnFlapt@@XZ"
+    },
+    "0x822CA1E8": {
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader>::GetMemoryResource",
+      "file": "GameSource/World/EntityModules/PropEntityModule/BrnPropEntityModule.cpp",
+      "evidence": "ARTIST caller 823035D0 branches at 0x82303744 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS BrnPropEntityModule.h dump line 83 corroborates the receiver and CgsResourcePtr.h dump line 548 declares the overload. Original ASSERT line 581 loads the historical header path at 0x8201AE48. The W74 linked owner is BrnPropEntityModule-20e401ad.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "exported_name": "sub_822CA1E8",
+      "size": 160,
+      "native_symbol": "?GetMemoryResource@?$ResourcePtr@VPropPhysicsDataHeader@Props@BrnPhysics@@@CgsResource@@QAAPAVPropPhysicsDataHeader@Props@BrnPhysics@@XZ"
+    },
+    "0x828072E0": {
+      "symbol": "CgsResource::ResourcePtr<CgsResource::AttribSysVaultResource>::operator->",
+      "file": "GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "evidence": "ARTIST caller 8280E060 branches at 0x8280E1A4 with the verified typed receiver; the native caller has the corresponding typed XDK relocation. DecFIGS CgsAttribSysVaultSlot.cpp dump line 31 corroborates the receiver and CgsResourcePtr.h dump line 2312 declares the overload. Original ASSERT line 544 loads the historical header path at 0x8201AE48. The W74 linked owner is CgsAttribSysUnity-8b078fe1.obj. The source-local selector preserves that path in matching mode, and the 160-byte native provider matches all 6 calls and 7 data references.",
+      "exported_name": null,
+      "size": 160,
+      "native_symbol": "??C?$ResourcePtr@UAttribSysVaultResource@CgsResource@@@CgsResource@@QAAPAUAttribSysVaultResource@1@XZ"
     }
   },
   "native_leaf_functions": {
