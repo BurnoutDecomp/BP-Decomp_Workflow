@@ -126,7 +126,9 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
 - **Every lane brief forbids its own fan-out** unless you allow it, and then names the limit and
   the model. A brief that says "audit these twelve functions" invites the lane to parallelise by
   spawning agents of its own.
-- **Every lane runs on the model the maintainer chose.**
+- **Check the model and reasoning effort before launching a batch.** Confirm the effective
+  settings match the maintainer's choice for each distinct launch configuration. If an
+  assignment calls for different settings, explain why to the maintainer.
 - **Each lane gets its own scratch subfolder** and lane-unique file names.
 - **Read-only lanes** (audit, chain check, review) may run beside writing lanes; they never
   edit, build or commit.

@@ -25,7 +25,9 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
    the cheapest capable model for `standard`; a stronger model and more thinking for
    `complex`; bump model strength and/or thinking one notch (`escalate_when_unsure`) when you
    doubt your own work (FP precision, signedness, guessed offsets, inferred data tables). You
-   make the call, and may deviate with a noted reason when a TU warrants it.
+   make the call, and may deviate with a noted reason when a TU warrants it. For a batch,
+   choose once based on the hardest judgment across all packets. Check the effective model
+   and effort of the selected launch path before invoking the reviewer.
 4. **Invoke exactly one fresh-eyes reviewer**, giving it only the packet path(s)
    (`progress/reviews/<tu>.md`, as `work submit` printed). Never share your reconstruction
    reasoning, and never review your own work inline.

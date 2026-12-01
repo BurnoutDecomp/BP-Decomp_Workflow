@@ -113,6 +113,10 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
 
 ## Rules for every task
 
+- **Check the model and reasoning effort before launching an authorized subagent.** Do this
+  in the parent agent, including when you launch through a CLI. Check that the effective
+  settings, including inherited defaults, fit the hardest judgment in the assignment.
+  Honor settings the user specified.
 - **Identity is the normalized qualified name** (`Namespace::Class::method`), not an
   address. Never assume an address means the same thing in two builds.
 - **Never invent.** A missing body is a loud trap stub (`__debugbreak()`), never a quiet
