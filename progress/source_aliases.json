@@ -23566,6 +23566,54 @@
       "const": true,
       "byte_match": true,
       "evidence": "ARTIST GetNode writes the owning Collection output on all three returns, then GetData checks for a found node before using the output. The original source/assertion path and line 211 are restored. The scalar call at 0x828050A8 binds the typed Node::GetPointer provider at 0x828045B0, independently corroborated by the 0x82805B38 and 0x82805C14 callers and DecFIGS attribcollection.cpp."
+    },
+    "Attrib::Collection::NextKey": {
+      "symbol": "Attrib::Collection::NextKey",
+      "x360_address": "0x828050D0",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribcollection.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "DecFIGS attribprivate.h:257 attests the const member and mutable layout-state reference, and attribcollection.cpp:254 attests the typed result. ARTIST traverses the collection first, sets layout state at 0x82805150 after exhaustion, resumes the owning class layout table, and returns the shared result. All FindIndex and ScanForValidKey call operands are directly verified."
+    },
+    "Attrib::Array::GetTypeDesc": {
+      "symbol": "Attrib::Array::GetTypeDesc",
+      "x360_address": "0x828078B8",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribarray.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "DecFIGS attribhashmap.h attests the const typed getter, and attribdatabase.cpp:482 attests the shared Database::GetIndexedTypeDesc(u16) const with a 32-bit actualIndex. ARTIST checks the database singleton, defaults out-of-range indices to slot zero, and passes the original compiled type vector to its checked subscript at 0x82807928. All original branches and diagnostic/singleton data targets are verified."
+    },
+    "Attrib::Node::GetTypeDesc": {
+      "symbol": "Attrib::Node::GetTypeDesc",
+      "x360_address": "0x828079E8",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "DecFIGS attribhashmap.h attests the const typed getter, and attribdatabase.cpp:482 attests the shared Database::GetIndexedTypeDesc(u16) const with a 32-bit actualIndex. ARTIST checks the database singleton, defaults out-of-range indices to slot zero, and passes the original compiled type vector to its checked subscript at 0x82807A58. All original branches and diagnostic/singleton data targets are verified."
+    },
+    "RealmcIface::MessageSetActiveCardDone::`vector deleting destructor'": {
+      "symbol": "RealmcIface::MessageSetActiveCardDone::`scalar deleting destructor'",
+      "x360_address": "0x82B54F58",
+      "byte_match": true,
+      "evidence": "The original MessageSetActiveCardDone vtable at 8214879C names this deleting body in slot zero, RefCount::Unreferenced in slot one and the class-specific Apply in slot two. The body restores that same table and invokes the base message destructor before freeing 16 bytes when flagged. Native linking resolves both deleting labels to the same selected physical body and verifies the entire table and each outgoing branch."
+    },
+    "RealmcIface::MessageSetAutosaveDone::`vector deleting destructor'": {
+      "symbol": "RealmcIface::MessageSetAutosaveDone::`scalar deleting destructor'",
+      "x360_address": "0x82B56BB0",
+      "byte_match": true,
+      "evidence": "The original MessageSetAutosaveDone vtable at 82148904 names this deleting body in slot zero, RefCount::Unreferenced in slot one and the class-specific Apply in slot two. The body restores that same table and invokes the base message destructor before freeing 20 bytes when flagged. Native linking resolves both deleting labels to the same selected physical body and verifies the entire table and each outgoing branch."
+    },
+    "CgsGui::GuiHudMessageResourc": {
+      "symbol": "CgsResource::ResourcePtr<CgsGui::GuiHudMessageResource>::operator->",
+      "x360_address": "0x824FBC90",
+      "byte_match": true,
+      "evidence": "The original const HudMessageController getters call this helper at 824FC158, 824FC1E0 and related sites. Its CgsResourcePtr.h line 563 and absolute diagnostic path distinguish the const accessor from the separate mutable accessor at 8267A448, whose line 544 uses the relative path. The native linked provider selects both original path variants, passes all six branch relocations and seven data operands, and remains reachable from the matching const caller."
+    },
+    "CgsGraphics::MovieVideoRenderer::`vector deleting destructor'": {
+      "symbol": "CgsGraphics::MovieVideoRenderer::`scalar deleting destructor'",
+      "x360_address": "0x827EF3A0",
+      "byte_match": true,
+      "evidence": "The original MovieVideoRenderer vtable at 820D5A48 has this address at slot zero and the typed Init, GetRenderingDelay and SetReleaseRenderableCallback members in corresponding slots. The actual native vtable binds the same type and both deleting labels select one physical 80-byte body. Both native branches reach the typed renderer destructor and operator delete."
     }
   },
   "sdk_entry_groups": {
@@ -39954,6 +40002,29 @@
       "tu": "src/GameShared/GameClasses/System/PS3/CgsHardwareInitPS3.cpp",
       "crt_slot": "0x82CD2FAC",
       "evidence": "The original CRT slot selects HardwareInit's HeapMallocCoreAllocator at 82F34160 and constructs its GeneralAllocator at +0xC. InitializeHardware independently passes the same object to SetAllocator after its Construct call. The actual native link binds the corresponding typed storage, constructor, CRT slot and atexit callback. The native teardown callback uses the out-of-line HeapMallocCoreAllocator destructor. Its original callback body is outside this exact extent."
+    },
+    "0x82AF92C8": {
+      "symbol": "AptValue::urlEncode",
+      "exported_name": null,
+      "size": 324,
+      "tu": "src/SDKs/EATech/include/Apt/AptValue/AptValueConvert.cpp",
+      "evidence": "AptError::sMethod_toString calls this body at 0x82AFB258. ARTIST reads the AptValue defined bit, obtains its native hash through virtual slot 2, filters the two interned prototype keys, appends the remaining properties and removes the final delimiter. The call from the typed error formatter binds the general urlEncode interface, which has a separate original body."
+    },
+    "0x82C6C558": {
+      "symbol": "CgsGraphics::`dynamic initializer for 'mShaderConstantTable''",
+      "size": 12,
+      "exported_name": "sub_82C6C558",
+      "tu": "src/GameShared/GameClasses/Graphics/CgsShaderConstants.cpp",
+      "crt_slot": "0x82CD2B68",
+      "evidence": "The original CRT entry selects a three-instruction initializer for CgsGraphics::mShaderConstantTable at 830113D0. StartOfFrame independently loads that same typed table at 823FC2BC/823FC2C4 before starting its frame. Production native linking selects the matching table, typed constructor and CRT registration."
+    },
+    "0x82C6C740": {
+      "symbol": "CgsGraphics::`dynamic initializer for 'gTextureScopeTable''",
+      "size": 12,
+      "exported_name": "sub_82C6C740",
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsTextureScopeTable.cpp",
+      "crt_slot": "0x82CD2B88",
+      "evidence": "The original CRT entry selects a three-instruction initializer for CgsGraphics::gTextureScopeTable at 83011A78. StartOfFrame independently loads the same table at 823FC2D0/823FC2D4 before resetting its scoped entries. Production native linking selects the matching table, typed constructor and CRT registration."
     }
   },
   "native_leaf_functions": {
