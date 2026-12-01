@@ -23614,6 +23614,30 @@
       "x360_address": "0x827EF3A0",
       "byte_match": true,
       "evidence": "The original MovieVideoRenderer vtable at 820D5A48 has this address at slot zero and the typed Init, GetRenderingDelay and SetReleaseRenderableCallback members in corresponding slots. The actual native vtable binds the same type and both deleting labels select one physical 80-byte body. Both native branches reach the typed renderer destructor and operator delete."
+    },
+    "Attrib::Attribute::GetInternalPointer": {
+      "symbol": "Attrib::Attribute::GetInternalPointer",
+      "x360_address": "0x82805B88",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "DecFIGS attribsys.h:296 attests the const cursor accessor and attribhashmap.h:306 names its typed Node::GetArray branch, also recorded in attribute.cpp. ARTIST re-reads the node's layout flags inside that branch and tail-dispatches to the typed Array or Node provider. Null nodes and nonzero scalar indices return null."
+    },
+    "Attrib::Attribute::IsInherited": {
+      "symbol": "Attrib::Attribute::IsInherited",
+      "x360_address": "0x82803600",
+      "file": "SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "DecFIGS attribsys.h:234 attests the const cursor predicate and :440 attests Instance::GetDynamicCollection. ARTIST checks the node and collection, tests the local-layout flag, then reads dynamic state at 0x82803634 and checks it again inside GetDynamicCollection at 0x82803644. The dynamic fallback is null if the second test is clear. The existing resolved collection is compared on the other branch."
+    },
+    "CgsResource::ShaderTechniqueResourceType::GetShaderSamplersSerialisedResourceDescriptorSiz": {
+      "symbol": "CgsResource::ShaderTechniqueResourceType::GetShaderSamplersSerialisedResourceDescriptorSize",
+      "x360_address": "0x827E9C30",
+      "file": "GameShared/GameClasses/Graphics/Resources/CgsShaderTechniqueResourceType.cpp",
+      "const": true,
+      "byte_match": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor branches to this existing 100-byte sampler sizer at 0x827F7BA4 with the typed shader technique. The original loop walks the eight-byte sampler records. The full native method name resolves the truncated original export, and the selected native sampler body is byte-identical over the full original extent."
     }
   },
   "sdk_entry_groups": {
@@ -40025,6 +40049,13 @@
       "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsTextureScopeTable.cpp",
       "crt_slot": "0x82CD2B88",
       "evidence": "The original CRT entry selects a three-instruction initializer for CgsGraphics::gTextureScopeTable at 83011A78. StartOfFrame independently loads the same table at 823FC2D0/823FC2D4 before resetting its scoped entries. Production native linking selects the matching table, typed constructor and CRT registration."
+    },
+    "0x82AEB9A0": {
+      "symbol": "AptRenderItem::AptRenderItem",
+      "exported_name": "sub_82AEB9A0",
+      "size": 828,
+      "tu": "src/SDKs/EATech/include/Apt/AptRenderItem.cpp",
+      "evidence": "The original Level, StaticText and Shape clone methods pass their separately allocated 52-byte item and the existing item as the destination and source of this constructor. The typed native call also passes the update tick and revision-copy flag. The original base constructor installs the base vtable and copies shared render state before each caller installs its own subclass vtable and type."
     }
   },
   "native_leaf_functions": {
@@ -41507,6 +41538,14 @@
       "caller": "0x82804FD0",
       "call_site": "0x828050A8",
       "evidence": "ARTIST Collection::GetData and Attribute::Attribute call this leaf at 0x828050A8 and 0x82805B38. Attribute::GetInternalPointer tail-branches at 0x82805C14. Each passes the Node, layout base and owning Collection. DecFIGS attribhashmap.h:289 declares the const member returning the writable value pointer. The three conditional branches stay within 0x828045B0–0x8280460B and each of the four cases returns within it. The body starts where Array::GetData ends and a single padding word separates it from Node::GetCount. Both native providers match all 92 bytes without relocations."
+    },
+    "0x827E9C98": {
+      "symbol": "CgsResource::ShaderTechniqueResourceType::GetShaderConstantExternalSerialisedResourceDescriptorSize",
+      "size": 100,
+      "tu": "src/GameShared/GameClasses/Graphics/Resources/CgsShaderTechniqueResourceType.cpp",
+      "caller": "0x827F7A68",
+      "call_site": "0x827F7AD0",
+      "evidence": "The shader-technique resource vtable slot at 820A0DE4 selects the original GetSerialisedResourceDescriptor caller at 827F7A68. Its four direct calls at 827F7AD0, 827F7AE0, 827F7B7C and 827F7B90 pass external constant blocks at +2C, +1C, +60 and +50. The original caller export names this helper and DecFIGS CgsShaderTechniqueResourceType.h declares uint32_t GetShaderConstantExternalSerialisedResourceDescriptorSize(const ShaderConstantsExternal*) const at CgsShaderTechniqueResourceType.cpp:281. The three branches remain within the 100-byte leaf, whose only return is at 827E9CF8. One zero word separates the body from each neighboring function; there is no overlap or stock XDK provider. The native object has all 100 exact bytes without relocations."
     }
   },
   "sdk_archive_splits": {
