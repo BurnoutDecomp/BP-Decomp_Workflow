@@ -23654,6 +23654,83 @@
       "x360_address": "0x826CF5A0",
       "byte_match": true,
       "evidence": "IDA truncated the export name to `CreateObjec`. ARTIST's ClassTypeInfo<EffectObject> descriptor for SweetenersEffect (0x82F2F670: id 0x10100, typeName \"SweetenersEffect\", parent BrnEffectObject::sTypeInfo) holds this address in its create slot 0x82F2F67C (x360rd), exactly where our source passes &SweetenersEffect::CreateObject to the sTypeInfo constructor. Same body shape as every sibling CreateObject: flavour select, MemBase::operator new(0x320, typeName, flavour), the SweetenersEffect constructor 0x826CF290, null test, +4 base adjust. Measured with `work match diff` on the same two-arm body under the name CreateObjec: exact 100.0 (92 B)."
+    },
+    "BrnParticle::TextureNameMap>:": {
+      "symbol": "CgsResource::SafeResourceHandle<BrnParticle::TextureNameMap>::operator->",
+      "x360_address": "0x82286698",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'BrnParticle::TextureNameMap>:'. The body is DecFIGS CgsResourceHandle.h:401 SafeResourceHandle<T>::operator->() (header-inline): the double load, the streamed 'Can not instance resource pointer' assert with li r5,403 and the CgsResourceHandle.h path string 0x82011808. The caller ParticleModule::LoadFXBundle 0x8229C950 holds the TextureNameMap handle (LionParticleRender.h mTextureNameMap)."
+    },
+    "BrnParticle::P": {
+      "symbol": "CgsResource::SafeResourceHandle<BrnParticle::ParticleDescriptionCollection>::operator->",
+      "x360_address": "0x822867E0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'BrnParticle::P'. The body is DecFIGS CgsResourceHandle.h:401 operator->() (assert line 403, path string 0x82011808). Its callers ParticleModule::StartLionEffect 0x82289F50 and ResumePlayingEffects 0x8228A320 reach the particle description collection handle; the particle facade source (BrnParticleResourceAccessors.cpp) and the DWARF template argument name BrnParticle::ParticleDescriptionCollection."
+    },
+    "BrnParticle::BrnV": {
+      "symbol": "CgsResource::SafeResourceHandle<BrnParticle::BrnVFXMeshCollection>::operator->",
+      "x360_address": "0x822864A0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'BrnParticle::BrnV'. The body is DecFIGS CgsResourceHandle.h:417 operator->() const (assert line 419, path string 0x82011808). Caller ParticleModule::LoadFXBundle 0x8229C950, which loads the VFX mesh collection."
+    },
+    "BrnParticle::TextureNam": {
+      "symbol": "CgsResource::SafeResourceHandle<BrnParticle::TextureNameMap>::operator->",
+      "x360_address": "0x822865F0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'BrnParticle::TextureNam'. The body is DecFIGS CgsResourceHandle.h:417 operator->() const (assert line 419, path string 0x82011808). Caller LionParticleRender::FindTexture 0x822895D8 reads its const mTextureNameMap handle (LionParticleRender.h)."
+    },
+    "renderengine::Texture>::operator class renderengine::Texture *": {
+      "symbol": "CgsResource::SafeResourceHandle<renderengine::Texture>::operator renderengine::Texture *",
+      "x360_address": "0x82286130",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'renderengine::Texture>::operator class renderengine::Texture *'. The body is DecFIGS CgsResourceHandle.h:488 operator T*() (assert line 490, 'Can not get resource pointer', path string 0x82011808). Callers holding Texture handles: LionParticleRender::FindTexture 0x822895D8, SparkRenderer::Dispatch 0x8228BBC8, BrnSimpleParticleRenderer::Dispatch 0x8228CA18, TrailSystem::Render 0x82295C58."
+    },
+    "CgsResource::Font>::operator class CgsResource::Font *": {
+      "symbol": "CgsResource::SafeResourceHandle<CgsResource::Font>::operator CgsResource::Font *",
+      "x360_address": "0x8244FDA0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'CgsResource::Font>::operator class CgsResource::Font *'. The body is DecFIGS CgsResourceHandle.h:488 operator T*() (assert line 490, path string 0x82011808). Caller BrnGui::InGameMessageRenderer::AddNewMessage 0x82455790."
+    },
+    "cons": {
+      "symbol": "CgsResource::SafeResourceHandle<renderengine::Texture>::operator renderengine::Texture const *",
+      "x360_address": "0x822861D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'cons'. The body is DecFIGS CgsResourceHandle.h:503 operator const T*() const (assert line 505, path string 0x82011808). Its one caller BrnDebrisRenderer::RenderDebrisArray 0x8228B078 calls two line-505 accessors, this one and 0x82286548 ('BrnParticle::B', the mesh collection); BrnDebrisArray holds exactly two handles, mTexture (SafeResourceHandle<renderengine::Texture>) and mMeshCollection, so this one is the texture's."
+    },
+    "BrnParticle::B": {
+      "symbol": "CgsResource::SafeResourceHandle<BrnParticle::BrnVFXMeshCollection>::operator BrnParticle::BrnVFXMeshCollection const *",
+      "x360_address": "0x82286548",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export to 'BrnParticle::B'. The body is DecFIGS CgsResourceHandle.h:503 operator const T*() const (assert line 505, path string 0x82011808). Caller BrnDebrisRenderer::RenderDebrisArray 0x8228B078 reads BrnDebrisArray's mMeshCollection (SafeResourceHandle<BrnVFXMeshCollection>); the texture's line-505 copy is 0x822861D8."
+    },
+    "BrnGui::GuiCach": {
+      "symbol": "BrnGui::GuiCache::GetEventStartInfoFromIndex",
+      "file": "GameSource/Gui/BrnGuiCache.cpp",
+      "x360_address": "0x824F8830",
+      "byte_match": true,
+      "evidence": "IDA truncated the name. DWARF BrnGuiCache.h:552 `const EventStart* GetEventStartInfoFromIndex(uint32_t) const` (cpp:3640): `addi r3, r3, 0x5690` (&mCachedEventStarts, DWARF h:1714) then a tail call to SetUpAllEventStartsInterface::GetEventStart 0x824F7688; it sits first in the run of the four GetEventStartInfoFrom* (0x824F8830/8838/8988/8AF0, DWARF order). Our body matches all 8 bytes."
+    },
+    "BrnProgression::ProfileEvent,175>": {
+      "symbol": "CgsContainers::Array<BrnProgression::ProfileEvent,175>::GetItem",
+      "file": "GameSource/Gui/CustomRenderer/Renderers/BrnCrashNavIconRenderer.cpp",
+      "x360_address": "0x824489F8",
+      "byte_match": true,
+      "evidence": "IDA truncated the template name. Called only by GuiCache::GetProfileEvent 0x82449900 (`mr r4, r30 / mr r3, r31 / bl`, r31 = &mProfileEventState.maEvents): the const Array<ProfileEvent,175>::GetItem (CgsArray.h:538/539 asserts, 8-byte stride). Our COMDAT (the generic const GetItem of CgsArray.h, emitted in BrnCrashNavIconRenderer.cpp / BrnSatNavRenderer.cpp) matches all 264 bytes; GetProfileEvent itself is then byte-identical (the only difference was this call name)."
+    },
+    "??$ChangeToState@W4EState@ArbStateDriveThru@BrnDirector@@@ArbUtils@BrnDirector@@YAXPAVArbitratorState@1@AAUArbStateShar": {
+      "symbol": "BrnDirector::ArbUtils::ChangeToState<BrnDirector::ArbStateDriveThru::EState>",
+      "x360_address": "0x821FE8A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA kept the truncated MSVC-mangled symbol; its own prefix demangles to this template instance. ArbStateDriveThru::Update 0x82235DB0 (332 B) is instruction-identical to ours at x360 (this round) apart from this call (`wrong calls` at +0x118 only) and the unnamed BehaviourHandle getter sub_821FCDA8."
     }
   },
   "sdk_entry_groups": {
@@ -40100,6 +40177,36 @@
       "size": 112,
       "tu": "src/GameSource/Gui/Flow/Screen/Components/BrnCrashNavPanel.cpp",
       "evidence": "DWARF BrnCrashNavPanel.h SetRivalPanelData(const PlayerName*, CgsID) overload (assert at BrnCrashNavPanel.cpp:787, `li r5,0x313`); called from CrashNavMap::UpdateRival 0x824B7258 (NETWORKRIVAL arm: addi r4,r31,0x60C8 = &mPlayerName / ld r5,0x60B8(r31) / bl 0x8243ABF0, exact at 53261c34f). NOT byte-exact yet: ARTIST calls the out-of-line sub_82430888 (RivalMapPanel::SetRivalData(name, id, cache)) where our object inlines it (408 B vs 112 B)."
+    },
+    "0x827EF870": {
+      "exported_name": "sub_827EF870",
+      "symbol": "CgsResource::SafeResourceHandle<CgsResource::Font>::operator->",
+      "size": 168,
+      "evidence": "Unnamed export. The body is DecFIGS CgsResourceHandle.h:417 operator->() const (assert line 419, path string 0x82011808). Its callers all hold a Font handle: TextObject::GetNumLinesAndStartLine 0x827F7C10, TextRenderer::RenderStringInternal 0x827FF670, RenderStringFadingY 0x82800798, Debug2DImmediateRender::CalcTextWidth 0x82824250 (exact at x360 5db7a71ac apart from this call), CalcTextExtent 0x82824308, FontCollection::FindFont 0x82853168."
+    },
+    "0x824F8838": {
+      "exported_name": "sub_824F8838",
+      "symbol": "BrnGui::GuiCache::GetEventStartInfoFromLightTriggerID",
+      "size": 336,
+      "evidence": "Unnamed export. DWARF BrnGuiCache.h:556 / cpp:3658: loops luIndex < GetNumEventStarts(), calls SetUpAllEventStartsInterface::GetEventStart 0x824F7688, compares element+0x10 with the BrnTraffic::LightTriggerId argument (BrnTrafficLightTrigger.h:55), and on a miss streams 'Unable to find event start with light trigger id: ' + GetIndex() through the assert at BrnGuiCache.cpp:3772. Our body at x360 113c8d582 matches all 336 bytes."
+    },
+    "0x824F7688": {
+      "exported_name": "sub_824F7688",
+      "symbol": "BrnGameState::GameStateModuleIO::SetUpAllEventStartsInterface::GetEventStart",
+      "size": 152,
+      "evidence": "DWARF BrnGameStateSharedIO.h:851 `const EventStart* GetEventStart(uint32_t) const` (header-defined: ARTIST's asserts are BrnGameStateSharedIO.h:1766 \"luEventStartIndex < maEventStarts.GetLength()\" after the Array::GetLength guard CgsArray.h:336), then it tail-calls the named Array<EventStart,175>::GetItem const 0x824F65E0. Called per element by the four GuiCache::GetEventStartInfoFrom* lookups (0x824F889C, 0x824F89EC, 0x824F8B54) and tail-called by GuiCache::GetEventStartInfoFromIndex 0x824F8830. Our header-inline COMDAT matches all 152 bytes. (The tree's old comment gave this address to GetNumEventStarts, which ARTIST inlines.)"
+    },
+    "0x824F8988": {
+      "exported_name": "sub_824F8988",
+      "symbol": "BrnGui::GuiCache::GetEventStartInfoFromJunctionID",
+      "size": 360,
+      "evidence": "DWARF BrnGuiCache.h:560 `GetEventStartInfoFromJunctionID(uint32_t) const` (cpp:3687): the same loop comparing element+0x14 (muJunctionID, cmplw), miss message \"Unable to find event start with junction id: \" at cpp:3801 (0xED9). CrashNavMap::UpdateEvent 0x824CC594 reads the returned record's +0x14 right after the call (the junction id); MapIconManager::UpdateEventStartIcon calls it with muSelectedJunctionID. Our body matches all 360 bytes."
+    },
+    "0x824F8AF0": {
+      "exported_name": "sub_824F8AF0",
+      "symbol": "BrnGui::GuiCache::GetEventStartInfoFromEventID",
+      "size": 360,
+      "evidence": "DWARF BrnGuiCache.h:564 `GetEventStartInfoFromEventID(int32_t) const` (cpp:3716): the same loop comparing element+0x18 (miEventID, cmpw: signed), miss message \"Unable to find event start with event id: \" at cpp:3831 (0xEF7). Callers: SatNavRenderer::RefreshSatNavIconInfo, CrashNavIconRenderer::GetIconInformation, PreRaceFlyBy, CrashNavMap/CrashNavMapMain (the profile event id). Our body matches all 360 bytes."
     }
   },
   "native_leaf_functions": {
