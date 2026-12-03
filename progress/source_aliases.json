@@ -40056,6 +40056,20 @@
       "size": 828,
       "tu": "src/SDKs/EATech/include/Apt/AptRenderItem.cpp",
       "evidence": "The original Level, StaticText and Shape clone methods pass their separately allocated 52-byte item and the existing item as the destination and source of this constructor. The typed native call also passes the update tick and revision-copy flag. The original base constructor installs the base vtable and copies shared render state before each caller installs its own subclass vtable and type."
+    },
+    "0x8258A968": {
+      "exported_name": "sub_8258A968",
+      "symbol": "BrnNetwork::QuickJoinParams::SetMatchmakingParameter",
+      "size": 140,
+      "tu": "src/GameSource/Network/Parameters/BrnNetworkQuickJoinParams.cpp",
+      "evidence": "The bool overload SetMatchmakingParameter(EBrnQuickJoinParameters, bool) (DWARF BrnNetworkQuickJoinParams.h:34 declares it beside the int overload ARTIST already names at 0x825841D8). Its only ARTIST caller is BrnNetwork::MatchMakingManager::ActionQuickJoinGame 0x82567080, exactly where our source calls lQuickJoinParams.SetMatchmakingParameter(E_QUICKJOIN_RANKED, mbQuickJoinRanked) and the three sibling bool parameters. The body asserts the parameter range (CgsNetworkQuickJoinParams line 99), calls the int overload with 1 or 0 (an if/else of two calls tail-merged behind one shared call, li 1 / bne / li 0), then for E_QUICKJOIN_RANKED calls AmendRankedContexts 0x825876C0 and stores the flag at +0x48. net_r8_bodyeq (variants_anon.py in msgs/net-r10) reports EXACT against 0x8258A968 for our compiled bool overload in BrnNetworkQuickJoinParams.cpp (140 B, every instruction word, calls and literals equal)."
+    },
+    "0x8288EA60": {
+      "exported_name": "sub_8288EA60",
+      "symbol": "CgsNetwork::PackOrUnpackTime",
+      "size": 16,
+      "tu": "src/GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
+      "evidence": "The f32-resolution overload PackOrUnpackTime(Message*, CgsSystem::Time*, f32 lfResolution) (CgsMessage.h declares both overloads; ours at CgsMessage.cpp:525 returns PackOrUnpackTime(lpMessage, lpTimeField, 0, 0x7FFFFFFF, lfResolution)). ARTIST 0x8288EA60 is `lis r6,0x7FFF; li r5,0; ori r6,r6,0xFFFF; b sub_8288E7C0`, the same tail call with the seconds range [0, INT_MAX]. Its only ARTIST caller is BrnNetwork::PlayerFinishedRoundMessage::PackOrUnpack 0x8257A1E8 (call at 0x8257A24C, f1 = BrnNetwork::KF_NETWORK_TIME_ACCURACY), exactly where our source calls PackOrUnpackTime(this, &mFinishTime, <resolution>). net_r8_bodyeq reports EXACT against 0x8288EA60 for ours (16 B, the call to the unnamed 5-argument overload 0x8288E7C0 counted unverified)."
     }
   },
   "native_leaf_functions": {
