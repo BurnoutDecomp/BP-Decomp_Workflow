@@ -24000,6 +24000,55 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA-truncated MSVC-mangled name of the std::sort heap helper; Adjust_heap 0x827F00D0 (320 B) calls it and is exact except for this call name. Evidence: forced pairing against our CgsModel.cpp instantiation is byte-exact; the sibling std::_Adjust_heap / _Make_heap / _Sort_heap of the same ModelInstanceInfo sort are already named."
+    },
+    "CgsGraphics::BasicColouredTexturedVertex>::SetTransform": {
+      "symbol": "CgsGraphics::Im3dBase<CgsGraphics::BasicColouredTexturedVertex>::SetTransform",
+      "x360_address": "0x8227B8A0",
+      "byte_match": false,
+      "evidence": "ARTIST 0x8227B8A0 (148 B, IDA 'CgsGraphics::BasicColouredTexturedVertex>::SetTransform') is Im3dBase<BasicColouredTexturedVertex>::SetTransform(const Matrix44&) (DWARF CgsIm3d.h:293, PS3 compile-unit dump: parameter lViewProjectionMatrix, local FloatShaderStateIterator at :295). Forced pairing against our CgsIm3dRenderBuffer.cpp object copy: exact, 148/148 B. Callers: Im3d::PushMask 0x827DCF78, PopMask 0x827DD028, SetProgram 0x827F18A0, SparkRenderer::Dispatch 0x8228BBC8, BlobbyShadowManager::Render 0x824071B0.",
+      "name_evidence": true
+    },
+    "CgsGraphics::BasicColouredTexturedVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::BasicColouredTexturedVertex>::Construct",
+      "x360_address": "0x8228D718",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x8228D718 (612 B, IDA 'CgsGraphics::BasicColouredTexturedVertex>::Construct'): the ImRenderer<V>::Construct body (CgsImRenderer.h:416: ImRendererBase::mgbStateLibraryConstructed guard, VertexDescriptor, AddProgram loop). Called with (allocator, vbin, vsize, pbin, psize, 2) by Im3d::Construct 0x827FC748 at 0x827FC808 (DWARF: Im3dBase<V>::Construct forwards to it). Forced pairing against our ImRenderer<BCTV>::Construct: 76.0, nonmatching (name only)."
+    },
+    "CgsGraphics::BasicColouredVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::BasicColouredVertex>::Construct",
+      "x360_address": "0x827F8770",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827F8770 (564 B, IDA 'CgsGraphics::BasicColouredVertex>::Construct'): called by Im3dUntex::Construct 0x827FCBD0 at 0x827FCC68 with (allocator, vbin, vsize, pbin, psize, 1); the same ImRenderer<V>::Construct template body as 0x8228D718."
+    },
+    "CgsGraphics::PositionOnlyVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::PositionOnlyVertex>::Construct",
+      "x360_address": "0x827F89A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827F89A8 (512 B, IDA 'CgsGraphics::PositionOnlyVertex>::Construct'): called by Im3dZOnly::Construct 0x827FCCB8 at 0x827FCD50 with (allocator, vbin, vsize, pbin, psize, 1); the same ImRenderer<V>::Construct template body."
+    },
+    "CgsGraphics::BasicColouredTexturedVertex>::Hand": {
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::HandleCommand",
+      "x360_address": "0x827E1878",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827E1878 (640 B, IDA 'CgsGraphics::BasicColouredTexturedVertex>::Hand'): the 3D command handler Im3dRenderBuffer::HandleCommand 0x827E1D78 falls to for every type but 17/18/19 (bl at 0x827E1DE0); DWARF CgsIm3dRenderBuffer.h Im3dRenderBufferBase<V>::HandleCommand, virtual. It calls Im3dBase::SetTransform 0x8227B8A0 / 0x827DC478 for command types 16 / 20. Forced pairing against our copy: 71.2 (jump-table/callee names only)."
+    },
+    "CgsGraphics::BasicColouredVertex>::HandleComman": {
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredVertex>::HandleCommand",
+      "x360_address": "0x827E1AF8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827E1AF8 (640 B, IDA 'CgsGraphics::BasicColouredVertex>::HandleComman'): the same handler for the untextured renderer (Im3dUntex's buffer), 640 B like 0x827E1878."
+    },
+    "rw::audio::core::SinePlayer::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::SinePlayer::`scalar deleting destructor'",
+      "x360_address": "0x82BA1DA0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82BA1DA0 is the destructor slot of SinePlayer's vftable (0x8217F544): vptr reinstall to the base PlugIn table 0x820AA810 and a conditional operator delete, the body of PlugIn's implicit deleting destructor. The audio MAP lists ??_ESinePlayer and ??_GSinePlayer@core@audio@rw@@UAAPAXI@Z at one address (82855cc8), the same function under both names; the compiled SinePlayer.cpp object holds ??_GSinePlayer in its COMDAT and ??_ESinePlayer in the vftable."
     }
   },
   "sdk_entry_groups": {
@@ -40512,6 +40561,12 @@
       "symbol": "CgsGraphics::ImRendererBase::SetState",
       "size": 156,
       "evidence": "156 B: asserts mgpActiveRenderer 0x83010F9C, then the rasteriser lock byte 0x83010905 and shadow word 0x83010A2C. TrailRenderer::BeginRender 0x82284468 calls it last with the library's rasteriser word (lib+0x1C); LionParticleRender::BeginRendering 0x82289568 calls it with dword_83010F3C."
+    },
+    "0x827DC478": {
+      "exported_name": "sub_827DC478",
+      "symbol": "CgsGraphics::Im3dBase<CgsGraphics::BasicColouredTexturedVertex>::SetTransform",
+      "size": 240,
+      "evidence": "ARTIST 0x827DC478 (240 B, unnamed sub_827DC478, called only from Im3dRenderBufferBase<BasicColouredTexturedVertex>::HandleCommand 0x827E1878) is the two-argument Im3dBase<BasicColouredTexturedVertex>::SetTransform(const Matrix44&, const Matrix44&) (DWARF CgsIm3d.h:318, local lWVPMatrix at :320, built through operator*, three Mult entries in the call list). Forced pairing against our CgsIm3dRenderBuffer.cpp copy (overload of 240 B): the only difference is the callee name of the final SetTransform call (0x8227B8A0)."
     }
   },
   "native_leaf_functions": {
