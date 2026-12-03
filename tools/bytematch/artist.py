@@ -196,6 +196,18 @@ def demangle(symbol: str) -> str:
     return name
 
 
+def demangled_export(name: str):
+    """The demangled form of a decorated export name, or None when it is not one or the
+    demangler cannot decode it (a truncated IDA name comes back with `??` placeholders)."""
+    if not name.startswith("?"):
+        return None
+    plain = demangle(name)
+    if plain == name or "?" in plain or plain.count("<") != plain.count(">") \
+            or plain.count("(") != plain.count(")"):
+        return None
+    return plain
+
+
 @dataclass(frozen=True)
 class NativeExceptionScope:
     native_symbol: str
@@ -278,9 +290,20 @@ class Artist:
         if native_exceptions:
             self._group_native_exception_functions(native_exceptions)
         self.by_name = {}
+        self.demangled = {}      # address -> demangled form of a decorated export name
         for address, name in self.names.items():
-            if address not in self.unnamed:
-                self.by_name.setdefault(normal_name(name), []).append(address)
+            if address in self.unnamed:
+                continue
+            key = normal_name(name)
+            self.by_name.setdefault(key, []).append(address)
+            # IDA keeps some template instances under their MSVC decorated name; our symbols pair
+            # by demangled name, so index those exports under the demangled form as well. The raw
+            # name stays in self.names: the registry keys aliases and proofs by it.
+            plain = demangled_export(name)
+            if plain is not None:
+                self.demangled[address] = plain
+                if normal_name(plain) != key:
+                    self.by_name.setdefault(normal_name(plain), []).append(address)
 
     # -- bytes ------------------------------------------------------------------------
     @property
@@ -840,4 +863,6 @@ class Artist:
         if original is None:
             return False
         normalized = normal_name(name)
-        return normalized == normal_name(original) or normalized in self.folded_names.get(address, ())
+        plain = self.demangled.get(address) if hasattr(self, "demangled") else None
+        return (normalized == normal_name(original) or normalized in self.folded_names.get(address, ())
+                or (plain is not None and normalized == normal_name(plain)))

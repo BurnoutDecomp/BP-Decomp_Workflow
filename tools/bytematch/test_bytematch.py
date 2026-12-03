@@ -358,6 +358,27 @@ def test_folded_alias_applies_to_a_native_leaf_in_an_export_hole(tmp_path):
     assert compare(obj.functions()[0], obj, art, caller, 8).status == "exact"
 
 
+def test_decorated_export_name_pairs_under_its_demangled_name(monkeypatch):
+    # IDA keeps some template instances under their MSVC decorated name (327 game functions,
+    # 2026-12-03). Our symbols pair by demangled name, so a decorated export must be indexed
+    # and matched under its demangled form too, while its raw name stays the registry key.
+    decorated = "??$_Push_heap@PAHHH@std@@YAXPAHHHH@Z"
+    plain = "std::_Push_heap<int *,int,int>"
+    real = artist.demangle
+    monkeypatch.setattr(artist, "demangle", lambda symbol: plain if symbol == decorated else real(symbol))
+    caller, callee = 0x821F1000, 0x821F1020
+    art = FakeArtist([(caller, "Caller", [bl_to(caller, callee), BLR]), (callee, decorated, [0x38600007, BLR])])
+    assert art.names[callee] == decorated
+    assert art.by_name[artist.normal_name(plain)] == [callee]
+    assert art.matches_name(callee, plain) and art.matches_name(callee, decorated)
+    obj = coff.ObjectFile(make_object([("Caller", [BL, BLR], [(0, plain, coff.REL_REL24)])]))
+    assert compare(obj.functions()[0], obj, art, caller, 8).status == "exact"
+    # A decorated string the demangler cannot decode (a truncated IDA name) is left alone.
+    broken = "??$_Sort@PAUContactT"
+    art = FakeArtist([(callee, broken, [0x38600007, BLR])])
+    assert art.by_name == {artist.normal_name(broken): [callee]}
+
+
 def test_register_difference_scores_below_100():
     address = 0x82100000
     art = FakeArtist([(address, "F", [0x7C691B78, 0x38600000, 0x38800000, BLR])])
