@@ -2,16 +2,16 @@
 name: x360-toolchain
 description: >-
   Set up and drive the native Xbox 360 toolchain that byte matching runs on: extract the XDK
-  6534.4 compiler from its setup's embedded CAB (an installed SDK on a machine without Visual
-  Studio 2008/2010 has no cl.exe, link.exe, include/ or lib/), point [x360].xdk in
-  build.config.toml at it, create the b5-decomp `x360` worktree `b5-x360/` and its vendor
-  submodules, pass `work match setup`, compile with `work match compile` (the branch's
-  build_x360.py owns the flags), read objects and /FAc listings, triage compile failures
-  (C++03 only: no nullptr, static_assert, enum class, range-for or C++11 auto; 32-bit big-endian
-  types; generated includes; src/pc excluded), prepare the linker (link.exe exits 0xC0000142
-  until prepare_x360_linker.py fixes its manifest), and keep `x360` in step with dev. Load before
-  locating or extracting the XDK, "cl is not recognized", "Cannot open include file" on the
-  native tree, a full native sweep, linking a XEX, or `work match setup` reporting MISSING.
+  6534.4 compiler from its setup's embedded CAB (an installed SDK without Visual Studio has no
+  cl.exe, link.exe, include/ or lib/), point [x360].xdk in build.config.toml at it, create the
+  `x360` worktree `b5-x360/` and its vendor submodules, pass `work match setup`, compile with
+  `work match compile` (build_x360.py owns the flags), triage compile failures (C++03 only;
+  32-bit big-endian types; generated includes; src/pc excluded), prepare the linker (link.exe
+  exits 0xC0000142 until prepare_x360_linker.py fixes its manifest), build a runnable XEX with
+  b5-x360/tools/x360/build_xex.py (compile, strict link, static check; agents never launch it),
+  and keep `x360` in step with dev. Load before locating the XDK, "cl is not recognized",
+  "Cannot open include file" on the native tree, a full native sweep, building or linking a XEX
+  ("an executable to try", an unresolved native external), or `work match setup` MISSING.
 ---
 
 # The Xbox 360 toolchain
@@ -123,6 +123,27 @@ compile gate of `work submit` ([`reconstruct-tu`](../reconstruct-tu/SKILL.md)).
   are described in `b5-x360/tools/x360/README.md`; they answer whole-image questions such as
   layout and CRT order.
 
+## Building a runnable XEX
+
+One command builds the whole native image from a clean `x360` checkout, links it strictly and
+checks it statically. Do not search for another pipeline: this is it.
+
+```powershell
+python -B <W>/tools/x360/build_xex.py --compile --jobs 6 --out <W>/build/x360/xex
+```
+
+- `<W>` is a worktree of `x360` at the commit you want; run the command from inside it (a detached worktree beside the others,
+  never `b5-x360/` while a ledger recording runs there). About 7 minutes at `--jobs 6`.
+- Output: `build/x360/xex/link-<head12>/default.xex` plus the PE, map, response file,
+  `result.json`, `diagnostics.json` (unresolved and duplicate symbols grouped by source folder) and
+  `mapped-image-verification.json`. The script refuses to overwrite an existing `link-<head12>/`.
+- A link failure is a source bug on `x360`: fix the owning declaration or give the missing member
+  its evidenced body, never a stub or a trap. Then rebuild.
+- **Never launch the XEX, Xenia or any emulator.** The maintainer runs it; agents verify statically.
+
+Inputs, the linked object set, the worktree setup without network access, and the traps:
+[references/build-xex.md](references/build-xex.md).
+
 ## Keeping x360 in step with dev
 
 `x360` began as a copy of `dev` and diverges by design: host adapters are removed and PC code
@@ -149,6 +170,8 @@ the branch's notifier (`b5-x360/.github/workflows/notify-workflow.yml` targets `
 | `b5-x360/tools/build_x360.py` | the branch's compiler driver: flags, include paths, PowerPC COFF check |
 | `b5-x360/tools/prepare_x360_linker.py` | a startable copy of the XDK linker |
 | `b5-x360/tools/extract_x360_loading_textures.py` | the generated loading-screen include |
+| `b5-x360/tools/x360/build_xex.py` | compile, strictly link and verify a runnable XEX (`link-<head12>/default.xex`) |
+| `b5-x360/tools/x360/xex_link_exclusions.json` | sources never linked into the XEX, each with its reason |
 | `b5-x360/tools/x360/` | strict-link pin, census, leaf supplement, XEX verification |
 | `tools/build/build_config.py` | the `[x360]` keys (`xdk`, `tree`) and their variables |
 
