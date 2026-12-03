@@ -670,7 +670,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
-        "Attrib::Attribute::~Attribute": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp"
+        "Attrib::Attribute::~Attribute": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
+        "CgsGui::CustomRenderComponentInterface::Destruct": "src/GameShared/GameClasses/Gui/View/CustomRenderer/CgsCustomRenderer.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -714,7 +715,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x38 calls the InputBuffer method at 0x827E30A8. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 25 declares InputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x3C calls the OutputBuffer method at 0x827E30E0. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 52 declares OutputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x28 calls the InputBuffer method at 0x827E3110. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 34 declares InputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
-        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations."
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
+        "CgsGui::CustomRenderComponentInterface::Destruct": "DWARF CgsCustomRenderer.h puts Construct / Destruct / GetRenderOutput / Render of CustomRenderComponentInterface in CgsCustomRenderer.cpp (:73 / :91 / :112 / :135) and its Destruct is an empty body. ARTIST has no standalone symbol for it: the derived Destruct bodies call the folded 4-byte blr at 0x8284CB38 -- InGameMessageRenderer::Destruct 0x82455758 (`bl 0x8284CB38` at 0x8245576C, then `li r11, 0` / `std r11, 0x12D8(r31)` = the road-rule BitArray<64> cleared), NetworkPlayerImageRenderer::Destruct 0x82445C58 and SatNavRenderer::Destruct 0x82445850. Our native typed Destruct (CgsCustomRenderer.cpp, defined out of line at 86a1a7efb) is the same 4-byte blr with no relocations, and with the call target aliased those three derived bodies are instruction-identical (92-95 percent now, the only difference being this call-target name)."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -23638,6 +23640,20 @@
       "const": true,
       "byte_match": true,
       "evidence": "ARTIST GetSerialisedResourceDescriptor branches to this existing 100-byte sampler sizer at 0x827F7BA4 with the typed shader technique. The original loop walks the eight-byte sampler records. The full native method name resolves the truncated original export, and the selected native sampler body is byte-identical over the full original extent."
+    },
+    "BrnSound::Vehicles::Engines::DualGinsuExhaustEffect::Creat": {
+      "symbol": "BrnSound::Vehicles::Engines::DualGinsuExhaustEffect::CreateObject",
+      "file": "GameSource/Sound/Vehicles/Engines/BrnDualGinsuExhaustEffect.cpp",
+      "x360_address": "0x826E4178",
+      "byte_match": true,
+      "evidence": "IDA truncated the export name to `Creat`. ARTIST's ClassTypeInfo<EffectObject> descriptor for DualGinsuExhaustEffect (0x82F2F5F8: id 0x10030, typeName \"DualGinsuExhaustEffect\", parent DualGinsuEffect::sTypeInfo) holds this address in its create slot 0x82F2F604 (x360rd), exactly where our source passes &DualGinsuExhaustEffect::CreateObject to the sTypeInfo constructor (DWARF declares `static EffectObject* CreateObject(uint32_t)` on every EffectObject leaf). The body is the sibling CreateObject shape (CollisionEffect::CreateObject 0x826BCEE8 and ScrapeEffect::CreateObject 0x826D36A8 are exact in the same form): `r5 = 0; if (r3) r5 = 1` for the allocator flavour, one MemBase::operator new(0x340, typeName, flavour), the DualGinsuExhaustEffect constructor, null test, then the +4 EffectObject base adjust. Measured with `work match diff` on the same two-arm body under the name Creat: exact 100.0 (92 B)."
+    },
+    "BrnSound::Vehicles::Engines::SweetenersEffect::CreateObjec": {
+      "symbol": "BrnSound::Vehicles::Engines::SweetenersEffect::CreateObject",
+      "file": "GameSource/Sound/Vehicles/Engines/BrnSweetenersEffect.cpp",
+      "x360_address": "0x826CF5A0",
+      "byte_match": true,
+      "evidence": "IDA truncated the export name to `CreateObjec`. ARTIST's ClassTypeInfo<EffectObject> descriptor for SweetenersEffect (0x82F2F670: id 0x10100, typeName \"SweetenersEffect\", parent BrnEffectObject::sTypeInfo) holds this address in its create slot 0x82F2F67C (x360rd), exactly where our source passes &SweetenersEffect::CreateObject to the sTypeInfo constructor. Same body shape as every sibling CreateObject: flavour select, MemBase::operator new(0x320, typeName, flavour), the SweetenersEffect constructor 0x826CF290, null test, +4 base adjust. Measured with `work match diff` on the same two-arm body under the name CreateObjec: exact 100.0 (92 B)."
     }
   },
   "sdk_entry_groups": {
@@ -40070,6 +40086,20 @@
       "size": 16,
       "tu": "src/GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
       "evidence": "The f32-resolution overload PackOrUnpackTime(Message*, CgsSystem::Time*, f32 lfResolution) (CgsMessage.h declares both overloads; ours at CgsMessage.cpp:525 returns PackOrUnpackTime(lpMessage, lpTimeField, 0, 0x7FFFFFFF, lfResolution)). ARTIST 0x8288EA60 is `lis r6,0x7FFF; li r5,0; ori r6,r6,0xFFFF; b sub_8288E7C0`, the same tail call with the seconds range [0, INT_MAX]. Its only ARTIST caller is BrnNetwork::PlayerFinishedRoundMessage::PackOrUnpack 0x8257A1E8 (call at 0x8257A24C, f1 = BrnNetwork::KF_NETWORK_TIME_ACCURACY), exactly where our source calls PackOrUnpackTime(this, &mFinishTime, <resolution>). net_r8_bodyeq reports EXACT against 0x8288EA60 for ours (16 B, the call to the unnamed 5-argument overload 0x8288E7C0 counted unverified)."
+    },
+    "0x8243AB68": {
+      "exported_name": "sub_8243AB68",
+      "symbol": "BrnGui::CrashNavPanel::SetRivalPanelData",
+      "size": 132,
+      "tu": "src/GameSource/Gui/Flow/Screen/Components/BrnCrashNavPanel.cpp",
+      "evidence": "DWARF BrnCrashNavPanel.h SetRivalPanelData(CgsID) overload (assert E_PANEL_RIVALS == mePanelType at BrnCrashNavPanel.cpp:760, `li r5,0x2F8`); called from CrashNavMap::UpdateRival 0x824B7258 (RIVAL arm: addi r3,r31,0x6E0 / ld r4,0x60B8(r31) / bl 0x8243AB68, exact at 53261c34f) as the second of three SetRivalPanelData overloads beside the named no-argument one at 0x8243AAC8. Our overload compiles exact (132 B) against 0x8243AB68 with the located assert (symdiff, source change not yet pushed)."
+    },
+    "0x8243ABF0": {
+      "exported_name": "sub_8243ABF0",
+      "symbol": "BrnGui::CrashNavPanel::SetRivalPanelData",
+      "size": 112,
+      "tu": "src/GameSource/Gui/Flow/Screen/Components/BrnCrashNavPanel.cpp",
+      "evidence": "DWARF BrnCrashNavPanel.h SetRivalPanelData(const PlayerName*, CgsID) overload (assert at BrnCrashNavPanel.cpp:787, `li r5,0x313`); called from CrashNavMap::UpdateRival 0x824B7258 (NETWORKRIVAL arm: addi r4,r31,0x60C8 = &mPlayerName / ld r5,0x60B8(r31) / bl 0x8243ABF0, exact at 53261c34f). NOT byte-exact yet: ARTIST calls the out-of-line sub_82430888 (RivalMapPanel::SetRivalData(name, id, cache)) where our object inlines it (408 B vs 112 B)."
     }
   },
   "native_leaf_functions": {
