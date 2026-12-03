@@ -1,13 +1,13 @@
 {
  "blob": "b0514d3381f01d528f1ce09f80ef7e6d9573e770",
- "commit": "f7e64cfeaeb2be3db923e4c55558f589ecaef955",
+ "commit": "6281f44847b5200de52d2f8daf227ab0d3ecdef1",
  "compiled": true,
- "measured": "2026-12-03T15:41:44Z",
+ "measured": "2026-12-03T22:04:45Z",
  "schema": 1,
  "source": "src/GameShared/GameClasses/SceneManager/CgsVolumeManager.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 68,
+ "unpaired": 70,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -29,13 +29,14 @@
   {"artist": "828B7A70", "artist_size": 292, "data_unchecked": 10, "name": "CgsContainers::ObjectPool<CgsSceneManager::VolumeManagerVolume,5048,int>::IsObjectAllocated", "score": 100.0, "size": 292, "status": "exact", "symbol": "?IsObjectAllocated@?$ObjectPool@UVolumeManagerVolume@CgsSceneManager@@$0BDLI@H@CgsContainers@@QBA_NH@Z"},
   {"artist": "828B7B98", "artist_size": 160, "data_unchecked": 7, "name": "CgsResource::ResourcePtr<CgsPhysics::CollisionMeshData>::operator->", "score": 100.0, "size": 160, "status": "exact", "symbol": "??C?$ResourcePtr@UCollisionMeshData@CgsPhysics@@@CgsResource@@QAAPAUCollisionMeshData@CgsPhysics@@XZ"},
   {"artist": "828B9218", "artist_size": 104, "name": "CgsContainers::ObjectPool<CgsSceneManager::VolumeSlot,4608,int>::Clear", "score": 100.0, "size": 104, "status": "exact", "symbol": "?Clear@?$ObjectPool@UVolumeSlot@CgsSceneManager@@$0BCAA@H@CgsContainers@@QAAXXZ"},
+  {"artist": "828C4198", "artist_size": 1152, "first_diff": 8, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::Insert", "score": 27.5, "size": 508, "status": "nonmatching", "symbol": "?Insert@?$IndexedHashTable@UVolumeId@CgsSceneManager@@I$0OD@@CgsContainers@@QAAXPAV?$IndexedHashTableElement@UVolumeId@CgsSceneManager@@I@2@@Z"},
   {"artist": "828C5B88", "artist_size": 168, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::GetInternal", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetInternal@?$IndexedHashTable@UVolumeId@CgsSceneManager@@I$0OD@@CgsContainers@@AAAPAV?$IndexedLinkedListNode@U?$IndexedHashTableElementData@UVolumeId@CgsSceneManager@@I@CgsContainers@@G@2@UVolumeId@CgsSceneManager@@PAPAV?$IndexedLinkedList@U?$IndexedHashTableElementData@UVolumeId@CgsSceneManager@@I@CgsContainers@@G@2@@Z"},
   {"artist": "828C5E68", "artist_size": 348, "first_diff": 52, "name": "CgsSceneManager::VolumeManager::GetRwVolume", "score": 77.3, "size": 304, "status": "nonmatching", "symbol": "?GetRwVolume@VolumeManager@CgsSceneManager@@QBAPBUVolume@VolRef@2@H@Z"},
   {"artist": "828CC300", "artist_size": 124, "data_unchecked": 2, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::Get", "score": 100.0, "size": 124, "status": "exact", "symbol": "?Get@?$IndexedHashTable@UVolumeId@CgsSceneManager@@I$0OD@@CgsContainers@@QBAPBIUVolumeId@CgsSceneManager@@@Z"},
-  {"artist": "828CC380", "artist_size": 572, "data_unchecked": 10, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::Remove", "score": 100.0, "size": 572, "status": "exact", "symbol": "?Remove@?$IndexedHashTable@UVolumeId@CgsSceneManager@@I$0OD@@CgsContainers@@QAAXUVolumeId@CgsSceneManager@@@Z"},
-  {"artist": "828CFD38", "artist_size": 144, "name": "CgsSceneManager::VolumeManager::Prepare", "score": 100.0, "size": 144, "status": "exact", "symbol": "?Prepare@VolumeManager@CgsSceneManager@@QAA_NXZ"},
+  {"artist": "828CC380", "artist_size": 572, "first_diff": 8, "name": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::Remove", "score": 30.0, "size": 148, "status": "nonmatching", "symbol": "?Remove@?$IndexedHashTable@UVolumeId@CgsSceneManager@@I$0OD@@CgsContainers@@QAAXUVolumeId@CgsSceneManager@@@Z"},
+  {"artist": "828CFD38", "artist_size": 144, "first_diff": 44, "name": "CgsSceneManager::VolumeManager::Prepare", "score": 58.6, "size": 88, "status": "nonmatching", "symbol": "?Prepare@VolumeManager@CgsSceneManager@@QAA_NXZ"},
   {"artist": "828CFDC8", "artist_size": 284, "data_unchecked": 7, "name": "CgsSceneManager::VolumeManager::RemoveVolume", "score": 100.0, "size": 284, "status": "exact", "symbol": "?RemoveVolume@VolumeManager@CgsSceneManager@@QAAXUVolumeId@2@@Z"},
   {"artist": "828CFEE8", "artist_size": 192, "data_unchecked": 4, "name": "CgsSceneManager::VolumeManager::ReplaceDynamicVolume", "score": 100.0, "size": 192, "status": "exact", "symbol": "?ReplaceDynamicVolume@VolumeManager@CgsSceneManager@@QAAXUVolumeId@2@PBUVolume@VolRef@2@@Z"},
-  {"artist": "828D1708", "artist_size": 1604, "first_diff": 8, "name": "CgsSceneManager::VolumeManager::AddDynamicVolume", "score": 21.3, "size": 872, "status": "nonmatching", "symbol": "?AddDynamicVolume@VolumeManager@CgsSceneManager@@QAAHUVolumeId@2@EPBUVolume@VolRef@2@@Z"}
+  {"artist": "828D1708", "artist_size": 1604, "first_diff": 8, "name": "CgsSceneManager::VolumeManager::AddDynamicVolume", "score": 21.6, "size": 872, "status": "nonmatching", "symbol": "?AddDynamicVolume@VolumeManager@CgsSceneManager@@QAAHUVolumeId@2@EPBUVolume@VolRef@2@@Z"}
  ]
 }

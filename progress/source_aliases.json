@@ -24049,6 +24049,41 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST 0x82BA1DA0 is the destructor slot of SinePlayer's vftable (0x8217F544): vptr reinstall to the base PlugIn table 0x820AA810 and a conditional operator delete, the body of PlugIn's implicit deleting destructor. The audio MAP lists ??_ESinePlayer and ??_GSinePlayer@core@audio@rw@@UAAPAXI@Z at one address (82855cc8), the same function under both names; the compiled SinePlayer.cpp object holds ??_GSinePlayer in its COMDAT and ??_ESinePlayer in the vftable."
+    },
+    "short,541>::Insert": {
+      "symbol": "CgsContainers::IndexedHashTable<CgsSceneManager::EntityId,unsigned short,541>::Insert",
+      "x360_address": "0x828C37D0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST export name 'short,541>::Insert' (truncated); asserts 'IndexedHashTable accessed when uninitialised' with CgsIndexedHashTable.h line 232 (li r5,0xe8) and the streamed '2 elements with the same key inserted: ' at :263, matching DWARF CgsIndexedHashTable.h:230 Insert(IndexedHashTableElement<CgsSceneManager::EntityId,uint16_t>*); 12-byte node stride (EntityId key, u16 value) and modulo 0x21D (541); the sibling GetInternal 0x828C5958 and Remove 0x828CBCD8 carry the same template arguments by name."
+    },
+    "int,509>::Insert": {
+      "symbol": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeInstanceId,unsigned int,509>::Insert",
+      "x360_address": "0x828C3C88",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST export name 'int,509>::Insert' (truncated); same :232/:263 asserts; DWARF CgsIndexedHashTable.h:230 Insert(IndexedHashTableElement<CgsSceneManager::VolumeInstanceId,uint32_t>*); 24-byte node stride, 64-bit key compare, modulo 509; sibling GetInternal 0x828C59F0 named with these arguments."
+    },
+    "int,227>::Insert": {
+      "symbol": "CgsContainers::IndexedHashTable<CgsSceneManager::VolumeId,unsigned int,227>::Insert",
+      "x360_address": "0x828C4198",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST export name 'int,227>::Insert' (truncated); same :232/:263 asserts; DWARF CgsIndexedHashTable.h:230 Insert(IndexedHashTableElement<CgsSceneManager::VolumeId,uint32_t>*); 24-byte node stride, 64-bit key compare, modulo 227; sibling GetInternal 0x828C5B88 named with these arguments."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetGlob": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetGlobalRaceCarIndex",
+      "x360_address": "0x823100C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA kept a truncated name (...::RCEntityActiveRaceCarOutputInterface::GetGlob); DWARF BrnRaceCarEntityModuleOutputInterface.h:318 declares exactly one such member, `EGlobalRaceCarIndex GetGlobalRaceCarIndex(EActiveRaceCarIndex) const`. The 120 B body asserts its index >= 0 and < 8 (li 0x342 / 0x343, h:834/:835) and returns the word at this + (index + 0xA06) * 4. ModeManager::RemoteRaceCarHitsCheckpoint 0x82340930 is instruction-identical to ours at x360 (99.0) apart from this single call. Same content as state-r9-names.json (the round-7 request shape), name_evidence true."
+    },
+    "BrnPhysics::PotentialContactOrderer::Ge": {
+      "symbol": "BrnPhysics::PotentialContactOrderer::GetContact",
+      "file": "GameSource/Physics/PhysicsUtilities/BrnPotentialContactOrderer.cpp",
+      "x360_address": "0x825B37B8",
+      "byte_match": true,
+      "evidence": "IDA truncated the export name to `...PotentialContactOrderer::Ge`. DWARF PotentialContactOrderer.h:56 declares `const PotentialContact * GetContact(int32_t)` (the unity dump lists liValidCount :172 / liLoop :174); ARTIST's tripwire names that header at line 186 and the body returns the liIndex-th entry whose mbValid byte (+8, stride 12) is set. Compared by address (msgs/physnd-r5/cmpaddr.py) against the source with the tripwire at PotentialContactOrderer.h:186: exact 100.0, 160 B. Callers: BrnVehicleManager.cpp's crash-prediction group flush (DWARF BrnVehicleManager.cpp:5087 calls PotentialContactOrderer::GetContact)."
     }
   },
   "sdk_entry_groups": {
@@ -40567,6 +40602,30 @@
       "symbol": "CgsGraphics::Im3dBase<CgsGraphics::BasicColouredTexturedVertex>::SetTransform",
       "size": 240,
       "evidence": "ARTIST 0x827DC478 (240 B, unnamed sub_827DC478, called only from Im3dRenderBufferBase<BasicColouredTexturedVertex>::HandleCommand 0x827E1878) is the two-argument Im3dBase<BasicColouredTexturedVertex>::SetTransform(const Matrix44&, const Matrix44&) (DWARF CgsIm3d.h:318, local lWVPMatrix at :320, built through operator*, three Mult entries in the call list). Forced pairing against our CgsIm3dRenderBuffer.cpp copy (overload of 240 B): the only difference is the callee name of the final SetTransform call (0x8227B8A0)."
+    },
+    "0x825A5288": {
+      "exported_name": "sub_825A5288",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyData::AddContact",
+      "size": 88,
+      "evidence": "AddContact(const TrafficContact&) (DWARF BrnContactSpyData.h declares one AddContact overload per queue type; the Physics unity dump lists them with `const TrafficContact & lContact`). The body is a tail of CgsModule::BaseEventQueue<TrafficContact>::AddEventSafe 0x825A33F8 on the manager's traffic queue member; PhysicsModule::StoreContact 0x825A5DB0 (exact in x360) calls it from the TRAFFIC_VEHICLE arm right after BaseContact::Construct on a TrafficContact local (0x825A5EB8). Compared by address with msgs/physnd-r5/cmpaddr.py against our overload: exact 100.0, 88 B. Overload of the already named RaceCarContact one 0x825A5230."
+    },
+    "0x825A52E0": {
+      "exported_name": "sub_825A52E0",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyData::AddContact",
+      "size": 92,
+      "evidence": "AddContact(const PhysicalCarPartContact&): calls CgsModule::BaseEventQueue<PhysicalCarPartContact>::AddEventSafe 0x825A34B8 on the part queue member. StoreContact 0x825A5DB0 calls it from both the deformable-part arm (0x825A5EF8, after CreateDetachedPartContactEvent) and the detached-wheel arm (0x825A5F38). Compared by address: exact 100.0, 92 B."
+    },
+    "0x825A5340": {
+      "exported_name": "sub_825A5340",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyData::AddContact",
+      "size": 92,
+      "evidence": "AddContact(const PropContact&) (DWARF Physics unity dump `ContactSpyData::AddContact(const PropContact & lContact)`): calls CgsModule::BaseEventQueue<PropContact>::AddEventSafe 0x825A3570 on the prop queue member. StoreContact 0x825A5DB0 calls it at the end of the PROP arm (0x825A6000). Compared by address: exact 100.0, 92 B."
+    },
+    "0x82233A28": {
+      "exported_name": "sub_82233A28",
+      "symbol": "BrnResource::VehicleList::GetVehicleData",
+      "size": 88,
+      "evidence": "ARTIST body: r31=this; r3=GetVehicleIndex(this, id) (bl 0x822188C8); if (index >= 0) tail-calls VehicleList::GetVehicleData(this, index) (bl 0x822187E0) else returns 0. DWARF VehicleList.h:109 `const VehicleListEntry * GetVehicleData(CgsID) const`; DWARF VehicleList.h:112 GetVehicleIndex(CgsID) is the callee. Callers pass CgsIDCompress's 64-bit result in r4: ProcessGetVehicleRequest 0x8266FF74..0x8266FF84, ProcessUnloadVehicleRequest 0x82672F08..0x82672F18."
     }
   },
   "native_leaf_functions": {
