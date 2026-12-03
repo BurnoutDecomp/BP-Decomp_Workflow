@@ -335,6 +335,29 @@ def test_folded_callee_identity_matches_only_its_attested_address(tmp_path):
     assert art.name_at(folded) == "Canonical"
 
 
+def test_folded_alias_applies_to_a_native_leaf_in_an_export_hole(tmp_path):
+    # The fold's address has no export row: a native_leaf proof names it. Its aliases must still
+    # verify a caller that calls the shared body under another name (0x82836DC8, 2026-12-03).
+    caller, leaf = 0x821F1000, 0x821F1020
+    image = FakeArtist([(caller, "Caller", [bl_to(caller, leaf), BLR]), (leaf, "Leaf", [0x38600007, BLR])])
+    pack_path = tmp_path / "artist.json.gz"
+    pack = {key: row for key, row in image.pack.items() if int(key, 16) != leaf}
+    pack_path.write_bytes(gzip.compress(json.dumps({"functions": pack}).encode()))
+    aliases = tmp_path / "source_aliases.json"
+    aliases.write_text(json.dumps({
+        "native_leaf_functions": {
+            f"0x{leaf:08X}": {"symbol": "Leaf", "size": 8, "caller": f"{caller:X}", "call_site": f"{caller:X}"}},
+        "folded_functions": {f"0x{leaf:08X}": {"exported_name": "Leaf", "aliases": {"Alternate": "a.cpp"}}},
+    }), encoding="utf-8")
+    art = Artist(pack=load_pack(pack_path, aliases_path=aliases),
+                 read=lambda address, size: b"" if address == PDATA_START else image.bytes(address, size))
+    art._extents = {}
+    assert art.matches_name(leaf, "Leaf") and art.matches_name(leaf, "Alternate")
+    assert not art.matches_name(leaf, "Unrelated")
+    obj = coff.ObjectFile(make_object([("Caller", [BL, BLR], [(0, "Alternate", coff.REL_REL24)])]))
+    assert compare(obj.functions()[0], obj, art, caller, 8).status == "exact"
+
+
 def test_register_difference_scores_below_100():
     address = 0x82100000
     art = FakeArtist([(address, "F", [0x7C691B78, 0x38600000, 0x38800000, BLR])])

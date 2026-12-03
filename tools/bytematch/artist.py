@@ -93,10 +93,16 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
                 row["name"] = proof["symbol"]
                 if exported_name in xdk_aliases and "sdk_provider" in proof:
                     row["sdk_provider"] = proof["sdk_provider"]
+        leaf_folds = {}
         for address, proof in registry.get("folded_functions", {}).items():
             row = functions.get(address)
-            if row and row["name"] == proof["exported_name"]:
+            if row and row.get("name") == proof["exported_name"]:
                 row["folded_names"] = tuple(proof["aliases"])
+            elif row is None:
+                # An export hole has no row: a native leaf (added below) may name the shared body.
+                leaf = registry.get("native_leaf_functions", {}).get(address)
+                if leaf and "previous_size" not in leaf and leaf["symbol"] == proof["exported_name"]:
+                    leaf_folds[address] = tuple(proof["aliases"])
         for address, proof in registry.get("identified_functions", {}).items():
             row = functions.get(address)
             exported = row["name"] if row is not None else None
@@ -113,6 +119,10 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
                         row[kind] = proof
                 else:
                     functions.setdefault(address, {"unlisted": True, kind: proof})
+        for address, names in leaf_folds.items():
+            row = functions.get(address)
+            if row and row.get("native_leaf", {}).get("symbol") == registry["folded_functions"][address]["exported_name"]:
+                row["folded_names"] = names
         for address, proof in registry.get("sdk_entry_groups", {}).items():
             if not proof["entries"] or functions.get(address, {}).get("name") != proof["entries"][0]:
                 raise ValueError(f"SDK entry group {address} no longer agrees with the export")
@@ -232,6 +242,9 @@ class Artist:
             if "native_exception" in row:
                 native_exceptions[address] = row["native_exception"]
             if row.get("unlisted"):
+                # A folded body in an export hole is named by its native leaf; keep its aliases.
+                if row.get("folded_names"):
+                    self.folded_names[address] = {normal_name(name) for name in row["folded_names"]}
                 continue
             self.names[address] = row["name"]
             if "sdk_provider" in row:
