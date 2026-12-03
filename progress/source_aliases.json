@@ -1718,6 +1718,16 @@
         "AptScriptColour::`vector deleting destructor'": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp"
       },
       "evidence": "ARTIST typed AptScriptColour::AptScriptColour at 0x82AF0EE0 binds the class vtable at 0x82145C00, whose deleting slot +0x38 ends at 0x82AF58B8. DecFIGS 0xF4BDF8 independently names the class's D0 deleting destructor. XDK emits the class-specific scalar body and aliases its vector wrapper to that one address in the W82 production map and matching typed vtable slot. All 92 bytes and each call and data operand match. The ARTIST original body tests deleting bit 0 without an array destruction path."
+    },
+    "0x82586578": {
+      "exported_name": "BrnNetwork::EventScoresManagerDebugComponent::Destruct",
+      "evidence": "Our BrnNetwork::RoadRulesManagerDebugComponent::Destruct (src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp) is byte-exact against 0x82586578 (12 B; net_r8_bodyeq.py). ARTIST names the same address EventScoresManagerDebugComponent::Destruct (exact in BrnNetworkEventScoresManagerDebugComponent.cpp). NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 where ours calls the RoadRulesManagerDebugComponent version, so with the alias it is the only difference left in that 95.8 caller (the other callee, 0x8257B988, is already aliased).",
+      "aliases": {
+        "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp"
+      },
+      "call_evidence": {
+        "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 (12 B, our body exact at the address); ours calls RoadRulesManagerDebugComponent::Destruct there. Expected after the fold: Destruct becomes exact (95.8 now, callee name line only)."
+      }
     }
   },
   "xdk_functions": {
@@ -40472,6 +40482,36 @@
       "symbol": "CgsNetwork::FloatQuantiser::Pack",
       "size": 536,
       "evidence": "The resolution-form overload FloatQuantiser::Pack(float value, float min, float max, float maxAcceptableError, uint32_t* packed, int32_t* numBitsUsed) (DWARF CgsFloatQuantiser.cpp:33); the bit-count form at 0x82882768 (448 B) is the one ARTIST names. Both overloads normalise to one qualified name, so naming it needs an identified_functions entry for the address. No byte_match claimed: the resolution form has not been measured against 0x82882928 separately."
+    },
+    "0x82276A68": {
+      "exported_name": "sub_82276A68",
+      "symbol": "shadow::Device::SetState",
+      "size": 104,
+      "evidence": "104 B: lbz 0x83010907 (blend-state lock byte), compare against the shadow word 0x83010964 (device shadow base 0x83010950 + 0x14), Xbox2SetStateLowLevelShadowed, store the new state into 0x83010964. Called with the state library's blend word (lib+4, 0x83010F24) at 0x8228BBF8-0x8228BC34 (SparkRenderer::Dispatch). Sibling ImRendererBase::SetState(const BlendState*) 0x82276D08 (named) does the same on the same slot after its mgpActiveRenderer assert."
+    },
+    "0x82276AD0": {
+      "exported_name": "sub_82276AD0",
+      "symbol": "shadow::Device::SetState",
+      "size": 104,
+      "evidence": "104 B: lbz 0x83010904 (depth-stencil lock byte), shadow word 0x83010A28 (base + 0xD8), same store pattern. Called with the state library's depth-stencil word (lib+0x2C, 0x83010F4C) at 0x8228BC40 (SparkRenderer::Dispatch). Sibling ImRendererBase::SetState(const DepthStencilState*) 0x82276DA8 uses the same slot."
+    },
+    "0x82276B38": {
+      "exported_name": "sub_82276B38",
+      "symbol": "shadow::Device::SetState",
+      "size": 104,
+      "evidence": "104 B: lbz 0x83010905 (rasteriser lock byte), shadow word 0x83010A2C (base + 0xDC), same store pattern. Called with the state library's rasteriser word (lib+0x1C, 0x83010F3C) at 0x8228BC38 (SparkRenderer::Dispatch). Sibling ImRendererBase::SetState(const RasterizerState*) 0x82276E48 uses the same slot."
+    },
+    "0x82276DA8": {
+      "exported_name": "sub_82276DA8",
+      "symbol": "CgsGraphics::ImRendererBase::SetState",
+      "size": 156,
+      "evidence": "156 B: asserts mgpActiveRenderer (0x83010F9C, CgsImRenderer.h) like the named 0x82276D08, then the depth-stencil lock byte 0x83010904 and shadow word 0x83010A28. TrailRenderer::BeginRender 0x82284468 calls it first with the library's depth-stencil word (lib+0x2C)."
+    },
+    "0x82276E48": {
+      "exported_name": "sub_82276E48",
+      "symbol": "CgsGraphics::ImRendererBase::SetState",
+      "size": 156,
+      "evidence": "156 B: asserts mgpActiveRenderer 0x83010F9C, then the rasteriser lock byte 0x83010905 and shadow word 0x83010A2C. TrailRenderer::BeginRender 0x82284468 calls it last with the library's rasteriser word (lib+0x1C); LionParticleRender::BeginRendering 0x82289568 calls it with dword_83010F3C."
     }
   },
   "native_leaf_functions": {
