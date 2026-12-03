@@ -1,20 +1,21 @@
 {
  "blob": "f5cd9e40c0535b6a0bb41f6880ca5e7be5e2f183",
- "commit": "44dd85308d43bf42c09c1d99f41d79916d7c8ce1",
+ "commit": "ed6d89c3a973b5a1bf158ad473d3e495709958ec",
  "compiled": true,
- "measured": "2026-11-26T22:02:49Z",
+ "measured": "2026-12-03T14:31:58Z",
  "schema": 1,
  "source": "src/GameSource/Gui/CustomRenderer/Renderers/BrnNetworkPlayerImageRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 17,
+ "unpaired": 16,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F05C8", "artist_size": 20, "name": "rw::BaseResourceDescriptor::BaseResourceDescriptor", "score": 100.0, "size": 20, "status": "exact", "symbol": "??0BaseResourceDescriptor@rw@@QAA@XZ"},
+  {"artist": "821F1E18", "artist_size": 52, "name": "CgsResource::BaseResourcePtr::~BaseResourcePtr", "score": 100.0, "size": 52, "status": "exact", "symbol": "??1BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
-  {"artist": "82445A50", "artist_size": 216, "first_diff": 0, "name": "BrnGui::NetworkPlayerImageRenderer::Construct", "score": 28.3, "size": 152, "status": "nonmatching", "symbol": "?Construct@NetworkPlayerImageRenderer@BrnGui@@UAAXXZ"},
+  {"artist": "82445A50", "artist_size": 216, "first_diff": 28, "name": "BrnGui::NetworkPlayerImageRenderer::Construct", "score": 59.4, "size": 188, "status": "nonmatching", "symbol": "?Construct@NetworkPlayerImageRenderer@BrnGui@@UAAXXZ"},
   {"artist": "82445B28", "artist_size": 304, "first_diff": 8, "name": "BrnGui::NetworkPlayerImageRenderer::Release", "score": 43.0, "size": 292, "status": "nonmatching", "symbol": "?Release@NetworkPlayerImageRenderer@BrnGui@@UAA_NXZ"},
-  {"artist": "82445C58", "artist_size": 76, "first_diff": 0, "name": "BrnGui::NetworkPlayerImageRenderer::Destruct", "score": 35.7, "size": 36, "status": "nonmatching", "symbol": "?Destruct@NetworkPlayerImageRenderer@BrnGui@@UAAXXZ"},
+  {"artist": "82445C58", "artist_size": 76, "calls_wrong": [{"artist": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct", "at": 20, "ours": "CgsGui::CustomRenderComponentInterface::Destruct"}], "first_diff": 20, "name": "BrnGui::NetworkPlayerImageRenderer::Destruct", "score": 94.7, "size": 76, "status": "nonmatching", "symbol": "?Destruct@NetworkPlayerImageRenderer@BrnGui@@UAAXXZ"},
   {"artist": "82445CA8", "artist_size": 24, "name": "BrnGui::NetworkPlayerImageRenderer::GetID", "score": 100.0, "size": 24, "status": "exact", "symbol": "?GetID@NetworkPlayerImageRenderer@BrnGui@@UBA_KXZ"},
   {"artist": "82445CC0", "artist_size": 404, "first_diff": 32, "name": "BrnGui::NetworkPlayerImageRenderer::GetRenderOutput", "score": 80.2, "size": 404, "status": "nonmatching", "symbol": "?GetRenderOutput@NetworkPlayerImageRenderer@BrnGui@@UAAPAVTexture@renderengine@@HPAHPAUImRendererSet@CgsGui@@@Z"},
   {"artist": "82445E58", "artist_size": 212, "first_diff": 4, "name": "BrnGui::NetworkPlayerImageRenderer::SwapBuffers", "score": 73.2, "size": 236, "status": "nonmatching", "symbol": "?SwapBuffers@NetworkPlayerImageRenderer@BrnGui@@QAAXXZ"},
@@ -23,7 +24,6 @@
   {"artist": "824461A0", "artist_size": 148, "data_unchecked": 3, "name": "BrnGui::NetworkPlayerImageRenderer::PrepareDefaultTexture", "score": 100.0, "size": 148, "status": "exact", "symbol": "?PrepareDefaultTexture@NetworkPlayerImageRenderer@BrnGui@@AAAXXZ"},
   {"artist": "82449C80", "artist_size": 32, "name": "BrnGui::NetworkPlayerImageRenderer::Update", "score": 100.0, "size": 32, "status": "exact", "symbol": "?Update@NetworkPlayerImageRenderer@BrnGui@@UAAXXZ"},
   {"artist": "82449CA0", "artist_size": 500, "first_diff": 8, "name": "BrnGui::NetworkPlayerImageRenderer::RecvEvent", "score": 50.4, "size": 404, "status": "nonmatching", "symbol": "?RecvEvent@NetworkPlayerImageRenderer@BrnGui@@UAAXPBUEvent@CgsModule@@H@Z"},
-  {"artist": "82451560", "artist_size": 1476, "first_diff": 8, "name": "BrnGui::NetworkPlayerImageRenderer::Prepare", "score": 25.6, "size": 1244, "status": "nonmatching", "symbol": "?Prepare@NetworkPlayerImageRenderer@BrnGui@@UAA_NPAV?$GuiEventQueueBase@$0BAAA@$0BA@@CgsGui@@PAUIResourceAllocator@rw@@1@Z"},
-  {"artist": "828476B0", "artist_size": 12, "name": "CgsGui::CustomRenderComponentInterface::Construct", "score": 100.0, "size": 12, "status": "exact", "symbol": "?Construct@CustomRenderComponentInterface@CgsGui@@UAAXXZ"}
+  {"artist": "82451560", "artist_size": 1476, "first_diff": 8, "name": "BrnGui::NetworkPlayerImageRenderer::Prepare", "score": 25.6, "size": 1244, "status": "nonmatching", "symbol": "?Prepare@NetworkPlayerImageRenderer@BrnGui@@UAA_NPAV?$GuiEventQueueBase@$0BAAA@$0BA@@CgsGui@@PAUIResourceAllocator@rw@@1@Z"}
  ]
 }
