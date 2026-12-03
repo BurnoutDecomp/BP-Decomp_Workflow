@@ -18,9 +18,9 @@ Primary evidence:
 
 Naming/type corroboration:
 
-- IDA Files/ProStreet08Milestone.pdb, an Oct-2007 X360 rwaudiocore PDB, gives the
+- The X360 audio PDB gives the
   exact shared-vendor layouts and names quoted below.
-- IDA Files/ProStreet08Milestone.map gives
+- The audio MAP gives
   ?AcquireStream@StreamPool@core@audio@rw@@QAAPAXMP6AXPAX@Z0@Z and
   ?ReleaseStream@StreamPool@core@audio@rw@@QAAXPAX@Z.
 - The LegacySrc vendor header streampool.h independently gives the same public
@@ -99,7 +99,7 @@ The handle is dereferenced without a null or ownership check at 0x82B6BC5C.
 ## Corrected typed layout
 
 The provisional Hungarian names in the input dossier are offsets-correct but are
-not the real rwaudiocore vendor names. The X360 ProStreet PDB and Feb vendor header
+not the real rwaudiocore vendor names. The X360 audio PDB and Feb vendor header
 agree on the following names.
 
 ### StreamPool (X360 console layout)

@@ -9,7 +9,7 @@ recovered fields and not a reconstruction.
 **Method.** `file_off = 0x3000 + vaddr - 0x82000000`, big-endian, from
 `IDA Files/BURNOUT_X360_ARTIST_Decrypted_Uncompressed.xex`. Field names/offsets from
 `rw::audio::core::PlugInDescRunTime` (`vendor/renderware/include/rw/audio/core/PlugIn.h`,
-console sizeof 52 / 0x34, ProStreet-PDB-confirmed). Independent of the codex decode fleet
+console sizeof 52 / 0x34, audio-PDB-confirmed). Independent of the codex decode fleet
 — deliberately, so it is a cross-check rather than an echo.
 
 ---

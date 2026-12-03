@@ -4,7 +4,7 @@ This report records the recovered `Dac` plug-in implementation from
 `BURNOUT_X360_ARTIST.XEX`. The X360 `assembly` listings are the behavioural and ABI
 authority. Names and declaration shapes come from the RenderWare audio headers already
 reconstructed in this tree and from the `rw::audio::core` records in
-`IDA Files/ProStreet08Milestone.pdb`; those names are used only where the ARTIST stores
+the X360 audio PDB; those names are used only where the ARTIST stores
 or loads attest the corresponding offset.
 
 No `Dac.h` or `Dac.cpp` exists in the current PC tree. The two helpers used by the final

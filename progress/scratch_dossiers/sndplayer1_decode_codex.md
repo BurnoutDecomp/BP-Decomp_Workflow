@@ -6,7 +6,7 @@ read from `IDA Files/BURNOUT_X360_ARTIST_Decrypted_Uncompressed.xex` with
 `file_off = 0x3000 + vaddr - 0x82000000`, big-endian: the template initializer at
 `0x82B9D368` (file `0x00BA0368`), `SndPlayer1::EventEvent` at `0x82BA5C48`
 (file `0x00BA8C48`), and the stream accessor at `0x82BBD948` (file `0x00BC0948`).
-ProStreet PDB names are used only where the ARTIST accesses independently attest the
+X360 audio PDB names are used only where the ARTIST accesses independently attest the
 field; the ARTIST offset and behavior always win.
 
 ## 1. GetSize
@@ -400,8 +400,8 @@ target; the wrapper loads its decode callback from `Decoder+0x14` and invokes it
 - Do not use console `0x50*n+4` on x64.  `base+4` places a double-leading
   RequestExternal at only four-byte alignment.  Use a typed/aligned storage header or
   separate allocations and `sizeof(RequestExternal)`.
-- Do not import the ProStreet fixed extent unchanged.  ARTIST explicitly has unknown
-  byte `+0x1CF` and timer flag `+0x1D0`; ProStreet names the timer flag at `+0x1CF`.
+- Do not import the audio PDB's fixed extent unchanged.  ARTIST explicitly has unknown
+  byte `+0x1CF` and timer flag `+0x1D0`; the audio PDB names the timer flag at `+0x1CF`.
   Preserve the ARTIST extra byte as unknown until a reader names it.
 - Implement one `ComputeLayout(config)` used by both GetSize and CreateInstance:
   start the declick array after the naturally widened host object (preserving required

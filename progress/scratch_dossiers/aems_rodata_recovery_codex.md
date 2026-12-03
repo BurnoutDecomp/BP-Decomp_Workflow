@@ -31,7 +31,7 @@ public:
     // gap before +0x24 is the (un-homed) object header / per-type hooks and is
     // preserved as opaque storage so offsets stay exact.
     char mHeader[0x24]; // +0x00 .. +0x23 -- opaque object header (un-homed here)
-    // FLAG (rwaudio PDB reconcile -- ProStreet08Milestone.pdb): PDB struct
+    // FLAG (rwaudio PDB reconcile -- the X360 audio PDB): PDB struct
     // rw::audio::core::PlugInDescRunTime [sizeof=52] names the +0x00..+0x23 prefix this
     // recon left opaque: +0x00 char* name; +0x04 GetSize(PlugInConfig*); +0x08
     // CreateInstance(PlugIn*,void*); +0x0C pPreProcess; +0x10 pProcess; +0x14 pChannelMaps;

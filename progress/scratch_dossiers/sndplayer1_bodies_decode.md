@@ -600,7 +600,7 @@ already a named member).
      +0x1CE mNextFeedSlotToFree    -- Process @0x82BA0A70 consumes and advances it
      +0x1CF mNextFeedSlotToCleanup -- FeedCleanup releases up to +0x1CE  [3.03 addition]
    The LegacySrc vendor header (2.11.00) ends at mNextFeedSlotToFree, confirming +0x1CF and
-   +0x1D0 are the 3.03 additions -- and that ProStreet's PDB, which names the timer flag at
+   +0x1D0 are the 3.03 additions -- and that the X360 audio PDB, which names the timer flag at
    +0x1CF, is a DIFFERENT build. Keep ARTIST's extra byte.
    Related latent asymmetry, faithful, do not "fix": StopHandler @0x82BA4540..0x82BA4560 resets
    +0x1CD and +0x1CE but NOT +0x1CF.

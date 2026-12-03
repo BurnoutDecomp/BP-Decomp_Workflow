@@ -13,10 +13,10 @@ The previously anonymous data objects are:
 | `unk_82F87D68` | `Butterworth::sCoefficientsB` | `float [4][5]` |
 
 Those names are independently corroborated by the same-era `rwaudiocore` symbols in
-`IDA Files/ProStreet08Milestone.map`: `sCoefficientAMultipliers` at map line 112369,
+the audio MAP: `sCoefficientAMultipliers` at map line 112369,
 `sButterworthPolynomials` at line 112381, `sCoefficientsB` at line 112395, and
 `Butterworth::MAX_ORDER` at line 4112. All numeric content below comes from the ARTIST
-XEX, not from ProStreet.
+XEX, not from the audio MAP.
 
 `unk_82F87B88` is the order-1 through order-4 normalized analog Butterworth denominator
 table. `unk_82F87BD8` is the exact integer matrix which expands the bilinear-transform
@@ -326,7 +326,7 @@ phantom sixth argument.
 The machine return register is incidental but deterministic for valid input: the outer
 index in `r3` is incremented at `0x82B648A8` and exits as `N+1`; nothing subsequently
 rewrites `r3`. Both callers discard it. A host adapter matching the currently committed
-header may return `order+1`; the same-middleware ProStreet mangled symbol describes the
+header may return `order+1`; the same-middleware audio MAP mangled symbol describes the
 source-level method as `void`, so no source logic should depend on this incidental value.
 
 ### 2.2 High-pass caller @ `0x82B976E0`
@@ -692,7 +692,7 @@ int Butterworth::CalculateFilterCoefficients(Butterworth *self,
         self->mCoefficients.b[k] = MulS(self->mCoefficients.b[k], gain);
 
     // Machine-level r3 on exit. Both X360 callers ignore it; the same-middleware
-    // ProStreet PDB/MAP shape is void.
+    // audio PDB/MAP shape is void.
     return order + 1;
 }
 ```
