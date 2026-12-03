@@ -129,14 +129,21 @@ One command builds the whole native image from a clean `x360` checkout, links it
 checks it statically. Do not search for another pipeline: this is it.
 
 ```powershell
-python -B <W>/tools/x360/build_xex.py --compile --jobs 6 --out <W>/build/x360/xex
+python -B <W>/tools/x360/build_xex.py --compile --jobs 6
 ```
 
-- `<W>` is a worktree of `x360` at the commit you want; run the command from inside it (a detached worktree beside the others,
-  never `b5-x360/` while a ledger recording runs there). About 7 minutes at `--jobs 6`.
-- Output: `build/x360/xex/link-<head12>/default.xex` plus the PE, map, response file,
-  `result.json`, `diagnostics.json` (unresolved and duplicate symbols grouped by source folder) and
-  `mapped-image-verification.json`. The script refuses to overwrite an existing `link-<head12>/`.
+- `<W>` is a worktree of `x360` at the commit you want; run the command from inside it (a
+  detached worktree beside the others, never `b5-x360/` while a ledger recording runs there).
+  About 7 minutes at `--jobs 6`.
+- **Where builds go:** the workflow checkout's `build/x360/xex/`, beside the PC build's
+  `build/game/`, never a scratch or worktree folder. Each build is one folder named
+  `<commit-date>_<head12>/` (`_dirty` appended when the tree had tracked changes) holding
+  `default.xex`, the PE, map, response file, `result.json`, `diagnostics.json` (unresolved and
+  duplicate symbols grouped by source folder) and `mapped-image-verification.json`.
+  `build/x360/xex/latest/` always holds the newest verified build of a clean tree
+  (`default.xex`, `result.json`, the verification and a `BUILD.txt` naming the commit): that is
+  the file to hand the maintainer. The script finds the checkout itself (the folder holding
+  `build.config.toml`); `--out` overrides it. It refuses to overwrite an existing build folder.
 - A link failure is a source bug on `x360`: fix the owning declaration or give the missing member
   its evidenced body, never a stub or a trap. Then rebuild.
 - **Never launch the XEX, Xenia or any emulator.** The maintainer runs it; agents verify statically.
@@ -170,7 +177,7 @@ the branch's notifier (`b5-x360/.github/workflows/notify-workflow.yml` targets `
 | `b5-x360/tools/build_x360.py` | the branch's compiler driver: flags, include paths, PowerPC COFF check |
 | `b5-x360/tools/prepare_x360_linker.py` | a startable copy of the XDK linker |
 | `b5-x360/tools/extract_x360_loading_textures.py` | the generated loading-screen include |
-| `b5-x360/tools/x360/build_xex.py` | compile, strictly link and verify a runnable XEX (`link-<head12>/default.xex`) |
+| `b5-x360/tools/x360/build_xex.py` | compile, strictly link and verify a runnable XEX (`build/x360/xex/latest/default.xex`) |
 | `b5-x360/tools/x360/xex_link_exclusions.json` | sources never linked into the XEX, each with its reason |
 | `b5-x360/tools/x360/` | strict-link pin, census, leaf supplement, XEX verification |
 | `tools/build/build_config.py` | the `[x360]` keys (`xdk`, `tree`) and their variables |

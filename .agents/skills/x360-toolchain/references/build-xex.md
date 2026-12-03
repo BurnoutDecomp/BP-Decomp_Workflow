@@ -31,7 +31,7 @@ option.
 4. Build (about 7 minutes at `--jobs 6`; the link takes about 30 s, the check a few seconds):
 
    ```powershell
-   python -B <W>/tools/x360/build_xex.py --compile --jobs 6 --out <W>/build/x360/xex
+   python -B <W>/tools/x360/build_xex.py --compile --jobs 6
    ```
 
    With objects already compiled at the same head, `--objects DIR` replaces `--compile`.
@@ -63,7 +63,7 @@ Inputs: the XDK from `[x360].xdk` in `build.config.toml` (or `--sdk`, `BRN_XDK`,
 
 ## Reading the result
 
-`link-<head12>/result.json` holds the head, the object count, the link return code and the
+`build/x360/xex/<commit-date>_<head12>/result.json` holds the head, the object count, the link return code and the
 diagnostic counts; `diagnostics.json` lists every unresolved and duplicate symbol grouped by
 source folder. A failed link writes no `default.xex`.
 
@@ -77,7 +77,10 @@ source folder. A failed link writes no `default.xex`.
 ## Traps
 
 - `MSYS_NO_PATHCONV=1` when the command runs from Git Bash.
-- The script refuses to overwrite an existing `link-<head12>/`; delete it or build another head.
+- The script refuses to overwrite an existing build folder; delete it or build another head.
+- Builds go to the workflow checkout's `build/x360/xex/` (beside `build/game/`), with `latest/`
+  holding the newest verified clean build; objects compile into `build/x360/xex/objects/`, which
+  each `--compile` run rewrites for its own head.
 - The image does not yet follow ARTIST's CRT/object order (`ARTIST_CRT_ORDER.json` in the archive).
   That is open work, not a reason to reorder by hand.
 - Agents never launch the XEX, Xenia or any emulator. The maintainer tries it: a copy of the retail
