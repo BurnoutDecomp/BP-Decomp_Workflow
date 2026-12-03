@@ -23731,6 +23731,265 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA kept the truncated MSVC-mangled symbol; its own prefix demangles to this template instance. ArbStateDriveThru::Update 0x82235DB0 (332 B) is instruction-identical to ours at x360 (this round) apart from this call (`wrong calls` at +0x118 only) and the unnamed BehaviourHandle getter sub_821FCDA8."
+    },
+    "BrnNetwork::ScoreboardManager::DirtySockColumnTypeToEData": {
+      "symbol": "BrnNetwork::ScoreboardManager::DirtySockColumnTypeToEDataType",
+      "file": "GameSource/Network/Managers/BrnNetworkScoreboardManager.cpp",
+      "x360_address": "0x825474F8",
+      "byte_match": true,
+      "evidence": "ARTIST's export truncates the name at 'EData' (the ppcdis header of 0x825474F8 reads ...DirtySockColumnTypeToEData); DWARF DecFIGS BrnNetworkScoreboardManager.cpp:1027 declares ScoreboardManager::DirtySockColumnTypeToEDataType(int32_t liDSType). Our definition is byte-exact against 0x825474F8 (324 B, work match compare through tools/bytematch compare.py: exact 100.0; `work match diff` cannot pair it only because of the truncated export name). With the alias PostProcessColumnData 0x825531F8 (120 B, now 96.7: only the callee-name line differs) and AddColumnInfoToScoreboard 0x82553010 (484 B, now 98.3: same) become exact too: both `bl 0x825474f8` and our call to ...EDataType differ only by that name."
+    },
+    "CgsDev::DebugUI::Menu>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Menu>::Construct",
+      "x360_address": "0x8281A970",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Menu>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuWindow>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuWindow>::Construct",
+      "x360_address": "0x8281AA10",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Variable>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Variable>::Construct",
+      "x360_address": "0x8281AAB0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Variable>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::VariableMetadata>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::VariableMetadata>::Construct",
+      "x360_address": "0x8281ABF0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::VariableMetadata>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Function>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Function>::Construct",
+      "x360_address": "0x8281AC90",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Function>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItemFunction>::Construct": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemFunction>::Construct",
+      "x360_address": "0x8281AD30",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemFunction>::Construct'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Menu>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Menu>::Add",
+      "x360_address": "0x828213D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Menu>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Menu>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Menu>::Remove",
+      "x360_address": "0x82821470",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Menu>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuWindow>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuWindow>::Add",
+      "x360_address": "0x82821588",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuWindow>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuWindow>::Remove",
+      "x360_address": "0x82821620",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Variable>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Variable>::Add",
+      "x360_address": "0x82821738",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Variable>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Variable>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Variable>::Remove",
+      "x360_address": "0x828217D0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Variable>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItemVariable>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemVariable>::Add",
+      "x360_address": "0x828218E8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemVariable>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItemVariable>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemVariable>::Remove",
+      "x360_address": "0x82821980",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemVariable>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::VariableMetadata>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::VariableMetadata>::Add",
+      "x360_address": "0x82821A98",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::VariableMetadata>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::VariableMetadata>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::VariableMetadata>::Remove",
+      "x360_address": "0x82821B30",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::VariableMetadata>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Function>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::Function>::Add",
+      "x360_address": "0x82821C48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Function>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItemFunction>::Add": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemFunction>::Add",
+      "x360_address": "0x82821DF8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemFunction>::Add'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItemFunction>::Remove": {
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemFunction>::Remove",
+      "x360_address": "0x82821E90",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemFunction>::Remove'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Window>::GetPr": {
+      "symbol": "CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::Window>::GetPrevious",
+      "x360_address": "0x82821FA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Window>::GetPr'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::MenuItem>::G": {
+      "symbol": "CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::MenuItem>::GetPrevious",
+      "x360_address": "0x828220A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItem>::G'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: exact 100.0."
+    },
+    "CgsDev::DebugUI::Menu>::Allocate": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Menu>::Allocate",
+      "x360_address": "0x828274F8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Menu>::Allocate'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 96.8."
+    },
+    "CgsDev::DebugUI::Menu>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Menu>::Free",
+      "x360_address": "0x82827578",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Menu>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::MenuWindow>::Clear": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuWindow>::Clear",
+      "x360_address": "0x82827628",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow>::Clear'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 98.1."
+    },
+    "CgsDev::DebugUI::MenuWindow>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuWindow>::Free",
+      "x360_address": "0x82827780",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::Variable>::Clear": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Variable>::Clear",
+      "x360_address": "0x82827830",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Variable>::Clear'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 98.1."
+    },
+    "CgsDev::DebugUI::Variable>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Variable>::Free",
+      "x360_address": "0x82827988",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Variable>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::MenuItemVariable>::Clear": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemVariable>::Clear",
+      "x360_address": "0x82827A38",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemVariable>::Clear'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 98.1."
+    },
+    "CgsDev::DebugUI::MenuItemVariable>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemVariable>::Free",
+      "x360_address": "0x82827B90",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemVariable>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::Function>::Clear": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Function>::Clear",
+      "x360_address": "0x82827E48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Function>::Clear'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 98.1."
+    },
+    "CgsDev::DebugUI::Function>::A": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Function>::Allocate",
+      "x360_address": "0x82827F20",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Function>::A'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 96.8."
+    },
+    "CgsDev::DebugUI::Function>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Function>::Free",
+      "x360_address": "0x82827FA0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::Function>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::MenuItemFunction>::Clear": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemFunction>::Clear",
+      "x360_address": "0x82828050",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemFunction>::Clear'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 98.1."
+    },
+    "CgsDev::DebugUI::MenuItemFunction>::Free": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemFunction>::Free",
+      "x360_address": "0x828281A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuItemFunction>::Free'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 90.7."
+    },
+    "CgsDev::DebugUI::MenuWindow": {
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuWindow>::Allocate",
+      "x360_address": "0x82827700",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA cut the template-class prefix (export 'CgsDev::DebugUI::MenuWindow'). DecFIGS CgsDebugCollections.h declares DebugStaticArray<T> (:87), DebugLinkedList<T> (:116) and DebugStaticPool<T> (:147) for this T; forced pairing of our x360 abea1d138 instantiation against this address: nonmatching 96.8."
+    },
+    "??$_Push_heap@PAUModelInstanceInfo@ModelInstanceCollector@CgsGraphics@@HU123@@std@@YAXPAUModelInstanceInfo@ModelInstanc": {
+      "symbol": "std::_Push_heap<CgsGraphics::ModelInstanceCollector::ModelInstanceInfo *,int,CgsGraphics::ModelInstanceCollector::ModelInstanceInfo>",
+      "x360_address": "0x827EB1F8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA-truncated MSVC-mangled name of the std::sort heap helper; Adjust_heap 0x827F00D0 (320 B) calls it and is exact except for this call name. Evidence: forced pairing against our CgsModel.cpp instantiation is byte-exact; the sibling std::_Adjust_heap / _Make_heap / _Sort_heap of the same ModelInstanceInfo sort are already named."
     }
   },
   "sdk_entry_groups": {
@@ -40207,6 +40466,12 @@
       "symbol": "BrnGui::GuiCache::GetEventStartInfoFromEventID",
       "size": 360,
       "evidence": "DWARF BrnGuiCache.h:564 `GetEventStartInfoFromEventID(int32_t) const` (cpp:3716): the same loop comparing element+0x18 (miEventID, cmpw: signed), miss message \"Unable to find event start with event id: \" at cpp:3831 (0xEF7). Callers: SatNavRenderer::RefreshSatNavIconInfo, CrashNavIconRenderer::GetIconInformation, PreRaceFlyBy, CrashNavMap/CrashNavMapMain (the profile event id). Our body matches all 360 bytes."
+    },
+    "0x82882928": {
+      "exported_name": "sub_82882928",
+      "symbol": "CgsNetwork::FloatQuantiser::Pack",
+      "size": 536,
+      "evidence": "The resolution-form overload FloatQuantiser::Pack(float value, float min, float max, float maxAcceptableError, uint32_t* packed, int32_t* numBitsUsed) (DWARF CgsFloatQuantiser.cpp:33); the bit-count form at 0x82882768 (448 B) is the one ARTIST names. Both overloads normalise to one qualified name, so naming it needs an identified_functions entry for the address. No byte_match claimed: the resolution form has not been measured against 0x82882928 separately."
     }
   },
   "native_leaf_functions": {
