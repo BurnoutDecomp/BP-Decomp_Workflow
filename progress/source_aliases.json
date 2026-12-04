@@ -24084,6 +24084,485 @@
       "x360_address": "0x825B37B8",
       "byte_match": true,
       "evidence": "IDA truncated the export name to `...PotentialContactOrderer::Ge`. DWARF PotentialContactOrderer.h:56 declares `const PotentialContact * GetContact(int32_t)` (the unity dump lists liValidCount :172 / liLoop :174); ARTIST's tripwire names that header at line 186 and the body returns the liIndex-th entry whose mbValid byte (+8, stride 12) is set. Compared by address (msgs/physnd-r5/cmpaddr.py) against the source with the tripwire at PotentialContactOrderer.h:186: exact 100.0, 160 B. Callers: BrnVehicleManager.cpp's crash-prediction group flush (DWARF BrnVehicleManager.cpp:5087 calls PotentialContactOrderer::GetContact)."
+    },
+    "BrnNetwork::NetworkAggressi": {
+      "symbol": "BrnNetwork::NetworkAggressiveDrivingManager::GetAggressiveDrivingDataEntry",
+      "file": "GameSource/Network/Managers/BrnNetworkAggressiveDrivingManager.cpp",
+      "x360_address": "0x82543780",
+      "byte_match": true,
+      "evidence": "ARTIST's export truncates the name at 'BrnNetwork::NetworkAggressi' (the ppcdis header of 0x82543780 reads that). DecFIGS BrnNetworkAggressiveDrivingManager.cpp:1169 declares NetworkAggressiveDrivingManager::GetAggressiveDrivingDataEntry(NetworkPlayerID lPlayerID) with locals lpEntry (:1171) and liIndex (:1172). The body (linear search of the 7 slots by mPlayerID, then the not-found assert 'lpEntry' at line 1183) is byte-exact against 0x82543780 (132 B; scratch/BYTEMATCH_1123/msgs/net-r14/aliasdiff.py: `work match diff` of our function against that address, exact 100.0). Its callers AddPlayer 0x8254F548 and RemovePlayer 0x8254F608 call this address where ours call the function, and become exact with the alias (97.9 / 98.5 now, only that call name left)."
+    },
+    "BrnPhysics::ContactSpy::RaceCarContact,300>:": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::RaceCarContact,300>::DebugGetEntityTypeName",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259E1F0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::DebugGetEntityTypeName (DWARF h:105; its default arm asserts on BrnContactSpyQueue.cpp:344): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 276 bytes."
+    },
+    "BrnPhysics::ContactSpy::TrafficContact,400>:": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::TrafficContact,400>::DebugGetEntityTypeName",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259E308",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::DebugGetEntityTypeName (DWARF h:105; its default arm asserts on BrnContactSpyQueue.cpp:344): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 284 bytes."
+    },
+    "BrnPhysics::ContactSpy::PhysicalCarPartConta": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PhysicalCarPartContact,150>::DebugGetEntityTypeName",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259E428",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::DebugGetEntityTypeName (DWARF h:105; its default arm asserts on BrnContactSpyQueue.cpp:344): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 276 bytes."
+    },
+    "BrnPhysics::ContactSpy::PropContact,100>::De": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PropContact,100>::DebugGetEntityTypeName",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259E540",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::DebugGetEntityTypeName (DWARF h:105; its default arm asserts on BrnContactSpyQueue.cpp:344): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 276 bytes."
+    },
+    "??$_Push_heap@PAVRaceCarContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@HHV123@@": {
+      "symbol": "std::_Push_heap<BrnPhysics::ContactSpy::RaceCarContact *,int,BrnPhysics::ContactSpy::RaceCarContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259E948",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 180 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Push_heap@PAVTrafficContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@HHV123@@": {
+      "symbol": "std::_Push_heap<BrnPhysics::ContactSpy::TrafficContact *,int,BrnPhysics::ContactSpy::TrafficContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259EA00",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 180 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Push_heap@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnP": {
+      "symbol": "std::_Push_heap<BrnPhysics::ContactSpy::PhysicalCarPartContact *,int,BrnPhysics::ContactSpy::PhysicalCarPartContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259EAB8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 156 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Push_heap@PAVPropContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@HHV123@@Z": {
+      "symbol": "std::_Push_heap<BrnPhysics::ContactSpy::PropContact *,int,BrnPhysics::ContactSpy::PropContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x8259EB58",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 156 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "BrnPhysics::C": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::RaceCarContact,300>::GetBaseContact",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A3C38",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::GetBaseContact(int) (DWARF h:142; asserts liEventIndex < GetLength() on BrnContactSpyQueue.h:144): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 116 bytes."
+    },
+    "BrnPhysics::ContactSpy::RaceCarContact,300>::GetNumU": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::RaceCarContact,300>::GetNumUniqueEntities",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A3CB0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::GetNumUniqueEntities (DWARF h:176, private): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: at 97.8 with every instruction word equal (only the names of its callees are unresolved) over 180 bytes."
+    },
+    "BrnPhysics::ContactSpy::TrafficContact,400>::GetNumU": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::TrafficContact,400>::GetNumUniqueEntities",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A3DE0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::GetNumUniqueEntities (DWARF h:176, private): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 180 bytes."
+    },
+    "BrnPhysics::ContactSpy::PhysicalCarPartContact,150>:": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PhysicalCarPartContact,150>::GetNumUniqueEntities",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A3F08",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::GetNumUniqueEntities (DWARF h:176, private): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 180 bytes."
+    },
+    "BrnPhysics::ContactSpy::PropContact,100>::GetNumUniq": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PropContact,100>::GetNumUniqueEntities",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4030",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ContactSpyQueue<T,N>::GetNumUniqueEntities (DWARF h:176, private): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 180 bytes."
+    },
+    "??$_Med3@PAVTrafficContact@ContactSpy@BrnPhysics@@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Med3<BrnPhysics::ContactSpy::TrafficContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4590",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 376 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Adjust_heap@PAVRaceCarContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@HHV123": {
+      "symbol": "std::_Adjust_heap<BrnPhysics::ContactSpy::RaceCarContact *,int,BrnPhysics::ContactSpy::RaceCarContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4708",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.6 with every instruction word equal (only the names of its callees are unresolved) over 296 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Adjust_heap@PAVTrafficContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@HHV123": {
+      "symbol": "std::_Adjust_heap<BrnPhysics::ContactSpy::TrafficContact *,int,BrnPhysics::ContactSpy::TrafficContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4830",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.6 with every instruction word equal (only the names of its callees are unresolved) over 296 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Med3@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@00@": {
+      "symbol": "std::_Med3<BrnPhysics::ContactSpy::PhysicalCarPartContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4958",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 376 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Adjust_heap@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@Br": {
+      "symbol": "std::_Adjust_heap<BrnPhysics::ContactSpy::PhysicalCarPartContact *,int,BrnPhysics::ContactSpy::PhysicalCarPartContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4AD0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.4 with every instruction word equal (only the names of its callees are unresolved) over 256 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Med3@PAVPropContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Med3<BrnPhysics::ContactSpy::PropContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4BD0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 376 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Adjust_heap@PAVPropContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@HHV123@@Z": {
+      "symbol": "std::_Adjust_heap<BrnPhysics::ContactSpy::PropContact *,int,BrnPhysics::ContactSpy::PropContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4D48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.4 with every instruction word equal (only the names of its callees are unresolved) over 256 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Pop_heap@PAVRaceCarContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@00V123@PA": {
+      "symbol": "std::_Pop_heap<BrnPhysics::ContactSpy::RaceCarContact *,int,BrnPhysics::ContactSpy::RaceCarContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4E48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.6 with every instruction word equal (only the names of its callees are unresolved) over 164 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Pop_heap@PAVTrafficContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@00V123@PA": {
+      "symbol": "std::_Pop_heap<BrnPhysics::ContactSpy::TrafficContact *,int,BrnPhysics::ContactSpy::TrafficContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4EF0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.6 with every instruction word equal (only the names of its callees are unresolved) over 164 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Pop_heap@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnPh": {
+      "symbol": "std::_Pop_heap<BrnPhysics::ContactSpy::PhysicalCarPartContact *,int,BrnPhysics::ContactSpy::PhysicalCarPartContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A4F98",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.5 with every instruction word equal (only the names of its callees are unresolved) over 160 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Pop_heap@PAVPropContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@00V123@PAH@Z": {
+      "symbol": "std::_Pop_heap<BrnPhysics::ContactSpy::PropContact *,int,BrnPhysics::ContactSpy::PropContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A5038",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.6 with every instruction word equal (only the names of its callees are unresolved) over 164 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Median@PAVRaceCarContact@ContactSpy@BrnPhysics@@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Median<BrnPhysics::ContactSpy::RaceCarContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9070",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 88.4 with every instruction word equal (only the names of its callees are unresolved) over 172 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Make_heap@PAVRaceCarContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@0PAH0@Z": {
+      "symbol": "std::_Make_heap<BrnPhysics::ContactSpy::RaceCarContact *,int,BrnPhysics::ContactSpy::RaceCarContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9120",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.1 with every instruction word equal (only the names of its callees are unresolved) over 136 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Median@PAVTrafficContact@ContactSpy@BrnPhysics@@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Median<BrnPhysics::ContactSpy::TrafficContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A91A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 88.4 with every instruction word equal (only the names of its callees are unresolved) over 172 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Make_heap@PAVTrafficContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@0PAH0@Z": {
+      "symbol": "std::_Make_heap<BrnPhysics::ContactSpy::TrafficContact *,int,BrnPhysics::ContactSpy::TrafficContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9258",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.1 with every instruction word equal (only the names of its callees are unresolved) over 136 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Median@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@0": {
+      "symbol": "std::_Median<BrnPhysics::ContactSpy::PhysicalCarPartContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A92E0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 86.8 with every instruction word equal (only the names of its callees are unresolved) over 152 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Make_heap@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnP": {
+      "symbol": "std::_Make_heap<BrnPhysics::ContactSpy::PhysicalCarPartContact *,int,BrnPhysics::ContactSpy::PhysicalCarPartContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9378",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 96.8 with every instruction word equal (only the names of its callees are unresolved) over 124 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Median@PAVPropContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Median<BrnPhysics::ContactSpy::PropContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A93F8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 87.2 with every instruction word equal (only the names of its callees are unresolved) over 156 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Make_heap@PAVPropContact@ContactSpy@BrnPhysics@@HV123@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@0PAH0@Z": {
+      "symbol": "std::_Make_heap<BrnPhysics::ContactSpy::PropContact *,int,BrnPhysics::ContactSpy::PropContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9498",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 96.9 with every instruction word equal (only the names of its callees are unresolved) over 128 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$unchecked_copy_backward@PAVTrafficContact@ContactSpy@BrnPhysics@@PAV123@@stdext@@YAPAVTrafficContact@ContactSpy@BrnP": {
+      "symbol": "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::TrafficContact *,BrnPhysics::ContactSpy::TrafficContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9518",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 100 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$unchecked_copy_backward@PAVPropContact@ContactSpy@BrnPhysics@@PAV123@@stdext@@YAPAVPropContact@ContactSpy@BrnPhysics": {
+      "symbol": "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::PropContact *,BrnPhysics::ContactSpy::PropContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825A9580",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 92 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Unguarded_partition@PAVRaceCarContact@ContactSpy@BrnPhysics@@@std@@YA?AU?$pair@PAVRaceCarContact@ContactSpy@BrnPhys": {
+      "symbol": "std::_Unguarded_partition<BrnPhysics::ContactSpy::RaceCarContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AC580",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 99.6 with every instruction word equal (only the names of its callees are unresolved) over 1128 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Unguarded_partition@PAVTrafficContact@ContactSpy@BrnPhysics@@@std@@YA?AU?$pair@PAVTrafficContact@ContactSpy@BrnPhys": {
+      "symbol": "std::_Unguarded_partition<BrnPhysics::ContactSpy::TrafficContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AC9E8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 99.6 with every instruction word equal (only the names of its callees are unresolved) over 1128 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Unguarded_partition@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@@std@@YA?AU?$pair@PAVPhysicalCarPartContact@Co": {
+      "symbol": "std::_Unguarded_partition<BrnPhysics::ContactSpy::PhysicalCarPartContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825ACE50",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 99.6 with every instruction word equal (only the names of its callees are unresolved) over 1116 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Unguarded_partition@PAVPropContact@ContactSpy@BrnPhysics@@@std@@YA?AU?$pair@PAVPropContact@ContactSpy@BrnPhysics@@P": {
+      "symbol": "std::_Unguarded_partition<BrnPhysics::ContactSpy::PropContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AD2B0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 99.6 with every instruction word equal (only the names of its callees are unresolved) over 1120 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Insertion_sort1@PAVRaceCarContact@ContactSpy@BrnPhysics@@V123@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@00@": {
+      "symbol": "std::_Insertion_sort1<BrnPhysics::ContactSpy::RaceCarContact *,BrnPhysics::ContactSpy::RaceCarContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AD710",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.5 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Insertion_sort1@PAVTrafficContact@ContactSpy@BrnPhysics@@V123@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@00@": {
+      "symbol": "std::_Insertion_sort1<BrnPhysics::ContactSpy::TrafficContact *,BrnPhysics::ContactSpy::TrafficContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AD820",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.5 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Insertion_sort1@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@V123@@std@@YAXPAVPhysicalCarPartContact@ContactSpy": {
+      "symbol": "std::_Insertion_sort1<BrnPhysics::ContactSpy::PhysicalCarPartContact *,BrnPhysics::ContactSpy::PhysicalCarPartContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AD930",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 292 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Insertion_sort1@PAVPropContact@ContactSpy@BrnPhysics@@V123@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@00@Z": {
+      "symbol": "std::_Insertion_sort1<BrnPhysics::ContactSpy::PropContact *,BrnPhysics::ContactSpy::PropContact>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825ADA58",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.5 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort_heap@PAVRaceCarContact@ContactSpy@BrnPhysics@@@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@0@Z": {
+      "symbol": "std::_Sort_heap<BrnPhysics::ContactSpy::RaceCarContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AE0F0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.0 with every instruction word equal (only the names of its callees are unresolved) over 132 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort_heap@PAVTrafficContact@ContactSpy@BrnPhysics@@@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@0@Z": {
+      "symbol": "std::_Sort_heap<BrnPhysics::ContactSpy::TrafficContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AE178",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.0 with every instruction word equal (only the names of its callees are unresolved) over 132 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort_heap@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnPhysics": {
+      "symbol": "std::_Sort_heap<BrnPhysics::ContactSpy::PhysicalCarPartContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AE200",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 96.9 with every instruction word equal (only the names of its callees are unresolved) over 128 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort_heap@PAVPropContact@ContactSpy@BrnPhysics@@@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@0@Z": {
+      "symbol": "std::_Sort_heap<BrnPhysics::ContactSpy::PropContact *>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AE280",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 97.0 with every instruction word equal (only the names of its callees are unresolved) over 132 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort@PAVRaceCarContact@ContactSpy@BrnPhysics@@H@std@@YAXPAVRaceCarContact@ContactSpy@BrnPhysics@@0H@Z": {
+      "symbol": "std::_Sort<BrnPhysics::ContactSpy::RaceCarContact *,int>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AEA98",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 91.2 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort@PAVTrafficContact@ContactSpy@BrnPhysics@@H@std@@YAXPAVTrafficContact@ContactSpy@BrnPhysics@@0H@Z": {
+      "symbol": "std::_Sort<BrnPhysics::ContactSpy::TrafficContact *,int>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AEBA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 91.2 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort@PAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@H@std@@YAXPAVPhysicalCarPartContact@ContactSpy@BrnPhysics@@0H": {
+      "symbol": "std::_Sort<BrnPhysics::ContactSpy::PhysicalCarPartContact *,int>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AECB8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 91.0 with every instruction word equal (only the names of its callees are unresolved) over 268 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort@PAVPropContact@ContactSpy@BrnPhysics@@H@std@@YAXPAVPropContact@ContactSpy@BrnPhysics@@0H@Z": {
+      "symbol": "std::_Sort<BrnPhysics::ContactSpy::PropContact *,int>",
+      "file": "GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp",
+      "x360_address": "0x825AEDC8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 91.2 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Push_heap@PAVContactTime@Deformation@BrnPhysics@@HV123@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@HHV123@@Z": {
+      "symbol": "std::_Push_heap<BrnPhysics::Deformation::ContactTime *,int,BrnPhysics::Deformation::ContactTime>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x825BCBC8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 236 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Med3@PAVContactTime@Deformation@BrnPhysics@@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@00@Z": {
+      "symbol": "std::_Med3<BrnPhysics::Deformation::ContactTime *>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x825E62D0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 348 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Adjust_heap@PAVContactTime@Deformation@BrnPhysics@@HV123@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@HHV123@@Z": {
+      "symbol": "std::_Adjust_heap<BrnPhysics::Deformation::ContactTime *,int,BrnPhysics::Deformation::ContactTime>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x825E6430",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 98.8 with every instruction word equal (only the names of its callees are unresolved) over 336 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Median@PAVContactTime@Deformation@BrnPhysics@@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@00@Z": {
+      "symbol": "std::_Median<BrnPhysics::Deformation::ContactTime *>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x82615168",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 88.4 with every instruction word equal (only the names of its callees are unresolved) over 172 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Make_heap@PAVContactTime@Deformation@BrnPhysics@@HV123@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@0PAH0@Z": {
+      "symbol": "std::_Make_heap<BrnPhysics::Deformation::ContactTime *,int,BrnPhysics::Deformation::ContactTime>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x82615218",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 96.6 with every instruction word equal (only the names of its callees are unresolved) over 116 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Unguarded_partition@PAVContactTime@Deformation@BrnPhysics@@@std@@YA?AU?$pair@PAVContactTime@Deformation@BrnPhysics@": {
+      "symbol": "std::_Unguarded_partition<BrnPhysics::Deformation::ContactTime *>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x826293E8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 99.7 with every instruction word equal (only the names of its callees are unresolved) over 1196 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Insertion_sort1@PAVContactTime@Deformation@BrnPhysics@@V123@@std@@YAXPAVContactTime@Deformation@BrnPhysics@@00@Z": {
+      "symbol": "std::_Insertion_sort1<BrnPhysics::Deformation::ContactTime *,BrnPhysics::Deformation::ContactTime>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x82629898",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares exact (100.0) over 324 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "??$_Sort@PAVContactTime@Deformation@BrnPhysics@@H@std@@YAXPAVContactTime@Deformation@BrnPhysics@@0H@Z": {
+      "symbol": "std::_Sort<BrnPhysics::Deformation::ContactTime *,int>",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp",
+      "x360_address": "0x826425D0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol (a std / stdext instantiation over a ContactSpy contact type, emitted by ContactSpyQueue<T,N>::SortAndCreateRunList's std::sort). The instantiation in the listed source object compares at 91.2 with every instruction word equal (only the names of its callees are unresolved) over 272 bytes, by address (msgs/physnd-r7/pairs.py)."
+    },
+    "short,65536>::SelectionHistory<512,unsign": {
+      "symbol": "CgsSound::Utils::SelectionHistory<512,unsigned short,unsigned short,65536>::SelectionHistory<512,unsigned short,unsigned short,65536>",
+      "file": "GameShared/GameClasses/Sound/CgsSoundUtils.cpp",
+      "x360_address": "0x826DC9C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST's export name is the truncated tail `short,65536>::SelectionHistory<512,unsign`. DWARF CgsSoundUtils.h:984 declares `void SelectionHistory()` on `SelectionHistory<512u,uint16_t,uint16_t,65536ull>` (the instantiation at h:965), whose members are mCurrentTimeStamp (+0x00), mRandom (+0x10, 0x30 B) and maHistory[512] (+0x40). The body at 0x826DC9C8 stores 0 to +0x00, runs a 512-iteration ctr loop storing 0 halfwords from +0x40, expands CgsNumeric::Random::Construct in place at +0x10 (seed 0xC87CD8C91AD0891B, 1.0f in slot 0, seven refills with the 0x5851F42D4C957F2D multiplier) and calls SelectionHistory::Randomize (0x826C5900) with 0xDEADF00D. CollisionStateManager::CollisionStateManager (0x826FFAC0) calls it at 0x826FFB08 with r3 = this + 0x8B0 for its one-element maSelectionHistory (DWARF BrnCollisionStateManager.h:788 `SelectionHistory<512u,uint16_t,uint16_t,65536ull>[1] maSelectionHistory`). Our instantiation (src/GameShared/GameClasses/Sound/CgsSoundUtils.cpp, `template class SelectionHistory<512u,u16,u16,65536ull>`) matches its first 36 words (store, ctr loop) and stays 100 B where ARTIST expands Random::Construct in place (not equal yet: 15.8)."
     }
   },
   "sdk_entry_groups": {
@@ -40626,6 +41105,24 @@
       "symbol": "BrnResource::VehicleList::GetVehicleData",
       "size": 88,
       "evidence": "ARTIST body: r31=this; r3=GetVehicleIndex(this, id) (bl 0x822188C8); if (index >= 0) tail-calls VehicleList::GetVehicleData(this, index) (bl 0x822187E0) else returns 0. DWARF VehicleList.h:109 `const VehicleListEntry * GetVehicleData(CgsID) const`; DWARF VehicleList.h:112 GetVehicleIndex(CgsID) is the callee. Callers pass CgsIDCompress's 64-bit result in r4: ProcessGetVehicleRequest 0x8266FF74..0x8266FF84, ProcessUnloadVehicleRequest 0x82672F08..0x82672F18."
+    },
+    "0x825A3D68": {
+      "exported_name": "sub_825A3D68",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::TrafficContact,400>::GetBaseContact",
+      "size": 116,
+      "evidence": "ContactSpyQueue<T,N>::GetBaseContact(int) (DWARF h:142; asserts liEventIndex < GetLength() on BrnContactSpyQueue.h:144): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 116 bytes."
+    },
+    "0x825A3E98": {
+      "exported_name": "sub_825A3E98",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PhysicalCarPartContact,150>::GetBaseContact",
+      "size": 108,
+      "evidence": "ContactSpyQueue<T,N>::GetBaseContact(int) (DWARF h:142; asserts liEventIndex < GetLength() on BrnContactSpyQueue.h:144): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 108 bytes."
+    },
+    "0x825A3FC0": {
+      "exported_name": "sub_825A3FC0",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PropContact,100>::GetBaseContact",
+      "size": 108,
+      "evidence": "ContactSpyQueue<T,N>::GetBaseContact(int) (DWARF h:142; asserts liEventIndex < GetLength() on BrnContactSpyQueue.h:144): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 108 bytes."
     }
   },
   "native_leaf_functions": {

@@ -1,13 +1,13 @@
 {
  "blob": "906a98409feb21895da48f7f49fec62f9958407f",
- "commit": "6281f44847b5200de52d2f8daf227ab0d3ecdef1",
+ "commit": "6cdb0fe05d0d47253827ef277394429115f044eb",
  "compiled": true,
- "measured": "2026-12-03T22:04:45Z",
+ "measured": "2026-12-04T00:04:12Z",
  "schema": 1,
  "source": "src/GameSource/Unity/BrnPhysicsUnity.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 443,
+ "unpaired": 426,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -151,6 +151,7 @@
   {"artist": "825A84C0", "artist_size": 216, "data_unchecked": 8, "name": "CgsPhysics::PhysicsSimulationIO::InputBuffer::AppendAddRigidBodyQueue<50>", "score": 100.0, "size": 216, "status": "exact", "symbol": "??$AppendAddRigidBodyQueue@$0DC@@InputBuffer@PhysicsSimulationIO@CgsPhysics@@QAAXPBV?$EventQueue@VInAddRigidBody@PhysicsSimulationIO@CgsPhysics@@$0DC@@CgsModule@@@Z"},
   {"artist": "825A8598", "artist_size": 220, "data_unchecked": 8, "name": "CgsPhysics::PhysicsSimulationIO::InputBuffer::AppendAddJointQueue<10>", "score": 100.0, "size": 220, "status": "exact", "symbol": "??$AppendAddJointQueue@$09@InputBuffer@PhysicsSimulationIO@CgsPhysics@@QAAXPBV?$EventQueue@VInAddJoint@PhysicsSimulationIO@CgsPhysics@@$09@CgsModule@@@Z"},
   {"artist": "825A8678", "artist_size": 220, "data_unchecked": 8, "name": "CgsPhysics::PhysicsSimulationIO::InputBuffer::AppendRemoveJointQueue<10>", "score": 100.0, "size": 220, "status": "exact", "symbol": "??$AppendRemoveJointQueue@$09@InputBuffer@PhysicsSimulationIO@CgsPhysics@@QAAXPBV?$EventQueue@VInRemoveJoint@PhysicsSimulationIO@CgsPhysics@@$09@CgsModule@@@Z"},
+  {"artist": "825A8758", "artist_size": 216, "first_diff": 164, "name": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnPhysics::Props::PropRaceCarContactBuffer>", "score": 97.2, "size": 212, "status": "nonmatching", "symbol": "??$DestroyIOBuffer@VPropRaceCarContactBuffer@Props@BrnPhysics@@@IOBufferStack@CgsModule@@QAA_NPAPAVPropRaceCarContactBuffer@Props@BrnPhysics@@@Z"},
   {"artist": "825A8830", "artist_size": 216, "data_unchecked": 7, "name": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnPhysics::PhysicsModuleIO::PotentialContactInterface>", "score": 100.0, "size": 216, "status": "exact", "symbol": "??$DestroyIOBuffer@UPotentialContactInterface@PhysicsModuleIO@BrnPhysics@@@IOBufferStack@CgsModule@@QAA_NPAPAUPotentialContactInterface@PhysicsModuleIO@BrnPhysics@@@Z"},
   {"artist": "825A8C80", "artist_size": 112, "data_unchecked": 2, "name": "CgsModule::EventQueue<BrnPhysics::ContactSpy::RaceCarContact,300>::Construct", "score": 100.0, "size": 112, "status": "exact", "symbol": "?Construct@?$EventQueue@VRaceCarContact@ContactSpy@BrnPhysics@@$0BCM@@CgsModule@@QAAXXZ"},
   {"artist": "825A8CF0", "artist_size": 112, "data_unchecked": 2, "name": "CgsModule::EventQueue<BrnPhysics::ContactSpy::TrafficContact,400>::Construct", "score": 100.0, "size": 112, "status": "exact", "symbol": "?Construct@?$EventQueue@VTrafficContact@ContactSpy@BrnPhysics@@$0BJA@@CgsModule@@QAAXXZ"},
@@ -217,10 +218,9 @@
   {"artist": "827A9D30", "artist_size": 176, "data_unchecked": 7, "name": "BrnPhysics::PhysicsModuleIO::InputBuffer::SetCameraInput", "score": 100.0, "size": 176, "status": "exact", "symbol": "?SetCameraInput@InputBuffer@PhysicsModuleIO@BrnPhysics@@QAAXPBUCamera@4BrnDirector@@@Z"},
   {"artist": "827E24E8", "artist_size": 12, "name": "BrnPhysics::Vehicle::VehiclePhysics::GetShowtimeDeformationScale", "score": 100.0, "size": 12, "status": "exact", "symbol": "?GetShowtimeDeformationScale@VehiclePhysics@Vehicle@BrnPhysics@@UBAMXZ"},
   {"artist": "827E42B0", "artist_size": 8, "name": "BrnPhysics::Vehicle::RaceCarPhysics::IsPlayerVehicleActuallyInShowtime", "score": 100.0, "size": 8, "status": "exact", "symbol": "?IsPlayerVehicleActuallyInShowtime@RaceCarPhysics@Vehicle@BrnPhysics@@UBA_NXZ"},
-  {"artist": "827E42E8", "artist_size": 252, "first_diff": 16, "name": "BrnPhysics::Vehicle::PhysicalTrafficManager::PhysicalTrafficManager", "score": 48.1, "size": 364, "status": "nonmatching", "symbol": "??0PhysicalTrafficManager@Vehicle@BrnPhysics@@QAA@XZ"},
-  {"artist": "827E4D58", "artist_size": 440, "first_diff": 88, "name": "BrnPhysics::Vehicle::VehicleManager::VehicleManager", "score": 87.6, "size": 464, "status": "nonmatching", "symbol": "??0VehicleManager@Vehicle@BrnPhysics@@QAA@XZ"},
-  {"artist": "827E5400", "artist_size": 176, "first_diff": 4, "name": "BrnPhysics::PhysicsModule::PhysicsModule", "score": 77.4, "size": 196, "status": "nonmatching", "symbol": "??0PhysicsModule@BrnPhysics@@QAA@XZ"},
-  {"artist": "82815E68", "artist_size": 20, "name": "CgsDev::StrStream::Reset", "score": 100.0, "size": 20, "status": "exact", "symbol": "?Reset@StrStream@CgsDev@@UAAXXZ"},
+  {"artist": "827E42E8", "artist_size": 252, "first_diff": 16, "name": "BrnPhysics::Vehicle::PhysicalTrafficManager::PhysicalTrafficManager", "score": 63.2, "size": 356, "status": "nonmatching", "symbol": "??0PhysicalTrafficManager@Vehicle@BrnPhysics@@QAA@XZ"},
+  {"artist": "827E4D58", "artist_size": 440, "data_unchecked": 13, "name": "BrnPhysics::Vehicle::VehicleManager::VehicleManager", "score": 100.0, "size": 440, "status": "exact", "symbol": "??0VehicleManager@Vehicle@BrnPhysics@@QAA@XZ"},
+  {"artist": "827E5400", "artist_size": 176, "data_unchecked": 3, "name": "BrnPhysics::PhysicsModule::PhysicsModule", "score": 100.0, "size": 176, "status": "exact", "symbol": "??0PhysicsModule@BrnPhysics@@QAA@XZ"},
   {"artist": "82C130D0", "artist_size": 8, "name": "fabs", "score": 100.0, "size": 8, "status": "exact", "symbol": "?fabs@@YAMM@Z"}
  ]
 }
