@@ -22616,13 +22616,6 @@
       "byte_match": true,
       "evidence": "The ARTIST Object vtable at 0x820AA908 selects this exact 132-byte deleting body. The XDK scalar provider implements the original refcount diagnostic at line 104 and flag-bit-zero delete. The vector external and the scalar COMDAT share its original vtable path."
     },
-    "SNDAEMSI_updaterangetrig": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateRangeTrigger",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "x360_address": "0x82B70640",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS table index 10 at 0x82F87DE8 selects this native range-trigger callback. The current typed table has the same adjacent callbacks and its complete 108-byte body matches without relocations."
-    },
     "??$SetDifference@$0P@$0P@@?$Set@G$0P@@CgsContainers@@QAAXABV01@0@Z": {
       "symbol": "CgsContainers::Set<unsigned short,15>::SetDifference<15,15>",
       "file": "GameShared/GameClasses/Containers/CgsSetUnsignedShort15.cpp",
@@ -22895,111 +22888,6 @@
       "file": "GameShared/GameClasses/Containers/CgsDictionaryResourceType.cpp",
       "byte_match": true,
       "evidence": "ARTIST the ICE Take Dictionary resource vtable FixUp wrapper at 0x8266AA28 tail-branches here, as does the typed native wrapper. This exact body calls DictionaryBase::FixUp at 0x8266600C, then calls ICETakeData::FixUp through the existing folded leaf at 0x8266606C. All seven branches and both diagnostic references resolve to the original targets."
-    },
-    "SNDAEMSI_updatestategen": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateStateGenerator",
-      "x360_address": "0x82B70730",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 12 at 0x82F87DF0 points to this function. The same indexed native callback in sndaems.cpp emits the full 84-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatedemux": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateDemux",
-      "x360_address": "0x82B70C98",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 18 at 0x82F87E08 points to this function. The same indexed native callback in sndaems.cpp emits the full 76-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemin": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMinimum",
-      "x360_address": "0x82B70CE8",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 19 at 0x82F87E0C points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemax": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMaximum",
-      "x360_address": "0x82B70D48",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 20 at 0x82F87E10 points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemodulo": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateModulo",
-      "x360_address": "0x82B70F48",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 26 at 0x82F87E28 points to this function. The same indexed native callback in sndaems.cpp emits the full 60-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatesubtractmin": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateSubtractMinimum",
-      "x360_address": "0x82B71308",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 31 at 0x82F87E3C points to this function. The same indexed native callback in sndaems.cpp emits the full 32-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemultiplymax": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMultiplyMaximum",
-      "x360_address": "0x82B71328",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 32 at 0x82F87E40 points to this function. The same indexed native callback in sndaems.cpp emits the full 32-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemin2": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMinimum2",
-      "x360_address": "0x82B70D28",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 33 at 0x82F87E44 points to this function. The same indexed native callback in sndaems.cpp emits the full 28-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemax2": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMaximum2",
-      "x360_address": "0x82B70D88",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 34 at 0x82F87E48 points to this function. The same indexed native callback in sndaems.cpp emits the full 28-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_UpdateClassDestructor": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateClassDestructor",
-      "x360_address": "0x82B6FE60",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 0 at 0x82F87DC0 points to this function. The same indexed native callback in sndaems.cpp emits the full 20-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_UpdateClassData": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateClassData",
-      "x360_address": "0x82AD5168",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 1 at 0x82F87DC4 points to this function. The same indexed native callback in sndaems.cpp emits the full 8-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatesubtract": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateSubtract",
-      "x360_address": "0x82B70EF0",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 23 at 0x82F87E1C points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updatemultiply": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMultiply",
-      "x360_address": "0x82B70F00",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 24 at 0x82F87E20 points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
-    },
-    "SNDAEMSI_updateadd2": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateAdd2",
-      "x360_address": "0x82B70EE0",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 36 at 0x82F87E50 points to this function. The same indexed native callback in sndaems.cpp emits the full 16-byte ARTIST body with no relocations."
-    },
-    "UpdateFunction": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateFunction",
-      "x360_address": "0x82B71348",
-      "file": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "byte_match": true,
-      "evidence": "ARTIST AEMS update dispatch index 37 at 0x82F87E54 points to this function. The same indexed native callback in sndaems.cpp emits the full 20-byte ARTIST body with no relocations."
     },
     "SFILTER_unpackmtfrestore": {
       "symbol": "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::MicroTalkFilter>",
@@ -24830,6 +24718,41 @@
       "byte_match": true,
       "evidence": "ARTIST's name for 0x82AFFB08 is truncated to `Strin`. Its callers are AptLinker::`scalar deleting destructor' 0x82B00D50 (`addi r3,r31,4 ; bl 0x82AFFB08`, destroying the member at +4 before the deleting-destructor's pool Deallocate of 0x18 bytes) and AptLinker::Update 0x82B0CC68. Our AptLinker::PendingFileVector::~PendingFileVector (src/SDKs/EATech/Apt/BB_runtime.Apt.cpp) is byte-identical (156 B, 2 calls checked, no wrong calls) and our AptLinker's destructor chain calls it at the same member offset.",
       "file": "SDKs/EATech/Apt/BB_runtime.Apt.cpp"
+    },
+    "BrnPhysics::Vehicle::ShuntEffect::IsActive": {
+      "symbol": "BrnPhysics::Vehicle::VehiclePhysics::ShuntEffect::IsActive",
+      "file": "GameSource/Physics/VehicleManager/VehiclePhysics/ShuntEffect.cpp",
+      "x360_address": "0x8236AFC0",
+      "byte_match": true,
+      "evidence": "ARTIST export name BrnPhysics::Vehicle::ShuntEffect::IsActive (96 B). Our VehiclePhysics::ShuntEffect::IsActive (ShuntEffect.cpp) compares exact by address (cmpaddr). DWARF VehiclePhysics.h:149 declares `struct ShuntEffect` nested in `struct BrnPhysics::Vehicle::VehiclePhysics` (IsActive at :152, GetDesiredSpeed :160 and GetLife :168 return VecFloat), so the source qualified name carries VehiclePhysics::; the export drops that scope."
+    },
+    "BrnPhysics::Vehicle::PhysicalTrafficManager::GetTrafficDrive": {
+      "symbol": "BrnPhysics::Vehicle::PhysicalTrafficManager::GetTrafficDriver",
+      "file": "GameSource/Physics/VehicleManager/BrnPhysicalTrafficManager.cpp",
+      "x360_address": "0x825B4900",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name (128 B). Our PhysicalTrafficManager::GetTrafficDriver compares exact by address; its asserts (\"liVehicle >= 0\" / \"liVehicle < ku8TotalMaxNumPhysicalTraffic\", BrnPhysicalTrafficManager.h lines 751 / 752) and the 0xE0-byte driver stride match DWARF BrnPhysicalTrafficManager.h's GetTrafficDriver(int32_t) returning the VehicleDriver array element."
+    },
+    "BrnPhysics::Vehicle::PhysicalTrafficManager::GetVehic": {
+      "symbol": "BrnPhysics::Vehicle::PhysicalTrafficManager::GetVehiclePhysics",
+      "file": "GameSource/Physics/VehicleManager/BrnPhysicalTrafficManager.cpp",
+      "x360_address": "0x825B4A28",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name (112 B). Our PhysicalTrafficManager::GetVehiclePhysics(EntityId) compares exact by address: the assert text \"lPhysicsVehicleId.GetOwner() == BrnWorld::E_ENTITYTYPE_TRAFFIC_VEHICLE\" (BrnPhysicalTrafficManager.h line 893), then GetTrafficVehicle(GetEntityIndex())->mpVehicleBody (lwz 0x1C). DWARF BrnPhysicalTrafficManager.h declares GetVehiclePhysics(EntityId)."
+    },
+    "BrnPhysics::Vehicle::PhysicalTrafficVehicle::GetArticulationPointLocalSpac": {
+      "symbol": "BrnPhysics::Vehicle::PhysicalTrafficVehicle::GetArticulationPointLocalSpace",
+      "file": "GameSource/Physics/VehicleManager/BrnPhysicalTrafficManager.cpp",
+      "x360_address": "0x825C0538",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name (288 B). Our PhysicalTrafficVehicle::GetArticulationPointLocalSpace compares exact by address; DWARF BrnPhysicalTrafficVehicle.h:208 declares `Vector3 GetArticulationPointLocalSpace() const`, and the asserts name that header's lines 506 (the inlined GetArticulatedVehicleType range check), 554 and 555."
+    },
+    "BrnPhysics::Vehicle::PhysicalTrafficVehicle::GetArticulationPointWorldSpac": {
+      "symbol": "BrnPhysics::Vehicle::PhysicalTrafficVehicle::GetArticulationPointWorldSpace",
+      "file": "GameSource/Physics/VehicleManager/BrnPhysicalTrafficManager.cpp",
+      "x360_address": "0x825C0220",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name (792 B). Our PhysicalTrafficVehicle::GetArticulationPointWorldSpace compares exact by address; DWARF BrnPhysicalTrafficVehicle.h:205 declares `Vector3 GetArticulationPointWorldSpace() const`, the asserts name that header's lines 506, 543, 544 and 545 (text \"RwMathVPU::IsValid( GetPhysics()->GetTransform() )\")."
     }
   },
   "sdk_entry_groups": {
@@ -41415,12 +41338,6 @@
       "size": 192,
       "evidence": "Unnamed ARTIST export (192 B). Identical to the named crashbin instance 0x826AABC8 apart from the bin type: the same switch on OutputCollision::meSize (0 -> layout +0x08/+0x18, 1 -> +0x04/+0x14, 2 -> +0x00/+0x10, default -> the 'Bad Size' assert at BrnCollisionEffect.cpp:611). Our instance (src/GameSource/Sound/Collision/BrnCollisionEffect.cpp, GetSizeSpecificSettings<propscrashbin>) compares exact by address (cmpaddr, x360 at the commit that lands the assert line). InitWork<propscrashbin> 0x826EB368 calls it at 0x826EB478 (the export names the call target ___GetSizeSpecificSettings_Vpropscrashbin_...); the crashbin sibling 0x826EB240 calls 0x826AABC8 the same way."
     },
-    "0x8287ACB8": {
-      "exported_name": null,
-      "symbol": "CgsNetwork::ServerInterfaceHttp::GetHttpsDownloadBuffer",
-      "size": 8,
-      "evidence": "LoginManagerBase::UpdateDownloadingTOS 0x82566320 calls 0x8287ACB8 at 0x82566350 with r3 = the HTTP component (lwz r3,0x390c(r11), the same component it then calls DestroyHttpsDownload 0x8287AC70 on) and uses the result as the downloaded text buffer: byte tests against 0xEF / 0xBB / 0xBF, a skip over 0x0A, then CgsUnicode::Copy from it. DWARF declares `char * ServerInterfaceHttp::GetHttpsDownloadBuffer()` (DecFIGS CgsServerInterfaceHttp.h:171, and the CgsNetworkUnity CU). The ARTIST body (`lwz r3,0x24(r3); blr`, 8 B) is byte-identical to ours; it sits directly after DestroyHttpsDownload in the class's out-of-line run. UpdateDownloadingTOS measures exact with this call left unverified."
-    },
     "0x8281B398": {
       "exported_name": "sub_8281B398",
       "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Function>::Construct",
@@ -41481,12 +41398,6 @@
       "size": 100,
       "evidence": "Unnamed ARTIST function, called with r3 = the stream and v1 = the vector by the update-message logs of BrnNetworkPlayer::HandleSendingUpdateMessage (0x8258E9F0, the SEND log) and TellNetworkCarAboutRecievedUpdateMessage (0x82596DD8, the RECV log). Body: spills v1 to the stack (stvx128), loads its three floats, widens them to doubles and calls StrStreamBase::AppendFormat (0x82817720) with the format string at 0x82F31964 (KAC_VECTOR3), then returns the stream (`mr r3,r31`). DWARF CgsStrStream.h:718 declares `StrStreamBase & operator<<(Vector3)`, the neighbour of the Vector4 overload. Our CgsStrStream.h now defines the overload (net round 18) and HandleSendingUpdateMessage is exact with this call left unverified."
     },
-    "0x82866868": {
-      "exported_name": null,
-      "symbol": "CgsMemory::HeapMalloc::GetLargestFreeBlock",
-      "size": 8,
-      "evidence": "Unnamed ARTIST function (`addi r3,r3,8; b EA::Allocator::GeneralAllocator::GetLargestFreeBlock`), the callee of ServerInterfaceDirtySock::MemAlloc's streamed failure (0x82875494..0x82875578: 'Trying to alloc <n> when largest free block is <a>. If we cleared the cache we could alloc <b>', called with r4 = 0 then 1). DWARF CgsHeapMalloc.h:54 declares `uint32_t GetLargestFreeBlock(bool)`; our CgsHeapMalloc.cpp body compiles to the same eight bytes (aliasdiff.py against 0x82866868: identical instructions, same callee). MemAlloc is exact with this call left unverified."
-    },
     "0x82296038": {
       "exported_name": "sub_82296038",
       "symbol": "CgsModule::IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>::~IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>",
@@ -41540,6 +41451,48 @@
       "symbol": "BrnReplays::BaseSerialiser::Write",
       "size": 296,
       "evidence": "No export JSON (an export hole; ppcdis.py 0x8264FBC8 gives the body, which tests meMode == 1/2/3 like the Read side). DWARF BrnReplayBaseSerialiser.h:81 `int32_t Write(uint8_t &)`; SoundSerialiser::WriteKeyFrame 0x826594E8 / WriteUpdateFrame 0x826595D0 write the record's flag byte and +0x4A / +0x4F bytes through it; the mirror of 0x8264FCF0."
+    },
+    "0x82AFD150": {
+      "exported_name": "sub_82AFD150",
+      "symbol": "AptDispatchRemoveCommand",
+      "size": 72,
+      "evidence": "Unnamed 72 B export (sub_82AFD150), called only from AptMovie::doFrameControls at 0x82B0B7A0 (xrefs_to). Body: AptDisplayListState::findInst(list->state, depth, 0, &a, &b) then AptDisplayList::removeObject(list, b), the remove-object arm of the frame-command dispatch. Our file-local helper of that name (AptMovie.cpp:116, called from doFrameControls at :229) compiles to the same 72 bytes inside BB_runtime.Apt.cpp. The name is OURS (PROVISIONAL: no Xbox One export, DWARF, PS3 or audio-source name was found for it); rename on any later evidence."
+    },
+    "0x82B9B268": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::Route::Process",
+      "size": 192,
+      "evidence": "Export hole (no JSON). The word 0x82B9B268 sits at 0x82F8FBD8 in Route's plug-in descriptor table (name pointer 'Route' at 0x82F8FBC8, GetSize 0x82B982F8, CreateInstance 0x82BA3D40 = Route::CreateInstance, already exact), i.e. the descriptor's process slot, as in our Route.cpp:40. The audio MAP lists ?Process@Route@core@audio@rw@@SA?AW4BufferStatus@234@PAVPlugIn@234@PAVMixer@234@_N@Z in the plugins object. Our Route::Process (192 B) is byte-identical."
+    },
+    "0x82BA14E0": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::PlugIn::Initialize<rw::audio::core::LowShelfIir2>",
+      "size": 92,
+      "evidence": "Export hole. The export of LowShelfIir2::CreateInstance (0x82BA3198) lists this address in xrefs_from under the name ??$Initialize@VLowShelfIir2@core@audio@rw@@@PlugIn@core@audio@rw@@KAXPAVLowShelfIir2@123@I@Z; its sibling instance PlugIn::Initialize<HighPassIir2> 0x82BA1358 is exported with the same decoration, and the audio MAP lists both instances. Our template instance (LowShelfIir2.cpp) is byte-identical (92 B)."
+    },
+    "0x82BA2E40": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::HighPassIir2::CreateInstance",
+      "size": 104,
+      "evidence": "Export hole. The export of PlugIn::Initialize<HighPassIir2> (0x82BA1358) lists 0x82BA2E40 as its only caller (xrefs_to), the exact analogue of LowShelfIir2::CreateInstance 0x82BA3198 calling Initialize<LowShelfIir2>; the audio MAP lists ?CreateInstance@HighPassIir2@core@audio@rw@@CA_NPAVPlugIn@234@PAX@Z, and the plug-in descriptor at 0x82F8CFB0 holds the address in its create slot (our HighPassIir2.cpp:49). Byte-identical (104 B)."
+    },
+    "0x82C51C20": {
+      "exported_name": "sub_82C51C20",
+      "symbol": "rw::audio::core::SubMix::EnumerateSubMixReset",
+      "size": 20,
+      "evidence": "Export hole, 20 B: lis/lis/lwz 0x82F25798/stw 0x82F25BE4/blr, i.e. spSubMixNextNode = sSubMixList.phead. The audio MAP lists ?EnumerateSubMixReset@SubMix@core@audio@rw@@CAXXZ (an inline COMDAT, so this is the out-of-line copy the linker kept). No export references the address (it is called from inlined sites or nowhere), so there is no same-named caller to corroborate; the identity rests on the MAP name and on the five instruction words matching our SubMix::EnumerateSubMixReset (SubMix.cpp:187) exactly."
+    },
+    "0x82C759A0": {
+      "exported_name": "sub_82C759A0",
+      "symbol": "`dynamic atexit destructor for 'gAptNullCXForm''",
+      "size": 28,
+      "evidence": "Unnamed 28 B export (sub_82C759A0): stores the AptCXForm vtable 0x82145590 into the words at 0x82F73388 and 0x82F7339C (gAptNullCXForm, off_82F73388 in AptGlobals.cpp:177), the compiler's atexit destructor of that global. Its only reference is 0x82C71ED0 (sub_82C71ED0: `lis/addi r3 = 0x82C759A0 ; b atexit`), the registration the dynamic initializer makes. Our AptGlobals.cpp object emits the same 28 bytes under that decorated name."
+    },
+    "0x82B70338": {
+      "exported_name": null,
+      "symbol": "UpdateSetGlobalVariable",
+      "size": 100,
+      "evidence": "Export hole, 100 B (IDA wrote no JSON for it, but its database names it: the export of Csis::GlobalVariable::SetFast 0x82B0FEB0 lists 0x82B70338 in xrefs_to as 'UpdateSetGlobalVariable'). Update-table slot 39 (0x82F87E5C); the audio MAP lists ... UpdateCallFunction, UpdateControlClass, UpdateSetGlobalVariable, SNDAEMSI_updatecounter ..., matching ARTIST's UpdateControlClass 0x82B70190, this function, SNDAEMSI_updatecounter 0x82B703A0 in order. It clamps the input to its bounds and calls Csis::GlobalVariable::SetFast when the input changed. Our UpdateSetGlobalVariable is 96.0 at the size build (one store scheduled after a compare), so it is not credited."
     }
   },
   "native_leaf_functions": {
@@ -42914,26 +42867,6 @@
       },
       "evidence": "The original SPHERE VolumeMethods row points to this 28-byte body at 82F91900. The independently verified native CreateGPInstance references the original table at 82F918F0. The full 96-byte dispatch table and the typed GPSphere body match ARTIST."
     },
-    "0x82B70C68": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateMux",
-      "size": 48,
-      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "data_table_slot": {
-        "address": "0x82F87DC0",
-        "offset": 68
-      },
-      "evidence": "Original AEMS update dispatch slot 82F87E04 binds the native typed Mux callback. All forty native table entries match their original addresses and roles. The 48-byte body matches without relocations and ends immediately before 82B70C98."
-    },
-    "0x82B70F10": {
-      "symbol": "Snd9::Aems::`anonymous namespace'::UpdateDivide",
-      "size": 52,
-      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
-      "data_table_slot": {
-        "address": "0x82F87DC0",
-        "offset": 100
-      },
-      "evidence": "Original AEMS update dispatch slot 82F87E24 binds the native typed Divide callback. All forty native table entries match their original addresses and roles. The 52-byte body matches without relocations and ends before aligned 82B70F48."
-    },
     "0x82B2D2D8": {
       "symbol": "SockaddrCompare",
       "size": 100,
@@ -43030,6 +42963,51 @@
       "caller": "0x827F7A68",
       "call_site": "0x827F7AD0",
       "evidence": "The shader-technique resource vtable slot at 820A0DE4 selects the original GetSerialisedResourceDescriptor caller at 827F7A68. Its four direct calls at 827F7AD0, 827F7AE0, 827F7B7C and 827F7B90 pass external constant blocks at +2C, +1C, +60 and +50. The original caller export names this helper and DecFIGS CgsShaderTechniqueResourceType.h declares uint32_t GetShaderConstantExternalSerialisedResourceDescriptorSize(const ShaderConstantsExternal*) const at CgsShaderTechniqueResourceType.cpp:281. The three branches remain within the 100-byte leaf, whose only return is at 827E9CF8. One zero word separates the body from each neighboring function; there is no overlap or stock XDK provider. The native object has all 100 exact bytes without relocations."
+    },
+    "0x82B70C68": {
+      "symbol": "SNDAEMSI_updatemux",
+      "size": 48,
+      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "data_table_slot": {
+        "address": "0x82F87DC0",
+        "offset": 68
+      },
+      "evidence": "Original AEMS update dispatch slot 82F87E04 binds the native typed Mux callback. All forty native table entries match their original addresses and roles. The 48-byte body matches without relocations and ends immediately before 82B70C98. Named by the audio MAP (sdk round 19 renamed our anonymous-namespace body to the MAP global)."
+    },
+    "0x82B70F10": {
+      "symbol": "SNDAEMSI_updatedivide",
+      "size": 52,
+      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "data_table_slot": {
+        "address": "0x82F87DC0",
+        "offset": 100
+      },
+      "evidence": "Original AEMS update dispatch slot 82F87E24 binds the native typed Divide callback. All forty native table entries match their original addresses and roles. The 52-byte body matches without relocations and ends before aligned 82B70F48. Named by the audio MAP (sdk round 19 renamed our anonymous-namespace body to the MAP global)."
+    },
+    "0x8287ACB8": {
+      "symbol": "CgsNetwork::ServerInterfaceHttp::GetHttpsDownloadBuffer",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceHttp.cpp",
+      "caller": "0x82566320",
+      "call_site": "0x82566350",
+      "evidence": "LoginManagerBase::UpdateDownloadingTOS 0x82566320 calls 0x8287ACB8 at 0x82566350 with r3 = the HTTP component (lwz r3,0x390c(r11), the same component it then calls DestroyHttpsDownload 0x8287AC70 on) and uses the result as the downloaded text buffer: byte tests against 0xEF / 0xBB / 0xBF, a skip over 0x0A, then CgsUnicode::Copy from it. DWARF declares `char * ServerInterfaceHttp::GetHttpsDownloadBuffer()` (DecFIGS CgsServerInterfaceHttp.h:171, and the CgsNetworkUnity CU). The ARTIST body (`lwz r3,0x24(r3); blr`, 8 B) is byte-identical to ours; it sits directly after DestroyHttpsDownload in the class's out-of-line run. UpdateDownloadingTOS measures exact with this call left unverified."
+    },
+    "0x82866868": {
+      "symbol": "CgsMemory::HeapMalloc::GetLargestFreeBlock",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/Memory/CgsHeapMalloc.cpp",
+      "caller": "0x828753B8",
+      "call_site": "0x82875524",
+      "evidence": "Unnamed ARTIST function (`addi r3,r3,8; b EA::Allocator::GeneralAllocator::GetLargestFreeBlock`), the callee of ServerInterfaceDirtySock::MemAlloc's streamed failure (0x82875494..0x82875578: 'Trying to alloc <n> when largest free block is <a>. If we cleared the cache we could alloc <b>', called with r4 = 0 then 1). DWARF CgsHeapMalloc.h:54 declares `uint32_t GetLargestFreeBlock(bool)`; our CgsHeapMalloc.cpp body compiles to the same eight bytes (aliasdiff.py against 0x82866868: identical instructions, same callee). MemAlloc is exact with this call left unverified."
+    },
+    "0x82B713C0": {
+      "symbol": "CsisFunctionCallback",
+      "size": 68,
+      "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+      "caller": "0x82B71408",
+      "refhi_site": "0x82B7158C",
+      "reflo_site": "0x82B71598",
+      "evidence": "Export hole, 68 B (17 instructions; no universe row has a size for it), named by IDA's database: SNDAEMSI_CreateModuleInstance 0x82B71408 loads the address at 0x82B7158C / 0x82B71598 and its export shows the name 'CsisFunctionCallback'. The audio MAP lists ... SNDAEMSI_SetClassData, CsisFunctionCallback, SNDAEMSI_CreateModuleInstance ...; ARTIST has SetClassData 0x82B71380 (60 B, ends 0x82B713BC), this function, CreateModuleInstance 0x82B71408 in that order. It copies the parameter block into the subscription's parameters (+0x1C) and sets the triggered byte at +0x19. Our CsisFunctionCallback has the same 17 instructions; at the ledger's /O2 form it differs only in the CR field of two compares (cmplwi cr6 vs the size build's cr0), so it is not credited."
     }
   },
   "sdk_archive_splits": {
