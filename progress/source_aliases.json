@@ -41542,15 +41542,15 @@
     },
     "0x82B72160": {
       "exported_name": "sub_82B72160",
-      "symbol": "Snd9::Aems::`anonymous namespace'::RefreshSamplePlayer",
+      "symbol": "Snd9::PlayerUpdate",
       "size": 236,
-      "evidence": "Unnamed export sub_82B72160, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E48, the `control == 1 && player` arm). Body: for each input record whose value differs from its latch, SetPlayerInput (0x82B6FCE0) and re-latch; then the player's GetOutputs(11, buffer) (vtable +0x14); a zero first word calls SNDAEMSI_playerresetoutputs 0x82B70F88 and returns its result, else the two sample outputs and the eight channel outputs are copied behind the input records and 1 is returned. Our function (sndaems.cpp) is byte-identical, 236 B (name PROVISIONAL)."
+      "evidence": "Unnamed export sub_82B72160, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E48, the `control == 1 && player` arm). Named by the X360 audio PDB: Snd9::PlayerUpdate(AemsDef::PLAYERSTATE*), a file-local function returning int, with the local `playerOutputs` (an 11-int array: ARTIST calls the player's GetOutputs (vtable +0x14) with a count of 11 and a stack buffer). Body: each input record whose value differs from its latch is passed to Snd9::PlayerSetInput (0x82B6FCE0) and re-latched; a zero first output word calls SNDAEMSI_playerresetoutputs 0x82B70F88 and returns its result, otherwise the two sample outputs and up to eight user outputs are copied behind the input records and 1 is returned. Our function compiles byte-identical, 236 B (exact against the ARTIST bytes)."
     },
     "0x82B72C10": {
       "exported_name": "sub_82B72C10",
-      "symbol": "Snd9::Aems::`anonymous namespace'::CreateSamplePlayer",
+      "symbol": "Snd9::PlayerPlay",
       "size": 260,
-      "evidence": "Unnamed export sub_82B72C10, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E04, the `control == 1`, no player, selection != 0xFFFF arm). Body: with the sample-player factory (0x82F87DBC) set, read the sample's offset from the bank, build the six output words from the selection bytes, fill the input accessor and call the factory's CreateInstance (vtable +0), then SetPlayerInput each input record and latch it; on failure SNDAEMSI_playerresetoutputs 0x82B70F88. Our function (sndaems.cpp) is 260 B and 95.4: one vtable load is scheduled after the accessor stores where ARTIST has it before (D18-style scheduling); everything else equal. Name only (name_evidence)."
+      "evidence": "Unnamed export sub_82B72C10, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E04, the `control == 1`, no player, selection != 0xFFFF arm). Named by the audio MAP (?PlayerPlay@Snd9@@YAPAVIAemsSamplePlayer@1@PAUPLAYERSTATE@AemsDef@@ABUSnd10SampleEntry@4@@Z) and the X360 audio PDB (Snd9::PlayerPlay, locals pPlayerState, pSnd10SampleEntry, inputAccessor, `int sampleAzimuths[6]`, code size 260). Body: with the sample-player factory (0x82F87DBC) set, it reads the sample's offset from the bank's sample header, builds six azimuth words from the entry's bytes, fills the input accessor and calls the factory's CreateInstance (vtable +0); on success it passes every input record to Snd9::PlayerSetInput and latches it, on failure it calls SNDAEMSI_playerresetoutputs 0x82B70F88. Our function compiles to the same 260 B at 95.4 (one vtable load is scheduled after the accessor stores where ARTIST has it before them; name only)."
     },
     "0x82656D78": {
       "exported_name": null,
@@ -43072,6 +43072,14 @@
       "refhi_site": "0x82B7158C",
       "reflo_site": "0x82B71598",
       "evidence": "Export hole, 68 B (17 instructions; no universe row has a size for it), named by IDA's database: SNDAEMSI_CreateModuleInstance 0x82B71408 loads the address at 0x82B7158C / 0x82B71598 and its export shows the name 'CsisFunctionCallback'. The audio MAP lists ... SNDAEMSI_SetClassData, CsisFunctionCallback, SNDAEMSI_CreateModuleInstance ...; ARTIST has SetClassData 0x82B71380 (60 B, ends 0x82B713BC), this function, CreateModuleInstance 0x82B71408 in that order. It copies the parameter block into the subscription's parameters (+0x1C) and sets the triggered byte at +0x19. Our CsisFunctionCallback has the same 17 instructions; at the ledger's /O2 form it differs only in the CR field of two compares (cmplwi cr6 vs the size build's cr0), so it is not credited."
+    },
+    "0x82B74668": {
+      "symbol": "SNDSYS_entercritical",
+      "size": 12,
+      "tu": "src/SDKs/EATech/include/snd/sndsys.cpp",
+      "caller": "0x82B71408",
+      "call_site": "0x82B7141C",
+      "evidence": "Export hole directly before SNDSYS_leavecritical 0x82B74678 (named in the export). Body: lis r11,-0x7cd9 ; lwz r3,0x1928(r11) (rw::audio::core::System::spInstance, 0x83271928) ; b 0x82B6BCC8 (System::Lock), the mirror of leavecritical's tail call to System::Unlock. SNDAEMSI_CreateModuleInstance 0x82B71408 calls it first (bl at 0x82B7141C, ahead of its `current < maximum` test) and SNDSYS_leavecritical last (0x82B715D4); SNDAEMSI_resolvemodulebank 0x82B717C8 calls it at 0x82B71848 and leavecritical at 0x82B71AC8. The audio MAP lists ?SNDSYS_entercritical@@YAXXZ (C++ linkage) immediately before ?SNDSYS_leavecritical@@YAXXZ in its rwaudiocore_9 object. Our SNDSYS_entercritical (sndsys.cpp: System::GetInstance()->Lock()) compiles byte-identical, 12 B, exact against the ARTIST bytes."
     }
   },
   "sdk_archive_splits": {
@@ -43127,6 +43135,28 @@
         }
       ],
       "evidence": "The exact acos call names _asincos. Its complete 128-byte gConstASin table matches the linked data. The four bytes at 0x82C091EC are zero alignment padding."
+    }
+  },
+  "native_leaf_splits": {
+    "0x82B6FCD0": {
+      "exported_name": "Snd9::Aems::SetSamplePlayerFactory",
+      "previous_size": 304,
+      "parts": [
+        {
+          "offset": 0,
+          "size": 12,
+          "symbol": "Snd9::Aems::SetSamplePlayerFactory"
+        },
+        {
+          "offset": 16,
+          "size": 288,
+          "symbol": "Snd9::PlayerSetInput",
+          "tu": "src/SDKs/EATech/include/snd/sndaems.cpp",
+          "caller": "0x82B72C10",
+          "call_site": "0x82B72CE8"
+        }
+      ],
+      "evidence": "IDA merged an export hole into the 304-byte row of Snd9::Aems::SetSamplePlayerFactory. The real function is 12 bytes (lis r11,-0x7d08 ; stw r3,0x7dbc(r11) ; blr), the word at 0x82B6FCDC is zero alignment padding, and 0x82B6FCE0..0x82B6FE00 (288 bytes, ending at the next export row 0x82B6FE00 AemsPlayerInputAccessor::GetValueByType) is Snd9::PlayerSetInput, a frameless file-local function with no .pdata record, named by the X360 audio PDB (S_LPROC32, code size 288). The function at 0x82B72C10 (ledger name Snd9::Aems::`anonymous namespace'::CreateSamplePlayer, a 260-byte .pdata function; the sdk lane's notes call it PlayerPlay) calls it with the `bl` at 0x82B72CE8, whose target is 0x82B6FCE0; the function at 0x82B72160 (ledger name RefreshSamplePlayer, 236 bytes, .pdata) calls it too, bl at 0x82B7219C. No .pdata record lies inside 0x82B6FCC0..0x82B6FE10, and the last word of the hole, at 0x82B6FDFC, is blr. Our sndaems.cpp compiles both functions byte-identical (12 B and 288 B, exact against the ARTIST bytes)."
     }
   }
 }
