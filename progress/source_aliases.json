@@ -671,7 +671,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "Attrib::Attribute::~Attribute": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
-        "CgsGui::CustomRenderComponentInterface::Destruct": "src/GameShared/GameClasses/Gui/View/CustomRenderer/CgsCustomRenderer.cpp"
+        "CgsGui::CustomRenderComponentInterface::Destruct": "src/GameShared/GameClasses/Gui/View/CustomRenderer/CgsCustomRenderer.cpp",
+        "CgsDev::DebugUI::Window::Update": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/CgsWindow.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -716,7 +717,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Construct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x3C calls the OutputBuffer method at 0x827E30E0. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 52 declares OutputBuffer::Construct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x28 calls the InputBuffer method at 0x827E3110. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 34 declares InputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
-        "CgsGui::CustomRenderComponentInterface::Destruct": "DWARF CgsCustomRenderer.h puts Construct / Destruct / GetRenderOutput / Render of CustomRenderComponentInterface in CgsCustomRenderer.cpp (:73 / :91 / :112 / :135) and its Destruct is an empty body. ARTIST has no standalone symbol for it: the derived Destruct bodies call the folded 4-byte blr at 0x8284CB38 -- InGameMessageRenderer::Destruct 0x82455758 (`bl 0x8284CB38` at 0x8245576C, then `li r11, 0` / `std r11, 0x12D8(r31)` = the road-rule BitArray<64> cleared), NetworkPlayerImageRenderer::Destruct 0x82445C58 and SatNavRenderer::Destruct 0x82445850. Our native typed Destruct (CgsCustomRenderer.cpp, defined out of line at 86a1a7efb) is the same 4-byte blr with no relocations, and with the call target aliased those three derived bodies are instruction-identical (92-95 percent now, the only difference being this call-target name)."
+        "CgsGui::CustomRenderComponentInterface::Destruct": "DWARF CgsCustomRenderer.h puts Construct / Destruct / GetRenderOutput / Render of CustomRenderComponentInterface in CgsCustomRenderer.cpp (:73 / :91 / :112 / :135) and its Destruct is an empty body. ARTIST has no standalone symbol for it: the derived Destruct bodies call the folded 4-byte blr at 0x8284CB38 -- InGameMessageRenderer::Destruct 0x82455758 (`bl 0x8284CB38` at 0x8245576C, then `li r11, 0` / `std r11, 0x12D8(r31)` = the road-rule BitArray<64> cleared), NetworkPlayerImageRenderer::Destruct 0x82445C58 and SatNavRenderer::Destruct 0x82445850. Our native typed Destruct (CgsCustomRenderer.cpp, defined out of line at 86a1a7efb) is the same 4-byte blr with no relocations, and with the call target aliased those three derived bodies are instruction-identical (92-95 percent now, the only difference being this call-target name).",
+        "CgsDev::DebugUI::Window::Update": "DWARF CgsWindow.h declares `virtual void Update(float32_t, CgsDev::DebugUI::InputEvent)` defined at CgsWindow.cpp:216; our body (CgsWindow.cpp, a CgsDevelopmentUnity member) is empty, a 4-byte blr with no relocations. ARTIST has no standalone symbol for it: CgsResource::DebugPoolTypeList::Update 0x828EE9A8 opens with `bl 0x8284CB38` at 0x828EE9B8, exactly where our source calls the base CgsDev::DebugUI::Window::Update(lfTimeStep, leEvent), and with that call target aliased the function is byte-identical (99.1 now, at x360 bm-core after the DebugPoolTypeList change; the only difference is this call's name). 0x8284CB38 is the shared folded blr already aliased for BaseCollisionGenerator::Destruct and others."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -1727,6 +1729,26 @@
       },
       "call_evidence": {
         "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 (12 B, our body exact at the address); ours calls RoadRulesManagerDebugComponent::Destruct there. Expected after the fold: Destruct becomes exact (95.8 now, callee name line only)."
+      }
+    },
+    "0x82892140": {
+      "exported_name": "CgsNetwork::StartTimeManager::PrepareClientSyncTime",
+      "evidence": "ICF fold of two bodies that are `mpTimeManager->StartSyncingTime()` in our tree (CgsStartTimeManager.cpp:535 and :571, the same code). ARTIST's StartTimeManager::OnHostMigration 0x82898A28 calls 0x82892140 at 0x82898B10 (the client-sync arm, where our source calls PrepareClientSyncTime) and again at 0x82898B4C (the host arm, where our source calls PrepareHostWaitForClientsReady, DWARF OnHostMigration's host branch); ARTIST keeps one out-of-line body, so the D7 condition holds: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
+      "aliases": {
+        "CgsNetwork::StartTimeManager::PrepareHostWaitForClientsReady": "src/GameShared/GameClasses/Network/StartTime/CgsStartTimeManager.cpp"
+      },
+      "call_evidence": {
+        "CgsNetwork::StartTimeManager::PrepareHostWaitForClientsReady": "ARTIST CgsNetwork::StartTimeManager::OnHostMigration 0x82898A28 calls 0x82892140 at 0x82898B10 (client arm, our PrepareClientSyncTime) and at 0x82898B4C (host arm, where our source calls PrepareHostWaitForClientsReady); both bodies are `mpTimeManager->StartSyncingTime()` (CgsStartTimeManager.cpp:535 / :571)."
+      }
+    },
+    "0x82B42CC8": {
+      "exported_name": "RealmcIface::LoadTask::GetTaskId",
+      "evidence": "ICF fold of a `li r3,16 ; blr` body (8 B). ARTIST VP6_StartDecoder 0x82B57F28 calls 0x82B42CC8 at 0x82B58078 and 0x82B580A4 to size its two semaphore blocks (the result is r3 of the following duck_mallocAlign(size, 16, 0)); the only xref of the address is VP6_StartDecoder. Our src/SDKs/EATech/eathread/eathread_semaphore.cpp defines EA::Thread::SemaphoreFactory::GetSemaphoreSize (EAThread semaphore.h: `Internally implemented as: return sizeof(Semaphore)`, sizeof(Semaphore) = 16 on x360), compiled to exactly `li r3,16 ; blr`, and VP6_StartDecoder calls it where ARTIST calls the folded address. With /GF- on the vp6 folder and the call, VP6_StartDecoder's instruction words equal ARTIST's (444 B) and the two callee-name lines are the only difference left. D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
+      "aliases": {
+        "EA::Thread::SemaphoreFactory::GetSemaphoreSize": "src/SDKs/EATech/eathread/eathread_semaphore.cpp"
+      },
+      "call_evidence": {
+        "EA::Thread::SemaphoreFactory::GetSemaphoreSize": "VP6_StartDecoder 0x82B57F28 calls 0x82B42CC8 at 0x82B58078 / 0x82B580A4 where ours calls GetSemaphoreSize; the body is byte-identical to the folded 8 B at the address. Expected after the fold: VP6_StartDecoder 98.2 -> exact (444 B) and GetSemaphoreSize exact (8 B)."
       }
     }
   },
@@ -24563,6 +24585,28 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST's export name is the truncated tail `short,65536>::SelectionHistory<512,unsign`. DWARF CgsSoundUtils.h:984 declares `void SelectionHistory()` on `SelectionHistory<512u,uint16_t,uint16_t,65536ull>` (the instantiation at h:965), whose members are mCurrentTimeStamp (+0x00), mRandom (+0x10, 0x30 B) and maHistory[512] (+0x40). The body at 0x826DC9C8 stores 0 to +0x00, runs a 512-iteration ctr loop storing 0 halfwords from +0x40, expands CgsNumeric::Random::Construct in place at +0x10 (seed 0xC87CD8C91AD0891B, 1.0f in slot 0, seven refills with the 0x5851F42D4C957F2D multiplier) and calls SelectionHistory::Randomize (0x826C5900) with 0xDEADF00D. CollisionStateManager::CollisionStateManager (0x826FFAC0) calls it at 0x826FFB08 with r3 = this + 0x8B0 for its one-element maSelectionHistory (DWARF BrnCollisionStateManager.h:788 `SelectionHistory<512u,uint16_t,uint16_t,65536ull>[1] maSelectionHistory`). Our instantiation (src/GameShared/GameClasses/Sound/CgsSoundUtils.cpp, `template class SelectionHistory<512u,u16,u16,65536ull>`) matches its first 36 words (store, ctr loop) and stays 100 B where ARTIST expands Random::Construct in place (not equal yet: 15.8)."
+    },
+    "BrnNetwork::BrnNetworkModuleIO::Net": {
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::NetworkToGameStateInterface::operator=",
+      "file": "GameSource/Network/SharedIO/BrnNetworkModuleGameStateIOInterfaces.cpp",
+      "x360_address": "0x82593158",
+      "byte_match": true,
+      "evidence": "ARTIST's export truncates the name at 'BrnNetwork::BrnNetworkModuleIO::Net' (the ppcdis header of 0x82593158). The only caller is BrnNetworkModule::ProcessBeforeSimulation 0x8259A390 (bl 0x8259A5F0), which copies the network-to-game-state interface with its operator=. The body (each queue's operator= inlined as the length store through the queue pointer and the out-of-line BaseEventQueue::Append, then the frame counter) is byte-exact against 0x82593158 (116 B; scratch/BYTEMATCH_1123/msgs/net-r14/aliasdiff.py: exact 100.0) once the five queue members are copied with EventQueue::operator= (DecFIGS CgsEventQueue.h:194). ProcessBeforeSimulation 0x8259A390 (704 B, 98.9) differs only by this call's name and the next one."
+    },
+    "BrnPhysics::Vehicle::VehicleInputInterface::operator": {
+      "symbol": "BrnPhysics::Vehicle::VehicleInputInterface::operator=",
+      "file": "GameSource/Network/BrnNetworkModule.cpp",
+      "x360_address": "0x82592FD0",
+      "byte_match": true,
+      "evidence": "ARTIST's export truncates the name at 'BrnPhysics::Vehicle::VehicleInputInterface::operator' (the '=' is dropped). The only caller is BrnNetworkModule::ProcessBeforeSimulation 0x8259A390 (bl 0x8259A598), which assigns the vehicle input interface it builds; DWARF BrnVehicleInputInterface.h declares the class. The body (each of the fourteen queue members copied with EventQueue::operator=, the triangle cache pointer, then the race-car BitArray) is byte-exact against 0x82592FD0 (388 B; scratch/BYTEMATCH_1123/msgs/net-r14/aliasdiff.py: exact 100.0) with the queues copied by EventQueue::operator= (DecFIGS CgsEventQueue.h:194). With both aliases ProcessBeforeSimulation becomes exact."
+    },
+    "BrnGui::ManufacturersIcon::Set_0": {
+      "symbol": "BrnGui::ManufacturersIcon::Set",
+      "file": "GameSource/Gui/Flow/Screen/Components/BrnManufacturerIcon.cpp",
+      "x360_address": "0x824350A0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST names the 228-byte body at 0x824350A0 `BrnGui::ManufacturersIcon::Set_0`: IDA's disambiguator for a second function of the same demangled name (the first, 0x8241BD30 `Set`, is the E_MANUFACTURER overload). The body is the (const VehicleList*, CgsID) overload (BrnManufacturerIcon.cpp:133; the header lists 0x824350A0 for it and 0x8241BD30 for Set(E_MANUFACTURER)). Three call sites compile to a call to it and are otherwise exact or near-exact: InstantResultsState::UpdateFreeCarUnlock 0x824C41B0 (97.5, this call is its ONLY difference: both `~` lines are display-only), UpdateCarUnlock 0x824C4870 (0x824C4A90) and UpdateShowingRivals 0x824C5598 (0x824C5838). The comparator's matches_name() binds the call to `...::Set_0` only when `BrnGui::ManufacturersIcon::Set` is a registered alias of 0x824350A0 (folded_names); also the ledger pairs both of our same-named `Set` overloads with the one entry named `Set` (0x8241BD30 measures 18.9 against our 200-byte VehicleList overload), so the VehicleList overload never pairs with its own bytes."
     }
   },
   "sdk_entry_groups": {
@@ -41123,6 +41167,78 @@
       "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PropContact,100>::GetBaseContact",
       "size": 108,
       "evidence": "ContactSpyQueue<T,N>::GetBaseContact(int) (DWARF h:142; asserts liEventIndex < GetLength() on BrnContactSpyQueue.h:144): the export name is truncated by IDA. The DWARF member (BrnContactSpyQueue.h) is in the same class template instantiation as the ContactSpyQueue<T,N>::SortAndCreateRunList copy that calls it at the same queue type; compared by address (msgs/physnd-r7/pairs.py) against our instantiation: exact (100.0) over 108 bytes."
+    },
+    "0x8246CFF0": {
+      "exported_name": "sub_8246CFF0",
+      "symbol": "BrnFlapt::TextFieldRef::SetLocalisedText",
+      "size": 360,
+      "evidence": "The 360-byte body at 0x8246CFF0 is the variadic overload DWARF declares at BrnFlaptTextFieldRef.h:51 `bool SetLocalisedText(const char *, ParameterFormatType, int32_t, ...)`: its prologue spills r7..r10 (0x8246CFF8..0x8246D004, the argument registers after this, the id, the id type and the count), as a four-named-parameter varargs function does. Its caller RaceMainHudState::DoMugshot 0x82474B20 calls it where our body calls the same-named overload (our DoMugshot differs from ARTIST in that call target only for this argument shape). The tree's declaration comments already attribute this address to the overload. The other overloads keep their own entries (0x8246CD00, 0x8246CE38, 0x8246CF18, 0x8246D158)."
+    },
+    "0x8246D2B0": {
+      "exported_name": "sub_8246D2B0",
+      "symbol": "BrnFlapt::TextFieldRef::SetLocalisedText",
+      "size": 228,
+      "evidence": "The 228-byte body at 0x8246D2B0 is the integer overload DWARF declares at BrnFlaptTextFieldRef.h:57 `bool SetLocalisedText(const char *, ParameterFormatType, int32_t, ParameterFormatType)`: r4 is the id string (null-checked first, 0x8246D2D0), r5 the id type, r6 the integer value, r7 the value format (kept in r24..r28 by the prologue, 0x8246D2BC..0x8246D2CC). Its caller BoostMessageItem::SetText 0x82411B00 branches to it at 0x82411BC0 with `li r7, 0xb; mr r6, r26` (E_FORMAT_INTEGER and the boost amount), where our body calls the same-named overload; that call target is the only difference besides one branch layout."
+    },
+    "0x8246D398": {
+      "exported_name": "sub_8246D398",
+      "symbol": "BrnFlapt::TextFieldRef::SetLocalisedText",
+      "size": 236,
+      "evidence": "The 236-byte body at 0x8246D398 is the float overload DWARF declares at BrnFlaptTextFieldRef.h:60 `bool SetLocalisedText(const char *, ParameterFormatType, float32_t, ParameterFormatType)`: the value arrives in f1 (`fmr f31, f1` at 0x8246D3AC, the only floating-point argument), r4 is the id string (null-checked at 0x8246D3BC), r5 the id type, r7 the value format. The tree's declaration comment attributes this address to the overload (call sites in PlayerPositionSingleComponent::RenderValue 0x82421F78)."
+    },
+    "0x826AAC88": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Collision::CollisionEffect::GetSizeSpecificSettings<Attrib::Gen::propscrashbin>",
+      "size": 192,
+      "evidence": "Unnamed ARTIST export (192 B). Identical to the named crashbin instance 0x826AABC8 apart from the bin type: the same switch on OutputCollision::meSize (0 -> layout +0x08/+0x18, 1 -> +0x04/+0x14, 2 -> +0x00/+0x10, default -> the 'Bad Size' assert at BrnCollisionEffect.cpp:611). Our instance (src/GameSource/Sound/Collision/BrnCollisionEffect.cpp, GetSizeSpecificSettings<propscrashbin>) compares exact by address (cmpaddr, x360 at the commit that lands the assert line). InitWork<propscrashbin> 0x826EB368 calls it at 0x826EB478 (the export names the call target ___GetSizeSpecificSettings_Vpropscrashbin_...); the crashbin sibling 0x826EB240 calls 0x826AABC8 the same way."
+    },
+    "0x8287ACB8": {
+      "exported_name": null,
+      "symbol": "CgsNetwork::ServerInterfaceHttp::GetHttpsDownloadBuffer",
+      "size": 8,
+      "evidence": "LoginManagerBase::UpdateDownloadingTOS 0x82566320 calls 0x8287ACB8 at 0x82566350 with r3 = the HTTP component (lwz r3,0x390c(r11), the same component it then calls DestroyHttpsDownload 0x8287AC70 on) and uses the result as the downloaded text buffer: byte tests against 0xEF / 0xBB / 0xBF, a skip over 0x0A, then CgsUnicode::Copy from it. DWARF declares `char * ServerInterfaceHttp::GetHttpsDownloadBuffer()` (DecFIGS CgsServerInterfaceHttp.h:171, and the CgsNetworkUnity CU). The ARTIST body (`lwz r3,0x24(r3); blr`, 8 B) is byte-identical to ours; it sits directly after DestroyHttpsDownload in the class's out-of-line run. UpdateDownloadingTOS measures exact with this call left unverified."
+    },
+    "0x8281B398": {
+      "exported_name": "sub_8281B398",
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Function>::Construct",
+      "size": 120,
+      "evidence": "Unnamed export. DebugUI::Construct 0x8282FA50 (exact at x360 e202c29cb) calls it at 0x8282FB04 on this+0x14C, the FunctionManager's mFunctionPool (DWARF CgsDebugUI.h:224 FunctionManager mFunctionManager; FunctionManager::Construct inlined there), with r4 = DebugManagerConstructParameters+0xC (the function pool size) and r5 = GetAllocator() (DebugManager+0x8170), exactly where our source calls mFunctionPool.Construct(...). The body allocates count*12 bytes with operator new[] (0x82819228; 12 = sizeof(CgsDev::DebugUI::Function), the 0x15555555 overflow bound = 0xFFFFFFFF/12), stores the array at +0x10 and calls DebugStaticArray<Function>::Construct (0x8281AC90) on +0 and +8: the same shape as the three VariableManager pool constructors below."
+    },
+    "0x8281B410": {
+      "exported_name": "sub_8281B410",
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemFunction>::Construct",
+      "size": 180,
+      "evidence": "Unnamed export. DebugUI::Construct 0x8282FA50 (exact at x360 e202c29cb) calls it at 0x8282FB20 on this+0x160 (FunctionManager +0x14, mMenuItemPool) with the same pool size (+0xC) and GetAllocator(), where our source calls mMenuItemPool.Construct(...); the following call 0x82828050 is the named DebugStaticPool<MenuItemFunction>::Clear on the same object. The body has the same shape as 0x8281B398 with a 20-byte element (overflow bound 0x0CCCCCCC = 0xFFFFFFFF/20 = sizeof(MenuItemFunction))."
+    },
+    "0x8281B1C0": {
+      "exported_name": "sub_8281B1C0",
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::Variable>::Construct",
+      "size": 164,
+      "evidence": "Unnamed export. VariableManager::Construct 0x82829958 (exact at x360 e202c29cb) calls the three pool constructors in member order at 0x82829988 (this+0, mVariablePool), 0x828299A4 (this+0x14, mMenuItemPool) and 0x828299C0 (this+0x28, mMetadataPool), each with the pool size (+0xE / +0xE / +0x10 of DebugManagerConstructParameters) and GetAllocator() (DebugManager+0x8170), where our source calls mVariablePool / mMenuItemPool / mMetadataPool.Construct(...); the next three calls clear the same objects (0x82827830 DebugStaticPool<Variable>::Clear and 0x82827A38 <MenuItemVariable>::Clear are named; 0x82827C40, on the metadata pool, is not). Each body allocates count*sizeof(T) with operator new[] 0x82819228 (overflow bound 0xFFFFFFFF/sizeof(T)), stores the array at +0x10 and constructs the two DebugStaticArray members. This one is the Variable pool: element size 16 (bound 0x0FFFFFFF)."
+    },
+    "0x8281B268": {
+      "exported_name": "sub_8281B268",
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemVariable>::Construct",
+      "size": 180,
+      "evidence": "Unnamed export. VariableManager::Construct 0x82829958 (exact at x360 e202c29cb) calls the three pool constructors in member order at 0x82829988 (this+0, mVariablePool), 0x828299A4 (this+0x14, mMenuItemPool) and 0x828299C0 (this+0x28, mMetadataPool), each with the pool size (+0xE / +0xE / +0x10 of DebugManagerConstructParameters) and GetAllocator() (DebugManager+0x8170), where our source calls mVariablePool / mMenuItemPool / mMetadataPool.Construct(...); the next three calls clear the same objects (0x82827830 DebugStaticPool<Variable>::Clear and 0x82827A38 <MenuItemVariable>::Clear are named; 0x82827C40, on the metadata pool, is not). Each body allocates count*sizeof(T) with operator new[] 0x82819228 (overflow bound 0xFFFFFFFF/sizeof(T)), stores the array at +0x10 and constructs the two DebugStaticArray members. This one is the MenuItemVariable pool: element size 20 (bound 0x0CCCCCCC)."
+    },
+    "0x8281B320": {
+      "exported_name": null,
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::VariableMetadata>::Construct",
+      "size": 120,
+      "evidence": "Unnamed export. VariableManager::Construct 0x82829958 (exact at x360 e202c29cb) calls the three pool constructors in member order at 0x82829988 (this+0, mVariablePool), 0x828299A4 (this+0x14, mMenuItemPool) and 0x828299C0 (this+0x28, mMetadataPool), each with the pool size (+0xE / +0xE / +0x10 of DebugManagerConstructParameters) and GetAllocator() (DebugManager+0x8170), where our source calls mVariablePool / mMenuItemPool / mMetadataPool.Construct(...); the next three calls clear the same objects (0x82827830 DebugStaticPool<Variable>::Clear and 0x82827A38 <MenuItemVariable>::Clear are named; 0x82827C40, on the metadata pool, is not). Each body allocates count*sizeof(T) with operator new[] 0x82819228 (overflow bound 0xFFFFFFFF/sizeof(T)), stores the array at +0x10 and constructs the two DebugStaticArray members. This one is the VariableMetadata pool: element size 12 (bound 0x15555555); it calls the named DebugStaticArray<VariableMetadata>::Construct 0x8281ABF0."
+    },
+    "0x8227D228": {
+      "exported_name": "sub_8227D228",
+      "symbol": "CgsGraphics::ImRendererBase::SetState",
+      "size": 112,
+      "evidence": "112 B: asserts mgpActiveRenderer == this (0x83010F9C, CgsImRenderer.h line 881 = li r5,0x371, the header path 0x8200F648) like the named ImRendererBase::SetState 0x82276D08 / 0x82276DA8 / 0x82276E48, then tail-calls the texture-state binder 0x8227D158 with (state, unit). Its one caller is BrnParticle::Native::BrnSimpleParticleRenderer::Dispatch 0x8228CB80, which passes the depth target's texture state (render target +0x8C) and unit 1."
+    },
+    "0x8227D158": {
+      "exported_name": "sub_8227D158",
+      "symbol": "shadow::Device::SetState",
+      "size": 204,
+      "evidence": "Binds a whole TextureState at one sampler unit through the shadow block 0x83010950: compares m_apTextureStates[unit] (0x83010968) with the wanted state, on a hit asserts m_apTextures[unit] == state->mpRaster (shadowingdevice.h line 918 = li r5,0x396, the header path 0x8200F5E8), on a miss applies the sampler block through 0x827E8950 ApplyNativeSamplerState, sets the raster through D3DDevice_SetTexture and writes the three per-unit shadows (0x83010968 / 0x830109A8 / 0x830109E8). Called by 0x8227D228 above."
     }
   },
   "native_leaf_functions": {

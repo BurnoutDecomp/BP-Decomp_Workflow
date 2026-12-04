@@ -1,20 +1,29 @@
 {
- "blob": "3615688c08ffc3629d9adbb24efe82bd2631759c",
- "commit": "6cdb0fe05d0d47253827ef277394429115f044eb",
+ "blob": "c05b62505159d04253a6142b4f5c5549f80dc6bf",
+ "commit": "5819f3cf9d437c103447275961c07b16b4f6b041",
  "compiled": true,
- "measured": "2026-12-04T00:04:12Z",
+ "measured": "2026-12-04T12:11:31Z",
  "schema": 1,
  "source": "src/GameSource/Effects/Particles/Native/BrnSimpleParticleRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 14,
+ "unpaired": 30,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
   {"artist": "821F01A8", "artist_size": 88, "data_unchecked": 1, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 88, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@PBD@Z"},
+  {"artist": "821F0DB0", "artist_size": 36, "first_diff": 0, "name": "rw::math::vpu::Vector2::Vector2", "score": 18.2, "size": 8, "status": "nonmatching", "symbol": "??0Vector2@vpu@math@rw@@QAA@U__vector4@@@Z"},
   {"artist": "821F0E50", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@I@Z"},
+  {"artist": "822769E0", "artist_size": 136, "data_unchecked": 3, "name": "shadow::Device::SetState", "score": 100.0, "size": 136, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVSamplerState@renderengine@@I@Z"},
+  {"artist": "82276A68", "artist_size": 104, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVBlendState@renderengine@@@Z"},
+  {"artist": "82276AD0", "artist_size": 104, "calls_unverified": 1, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVDepthStencilState@renderengine@@@Z"},
+  {"artist": "82276B38", "artist_size": 104, "calls_unverified": 1, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVRasterizerState@renderengine@@@Z"},
+  {"artist": "82276C70", "artist_size": 152, "data_unchecked": 4, "name": "shadow::Device::SetResource", "score": 100.0, "size": 152, "status": "exact", "symbol": "?SetResource@Device@shadow@@SAXPAVTexture@renderengine@@I@Z"},
+  {"artist": "8227B830", "artist_size": 108, "data_unchecked": 4, "name": "CgsGraphics::ImRenderer<CgsGraphics::BasicColouredTexturedVertex>::EndRendering", "score": 100.0, "size": 108, "status": "exact", "symbol": "?EndRendering@?$ImRenderer@UBasicColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@QAAXXZ"},
+  {"artist": "8227C190", "artist_size": 88, "data_unchecked": 2, "name": "CgsContainers::Array<BrnParticle::Native::SimpleParticleBatch,13>::GetLength", "score": 100.0, "size": 88, "status": "exact", "symbol": "?GetLength@?$Array@USimpleParticleBatch@Native@BrnParticle@@$0N@@CgsContainers@@QBAIXZ"},
   {"artist": "8227C9D0", "artist_size": 264, "data_unchecked": 9, "name": "CgsContainers::Array<BrnParticle::Native::SimpleParticleBatch,13>::GetItem", "score": 100.0, "size": 264, "status": "exact", "symbol": "?GetItem@?$Array@USimpleParticleBatch@Native@BrnParticle@@$0N@@CgsContainers@@QBAABUSimpleParticleBatch@Native@BrnParticle@@I@Z"},
   {"artist": "82284518", "artist_size": 660, "first_diff": 8, "name": "BrnParticle::Native::BrnSimpleParticleRenderer::Construct", "score": 6.9, "size": 388, "status": "nonmatching", "symbol": "?Construct@BrnSimpleParticleRenderer@Native@BrnParticle@@QAAXPAVHeapMalloc@CgsMemory@@PAUIm3dSmokeRenderer@BrnGraphics@@@Z"},
-  {"artist": "8228CA18", "artist_size": 908, "first_diff": 8, "name": "BrnParticle::Native::BrnSimpleParticleRenderer::Dispatch", "score": 34.8, "size": 564, "status": "nonmatching", "symbol": "?Dispatch@BrnSimpleParticleRenderer@Native@BrnParticle@@QAAXPAVVertexBuffer@renderengine@@ABUSimpleParticleBatchArray@23@IIPAVCgsRenderTarget@@MM_N@Z"}
+  {"artist": "82286130", "artist_size": 168, "data_unchecked": 7, "name": "CgsResource::SafeResourceHandle<renderengine::Texture>::operator renderengine::Texture *", "score": 100.0, "size": 168, "status": "exact", "symbol": "??B?$SafeResourceHandle@VTexture@renderengine@@@CgsResource@@QAAPAVTexture@renderengine@@XZ"},
+  {"artist": "8228CA18", "artist_size": 908, "data_unchecked": 21, "name": "BrnParticle::Native::BrnSimpleParticleRenderer::Dispatch", "score": 100.0, "size": 908, "status": "exact", "symbol": "?Dispatch@BrnSimpleParticleRenderer@Native@BrnParticle@@QAAXPAVVertexBuffer@renderengine@@ABUSimpleParticleBatchArray@23@IIPAVCgsRenderTarget@@MM_N@Z"}
  ]
 }
