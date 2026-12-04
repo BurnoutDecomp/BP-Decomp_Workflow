@@ -8100,13 +8100,6 @@
       "byte_match": true,
       "evidence": "The existing ARTIST identity map gives this full native symbol at the same address. The existing native body compares exact across the full 96-byte ARTIST extent."
     },
-    "PIDController::Prepare": {
-      "symbol": "BrnAI::PIDController::Prepare",
-      "file": "GameSource/World/AI/PID/BrnPIDController.cpp",
-      "x360_address": "0x82775AE8",
-      "byte_match": true,
-      "evidence": "The definition's ARTIST annotation is at src/GameSource/World/AI/PID/BrnPIDController.cpp:65. The existing native body compares exact across the full 92-byte ARTIST extent."
-    },
     "CgsFileSystem::PhysicalX360Device::Init": {
       "symbol": "CgsFileSystem::DevicePhysicalX360::Init",
       "x360_address": "0x828DE998",
@@ -24781,6 +24774,111 @@
       "byte_match": true,
       "evidence": "IDA truncated the symbol to BrnGui::GuiEventRoadRuleUpcomingRoads::ConvertG. DWARF BrnGuiEventTypeDefs.h:1268 declares GuiEventRoadRuleUpcomingRoads::ConvertGamestateEnumToGuiEnum(int32_t) returning ERoadState, with locals leGamestateEnum (BrnGuiEventTypeDefs.cpp:508) and leGuiEnum (:515); its asserts bake BrnGuiEventTypeDefs.cpp lines 513 / 539 (0x82072800, li r5 0x201 / 0x21B) with the texts 'Invalid enum after cast - original value was ' (0x820727D0) / 'Invalid gamestate enum (' (0x820727A8); its only ARTIST caller is the upcoming-roads Construct(const UpcomingRoadChangeAction*) at 0x8250BA98, with this in r3 and the value in r4. Our member of that name in src/GameSource/Gui/Events/BrnGuiEventRoadRuleUpcomingRoads.cpp is byte-identical to the 388 B at this address (x360 tree compile paired by address: exact 100.0).",
       "file": "GameSource/Gui/Events/BrnGuiEventRoadRuleUpcomingRoads.cpp"
+    },
+    "BrnWorld::Worl": {
+      "symbol": "CgsModule::IOHelper<BrnWorld::WorldEntityIO::OutputBuffer_Prepare>::IOHelper<BrnWorld::WorldEntityIO::OutputBuffer_Prepare>",
+      "x360_address": "0x827C2768",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::Worl'. 104 B constructor: its only call is CreateIOBuffer<BrnWorld::WorldEntityIO::OutputBuffer_Prepare> 0x827B7598 (named), then the CgsModuleIOHelper.h:52 assert (BeginAssert / FireAssert line 0x34 / EndAssert). Called from WorldModule::Prepare 0x827D5A6C (the first of the world-entity stage's three IOHelper locals, DWARF BrnWorldModule.cpp:660) with r3 = the helper's stack slot, r4 = lpOutputBufferStack, r5 = the 'WorldEntityPrepare' string."
+    },
+    "BrnWorld::ActiveRaceCar::RenderParams::GetCrackedGlassScale": {
+      "symbol": "BrnWorld::ActiveRaceCar::RenderParams::GetCrackedGlassScaleFactorsN",
+      "x360_address": "0x822B8410",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::ActiveRaceCar::RenderParams::GetCrackedGlassScale'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnActiveRaceCarRenderParams.cpp:225 (GetCrackedGlassScaleFactorsN; its banner cites 0x822B8410 as `8*(n+651)+this`, the asm indexes mavCrackedGlassScaleFactors[n] after the 0..7 assert); DWARF BrnActiveRaceCar.h:296 declares it with that full name. Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityMo": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetActiveRaceCarOutputInterface",
+      "x360_address": "0x822B5020",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityMo'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.cpp:190 (the mutable overload, X360 line 288 write-lock assert, returns &mActiveRaceCarOutputInterface at this+0xEAA40); the file cites the call site 0x8230E434 (`bl 0x822B5020`) for it. Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::G": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetRaceCarAIInterface",
+      "x360_address": "0x822B52C0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::G'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO_PreSceneAccessors.cpp:9 (X360 0x822B52C0, the non-const overload, DWARF :301, write-lock assert line 301, returns &mRaceCarAIInterface at +986752); the file's own banner records that IDA mislabels the truncated mangled name as '...::G'. Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModu": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetOnlineScoringInterface",
+      "x360_address": "0x822B59F8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModu'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.cpp:410 (X360 0x822B59F8, DWARF :427 / baked line 436, the const read-lock accessor returning this + 212048); the address was corrected there on 2026-08-11 against the neighbouring slots 0x822B58A8 / 0x822B5950 / 0x822B5AA0. Not yet measured under this name."
+    },
+    "BrnWorld::RaceCa": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetDeformationModelResourcePtr",
+      "x360_address": "0x82287998",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCa'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:417 (X360 0x82287998, the const per-index deformation-model resource accessor, defined at :427). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::SetDeformationModelResource": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::SetDeformationModelResourcePtr",
+      "x360_address": "0x822A1200",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::SetDeformationModelResource'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:354 (X360 0x822A1200: copy the source ResourcePtr into the per-index slot, defined at :357); the ledger name is the export's truncation. Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::Get": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetRaceCarColour",
+      "x360_address": "0x8227D740",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::Get'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:141 (X360 0x8227D740, the bounds-checked colour accessor, defined at :145). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityGlobalRaceCarOutputInterface::GetGlob": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityGlobalRaceCarOutputInterface::GetGlobalRaceCarIndex",
+      "x360_address": "0x82310570",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityGlobalRaceCarOutputInterface::GetGlob'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityGlobalRaceCarOutputInterface.cpp:103 (X360 0x82310570, GetGlobalRaceCarIndex(EActiveRaceCarIndex), the scan with its own asserts); also cited at src/GameSource/GameState/ModeManager/BrnModeManager.cpp:5987. Not yet measured under this name."
+    },
+    "BrnEffects::EffectsModule::GetNextAcquireRe": {
+      "symbol": "BrnEffects::EffectsModule::GetNextAcquireResourceResponse",
+      "x360_address": "0x8227F098",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnEffects::EffectsModule::GetNextAcquireRe'. The tree's body is src/GameSource/Effects/EffectsModule.cpp:661 (GetNextAcquireResourceResponse @0x8227F098, the module's resource-acquire reply iterator, declared at EffectsModule.h:319). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetRaceCarAISecti": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetRaceCarAISection",
+      "x360_address": "0x8230FFD8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetRaceCarAISecti'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:204 (X360 0x8230FFD8, mau16ActiveRaceCarAISections[idx] with a u16 stride of 2, defined at :205). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarCol": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarColourIndex",
+      "x360_address": "0x82542348",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarCol'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:153 (X360 0x82542348, mauActiveRaceCarColourIndex[idx] with a stride of 4, defined at :154). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarPaintFinishI": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarPaintFinishIndex",
+      "x360_address": "0x825423C0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetActiveRaceCarPaintFinishI'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp:161 (X360 0x825423C0, maiActiveRaceCarPaintFinishIndex[idx] with a stride of 4, defined at :162). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarStreamer::GetGr": {
+      "symbol": "BrnWorld::RaceCarStreamer::GetGraphicsResource",
+      "x360_address": "0x822CC650",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarStreamer::GetGr'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarStreamer.cpp:145 (@ 0x822CC650, the loaded vehicle graphics resource of an already-loaded car, defined at :146). Not yet measured under this name."
+    },
+    "BrnWorld::RaceCarStreamer::GetWhee": {
+      "symbol": "BrnWorld::RaceCarStreamer::GetWheelGraphicsResource",
+      "x360_address": "0x822CC780",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarStreamer::GetWhee'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarStreamer.cpp:165 (@ 0x822CC780, the loaded wheel graphics resource of an already-loaded car, defined at :166). Not yet measured under this name."
     }
   },
   "sdk_entry_groups": {
@@ -41557,6 +41655,48 @@
       "symbol": "BrnReplays::BaseSerialiser::WriteVariableQueue<512,16>",
       "size": 168,
       "evidence": "The <512,16> instantiation of the write twin of ReadVariableQueue<512,16> (0x82656CF0, 132 B, named and exact), 168 B like WriteVariableQueue<13312,16> (0x826539B8) and the same instruction words; the next function after the read twin, called from SoundSerialiser::Write (0x8265BE50) with the sound frame's 512-byte variable event queue. An explicit instantiation of BaseSerialiser::WriteVariableQueue<512,16> in BrnReplayBaseSerialiser.cpp compiles to the 168 B body and measures exact against 0x82656D78."
+    },
+    "0x827C27D0": {
+      "exported_name": "sub_827C27D0",
+      "symbol": "CgsModule::IOHelper<BrnWorld::WorldEntityIO::OutputBuffer_Prepare>::~IOHelper<BrnWorld::WorldEntityIO::OutputBuffer_Prepare>",
+      "size": 84,
+      "evidence": "84 B destructor: calls DestroyIOBuffer<BrnWorld::WorldEntityIO::OutputBuffer_Prepare> 0x827B7670 (named) then the CgsModuleIOHelper.h:57 assert (line 0x39). Called from WorldModule::Prepare 0x827D5B4C and 0x827D5B88 (the failure and success exits of the world-entity stage) as the last of the stage's three helper destructors (the first helper constructed)."
+    },
+    "0x827C2828": {
+      "exported_name": "sub_827C2828",
+      "symbol": "CgsModule::IOHelper<CgsSceneManager::SceneManagerIO::InputBuffer_Update>::IOHelper<CgsSceneManager::SceneManagerIO::InputBuffer_Update>",
+      "size": 104,
+      "evidence": "104 B constructor: its only call is CreateIOBuffer<CgsSceneManager::SceneManagerIO::InputBuffer_Update> 0x827B59F0 (named), then the CgsModuleIOHelper.h:52 assert (line 0x34). Called from WorldModule::Prepare 0x827D5A7C (second of the three world-entity stage helpers, r4 = lpInputBufferStack, r5 = 'Scene') and 0x827D5C70 (the prop stage)."
+    },
+    "0x827C2890": {
+      "exported_name": null,
+      "symbol": "CgsModule::IOHelper<CgsSceneManager::SceneManagerIO::InputBuffer_Update>::~IOHelper<CgsSceneManager::SceneManagerIO::InputBuffer_Update>",
+      "size": 84,
+      "evidence": "84 B destructor: calls 0x827B5AC8 (DestroyIOBuffer<InputBuffer_Update>, requested below) then the CgsModuleIOHelper.h:57 assert (line 0x39). Called from WorldModule::Prepare 0x827D5B44 / 0x827D5B80 / 0x827D5CE4 as the destructor of the Scene input helper."
+    },
+    "0x827B5AC8": {
+      "exported_name": null,
+      "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<CgsSceneManager::SceneManagerIO::InputBuffer_Update>",
+      "size": 216,
+      "evidence": "216 B, the pop twin of CreateIOBuffer<CgsSceneManager::SceneManagerIO::InputBuffer_Update> 0x827B59F0 (212 B): same shape as the named DestroyIOBuffer<...OutputBuffer> 0x823AF740 (a BasePriorityQueue::Clear 0x82815E58 on the buffer, then the stack release). Called with r3 = the stack, r4 = &buffer pointer from WorldModule::Prepare 0x827D5788 / 0x827D5834 / 0x827D5A00 (the scene-input DestroyIOBuffer calls of the scene, physics and traffic stages) and from WorldModule::Update's scene-input teardown, and by the helper destructor 0x827C2890."
+    },
+    "0x827BBBA8": {
+      "exported_name": "sub_827BBBA8",
+      "symbol": "BrnWorld::WorldEntityIO::OutputBuffer_Prepare::GetSceneInputInterface",
+      "size": 164,
+      "evidence": "164 B, the const overload of the already-named non-const GetSceneInputInterface 0x827BBC50: both are 164 B, return this + 0x1020 and assert the buffer's lock state through CgsDev::Assert (0x827BBBA8 tests bit 4 of the status byte at +0, IsBufferLockedForReading, line 0x4B; 0x827BBC50 tests bit 3, IsBufferLockedForWriting, line 0x4C). Called from WorldModule::Prepare 0x827D5AEC and WorldModule::PrepareWorldCollision 0x827C95E4 inside the LockBuffersForIO read bracket, with r3 = the world-entity prepare buffer, its result passed to InSceneUpdateInterface::Append 0x827A9340. DWARF declares GetSceneInputInterface in both const and non-const forms."
+    },
+    "0x827B96F0": {
+      "exported_name": null,
+      "symbol": "CgsModule::IOBufferStack::CreateIOBuffer<BrnWorld::WorldEntityIO::OutputBuffer_PrePhysics>",
+      "size": 208,
+      "evidence": "208 B, the push twin of the named CreateIOBuffer<BrnWorld::WorldEntityIO::InputBuffer_PrePhysics> 0x827B9548: the same shape (a BasePriorityQueue::Clear 0x82815E58 on the stack, IOBufferStack::Alloc 0x8286EDE8 with r4 = 1, then its Construct) and its Construct call 0x822D8BA0 is named BrnWorld::WorldEntityIO::OutputBuffer_PrePhysics::Construct. The next function 0x827B97C0 is the named DestroyIOBuffer<...OutputBuffer_PrePhysics>. Called from WorldModule::Update 0x827D777C (the fifth buffer of the pre-physics stage: r3 = the output stack, r4 = &buffer slot, r5 = \"WorldEntityPrePhysics\")."
+    },
+    "0x827B6EF0": {
+      "exported_name": null,
+      "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnWorld::PropEntityIO::InputBuffer_PrePhysics>",
+      "size": 216,
+      "evidence": "216 B, the pop twin of the named CreateIOBuffer<BrnWorld::PropEntityIO::InputBuffer_PrePhysics> 0x827B6768: a BasePriorityQueue::Clear 0x82815E58 on the stack, the buffer's Destruct 0x822DC3D0 (the ICF-folded base teardown, named BrnWorld::PropEntityIO::OutputBuffer_PreScene::Destruct), then IOBufferStack::Free 0x8286EF10; same shape as the named sibling 0x827B5AC8's neighbours. Called once, from WorldModule::Update 0x827D7A0C: the third of the five DestroyIOBuffer calls that release the pre-physics buffers after the physics-bridge stage (TrafficOutput_PostScene 0x827C7F48, RaceCarOutput_PreScene 0x827C8020, then this one with r4 = the prop pre-physics input slot, then the named traffic and race-car input twins 0x827C80F8 / 0x827C81D0)."
     }
   },
   "native_leaf_functions": {
