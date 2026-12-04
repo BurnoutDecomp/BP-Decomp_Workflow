@@ -24802,6 +24802,34 @@
       "x360_address": "0x826AC1F0",
       "byte_match": true,
       "evidence": "Truncated ARTIST export name \"CgsSound::Playback::FeatureSchema>::DoUnresolve\" (280 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoUnresolve (CgsFeatureSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1121 / 1053 / 1066 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"FeatureSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<FeatureSchema> DoUnresolve hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "BrnGameState::GameStateModuleIO": {
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetGameStateToControllerInterface",
+      "x360_address": "0x82362D78",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST exports it as the truncated name `BrnGameState::GameStateModuleIO`. DWARF BrnGameStateModuleIO.h:421 declares the non-const `GameStateToControllerInterface * GetGameStateToControllerInterface()` (h:418 the const twin). The 36-byte body asserts `Not locked for writing` (BrnGameStateModuleIO.h line 293) and returns this + 0x43AC, the offset of mGameStateToControllerInterface (DWARF h:295). Its only caller, GameStateInviteManager::Update 0x8239AE10, calls it twice (0x8239AFDC / 0x8239AFEC). State round 12 gives the tree's accessor the streamed assert form (x360 commit in logs/state.md), after which Update compiles to ARTIST's 508 B with the two calls."
+    },
+    "BrnGameState::GameStateModuleIO::OutputBuffer::G": {
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetFrameRateTypeRequestInterface",
+      "x360_address": "0x823B9990",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST exports it as the truncated name `BrnGameState::GameStateModuleIO::OutputBuffer::G`. DWARF BrnGameStateModuleIO.h:388 declares `const FrameRateTypeRequestInterface * GetFrameRateTypeRequestInterface() const` (h:391 the non-const twin, named in ARTIST at 0x8231D6B0). The body asserts `Not locked for reading` (BrnGameStateModuleIO.h line 277, the streamed form) and returns this + 16436 (0x4034), the offset of mFrameRateTypeRequestInterface. Its caller UpdateFrameRateType 0x823BD0A8 passes the result to FrameRateTypeRequestInterface::Append (0x823A7D10)."
+    },
+    "rw::audio::core::SndPlayer1::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::SndPlayer1::`scalar deleting destructor'",
+      "x360_address": "0x82B9EAF8",
+      "byte_match": true,
+      "evidence": "ARTIST names this vftable slot `vector deleting destructor' (the audio MAP lists ??_ESndPlayer1 and ??_GSndPlayer1 at one address, the same function under both names, as it does for SinePlayer, msgs/sdk-r11-names.json); the body is the scalar form (vptr reinstall, conditional operator delete on flag bit 0). The XDK emits it under ??_G, so the compiled SndPlayer1.cpp shows it unpaired by name. Byte-identical (92 B) from vendor/renderware/src/rw/audio/core/plugins/SndPlayer1.cpp.",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/SndPlayer1.cpp"
+    },
+    "Strin": {
+      "symbol": "AptLinker::PendingFileVector::~PendingFileVector",
+      "x360_address": "0x82AFFB08",
+      "byte_match": true,
+      "evidence": "ARTIST's name for 0x82AFFB08 is truncated to `Strin`. Its callers are AptLinker::`scalar deleting destructor' 0x82B00D50 (`addi r3,r31,4 ; bl 0x82AFFB08`, destroying the member at +4 before the deleting-destructor's pool Deallocate of 0x18 bytes) and AptLinker::Update 0x82B0CC68. Our AptLinker::PendingFileVector::~PendingFileVector (src/SDKs/EATech/Apt/BB_runtime.Apt.cpp) is byte-identical (156 B, 2 calls checked, no wrong calls) and our AptLinker's destructor chain calls it at the same member offset.",
+      "file": "SDKs/EATech/Apt/BB_runtime.Apt.cpp"
     }
   },
   "sdk_entry_groups": {
@@ -41476,6 +41504,42 @@
       "symbol": "BrnSound::Logic::Streaming::StreamingEffect::Attach",
       "size": 404,
       "evidence": "Unnamed export (sub_826EE8D0, 404 B). It sits in StreamingEffect's vtable at 0x820B3880, between CgsSound::Logic::EffectBase::SetupLoadData (0x820B387C) and BrnSound::Logic::Streaming::StreamingEffect::UpdateParams 0x826982A0 (0x820B3884), the slot EffectBase::Attach occupies in the PS3 vtable order (Prepare, SetupLoadData, Attach, UpdateParams, ProcessUpdate, Detach, Notify; PS3 symbol _ZN8BrnSound5Logic9Streaming15StreamingEffect6AttachEv, 0x89D9A0). Its body calls StreamingEffect::GetRequest 0x82683B40 twice, asserts on the attachment (string 0x820B5980), copies the create params with memcpy, calls VoiceWrapper::Create 0x826EAEB0 and Play 0x826EB088, then binds mStreamSettings with Attrib::Instance::ChangeWithDefault 0x8280D258 (r4 = BurnoutGlobalData layout + 0x440), asserts the two arrays' lengths agree, and calls StreamingEffect::FindStreamSettings 0x82683BC0: the statement sequence of our StreamingEffect::Attach (src/GameSource/Sound/Streaming/BrnStreamingEffect.cpp). The pair is measured only after the name pairs."
+    },
+    "0x823B9CD8": {
+      "exported_name": "sub_823B9CD8",
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetGameStateToControllerInterface",
+      "size": 164,
+      "evidence": "Exported unnamed (sub_823B9CD8). The const twin of 0x82362D78: asserts `Not locked for reading` at BrnGameStateModuleIO.h line 292 and returns this + 0x43AC (DWARF h:418, `const GameStateToControllerInterface * GetGameStateToControllerInterface() const`)."
+    },
+    "0x82832200": {
+      "exported_name": "sub_82832200",
+      "symbol": "CgsDev::DebugManager::ActivateComponent",
+      "size": 64,
+      "evidence": "Exported unnamed (sub_82832200). DWARF CgsDebugManager.h:143 declares `void ActivateComponent(const char *)` beside h:140's DebugComponent* overload (named in ARTIST); DWARF CgsDebugManager.cpp:963 gives it the one local `DebugComponent * lpComponent`. The 64-byte body calls DebugManager::FindComponentByName and, when it returns non-null, ActivateComponent(DebugComponent*). Its caller AutoTestManager::LUACBActivateDebugComponent 0x823C6290 passes it GetStringParam's result (0x823C6300)."
+    },
+    "0x82650130": {
+      "exported_name": "sub_82650130",
+      "symbol": "BrnReplays::BaseSerialiser::Read",
+      "size": 524,
+      "evidence": "Exported unnamed (sub_82650130). DWARF BrnReplayBaseSerialiser.h:93 `int32_t Read(float32_t &)`. Called by SoundSerialiser::ReadKeyFrame 0x82653608 (this+0x44 of the key-frame record) and Read 0x826590E0; the tree names it ReadFloat. Mirror: 0x8264FEE8 (Write, h:89)."
+    },
+    "0x8264FEE8": {
+      "exported_name": "sub_8264FEE8",
+      "symbol": "BrnReplays::BaseSerialiser::Write",
+      "size": 584,
+      "evidence": "Exported unnamed (sub_8264FEE8). DWARF BrnReplayBaseSerialiser.h:89 `int32_t Write(float32_t &)`; called by SoundSerialiser::WriteKeyFrame 0x826594E8 and WriteUpdateFrame 0x826595D0 for the record's float at +0x44; the mirror of 0x82650130."
+    },
+    "0x8264FCF0": {
+      "exported_name": "sub_8264FCF0",
+      "symbol": "BrnReplays::BaseSerialiser::Read",
+      "size": 504,
+      "evidence": "Exported unnamed (sub_8264FCF0, 14 callers). DWARF BrnReplayBaseSerialiser.h:85 `int32_t Read(uint8_t &)`; SoundSerialiser::ReadKeyFrame 0x82653608 reads the record's flag byte and its +0x4A / +0x4F bytes through it. Mirror: 0x8264FBC8 (Write, h:81)."
+    },
+    "0x8264FBC8": {
+      "exported_name": null,
+      "symbol": "BrnReplays::BaseSerialiser::Write",
+      "size": 296,
+      "evidence": "No export JSON (an export hole; ppcdis.py 0x8264FBC8 gives the body, which tests meMode == 1/2/3 like the Read side). DWARF BrnReplayBaseSerialiser.h:81 `int32_t Write(uint8_t &)`; SoundSerialiser::WriteKeyFrame 0x826594E8 / WriteUpdateFrame 0x826595D0 write the record's flag byte and +0x4A / +0x4F bytes through it; the mirror of 0x8264FCF0."
     }
   },
   "native_leaf_functions": {
