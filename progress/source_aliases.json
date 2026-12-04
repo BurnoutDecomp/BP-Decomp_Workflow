@@ -41464,6 +41464,18 @@
       "symbol": "CgsModule::IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>::~IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>",
       "size": 84,
       "evidence": "112 B, called twice from BrnEffects::EffectsModule::Prepare 0x8229E780 / 0x8229E794 with r3 = the helper (two words: stack pointer at +0, buffer pointer at +4, as the constructor 0x82295FD0 stores them): DestroyIOBuffer<BrnParticle::ParticleIO::PrepareOutputBuffer> 0x8228E5D8 (r3 = *helper, r4 = helper + 4), then the bool result asserts through BeginAssert / FireAssert with line 0x39 (57, CgsModuleIOHelper.h:57, header path 0x82013644, message 0x82013680 'mpStack->DestroyIOBuffer( &mpBuffer )') / EndAssert. CgsModuleIOHelper.h:55 is the DWARF destructor."
+    },
+    "0x825E6778": {
+      "exported_name": "sub_825E6778",
+      "symbol": "BrnPhysics::Vehicle::SimpleVehicleAttribs::SetupAttribs",
+      "size": 416,
+      "evidence": "ARTIST sub_825E6778 (416 B) is the by-value overload SimpleVehicleAttribs::SetupAttribs(Attrib::Gen::physicsvehiclehandling), DWARF VehicleAttribs.h:1322 (the pointer overload at 0x825BE0C8 shares the name). Its caller sub_82620498 passes the by-value copy built by sub_825BDB88, the body reads the base record and the suspension record through the generated accessors and writes the simple row lanes. Our SimpleVehicleAttribs::SetupAttribs(physicsvehiclehandling) in VehicleAttribs.cpp, compiled and compared by address (x360 c1b3de5cc), equals it word for word outside its relocation fields."
+    },
+    "0x826EE8D0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Streaming::StreamingEffect::Attach",
+      "size": 404,
+      "evidence": "Unnamed export (sub_826EE8D0, 404 B). It sits in StreamingEffect's vtable at 0x820B3880, between CgsSound::Logic::EffectBase::SetupLoadData (0x820B387C) and BrnSound::Logic::Streaming::StreamingEffect::UpdateParams 0x826982A0 (0x820B3884), the slot EffectBase::Attach occupies in the PS3 vtable order (Prepare, SetupLoadData, Attach, UpdateParams, ProcessUpdate, Detach, Notify; PS3 symbol _ZN8BrnSound5Logic9Streaming15StreamingEffect6AttachEv, 0x89D9A0). Its body calls StreamingEffect::GetRequest 0x82683B40 twice, asserts on the attachment (string 0x820B5980), copies the create params with memcpy, calls VoiceWrapper::Create 0x826EAEB0 and Play 0x826EB088, then binds mStreamSettings with Attrib::Instance::ChangeWithDefault 0x8280D258 (r4 = BurnoutGlobalData layout + 0x440), asserts the two arrays' lengths agree, and calls StreamingEffect::FindStreamSettings 0x82683BC0: the statement sequence of our StreamingEffect::Attach (src/GameSource/Sound/Streaming/BrnStreamingEffect.cpp). The pair is measured only after the name pairs."
     }
   },
   "native_leaf_functions": {
