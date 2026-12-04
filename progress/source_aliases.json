@@ -24753,6 +24753,34 @@
       "x360_address": "0x825C0220",
       "byte_match": true,
       "evidence": "Truncated ARTIST export name (792 B). Our PhysicalTrafficVehicle::GetArticulationPointWorldSpace compares exact by address; DWARF BrnPhysicalTrafficVehicle.h:205 declares `Vector3 GetArticulationPointWorldSpace() const`, the asserts name that header's lines 506, 543, 544 and 545 (text \"RwMathVPU::IsValid( GetPhysics()->GetTransform() )\")."
+    },
+    "BrnGui::ChallengeListComponent::GetChalle": {
+      "symbol": "BrnGui::ChallengeListComponent::GetChallengeStyle",
+      "x360_address": "0x8248FB58",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to BrnGui::ChallengeListComponent::GetChalle. DWARF BrnChallengeListComponent.h:161 declares ChallengeListComponent::GetChallengeStyle(CgsID) const; the body resolves the id through the embedded ChallengeList (GetChallengeIndex 0x82326168, GetChallengeData 0x82326080) and calls ChallengeListEntry::GetChallengeStyle 0x823542A0; its only ARTIST caller is OnlineGameRoomPlayerInfo::HandleControllerInputChallengesSubState 0x824A4B60. Our ChallengeListComponent::GetChallengeStyle in src/GameSource/Gui/BrnChallengeListComponent.cpp is byte-identical to the 80 B at this address (x360 tree compile paired by address: exact 100.0).",
+      "file": "GameSource/Gui/BrnChallengeListComponent.cpp"
+    },
+    "BrnGui::GuiEventUpdateSatNav::SatNavIconInfo::GetPlay": {
+      "symbol": "BrnGui::GuiEventUpdateSatNav::SatNavIconInfo::GetPlayerTeam",
+      "x360_address": "0x824EB190",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to ...SatNavIconInfo::GetPlay. The two asserts' texts are 'lePlayerTeam >= GsmIO::E_PLAYER_TEAM_START' (0x820275CC, line 0x780) and 'lePlayerTeam < GsmIO::E_PLAYER_TEAM_COUNT' (0x820275F8, line 0x781), path BrnGuiEventTypeDefs.h, on the sign-extended byte at +0x27 of the icon record, the way SatNavIconInfo's siblings GetCounty / GetDistrict / GetActiveRaceCarIndex (0x823A6A20 / 0x823A6AA8 / 0x824B2EF8) read +0x24 / +0x25 / +0x26 with le<Name> locals; its only ARTIST caller is MapIconManager::IconDisplaySort 0x824F4508. Our SatNavIconInfo::GetPlayerTeam in src/GameSource/Gui/BrnGuiEventTypeDefs.cpp is byte-identical to the 136 B at this address (x360 tree compile paired by address: exact 100.0).",
+      "file": "GameSource/Gui/BrnGuiEventTypeDefs.cpp"
+    },
+    "BrnGui::EventPanel::ConvertLocalEventDefToProgressionEve": {
+      "symbol": "BrnGui::EventPanel::ConvertLocalEventDefToProgressionEventDef",
+      "x360_address": "0x824B3600",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to BrnGui::EventPanel::ConvertLocalEventDefToProgressionEve. DWARF BrnEventPanel.h:247 declares EventPanel::ConvertLocalEventDefToProgressionEventDef(EEventType) returning RaceEventData::EModeType (the unity CU dump gives parameter lpOurEnum, local leReturnEventType at BrnEventPanel.h:310 and a StrStream at :321); its only ARTIST caller is CrashNavPanel::GetPanelActiveGameModeType 0x824BAE58, and the default arm streams 'Unknown event type ' (0x82066D60) with the header path BrnEventPanel.h (0x82066D20) and line 0x150. Our EventPanel::ConvertLocalEventDefToProgressionEventDef in src/GameSource/Gui/Flow/Screen/Components/BrnEventPanel.cpp is byte-identical to the 316 B at this address (x360 tree compile paired by address: exact 100.0).",
+      "file": "GameSource/Gui/Flow/Screen/Components/BrnEventPanel.cpp"
+    },
+    "BrnGui::GuiEventRoadRuleUpcomingRoads::ConvertG": {
+      "symbol": "BrnGui::GuiEventRoadRuleUpcomingRoads::ConvertGamestateEnumToGuiEnum",
+      "x360_address": "0x824F6170",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to BrnGui::GuiEventRoadRuleUpcomingRoads::ConvertG. DWARF BrnGuiEventTypeDefs.h:1268 declares GuiEventRoadRuleUpcomingRoads::ConvertGamestateEnumToGuiEnum(int32_t) returning ERoadState, with locals leGamestateEnum (BrnGuiEventTypeDefs.cpp:508) and leGuiEnum (:515); its asserts bake BrnGuiEventTypeDefs.cpp lines 513 / 539 (0x82072800, li r5 0x201 / 0x21B) with the texts 'Invalid enum after cast - original value was ' (0x820727D0) / 'Invalid gamestate enum (' (0x820727A8); its only ARTIST caller is the upcoming-roads Construct(const UpcomingRoadChangeAction*) at 0x8250BA98, with this in r3 and the value in r4. Our member of that name in src/GameSource/Gui/Events/BrnGuiEventRoadRuleUpcomingRoads.cpp is byte-identical to the 388 B at this address (x360 tree compile paired by address: exact 100.0).",
+      "file": "GameSource/Gui/Events/BrnGuiEventRoadRuleUpcomingRoads.cpp"
     }
   },
   "sdk_entry_groups": {
@@ -41493,6 +41521,42 @@
       "symbol": "UpdateSetGlobalVariable",
       "size": 100,
       "evidence": "Export hole, 100 B (IDA wrote no JSON for it, but its database names it: the export of Csis::GlobalVariable::SetFast 0x82B0FEB0 lists 0x82B70338 in xrefs_to as 'UpdateSetGlobalVariable'). Update-table slot 39 (0x82F87E5C); the audio MAP lists ... UpdateCallFunction, UpdateControlClass, UpdateSetGlobalVariable, SNDAEMSI_updatecounter ..., matching ARTIST's UpdateControlClass 0x82B70190, this function, SNDAEMSI_updatecounter 0x82B703A0 in order. It clamps the input to its bounds and calls Csis::GlobalVariable::SetFast when the input changed. Our UpdateSetGlobalVariable is 96.0 at the size build (one store scheduled after a compare), so it is not credited."
+    },
+    "0x824EE658": {
+      "exported_name": "sub_824EE658",
+      "symbol": "BrnGui::GuiCache::AppendExpectedControlledAptComponent",
+      "size": 320,
+      "evidence": "The 320-byte body at 0x824EE658 is the name overload DWARF declares at BrnGuiCache.h:900 `void AppendExpectedControlledAptComponent(const char *, CgsGui::ObjectController *)` (BrnGuiCache.cpp:3381; locals luNameHash :3385, the two stream asserts :3383 / :3384): it asserts 'Invalid name' (0x82050DF4, li r5,0xD9B) and 'Invalid ObjectController' (0x8206BD28, li r5,0xD9C) at BrnGuiCache.cpp, walks the name to its NUL, calls CgsHash::CalculateHash (0x828154A0) and tail-calls StateLoadingHelper::AppendExpectedControlledObject (0x824EDD30) on this+8. Its caller RoadSignIconManager::AppendExpectedComponents 0x824FB1D8 calls it at 0x824FB2A8 with the sign name in r4 and the controller in r5, where our body calls the same-named overload. The u32 overload keeps its own entry (0x824EE540, exact). Our GuiCache::AppendExpectedControlledAptComponent(const char*, ObjectController*) in src/GameSource/Gui/BrnGuiCache.cpp is byte-identical (x360 tree compile paired by address: exact 100.0)."
+    },
+    "0x82502A88": {
+      "exported_name": "sub_82502A88",
+      "symbol": "BrnGui::RoadSignIcon::DisplayRoad",
+      "size": 228,
+      "evidence": "The 228-byte body at 0x82502A88 is the icon overload DWARF declares at BrnRoadSignIconManager.h:242 `void DisplayRoad(BrnGui::ERoadIcon, bool)`: it asserts 0 <= icon < 64 ('Unable to find a valid icon name', 0x82052D58, li r5,0xCB), formats \"%s%s\" (0x82052D50) with the road prefix and the gapcRoadIconNames entry into a 32-byte buffer through CgsCore::SPrintf and calls the const char* overload 0x824FB0F0 with the bool in r5. Its callers are CrashNavPanel::SetRoadPanelData 0x8243A978 (0x8243AA04: `mr r4,r3` of FindRoadFromName's index, li r5,0) and RoadSignIconManager::SetupComponent, where our bodies call the same-named overload. The const char* overload keeps its own entry (0x824FB0F0, exact). Our RoadSignIcon::DisplayRoad(ERoadIcon, bool) in src/GameSource/Gui/View/BrnRoadSignIconManager.cpp is byte-identical (x360 tree compile paired by address: exact 100.0)."
+    },
+    "0x82428188": {
+      "exported_name": "sub_82428188",
+      "symbol": "BrnGui::FlaptHelpItem::Prepare",
+      "size": 256,
+      "evidence": "The 256-byte body at 0x82428188 is the clip overload DWARF declares at BrnGuiFlaptHelpItem.h:48 `void Prepare(const MovieClipRef *)` (BrnGuiFlaptHelpItem.cpp:12, locals lLeftButtonMovieClipRef :89 and lRightButtonMovieClipRef :90): it calls BrnFlaptComponent::Prepare 0x8240E740, finds the 'ButtonLeft' / 'ButtonRight' children (0x8204D220 / 0x8204D22C) under the clip with MovieClipRef::TryFindChildComponentRecursively under the asserts 'true == lpMovieClipRef->TryFindChildComponentRecursively( KAC_ICONLEFT, ...' (0x820523E0, line 0x5D) and the right-hand twin (0x82052378, line 0x5E), sets up both icons through FlaptButtonIconComponent::Setup 0x8241C788 and binds the 'TextField' child (0x82052368). Its caller BaseOverlayState::SetupOverlayComponents 0x824B18B8 calls it twice (0x824B1A24 / 0x824B1A30), where our body calls the same-named overload. The (name, file) overload keeps its own entry (0x82428070, exact). Our FlaptHelpItem::Prepare(const MovieClipRef*) in src/GameSource/Gui/Flow/Shared/FlaptComponents/BrnGuiFlaptHelpItem.cpp is byte-identical (x360 tree compile paired by address: exact 100.0)."
+    },
+    "0x82B72160": {
+      "exported_name": "sub_82B72160",
+      "symbol": "Snd9::Aems::`anonymous namespace'::RefreshSamplePlayer",
+      "size": 236,
+      "evidence": "Unnamed export sub_82B72160, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E48, the `control == 1 && player` arm). Body: for each input record whose value differs from its latch, SetPlayerInput (0x82B6FCE0) and re-latch; then the player's GetOutputs(11, buffer) (vtable +0x14); a zero first word calls SNDAEMSI_playerresetoutputs 0x82B70F88 and returns its result, else the two sample outputs and the eight channel outputs are copied behind the input records and 1 is returned. Our function (sndaems.cpp) is byte-identical, 236 B (name PROVISIONAL)."
+    },
+    "0x82B72C10": {
+      "exported_name": "sub_82B72C10",
+      "symbol": "Snd9::Aems::`anonymous namespace'::CreateSamplePlayer",
+      "size": 260,
+      "evidence": "Unnamed export sub_82B72C10, called only from SNDAEMSI_updateplayer 0x82B72D18 (bl at 0x82B72E04, the `control == 1`, no player, selection != 0xFFFF arm). Body: with the sample-player factory (0x82F87DBC) set, read the sample's offset from the bank, build the six output words from the selection bytes, fill the input accessor and call the factory's CreateInstance (vtable +0), then SetPlayerInput each input record and latch it; on failure SNDAEMSI_playerresetoutputs 0x82B70F88. Our function (sndaems.cpp) is 260 B and 95.4: one vtable load is scheduled after the accessor stores where ARTIST has it before (D18-style scheduling); everything else equal. Name only (name_evidence)."
+    },
+    "0x82656D78": {
+      "exported_name": null,
+      "symbol": "BrnReplays::BaseSerialiser::WriteVariableQueue<512,16>",
+      "size": 168,
+      "evidence": "The <512,16> instantiation of the write twin of ReadVariableQueue<512,16> (0x82656CF0, 132 B, named and exact), 168 B like WriteVariableQueue<13312,16> (0x826539B8) and the same instruction words; the next function after the read twin, called from SoundSerialiser::Write (0x8265BE50) with the sound frame's 512-byte variable event queue. An explicit instantiation of BaseSerialiser::WriteVariableQueue<512,16> in BrnReplayBaseSerialiser.cpp compiles to the 168 B body and measures exact against 0x82656D78."
     }
   },
   "native_leaf_functions": {
