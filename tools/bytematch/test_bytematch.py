@@ -969,6 +969,160 @@ def test_native_data_table_leaf_requires_a_data_slot_and_matching_pointer():
         load_claim()
 
 
+def native_split_fixture(witness="call"):
+    """A 20-byte export row `Setup` that hides a second frameless function behind a zero word.
+
+    Setup is 8 bytes, one zero word follows, and `Work` (8 bytes) ends exactly at the row's end,
+    as Snd9::Aems::SetSamplePlayerFactory (0x82B6FCD0) hides Snd9::PlayerSetInput (0x82B6FCE0).
+    """
+    caller, address, table = 0x821F1000, 0x821F1020, 0x82F705B8
+    second = address + 12
+    calls = {"call": [bl_to(caller, second), BLR],
+             "address": [0x3D60821F, 0x386B0000 | second & 0xFFFF, BLR],
+             "table": [BLR, BLR]}[witness]
+    image = FakeArtist([(caller, "Caller", calls),
+                        (address, "Setup", [0x38600001, BLR, 0, 0x38600007, BLR])],
+                       {table + 4: struct.pack(">I", second)})
+    proof_of = {"call": {"caller": f"0x{caller:08X}", "call_site": f"0x{caller:08X}"},
+                "address": {"caller": f"0x{caller:08X}", "refhi_site": f"0x{caller:08X}",
+                            "reflo_site": f"0x{caller + 4:08X}"},
+                "table": {"data_table_slot": {"address": f"{table:X}", "offset": 4}}}[witness]
+    proof = {"exported_name": "Setup", "previous_size": 20, "parts": [
+        {"offset": 0, "size": 8, "symbol": "Setup", "tu": "src/Setup.cpp"},
+        {"offset": 12, "size": 8, "symbol": "Work", "tu": "src/Work.cpp", **proof_of}]}
+    image.pack[f"0x{address:08X}"]["native_leaf_split"] = proof
+
+    def read(at, size):
+        return b"" if at == PDATA_START else image.bytes(at, size)
+
+    return SimpleNamespace(image=image, proof=proof, read=read, caller=caller, address=address,
+                           second=second, table=table, load=lambda: Artist(pack=image.pack, read=read))
+
+
+def test_native_leaf_split_separates_a_merged_row_into_native_leaves(tmp_path):
+    from bytematch import measure_object
+
+    fx = native_split_fixture()
+    art = fx.load()
+    assert art.size(fx.address) == (8, "native_leaf") and art.size(fx.second) == (8, "native_leaf")
+    assert art.name_at(fx.address) == "Setup" and art.name_at(fx.second) == "Work"
+    assert art.by_name["Work"] == [fx.second]
+    assert art.name_at(fx.address + 8) is None  # the zero word between the parts is nobody's
+    assert art.identified_tus == {fx.address: "src/Setup.cpp", fx.second: "src/Work.cpp"}
+    assert {fx.address, fx.second} <= art.identified_addresses and not art.sdk_leaves
+
+    obj_path = tmp_path / "split.obj"
+    for work, expected in ((0x38600007, "exact"), (0x38600008, "nonmatching")):
+        obj_path.write_bytes(make_object([("Setup", [0x38600001, BLR], []), ("Work", [work, BLR], [])]))
+        rows = measure_object(obj_path, art)
+        assert [(row["artist"], row["status"]) for row in rows] == [
+            (f"{fx.address:08X}", "exact"), (f"{fx.second:08X}", expected)]
+
+
+@pytest.mark.parametrize("witness", ["call", "address", "table"])
+def test_native_leaf_split_part_is_witnessed_by_a_call_an_address_or_a_data_slot(witness):
+    fx = native_split_fixture(witness)
+    assert fx.load().size(fx.second) == (8, "native_leaf")
+    errors = {"call": "no matching branch", "address": "no matching address witness",
+              "table": "no matching data table witness"}
+    if witness == "call":
+        fx.image.memory[fx.caller] = struct.pack(">I", bl_to(fx.caller, fx.address))
+    elif witness == "address":
+        fx.image.memory[fx.caller + 4] = struct.pack(">I", 0x386B0000 | (fx.second + 4) & 0xFFFF)
+    else:
+        fx.image.memory[fx.table + 4] = struct.pack(">I", fx.second + 4)
+    with pytest.raises(ValueError, match=errors[witness]):
+        fx.load()
+
+
+def test_native_leaf_split_refuses_a_gap_with_code_in_it():
+    fx = native_split_fixture()
+    fx.image.memory[fx.address + 8] = struct.pack(">I", BLR)
+    with pytest.raises(ValueError, match="invalid function or gap"):
+        fx.load()
+
+
+def test_native_leaf_split_parts_must_end_at_the_row_end():
+    for field, value in (("size", 4), ("size", 12), ("offset", 16)):
+        fx = native_split_fixture()
+        fx.proof["parts"][1][field] = value
+        with pytest.raises(ValueError, match="invalid function or gap|does not cover the end"):
+            fx.load()
+    fx = native_split_fixture()
+    fx.proof["parts"][1]["size"] = 4
+    with pytest.raises(ValueError, match="does not cover the end of the export"):
+        fx.load()
+    # Parts that overlap or run out of order are refused as well.
+    fx = native_split_fixture()
+    fx.proof["parts"][1]["offset"] = 4
+    with pytest.raises(ValueError, match="invalid function or gap"):
+        fx.load()
+    fx = native_split_fixture()
+    fx.proof["parts"].reverse()
+    with pytest.raises(ValueError, match="does not match its exported extent"):
+        fx.load()
+
+
+def test_native_leaf_split_part_needs_a_witness_of_its_own():
+    witnesses = ("caller", "call_site", "refhi_site", "reflo_site", "data_table_slot")
+    fx = native_split_fixture()
+    fx.proof["parts"][1] = {key: value for key, value in fx.proof["parts"][1].items() if key not in witnesses}
+    with pytest.raises(ValueError, match="has no witness"):
+        fx.load()
+    # A caller alone, or a witness kind the split does not take, is no witness either.
+    for extra in ({"caller": f"0x{fx.caller:08X}"}, {"vtable_slots": [f"0x{fx.table:08X}"]},
+                  {"crt_slot": f"0x{artist.CRT_INITIALIZERS_START:08X}"}, {"fallthrough": True}):
+        fx = native_split_fixture()
+        part = fx.proof["parts"][1]
+        for key in witnesses:
+            part.pop(key, None)
+        part.update(extra)
+        with pytest.raises(ValueError, match="has no witness"):
+            fx.load()
+    # A witness of two kinds is ambiguous: the loader checks exactly one.
+    fx = native_split_fixture()
+    fx.proof["parts"][1]["data_table_slot"] = {"address": f"{fx.table:X}", "offset": 4}
+    with pytest.raises(ValueError, match="has no witness"):
+        fx.load()
+
+
+def test_native_leaf_split_follows_the_export_it_was_written_for(tmp_path):
+    for field, value in (("previous_size", 24), ("previous_size", 16), ("exported_name", "Other")):
+        fx = native_split_fixture()
+        fx.proof[field] = value
+        with pytest.raises(ValueError, match="does not match its exported extent"):
+            fx.load()
+    fx = native_split_fixture()
+    fx.proof["parts"][0]["symbol"] = "Renamed"
+    with pytest.raises(ValueError, match="does not match its exported extent"):
+        fx.load()
+    # Another function inside the row means the export is no longer one merged span.
+    fx = native_split_fixture()
+    other = FakeArtist([(fx.second, "Existing", [BLR])]).pack
+    with pytest.raises(ValueError, match="overlaps another function"):
+        Artist(pack=fx.image.pack | other, read=fx.read)
+    # A row whose own extent is already known (a leaf, a .pdata record) is not an IDA span to split.
+    fx = native_split_fixture()
+    fx.image.pack[f"0x{fx.address:08X}"]["native_leaf"] = {
+        "symbol": "Setup", "size": 8, "previous_size": 20, "caller": f"0x{fx.caller:08X}",
+        "call_site": f"0x{fx.caller:08X}"}
+    with pytest.raises(ValueError):
+        fx.load()
+
+    # Through the registry: the export's name is checked when the pack is read.
+    pack_path, aliases = tmp_path / "artist.json.gz", tmp_path / "source_aliases.json"
+    fx = native_split_fixture()
+    split = fx.image.pack[f"0x{fx.address:08X}"].pop("native_leaf_split")
+    pack_path.write_bytes(gzip.compress(json.dumps({"functions": fx.image.pack}).encode()))
+    aliases.write_text(json.dumps({"native_leaf_splits": {f"0x{fx.address:08X}": split}}), encoding="utf-8")
+    art = Artist(pack=load_pack(pack_path, aliases_path=aliases), read=fx.read)
+    assert art.size(fx.second) == (8, "native_leaf") and art.name_at(fx.second) == "Work"
+    aliases.write_text(json.dumps({"native_leaf_splits": {
+        f"0x{fx.address:08X}": {**split, "exported_name": "Other"}}}), encoding="utf-8")
+    with pytest.raises(ValueError, match="no longer agrees with the export"):
+        load_pack(pack_path, aliases_path=aliases)
+
+
 def test_writable_table_leaf_requires_a_same_member_relocation_anchor(monkeypatch, tmp_path):
     leaf, caller, table = 0x821F1000, 0x821F1010, 0x82F705B8
     image = FakeArtist([(leaf, "Leaf", [BLR]), (caller, "Caller", [0x3D6082F7, 0x396B05C0, BLR])],

@@ -42,6 +42,11 @@ CRT_LEAF_EXTENDED_OPS = {0x7C00040E, 0x7C00044E, 0x7C0000A6, 0x7C000164,
                          0x7C000028, 0x7C00012D, 0x7C0003A6}
 BLR = 0x4E800020
 BCTR = 0x4E800420
+# Witness fields of a native leaf that a `native_leaf_splits` part may not carry.
+NATIVE_SPLIT_FOREIGN_KEYS = frozenset({
+    "crt_slot", "vtable_slots", "function_table_slots", "fallthrough", "table_entry",
+    "previous_size", "fragments", "archive_unwind_records", "archive_switch_case",
+})
 
 
 def packed_extents(pdata: bytes, start=TEXT_START, end=TEXT_END, *, record_kind=1):
@@ -131,6 +136,10 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
             if functions.get(address, {}).get("name") != proof["exported_name"]:
                 raise ValueError(f"SDK archive split {address} no longer agrees with the export")
             functions[address]["sdk_archive_split"] = proof
+        for address, proof in registry.get("native_leaf_splits", {}).items():
+            if functions.get(address, {}).get("name") != proof["exported_name"]:
+                raise ValueError(f"Native leaf split {address} no longer agrees with the export")
+            functions[address]["native_leaf_split"] = proof
         for address, proof in registry.get("native_exception_functions", {}).items():
             if functions.get(address, {}).get("name") != proof["symbol"]:
                 raise ValueError(f"Native exception function {address} no longer agrees with the export")
@@ -237,6 +246,7 @@ class Artist:
         leaves = {}
         entry_groups = {}
         archive_splits = {}
+        native_splits = {}
         native_exceptions = {}
         self.native_exception_scopes = {}
         for text, row in self.pack.items():
@@ -251,6 +261,8 @@ class Artist:
                 entry_groups[address] = row["sdk_entry_group"]
             if "sdk_archive_split" in row:
                 archive_splits[address] = row["sdk_archive_split"]
+            if "native_leaf_split" in row:
+                native_splits[address] = row["native_leaf_split"]
             if "native_exception" in row:
                 native_exceptions[address] = row["native_exception"]
             if row.get("unlisted"):
@@ -287,6 +299,8 @@ class Artist:
             self._split_sdk_entry_groups(entry_groups)
         if archive_splits:
             self._split_sdk_archive_extents(archive_splits)
+        if native_splits:
+            self._split_native_leaf_extents(native_splits)
         if native_exceptions:
             self._group_native_exception_functions(native_exceptions)
         self.by_name = {}
@@ -765,6 +779,55 @@ class Artist:
                 previous_end = end
             if previous_end != address + length:
                 raise ValueError(f"SDK archive split {address:08X} does not cover the end of the export")
+
+    def _split_native_leaf_extents(self, splits):
+        """Separate a merged IDA span into independently witnessed native leaves.
+
+        IDA can fold an export hole (a frameless function without a .pdata record) into the row
+        before it, across the zero word that pads the first function. The registry names the row,
+        its size and the parts it really holds; each part after the first must be witnessed by one
+        call, one address load or one data-table slot that reaches its first instruction.
+        """
+        occupied = self.extents | {address: self.size(address)[0] for address in self.names}
+        for address, proof in sorted(splits.items()):
+            parts, length = proof["parts"], proof["previous_size"]
+            if (len(parts) < 2 or parts[0]["offset"] != 0 or parts[0]["symbol"] != proof["exported_name"]
+                    or self.names.get(address) != proof["exported_name"] or address in self.sdk_leaves
+                    or self.size(address) != (length, "ida")):
+                raise ValueError(f"Native leaf split {address:08X} does not match its exported extent")
+            del occupied[address]
+            if next(disjoint_extents(occupied, [(address, length)]), None) is None:
+                raise ValueError(f"Native leaf split {address:08X} overlaps another function")
+            previous_end = address
+            for part in parts:
+                offset, size = part["offset"], part["size"]
+                start = address + offset
+                end = start + size
+                if (offset % 4 or size <= 0 or size % 4 or start < previous_end or end > address + length
+                        or (start > previous_end and self.bytes(previous_end, start - previous_end)
+                            != bytes(start - previous_end))):
+                    raise ValueError(f"Native leaf split {address:08X} contains an invalid function or gap")
+                if start == address:
+                    self.leaf_extents[address] = (size, "native_leaf")
+                    self.identified_addresses.add(address)
+                    if "tu" in part:
+                        self.identified_tus[address] = part["tu"]
+                    occupied[address] = size
+                else:
+                    # Exactly one witness, and only the kinds a split part takes: a `bl` or `b` to the
+                    # part, a lis/addi pair that forms its address, or a data-table slot that holds it.
+                    # The shared leaf loader would also honour a table, CRT or fall-through witness.
+                    kinds = [key for key in ("call_site", "refhi_site", "data_table_slot") if key in part]
+                    shaped = ((kinds == ["call_site"] and "caller" in part and "reflo_site" not in part)
+                              or (kinds == ["refhi_site"] and "caller" in part and "reflo_site" in part)
+                              or (kinds == ["data_table_slot"]
+                                  and not {"caller", "reflo_site"} & part.keys()))
+                    if not shaped or NATIVE_SPLIT_FOREIGN_KEYS & part.keys():
+                        raise ValueError(f"Native leaf split {address:08X} has no witness for {start:08X}")
+                    self._add_witnessed_leaf(occupied, start, start, "native_leaf", part)
+                previous_end = end
+            if previous_end != address + length:
+                raise ValueError(f"Native leaf split {address:08X} does not cover the end of the export")
 
     def _switch_case_target(self, caller, site, entry, tail, end, *, allow_local_escape=False):
         """Resolve an inline XDK absolute jump-table entry within its parent body."""
