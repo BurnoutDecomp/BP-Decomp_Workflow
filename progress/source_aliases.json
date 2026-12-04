@@ -41483,6 +41483,24 @@
       "symbol": "BrnSound::Logic::Collision::BinLookupCache::Build<Attrib::Gen::crashbinlist,Attrib::Gen::crashbin>",
       "size": 276,
       "evidence": "Unnamed ARTIST export (276 B), the crashbinlist twin of the named Build<propscrashbinlist,propscrashbin> 0x826A8710: the same 72 instructions, differing only in the class key staged for Attrib::FindCollection (0x3DFA53FAFE5BD9D7, crashbin::KU_CLASS_KEY; 0x826A867C..0x826A8690). ResourcesAreReady (DWARF BrnCollisionStateManager.cpp) calls Build<crashbinlist, crashbin> then Build<propscrashbinlist, propscrashbin>. Our BinLookupCache::Build<Attrib::Gen::crashbinlist,Attrib::Gen::crashbin> (BrnBinLookupCache.cpp) compares exact by address."
+    },
+    "0x82203F70": {
+      "exported_name": "sub_82203F70",
+      "symbol": "CgsDev::StrStreamBase::operator<<",
+      "size": 100,
+      "evidence": "Unnamed ARTIST function, called with r3 = the stream and v1 = the vector by the update-message logs of BrnNetworkPlayer::HandleSendingUpdateMessage (0x8258E9F0, the SEND log) and TellNetworkCarAboutRecievedUpdateMessage (0x82596DD8, the RECV log). Body: spills v1 to the stack (stvx128), loads its three floats, widens them to doubles and calls StrStreamBase::AppendFormat (0x82817720) with the format string at 0x82F31964 (KAC_VECTOR3), then returns the stream (`mr r3,r31`). DWARF CgsStrStream.h:718 declares `StrStreamBase & operator<<(Vector3)`, the neighbour of the Vector4 overload. Our CgsStrStream.h now defines the overload (net round 18) and HandleSendingUpdateMessage is exact with this call left unverified."
+    },
+    "0x82866868": {
+      "exported_name": null,
+      "symbol": "CgsMemory::HeapMalloc::GetLargestFreeBlock",
+      "size": 8,
+      "evidence": "Unnamed ARTIST function (`addi r3,r3,8; b EA::Allocator::GeneralAllocator::GetLargestFreeBlock`), the callee of ServerInterfaceDirtySock::MemAlloc's streamed failure (0x82875494..0x82875578: 'Trying to alloc <n> when largest free block is <a>. If we cleared the cache we could alloc <b>', called with r4 = 0 then 1). DWARF CgsHeapMalloc.h:54 declares `uint32_t GetLargestFreeBlock(bool)`; our CgsHeapMalloc.cpp body compiles to the same eight bytes (aliasdiff.py against 0x82866868: identical instructions, same callee). MemAlloc is exact with this call left unverified."
+    },
+    "0x82296038": {
+      "exported_name": "sub_82296038",
+      "symbol": "CgsModule::IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>::~IOHelper<BrnParticle::ParticleIO::PrepareOutputBuffer>",
+      "size": 84,
+      "evidence": "112 B, called twice from BrnEffects::EffectsModule::Prepare 0x8229E780 / 0x8229E794 with r3 = the helper (two words: stack pointer at +0, buffer pointer at +4, as the constructor 0x82295FD0 stores them): DestroyIOBuffer<BrnParticle::ParticleIO::PrepareOutputBuffer> 0x8228E5D8 (r3 = *helper, r4 = helper + 4), then the bool result asserts through BeginAssert / FireAssert with line 0x39 (57, CgsModuleIOHelper.h:57, header path 0x82013644, message 0x82013680 'mpStack->DestroyIOBuffer( &mpBuffer )') / EndAssert. CgsModuleIOHelper.h:55 is the DWARF destructor."
     }
   },
   "native_leaf_functions": {
