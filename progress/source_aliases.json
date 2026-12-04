@@ -938,7 +938,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Prepare": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::InputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
-        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp"
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
+        "CgsGameTalk::GameTalk::Release": "src/GameShared/GameClasses/System/GameTalk/CgsGameTalk.cpp"
       },
       "evidence": "CgsNetwork::ServerInterfaceCustomCommands::Prepare compares exact across 8 bytes and the aligned caller at 0x8258378C targets this address. CgsNetwork::ServerInterfaceCustomCommands::Release compares exact across 8 bytes and the aligned caller at 0x82583824 targets this address. BrnNetwork::LiveRevengeDebugComponent::Release compares exact across 8 bytes and the aligned caller at 0x8255AB10 targets this address. The inherited GraphicsSpecResourceType DeSerialise slots at 0x820A1648 and 0x820A1678 are the same linked address. The eight-byte original CgsResource::Type::DeSerialise and the typed particle resource caller were verified. ARTIST BufferedDispatchFrame vtable 0x820D5174 slots +4/+8 point to 0x82C296C8. DecFIGS CgsBufferedDispatchFrame.h:77/95 lists the Prepare and Release slots, and both native providers match return true exactly. BrnNetwork::TeamSelectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE30. BrnNetwork::EventScoresManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE70. BrnNetwork::ChallengeSuccessManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DEB0. BrnNetwork::NetworkDirtyTrickManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DFCC. BrnNetwork::NetworkAggressiveDrivingManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E00C. BrnNetwork::TrafficManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E068. BrnNetwork::StandingsManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E084. BrnNetwork::ConnectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E16C. BrnNetwork::ConnectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AEA4. BrnNetwork::StandingsManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AF84. BrnNetwork::NetworkAggressiveDrivingManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B008. BrnNetwork::NetworkDirtyTrickManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B04C. BrnNetwork::ChallengeSuccessManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B184. BrnNetwork::EventScoresManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B1C4. BrnNetwork::TeamSelectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B204.",
       "call_evidence": {
@@ -947,7 +948,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Prepare": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x30 calls the InputBuffer method at 0x827E3168. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 28 declares InputBuffer::Prepare and its native linked body matches all 8 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x30 calls the OutputBuffer method at 0x827E3184. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 55 declares OutputBuffer::Prepare and its native linked body matches all 8 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::InputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the InputBuffer method at 0x827E31D8. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 31 declares InputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
-        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the OutputBuffer method at 0x827E31F4. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 58 declares OutputBuffer::Release and its native linked body matches all 8 bytes without relocations."
+        "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the OutputBuffer method at 0x827E31F4. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 58 declares OutputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
+        "CgsGameTalk::GameTalk::Release": "BrnResource::GameDataModule::Release 0x82664380 calls 0x82C296C8 at 0x82664418 with r3 = this+0x61908 (mGameTalk; offsetof pinned in BrnGameDataModule.cpp) in its GameTalk stage, and the callee is the shared `li r3,1; blr`. The PS3 symbol table names CgsGameTalk::GameTalk::Release (_ZN11CgsGameTalk8GameTalk7ReleaseEv); the PS3 GameDataModule::Release has no such call, so the X360 body is the transport-less `return true`. Our body is that `return true` (CgsGameTalk.cpp); with this call target aliased GameDataModule::Release is byte-identical (392 B; the only difference in the diff is this call's name, 88.8 before the alias, caller 0x82664418 targets this address as the folded-function rule requires)."
       }
     },
     "0x82B42DC0": {
@@ -1749,6 +1751,26 @@
       },
       "call_evidence": {
         "EA::Thread::SemaphoreFactory::GetSemaphoreSize": "VP6_StartDecoder 0x82B57F28 calls 0x82B42CC8 at 0x82B58078 / 0x82B580A4 where ours calls GetSemaphoreSize; the body is byte-identical to the folded 8 B at the address. Expected after the fold: VP6_StartDecoder 98.2 -> exact (444 B) and GetSemaphoreSize exact (8 B)."
+      }
+    },
+    "0x825A4590": {
+      "exported_name": "std::_Med3<BrnPhysics::ContactSpy::TrafficContact *>",
+      "evidence": "Our std::_Med3<RaceCarContact *> and std::_Med3<TrafficContact *> (376 B each) are the same code and our RaceCarContact copy compares exact against 0x825A4590 by address. ARTIST has no separate RaceCarContact _Med3: its std::_Median<RaceCarContact *> (0x825A9070, exported under that name, 172 B) calls 0x825A4590 five times (0x825A90C8, 0x825A90D8, 0x825A90EC, 0x825A90FC, 0x825A9110), exactly where our source calls _Med3<RaceCarContact *>. The linker kept one out-of-line body.",
+      "aliases": {
+        "std::_Med3<BrnPhysics::ContactSpy::RaceCarContact *>": "src/GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp"
+      },
+      "call_evidence": {
+        "std::_Med3<BrnPhysics::ContactSpy::RaceCarContact *>": "Our std::_Med3<RaceCarContact *> and std::_Med3<TrafficContact *> (376 B each) are the same code and our RaceCarContact copy compares exact against 0x825A4590 by address. ARTIST has no separate RaceCarContact _Med3: its std::_Median<RaceCarContact *> (0x825A9070, exported under that name, 172 B) calls 0x825A4590 five times (0x825A90C8, 0x825A90D8, 0x825A90EC, 0x825A90FC, 0x825A9110), exactly where our source calls _Med3<RaceCarContact *>. The linker kept one out-of-line body."
+      }
+    },
+    "0x825A9518": {
+      "exported_name": "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::TrafficContact *,BrnPhysics::ContactSpy::TrafficContact *>",
+      "evidence": "Our unchecked_copy_backward<RaceCarContact *,RaceCarContact *> and <TrafficContact *,TrafficContact *> (100 B each) are the same code and our RaceCarContact copy compares exact against 0x825A9518 by address. ARTIST's std::_Insertion_sort1<RaceCarContact *,RaceCarContact> (0x825AD710, exported under that name, 272 B) calls 0x825A9518 at 0x825AD77C, where our source calls the RaceCarContact copy; it keeps one out-of-line body.",
+      "aliases": {
+        "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::RaceCarContact *,BrnPhysics::ContactSpy::RaceCarContact *>": "src/GameSource/Physics/ContactSpies/BrnContactSpyQueue.cpp"
+      },
+      "call_evidence": {
+        "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::RaceCarContact *,BrnPhysics::ContactSpy::RaceCarContact *>": "Our unchecked_copy_backward<RaceCarContact *,RaceCarContact *> and <TrafficContact *,TrafficContact *> (100 B each) are the same code and our RaceCarContact copy compares exact against 0x825A9518 by address. ARTIST's std::_Insertion_sort1<RaceCarContact *,RaceCarContact> (0x825AD710, exported under that name, 272 B) calls 0x825A9518 at 0x825AD77C, where our source calls the RaceCarContact copy; it keeps one out-of-line body."
       }
     }
   },
@@ -24607,6 +24629,216 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST names the 228-byte body at 0x824350A0 `BrnGui::ManufacturersIcon::Set_0`: IDA's disambiguator for a second function of the same demangled name (the first, 0x8241BD30 `Set`, is the E_MANUFACTURER overload). The body is the (const VehicleList*, CgsID) overload (BrnManufacturerIcon.cpp:133; the header lists 0x824350A0 for it and 0x8241BD30 for Set(E_MANUFACTURER)). Three call sites compile to a call to it and are otherwise exact or near-exact: InstantResultsState::UpdateFreeCarUnlock 0x824C41B0 (97.5, this call is its ONLY difference: both `~` lines are display-only), UpdateCarUnlock 0x824C4870 (0x824C4A90) and UpdateShowingRivals 0x824C5598 (0x824C5838). The comparator's matches_name() binds the call to `...::Set_0` only when `BrnGui::ManufacturersIcon::Set` is a registered alias of 0x824350A0 (folded_names); also the ledger pairs both of our same-named `Set` overloads with the one entry named `Set` (0x8241BD30 measures 18.9 against our 200-byte VehicleList overload), so the VehicleList overload never pairs with its own bytes."
+    },
+    "CgsSound::Playback::ContentType>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "x360_address": "0x82691878",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentType>::DoFixUp\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoFixUp (CgsDataStructures.cpp) compares exact by address with the asserts at CgsDataStructures.h line 583 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentType::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentType> DoFixUp hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentType>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "x360_address": "0x826918C8",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentType>::DoFixDown\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoFixDown (CgsDataStructures.cpp) compares exact by address with the asserts at CgsDataStructures.h line 592 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentType::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentType> DoFixDown hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentType>::DoResolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoResolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "x360_address": "0x826ABD78",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentType>::DoResolve\" (116 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoResolve (CgsDataStructures.cpp) compares exact by address with the asserts at CgsDataStructures.h line 541 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentType::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentType> DoResolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentType>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "x360_address": "0x826ABDF0",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentType>::DoUnresolve\" (100 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoUnresolve (CgsDataStructures.cpp) compares exact by address with the asserts at CgsDataStructures.h line 552 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentType::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentType> DoUnresolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentType>::DoRelocate": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoRelocate",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "x360_address": "0x826ABE58",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentType>::DoRelocate\" (108 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoRelocate (CgsDataStructures.cpp) compares exact by address with the asserts at CgsDataStructures.h line 567 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentType::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentType> DoRelocate hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::SlotSchema>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsSlotSchema.cpp",
+      "x360_address": "0x82691A18",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::SlotSchema>::DoFixUp\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoFixUp (CgsSlotSchema.cpp) compares exact by address with the asserts at CgsDataStructures.h line 864 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"SlotSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<SlotSchema> DoFixUp hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::SlotSchema>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsSlotSchema.cpp",
+      "x360_address": "0x82691A68",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::SlotSchema>::DoFixDown\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoFixDown (CgsSlotSchema.cpp) compares exact by address with the asserts at CgsDataStructures.h line 873 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"SlotSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<SlotSchema> DoFixDown hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::SlotSchema>::DoResolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoResolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsSlotSchema.cpp",
+      "x360_address": "0x826ABEC8",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::SlotSchema>::DoResolve\" (116 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoResolve (CgsSlotSchema.cpp) compares exact by address with the asserts at CgsDataStructures.h line 822 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"SlotSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<SlotSchema> DoResolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::SlotSchema>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsSlotSchema.cpp",
+      "x360_address": "0x826ABF40",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::SlotSchema>::DoUnresolve\" (100 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoUnresolve (CgsSlotSchema.cpp) compares exact by address with the asserts at CgsDataStructures.h line 833 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"SlotSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<SlotSchema> DoUnresolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::SlotSchema>::DoRelocate": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoRelocate",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsSlotSchema.cpp",
+      "x360_address": "0x826ABFA8",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::SlotSchema>::DoRelocate\" (108 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoRelocate (CgsSlotSchema.cpp) compares exact by address with the asserts at CgsDataStructures.h line 848 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"SlotSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<SlotSchema> DoRelocate hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ParameterSchema>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ParameterSchema>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsParameterSchemaFixer.cpp",
+      "x360_address": "0x82689B30",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ParameterSchema>::DoFixUp\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ParameterSchema>::DoFixUp (CgsParameterSchemaFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 716 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ParameterSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ParameterSchema> DoFixUp hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ParameterSchema>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ParameterSchema>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsParameterSchemaFixer.cpp",
+      "x360_address": "0x82689B80",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ParameterSchema>::DoFixDown\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ParameterSchema>::DoFixDown (CgsParameterSchemaFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 725 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ParameterSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ParameterSchema> DoFixDown hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentSpec>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp",
+      "x360_address": "0x826929D0",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentSpec>::DoFixUp\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoFixUp (CgsContentSpecFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 2015 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentSpec> DoFixUp hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentSpec>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp",
+      "x360_address": "0x82692A20",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentSpec>::DoFixDown\" (80 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoFixDown (CgsContentSpecFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 2024 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentSpec> DoFixDown hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentSpec>::DoResolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoResolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp",
+      "x360_address": "0x826AC820",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentSpec>::DoResolve\" (116 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoResolve (CgsContentSpecFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1972 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentSpec> DoResolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentSpec>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp",
+      "x360_address": "0x826AC898",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentSpec>::DoUnresolve\" (100 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoUnresolve (CgsContentSpecFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1983 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentSpec> DoUnresolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::ContentSpec>::DoRelocate": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoRelocate",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp",
+      "x360_address": "0x826AC900",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::ContentSpec>::DoRelocate\" (108 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoRelocate (CgsContentSpecFixer.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1998 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"ContentSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<ContentSpec> DoRelocate hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSpec>::DoResolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoResolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
+      "x360_address": "0x826AC6D0",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSpec>::DoResolve\" (116 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoResolve (CgsVoiceSpec.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1688 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"VoiceSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<VoiceSpec> DoResolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSpec>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
+      "x360_address": "0x826AC748",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSpec>::DoUnresolve\" (100 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoUnresolve (CgsVoiceSpec.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1699 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"VoiceSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<VoiceSpec> DoUnresolve hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSpec>::DoRelocate": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoRelocate",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
+      "x360_address": "0x826AC7B0",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSpec>::DoRelocate\" (108 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoRelocate (CgsVoiceSpec.cpp) compares exact by address with the asserts at CgsDataStructures.h line 1714 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h, text \"VoiceSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"); DWARF CgsDataStructures.h declares the EntityFixer<VoiceSpec> DoRelocate hook, and the same-address neighbours (the other four hooks of this entity type) have the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSpec>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
+      "x360_address": "0x82692698",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSpec>::DoFixUp\" (152 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoFixUp (CgsVoiceSpec.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1666 / 1740 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSpec> DoFixUp hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSpec>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
+      "x360_address": "0x82692730",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSpec>::DoFixDown\" (152 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoFixDown (CgsVoiceSpec.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1749 / 1666 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSpec::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSpec> DoFixDown hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSchema>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSchemaFixer.cpp",
+      "x360_address": "0x82692168",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSchema>::DoFixUp\" (152 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoFixUp (CgsVoiceSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1364 / 1468 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSchema> DoFixUp hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSchema>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSchemaFixer.cpp",
+      "x360_address": "0x82692200",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSchema>::DoFixDown\" (152 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoFixDown (CgsVoiceSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1477 / 1364 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSchema> DoFixDown hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSchema>::DoResolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoResolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSchemaFixer.cpp",
+      "x360_address": "0x826AC438",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSchema>::DoResolve\" (276 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoResolve (CgsVoiceSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1386 / 1364 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSchema> DoResolve hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSchema>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSchemaFixer.cpp",
+      "x360_address": "0x826AC550",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSchema>::DoUnresolve\" (188 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoUnresolve (CgsVoiceSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1413 / 1364 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSchema> DoUnresolve hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::VoiceSchema>::DoRelocate": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoRelocate",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsVoiceSchemaFixer.cpp",
+      "x360_address": "0x826AC610",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::VoiceSchema>::DoRelocate\" (192 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoRelocate (CgsVoiceSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1437 / 1364 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"VoiceSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<VoiceSchema> DoRelocate hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::FeatureSchema>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoFixUp",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsFeatureSchemaFixer.cpp",
+      "x360_address": "0x82691CD8",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::FeatureSchema>::DoFixUp\" (224 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoFixUp (CgsFeatureSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1053 / 1066 / 1194 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"FeatureSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<FeatureSchema> DoFixUp hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::FeatureSchema>::DoFixDown": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoFixDown",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsFeatureSchemaFixer.cpp",
+      "x360_address": "0x82691DB8",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::FeatureSchema>::DoFixDown\" (224 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoFixDown (CgsFeatureSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1203 / 1053 / 1066 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"FeatureSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<FeatureSchema> DoFixDown hook, and the other hooks of the same entity type carry the same truncated prefix."
+    },
+    "CgsSound::Playback::FeatureSchema>::DoUnresolve": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoUnresolve",
+      "file": "GameShared/GameClasses/Sound/Playback/CgsFeatureSchemaFixer.cpp",
+      "x360_address": "0x826AC1F0",
+      "byte_match": true,
+      "evidence": "Truncated ARTIST export name \"CgsSound::Playback::FeatureSchema>::DoUnresolve\" (280 B). Our CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoUnresolve (CgsFeatureSchemaFixer.cpp) compares exact by address; its asserts sit at CgsDataStructures.h lines 1121 / 1053 / 1066 (file ..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsDataStructures.h; the type assert reads \"FeatureSchema::SK_TYPE_NAME == lEntity.GetTypeName()\"). DWARF CgsDataStructures.h declares the EntityFixer<FeatureSchema> DoUnresolve hook, and the other hooks of the same entity type carry the same truncated prefix."
     }
   },
   "sdk_entry_groups": {
@@ -41239,6 +41471,18 @@
       "symbol": "shadow::Device::SetState",
       "size": 204,
       "evidence": "Binds a whole TextureState at one sampler unit through the shadow block 0x83010950: compares m_apTextureStates[unit] (0x83010968) with the wanted state, on a hit asserts m_apTextures[unit] == state->mpRaster (shadowingdevice.h line 918 = li r5,0x396, the header path 0x8200F5E8), on a miss applies the sampler block through 0x827E8950 ApplyNativeSamplerState, sets the raster through D3DDevice_SetTexture and writes the three per-unit shadows (0x83010968 / 0x830109A8 / 0x830109E8). Called by 0x8227D228 above."
+    },
+    "0x826A5FD0": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::Entity::ResolveMemberPointer<CgsSound::Playback::ContentClass>",
+      "size": 156,
+      "evidence": "Unnamed ARTIST export (156 B), the ContentClass instance of the family 0x826A5FD0 (Resolve<ContentClass>) / 0x826A6070 (Unresolve<ContentClass>) / 0x826A6148 (Relocate<ContentClass>). Our Entity::ResolveMemberPointer<ContentClass> (CgsRegistry.h, instantiated by CgsDataStructures.cpp) compares exact by address; ARTIST EntityFixer<ContentType>::DoResolve 0x826ABD78 calls it at 0x826ABDD0 with (entity + 8, registry), the ContentClass member of ContentType."
+    },
+    "0x826A85F8": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Collision::BinLookupCache::Build<Attrib::Gen::crashbinlist,Attrib::Gen::crashbin>",
+      "size": 276,
+      "evidence": "Unnamed ARTIST export (276 B), the crashbinlist twin of the named Build<propscrashbinlist,propscrashbin> 0x826A8710: the same 72 instructions, differing only in the class key staged for Attrib::FindCollection (0x3DFA53FAFE5BD9D7, crashbin::KU_CLASS_KEY; 0x826A867C..0x826A8690). ResourcesAreReady (DWARF BrnCollisionStateManager.cpp) calls Build<crashbinlist, crashbin> then Build<propscrashbinlist, propscrashbin>. Our BinLookupCache::Build<Attrib::Gen::crashbinlist,Attrib::Gen::crashbin> (BrnBinLookupCache.cpp) compares exact by address."
     }
   },
   "native_leaf_functions": {
