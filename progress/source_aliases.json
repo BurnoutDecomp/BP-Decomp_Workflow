@@ -939,7 +939,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::InputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
-        "CgsGameTalk::GameTalk::Release": "src/GameShared/GameClasses/System/GameTalk/CgsGameTalk.cpp"
+        "CgsGameTalk::GameTalk::Release": "src/GameShared/GameClasses/System/GameTalk/CgsGameTalk.cpp",
+        "BrnMassive::BrnMassive::Release": "src/GameSource/Massive/BrnMassive.cpp"
       },
       "evidence": "CgsNetwork::ServerInterfaceCustomCommands::Prepare compares exact across 8 bytes and the aligned caller at 0x8258378C targets this address. CgsNetwork::ServerInterfaceCustomCommands::Release compares exact across 8 bytes and the aligned caller at 0x82583824 targets this address. BrnNetwork::LiveRevengeDebugComponent::Release compares exact across 8 bytes and the aligned caller at 0x8255AB10 targets this address. The inherited GraphicsSpecResourceType DeSerialise slots at 0x820A1648 and 0x820A1678 are the same linked address. The eight-byte original CgsResource::Type::DeSerialise and the typed particle resource caller were verified. ARTIST BufferedDispatchFrame vtable 0x820D5174 slots +4/+8 point to 0x82C296C8. DecFIGS CgsBufferedDispatchFrame.h:77/95 lists the Prepare and Release slots, and both native providers match return true exactly. BrnNetwork::TeamSelectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE30. BrnNetwork::EventScoresManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE70. BrnNetwork::ChallengeSuccessManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DEB0. BrnNetwork::NetworkDirtyTrickManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DFCC. BrnNetwork::NetworkAggressiveDrivingManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E00C. BrnNetwork::TrafficManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E068. BrnNetwork::StandingsManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E084. BrnNetwork::ConnectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E16C. BrnNetwork::ConnectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AEA4. BrnNetwork::StandingsManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AF84. BrnNetwork::NetworkAggressiveDrivingManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B008. BrnNetwork::NetworkDirtyTrickManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B04C. BrnNetwork::ChallengeSuccessManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B184. BrnNetwork::EventScoresManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B1C4. BrnNetwork::TeamSelectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B204.",
       "call_evidence": {
@@ -949,7 +950,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Prepare": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x30 calls the OutputBuffer method at 0x827E3184. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 55 declares OutputBuffer::Prepare and its native linked body matches all 8 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::InputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the InputBuffer method at 0x827E31D8. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 31 declares InputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the OutputBuffer method at 0x827E31F4. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 58 declares OutputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
-        "CgsGameTalk::GameTalk::Release": "BrnResource::GameDataModule::Release 0x82664380 calls 0x82C296C8 at 0x82664418 with r3 = this+0x61908 (mGameTalk; offsetof pinned in BrnGameDataModule.cpp) in its GameTalk stage, and the callee is the shared `li r3,1; blr`. The PS3 symbol table names CgsGameTalk::GameTalk::Release (_ZN11CgsGameTalk8GameTalk7ReleaseEv); the PS3 GameDataModule::Release has no such call, so the X360 body is the transport-less `return true`. Our body is that `return true` (CgsGameTalk.cpp); with this call target aliased GameDataModule::Release is byte-identical (392 B; the only difference in the diff is this call's name, 88.8 before the alias, caller 0x82664418 targets this address as the folded-function rule requires)."
+        "CgsGameTalk::GameTalk::Release": "BrnResource::GameDataModule::Release 0x82664380 calls 0x82C296C8 at 0x82664418 with r3 = this+0x61908 (mGameTalk; offsetof pinned in BrnGameDataModule.cpp) in its GameTalk stage, and the callee is the shared `li r3,1; blr`. The PS3 symbol table names CgsGameTalk::GameTalk::Release (_ZN11CgsGameTalk8GameTalk7ReleaseEv); the PS3 GameDataModule::Release has no such call, so the X360 body is the transport-less `return true`. Our body is that `return true` (CgsGameTalk.cpp); with this call target aliased GameDataModule::Release is byte-identical (392 B; the only difference in the diff is this call's name, 88.8 before the alias, caller 0x82664418 targets this address as the folded-function rule requires).",
+        "BrnMassive::BrnMassive::Release": "Both bodies are `return true;` (li r3,1; blr: the 8 bytes at 0x82C296C8). BrnWorld::WorldEntityModule::Release (0x822A8498, 248 B) calls 0x82C296C8 at 0x822A853C (`addi r3, r31, 0x6790 ; bl`, the result ignored: the MASSIVE release stage on the embedded Massive client at +0x6790) where ours calls mMassive.Release() (BrnMassive::Release, a provisional name: the Massive client has no DWARF or PS3 symbol); it is byte-identical apart from that call, so the alias makes it exact (checked in memory: the six jump-table words are relocation fields in our object)."
       }
     },
     "0x82B42DC0": {
@@ -4369,30 +4371,6 @@
       "file": "SDKs/Realmc/RealmcXenonRunnableTask.cpp",
       "x360_address": "0x82B57CE8",
       "evidence": "Export name cut after 'GetCa'; the body (sret String16, this) builds an empty basic_string<char16_t> and, when mpState->mCardData DeviceID (+8) is non-zero, assigns String16(mpState+0x20) = the XDEVICE_DATA wide friendly name at block+0x18; the 'Name' suffix is inferred from that behaviour."
-    },
-    "WorldModule::CalculateVehicleLODs": {
-      "symbol": "BrnWorld::WorldModule::CalculateVehicleLODs",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827C3778",
-      "evidence": "0x827C3778's only caller is WorldModule::GenerateDispatchLists (0x827D1CE8), the BrnWorld::WorldModule member; the bucket export dropped the BrnWorld namespace and the tree body's banner and per-instruction notes cite 0x827C3778..0x827C3BAC."
-    },
-    "WorldModule::FilterFrustumTestResults": {
-      "symbol": "BrnWorld::WorldModule::FilterFrustumTestResults",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827BDA60",
-      "evidence": "0x827BDA60's callers are WorldModule::GenerateDispatchLists (0x827D1CE8) and GenerateShadowMapDispatchLists (0x827C96D8), both BrnWorld::WorldModule members; the bucket export dropped the namespace and the tree body's banner cites 0x827BDA60."
-    },
-    "WorldModule::LoadAttribSysVault": {
-      "symbol": "BrnWorld::WorldModule::LoadAttribSysVault",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827D3D08",
-      "evidence": "0x827D3D08's only caller is WorldModule::Prepare (0x827D53B0), the BrnWorld::WorldModule member; the bucket export dropped the namespace and the tree body's banner cites 0x827D3D08."
-    },
-    "WorldModule::PrepareWorldCollision": {
-      "symbol": "BrnWorld::WorldModule::PrepareWorldCollision",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827C9478",
-      "evidence": "0x827C9478's only caller is LoadingScriptedState::LoadWorldCollision (0x823E73E0), which calls the BrnWorld::WorldModule member (not WorldEntityModule::PrepareWorldCollision); the bucket export dropped the namespace and the tree body's banner cites 0x827C9478."
     },
     "princeton_digital::stereo_room_t<float>::input_mode_set": {
       "symbol": "princeton_digital::stereo_room_t::input_mode_set",
@@ -16062,13 +16040,6 @@
       "byte_match": true,
       "evidence": "IDA kept only part of the name CgsModule::EventQueue<CgsSceneManager::TriangleCollisionManagerIO::InEventClearPolySoupLists,20>::Construct (`CgsSceneManager::TriangleCollisionManagerIO::InEventClearPolySoupLists`). Of the 7 compiled native functions whose names contain it, only that one, compiled from src/GameShared/GameClasses/SceneManager/CgsSceneManagerIO_SceneUpdate.cpp, equals this 112-byte function word for word outside its relocation fields. 3 named call targets agree."
     },
-    "WorldModule::Destruct": {
-      "symbol": "BrnWorld::WorldModule::Destruct",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827BD0F0",
-      "byte_match": true,
-      "evidence": "IDA kept only part of the name BrnWorld::WorldModule::Destruct (`WorldModule::Destruct`). It is the only compiled native function whose name contains it, and that body, compiled from src/GameSource/World/BrnWorldModule.cpp, equals this 256-byte function word for word outside its relocation fields. 2 named call targets agree."
-    },
     "__int64,11>::Insert": {
       "symbol": "CgsContainers::Set<unsigned __int64,11>::Insert",
       "file": "GameShared/GameClasses/Containers/CgsSetCgsID11.cpp",
@@ -16561,14 +16532,6 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA kept only `[70],20,int>::AllocateObject` of the name CgsContainers::ObjectPool<rw::math::vpu::Vector4 [70],20,int>::AllocateObject. The 12 AbstractPool<70,20,Vector4>::AllocateVoid<T> instances call it (e.g. AllocateVoid<MomentHardStop> at 0x8222E544, AllocateVoid<MomentHitTraffic> at 0x8222E62C) (DWARF CgsObjectPool.h:187 AllocateObject); IDA kept the template tail `[70],20,int>`. The native body is not yet byte-identical (16.2%): the name rests on the evidence above."
-    },
-    "WorldModule::UpdateForBootUpVideo": {
-      "symbol": "BrnWorld::WorldModule::UpdateForBootUpVideo",
-      "file": "GameSource/World/BrnWorldModule.cpp",
-      "x360_address": "0x827CFDE0",
-      "byte_match": false,
-      "name_evidence": true,
-      "evidence": "IDA kept only `WorldModule::UpdateForBootUpVideo` of the name BrnWorld::WorldModule::UpdateForBootUpVideo. IDA dropped the BrnWorld namespace. BrnGameModule::DoUpdate_World calls it where our DoUpdate_World, otherwise byte-identical, calls BrnWorld::WorldModule::UpdateForBootUpVideo. The native body is not yet byte-identical (95.4%): the name rests on the evidence above."
     },
     "BrnDirector::AllVehicl": {
       "symbol": "CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem",
@@ -34800,7 +34763,7 @@
     },
     "0x827ABE28": {
       "exported_name": null,
-      "symbol": "BrnWorld::WorldModule::BridgeWorldModuleToEntityModules_Render",
+      "symbol": "WorldModule::BridgeWorldModuleToEntityModules_Render",
       "size": 280,
       "tu": "src/GameSource/Unity/BrnWorldBridgesUnity.cpp",
       "evidence": "WorldModule::GenerateDispatchLists and GenerateShadowMapDispatchLists call at 0x827D2514 and 0x827C9C1C with the four typed write-locked destinations and the world dispatch source. The WorldModule declaration and DecFIGS BrnWorldBridgesUnity.cpp:2587 match the 21 typed operations and WorldModule shadow-map offset 0x5E26E0."
