@@ -25159,6 +25159,67 @@
       "x360_address": "0x821F5798",
       "byte_match": true,
       "evidence": "IDA truncated the export to `BrnDirector::MomentController::MomentHandle::GetMoment_0`. The native BrnDirector::MomentController::MomentHandle::GetMoment compiled from src/GameSource/Director/MomentController/BrnMomentSelector.cpp equals this 88-byte body word for word outside its relocation fields. Its asserts name Director/MomentController/BrnMomentController.h line 150, as the native body's do. IDA numbered this second out-of-line copy `GetMoment_0`; the first copy is already paired."
+    },
+    "CgsContainers::Linke": {
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::IResourceRequester *,16>::AddTail",
+      "x360_address": "0x826A5E88",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `CgsContainers::Linke`. Body: InternalRemoveHead on the free list (this + 0xC4), the streamed `We've run out of nodes.` assert (li r5,0x133 = CgsLinkedList.h:307, file string 0x820B07C4), the data store `stw r11,8(r28)` with no null test, InternalAddTail on the used list (this + 0xD0), returns the node. Called from RequestedResource::RequestedResource 0x826ADAE8 (bl at 0x826ADC94) and from the helper's operator= 0x826AAA28 (bl at 0x826AAA90). Our CgsLinkedList.h AddTail compiles the 192 bytes identical.",
+      "file": "GameShared/GameClasses/Containers/CgsLinkedList.h"
+    },
+    "CgsCon": {
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::ResourceRegistrar::QueuedResource,18>::AddHead",
+      "x360_address": "0x826DC838",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `CgsCon`. Body: InternalRemoveHead on the free list (this + 0x17A8), the streamed `We've run out of nodes.` assert (li r5,0x125 = CgsLinkedList.h:293), QueuedResource::operator= on the node's payload (bl 0x826AA860), InternalAddHead on the used list (this + 0x17B4), returns the node. Called from ResourceRegistrar::ClearUnreferancedFiles 0x826E2080 (bl at 0x826E2150). DWARF CgsLinkedList.h:289, local lpNode :291. Our CgsLinkedList.h AddHead compiles the 196 bytes identical.",
+      "file": "GameShared/GameClasses/Containers/CgsLinkedList.h"
+    },
+    "BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::Link": {
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::LinkedListHelper",
+      "x360_address": "0x827E17B0",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::Link`. The constructor: stores miNumNodes = 124, runs RequestedResource's default constructor on each of the 124 pooled nodes (loop with stride 0x13C: each node's mReferenceList stores its own capacity 16, the two list sentinels 0x7FFFFFFF and the two InternalInit calls), sets the two list sentinels, InternalInit(free, maNodes, miNumNodes, 0x13C), InternalInit(used, 0, 0, 0x13C). Called from ResourceRegistrar::ResourceRegistrar 0x827E2918 (bl at 0x827E29AC). DWARF CgsLinkedList.h:246 and RequestedResource() BrnResourceRegistrar.h:179. Our LinkedListHelper_RequestedResource_124.cpp instantiates it: 200 bytes identical.",
+      "file": "GameShared/GameClasses/Containers/CgsLinkedList.h"
+    },
+    "BrnAI::AIModuleIO::RaceCarAIInterface::GetActiveRaceCarMatr": {
+      "symbol": "BrnAI::AIModuleIO::RaceCarAIInterface::GetActiveRaceCarMatrix",
+      "x360_address": "0x8276BA80",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF BrnRaceCarAIInterfaces.h:173 `const Matrix44Affine& GetActiveRaceCarMatrix(EActiveRaceCarIndex) const`, next to GetActiveRaceCarVelocity (:174, ARTIST 0x8276BC00) and GetActiveRaceCarSpeed (:175, 0x8276BD90), both named in full in the registry. Body (384 B, frame): the header's three asserts on lines 717 / 718 / 719 (0x8276BAB8 / 0x8276BADC / 0x8276BBE8, the third being the inlined BitArray<8>::IsBitSet with its own CgsBitArray.h:203 assert) and the address `this + 64 * index` of maMatrices[]. Measured exact in BrnRaceCarAIInterfaces.cpp with this name applied in memory (msgs/world-r12/tools/wm12_check.py, WM12_NAMES=msgs/world-r14-names.json).",
+      "file": "GameSource/World/AI/SharedIO/BrnRaceCarAIInterfaces.h"
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetPlayerRaceCarEntityId",
+      "x360_address": "0x8259BB58",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF BrnRaceCarEntityModuleOutputInterface.h:363 `EntityId GetPlayerRaceCarEntityId() const` (the dump lists the member with the other player accessors). Body (120 B, frame): returns the 4-byte EntityId through the hidden result pointer (r3; `stw r11, 0(r30)`): asserts the player index is set (`lwz r11, 0x2858(r31)`; cmpwi -1; the message \"Player car index hasn't been set\" with the header path and line 0x3DB = 987), then loads the word at `index * 0x460 + this + 0x6F8` (maRaceCarStates[player] + 968 = RaceCarState::mEntityId). Its only caller is PhysicsModule::PostSceneUpdate 0x825ABC10 (xrefs_to). The tree's body exists (BrnRCEntityActiveRaceCarOutputInterface.cpp); measured exact with this name applied in memory (msgs/world-r12/tools/wm12_check.py, WM12_NAMES=msgs/world-r14-names.json), after the assert took the header's path and line 987.",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRaceCarEntityModuleOutputInterface.h"
+    },
+    "BrnWorld::RaceCarEntity": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue",
+      "x360_address": "0x822B5758",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). `const SceneResultQueue* GetSceneResultQueue() const` (DWARF :415, baked line 424 = 0x1A8 at 0x822B57DC). Body: the streamed read-lock assert (status byte bit 4, message 'Not locked for reading\n' 0x820062AC, header path 0x82015620), then `addis r3, r28, 3 ; addi r3, r3, -0x7FE0` = this + 163872 = mSceneResultQueue (the offset BrnRaceCarEntityModuleIO.h's Construct comment gives for VariableEventQueue<32768,16>::Construct). Its only caller is PlaceOnTrackManager::PrePhysicsUpdate 0x822F6DF8 (xrefs_to). The ledger holds the truncated export name 'BrnWorld::RaceCarEntity'. Measured exact with this name applied in memory (wm12_check.py, WM12_NAMES=msgs/world-r14-names.json).",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.h"
+    },
+    "BrnWorld::RaceCarEntityModuleIO::InputBuffer_P": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetAIModuleResultInterface",
+      "x360_address": "0x822B5800",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). `const AIModuleResultInterface* GetAIModuleResultInterface() const` (DWARF :418, baked line 427 = 0x1AB at 0x822B5890). Body: the same streamed read-lock assert, then the address of mAIModuleResultInterface (this + 196656). The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleIO::InputBuffer_P'. Measured exact with this name applied in memory.",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.h"
+    },
+    "BrnWorld::RaceCarEntityModuleI": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetTakedownEventQueue",
+      "x360_address": "0x822B58A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). `const TakedownEventQueue* GetTakedownEventQueue() const` (DWARF :421, baked line 430 = 0x1AE at 0x822B592C). Body: the streamed read-lock assert, then `addis r3, r28, 3 ; addi r3, r3, 0x3050` = this + 208976 = mTakedownEventQueue. Callers (xrefs_to): RaceCarEntityModule::UpdateBoost 0x82304690 and PrePhysicsUpdate 0x82307160. The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleI'. Measured exact with this name applied in memory.",
+      "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.h"
     }
   },
   "sdk_entry_groups": {
@@ -42037,6 +42098,36 @@
       "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::GetCamera",
       "size": 100,
       "evidence": "Unnamed in the export (`sub_82213930`, 100 B): same body as 0x82213A68 above (assert line 610, helper-pool lookup, +0x10). DWARF BrnDirectorArbitrator.cpp:452 lists BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker and ::GetCamera, and BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker and ::GetCamera, in Arbitrator::UpdateDebugCameras (ARTIST 0x822347D0, whose only callers of these four are at 0x82234834 / 0x8223483C and 0x8223485C / 0x82234864). Tree body: BehaviourHandle<T>::AttachTweaker / GetCamera (BrnBehaviourManager.h:623 / :610 asserts); with the four names the function compares exact (its 212 B already equal). Orbit-player instantiation (called at 0x82234864 with r3 = Arbitrator+0x00)."
+    },
+    "0x826A5F48": {
+      "exported_name": "sub_826A5F48",
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::IResourceRequester *,16>::Find",
+      "size": 136,
+      "evidence": "Unnamed in the export (`sub_826A5F48`). Walks the used list from InternalGetHead (this + 0xD0), asserts `lpIterator->GetData()` (li r5,0x181 = CgsLinkedList.h:385) and compares the node's payload with the argument by reference (cmplw); DWARF CgsLinkedList.h:380 declares `Find(const T&) const`, local lpIterator :382. Called twice from RequestedResource::ClearReferencesToResource 0x826ADCA8 (bl at 0x826ADCC8 / 0x826ADCFC, argument spilled to 0x8C(r1)). Our CgsLinkedList.h Find compiles the 136 bytes identical."
+    },
+    "0x826AAA28": {
+      "exported_name": "sub_826AAA28",
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::IResourceRequester *,16>::operator=",
+      "size": 144,
+      "evidence": "Unnamed in the export (`sub_826AAA28`). Clear() (InternalInit of the free list over this + 4 with the count read from `lwz r5,0(r31)`, then of the used list empty), then for each used node of the other helper (GetHead, CountElements re-read each iteration) AddTail of the node's payload (bl 0x826A5E88). DWARF CgsLinkedList.h:254, locals lCurrentNode :258, lCount :260. Called by RequestedResource's implicit member-wise assignment 0x826C6760 (bl at 0x826C67D0). Our CgsLinkedList.h operator= compiles the 144 bytes identical."
+    },
+    "0x826DC900": {
+      "exported_name": "sub_826DC900",
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::ResourceRegistrar::QueuedResource,18>::AddTail",
+      "size": 196,
+      "evidence": "Unnamed in the export (`sub_826DC900`). Same body as AddHead 0x826DC838 with AddTail's assert line (li r5,0x133 = CgsLinkedList.h:307) and InternalAddTail. Called from ResourceRegistrar::AddRequest 0x826E1F88 (bl at 0x826E2074). DWARF CgsLinkedList.h:303, local lpNode :305. Our CgsLinkedList.h AddTail compiles the 196 bytes identical."
+    },
+    "0x826EB100": {
+      "exported_name": "sub_826EB100",
+      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::AddTail",
+      "size": 204,
+      "evidence": "Unnamed in the export (`sub_826EB100`). InternalRemoveHead on the free list (this + 0x9914), the `We've run out of nodes.` assert (li r5,0x133), RequestedResource's operator= 0x826C6760 on the node's payload, InternalAddTail on the used list (this + 0x9920). Called from ResourceRegistrar::UpdateQueued 0x82702108 (bl at 0x8270218C). Our CgsLinkedList.h AddTail compiles the 204 bytes identical."
+    },
+    "0x8279DB98": {
+      "exported_name": "sub_8279DB98",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue",
+      "size": 168,
+      "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). The mutable overload `SceneResultQueue* GetSceneResultQueue()` (DWARF :416, baked line 425 = 0x1A9 at 0x8279DC28): the streamed WRITE-lock assert (status byte bit 3, message 'Not locked for writing\n'), then the same + 163872 as the const twin 0x822B5758. 0x8279DB98 is the first of the buffer's setter run (0x8279DB98 / 0x8279DC40 SetScoringInterface / 0x8279DCF8 SetOnlineScoringInterface). A body with a frame (stwu / __savegprlr), so not an export hole. Measured exact with this name applied in memory."
     }
   },
   "native_leaf_functions": {
