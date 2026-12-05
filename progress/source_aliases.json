@@ -4002,7 +4002,8 @@
       "symbol": "BrnNetwork::TrafficManager::RetrieveBufferedMessage",
       "file": "GameSource/Network/Managers/BrnNetworkTrafficManager.cpp",
       "x360_address": "0x825461B8",
-      "evidence": "The ARTIST name is cut at 'Messag'; the body walks miNumMessagesBuffered (this+98916) buffered crashing-traffic messages of stride 1936, skips an invalid owning player id, returns the first whose frame passes CgsNetwork::UInt16IsLargerOrEqualWrapped(frame, msg frame), else null; sole caller TrafficManager::ReceiveCrashingTrafficMessages. The tree body is the same walk."
+      "evidence": "The ARTIST name is cut at 'Messag'; the body walks miNumMessagesBuffered (this+98916) buffered crashing-traffic messages of stride 1936, skips an invalid owning player id, returns the first whose frame passes CgsNetwork::UInt16IsLargerOrEqualWrapped(frame, msg frame), else null; sole caller TrafficManager::ReceiveCrashingTrafficMessages. The tree body is the same walk. Byte-matched 2026-12-05 (x360 tree compile at 063aa635d: exact 100.0); the entry predates the byte_match / name_evidence flags and was inert until then.",
+      "byte_match": true
     },
     "BrnPhysics::Deformation::RemoveDeformationModelEvent>::AddEvent": {
       "symbol": "CgsModule::BaseEventQueue<BrnPhysics::Deformation::RemoveDeformationModelEvent>::AddEvent",
@@ -24999,6 +25000,20 @@
       "name_evidence": true,
       "evidence": "IDA truncated the export name (236 B at 0x827F8308). DWARF CgsVideoDataResource.cpp:79..:93 (the CgsGraphicsUnity CU: luAlignment :81, lpVideoDataResource :83, luSize :85, luVideoFileIndex :89, lpVideoFile :93, GetVideoFile, ResourceDescriptor constructor) declares it on VideoDataResourceType (GetTypeID 0x827EB0E8, FixUp 0x827FB340). The body walks the six VideoFile records (the GetVideoFile range assert is inlined, string 0x8206FBB8, file string 0x820D5C60, line 191), adds each present name's strlen + 1 rounded to four and returns ResourceDescriptor(0x48 + names, 4). Our CgsVideoDataResource.cpp compiles the 236 bytes identical to ARTIST apart from the four call targets (savegprlr, BeginAssert, FireAssert, EndAssert).",
       "file": "GameShared/GameClasses/Graphics/Resources/CgsVideoDataResource.cpp"
+    },
+    "CgsResource::SatNavTileResourceType::GetSerialisedResourceDescript": {
+      "symbol": "CgsResource::SatNavTileResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp",
+      "x360_address": "0x82458440",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `CgsResource::SatNavTileResourceType::GetSerialisedResourceDescript`. The native CgsResource::SatNavTileResourceType::GetSerialisedResourceDescriptor compiled from src/SharedClasses/Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp equals this 156-byte body word for word outside its relocation fields. Its asserts name Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp line 62, as the native body's do."
+    },
+    "CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourc": {
+      "symbol": "CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp",
+      "x360_address": "0x824584E0",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourc`. The native CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourceDescriptor compiled from src/SharedClasses/Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp equals this 172-byte body word for word outside its relocation fields. Its asserts name Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp line 287, as the native body's do."
     }
   },
   "sdk_entry_groups": {
