@@ -24929,6 +24929,28 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The ledger holds the truncated export name 'CgsSceneManager::SceneManagerIO::Inp'. 164 B: loads the status byte (`lbz r11, 0(r28)`), tests bit 2 (`rlwinm r11, r11, 29, 31, 31`), on a clear bit streams 'Not locked for writing\\n' (string 0x82006294) and calls FireAssert with the header path (0x82007B98) and line 0x20A = 522 (DWARF CgsSceneManagerModuleIO.h:522 `InSmCoarseQueryQueue* GetCoarseQueryQueue()`, whose dump lists a StrStream local), then returns `r28 + 0x28` (mCoarseQueryQueue; the const read-locked overload at 0x828AF270 returns the same seat at line 509)."
+    },
+    "BrnGameState::OnlineBurningHomeRunModeScoring::WriteDataToOutput": {
+      "symbol": "BrnGameState::BaseOnlineModeScoring::WriteDataToOutput",
+      "x360_address": "0x82315650",
+      "byte_match": true,
+      "evidence": "Exported as `BrnGameState::OnlineBurningHomeRunModeScoring::WriteDataToOutput` (112 B). The body copies the three 32-byte award / award-variable / team tables (this+4, +0x24, +0x44) to the output record (+0x20, +0x40, +0x60): BaseOnlineModeScoring::WriteDataToOutput, three memcpy calls the XDK expands into counted word loops (state round 15: the tree's BaseOnlineModeScoring::WriteDataToOutput in BrnBaseOnlineModeScoring.cpp is byte-identical to this function, x360 tree compile paired by address: exact 100.0). ARTIST has no per-class body: the eight online-mode vtable slots of OnlineRaceModeScoring, OnlineRoadRageModeScoring, OnlineBurningHomeRunModeScoring and OnlineStuntRunModeScoring point at these shared bodies (the linker folded them), and IDA named each after the first derived class that uses it. The tree's derived overrides are forwarders (4 B tail calls) that the ledger pairs with the folded body by that name, so they measure nonmatching forever; the body itself lives in BaseOnlineModeScoring.",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnBaseOnlineModeScoring.cpp"
+    },
+    "CgsResource::ClusteredMeshResourceType::GetSerialisedResourceDescr": {
+      "symbol": "CgsResource::ClusteredMeshResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828A90E8",
+      "byte_match": true,
+      "evidence": "IDA truncated the export name (92 B at 0x828A90E8). DWARF CgsClusteredMeshResourceType.cpp:83..:100 (lpMeshData, liSizeInBytes, lpVol, lpClusteredMesh, lDesc, lFinalDesc) declares the body as ClusteredMeshResourceType's GetSerialisedResourceDescriptor, which sits between FixDown's neighbours in the class (GetTypeID 0x828A77A0, GetImportPointer 0x828A77A8, ReBase 0x828A8278, FixDown 0x828A9148, FixUp 0x828A91A8). Our CgsClusteredMeshResourceType.cpp compiles the 92 bytes identical to ARTIST (ResourceDescriptor lFinalDesc(luSize, 16)); only the name pairing is missing.",
+      "file": "GameShared/GameClasses/RenderWare/cross/CgsClusteredMeshResourceType.cpp"
+    },
+    "BrnGameState::StreetManager::CreateHighScoreEntryFromDown": {
+      "symbol": "BrnGameState::StreetManager::CreateHighScoreEntryFromDownloadData",
+      "x360_address": "0x82324A28",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `BrnGameState::StreetManager::CreateHighScoreEntryFromDown` (152 B). The tree's StreetManager::CreateHighScoreEntryFromDownloadData (src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp) compiles to the same 152 B and differs from this function only in the order of two loop-pointer increments (x360 tree compile paired by address: 97.4). The body builds a ChallengeHighScoreEntry (Construct 0x82317680), walks the three score types (the range-asserting ScoreType operator++, BrnGameStateStreetManager.cpp line 56, `li r5,0x38`) and calls ChallengeHighScoreEntry::SetScore 0x8231C4F0 for each type whose player name byte and score are non-zero; its sibling CreateUserChallengeScoreFromRoadRulesData 0x82324AC0 follows it in the same file. Both are named in the PS3 DWARF as StreetManager members (CreateHighScoreEntryFromDownloadData / CreateUserChallengeScoreFromRoadRulesData).",
+      "file": "GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp"
     }
   },
   "sdk_entry_groups": {
@@ -41753,6 +41775,12 @@
       "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetGameStateToNetworkInterface",
       "size": 164,
       "evidence": "Exported unnamed (sub_8231D800, 164 B). DWARF BrnGameStateModuleIO.h:290 declares the non-const `OutputBuffer::GameStateToNetworkInterface * GetGameStateToNetworkInterface()` (h:289 the const twin). The body asserts the write lock (the `Not locked for writing` string at 0x82006294, BrnGameStateModuleIO.h line 290 in the streamed form) and returns this + 0x4190, the offset of mGameStateToNetworkInterface. Its callers are the OutputBuffer users ChallengeManager::WriteDataToOutput 0x82346918 (twice: the `lpOutput->GetGameStateToNetworkInterface()` assert at BrnChallengeManager.cpp line 1787 and the per-player SetPlayerInFreeburnChallenge loop), ModeManager::PreWorldUpdate 0x823537B8, GameStateModule::EmmPreWorldUpdate 0x8238EF50, PaybackManager::Update 0x8239AB78 and GameStateModule::PreWorldUpdate 0x823A5328. WriteDataToOutput is exact once it is named."
+    },
+    "0x82BBCF10": {
+      "exported_name": "sub_82BBCF10",
+      "symbol": "rw::LinearResourceAllocator::GetResourceDescriptor",
+      "size": 64,
+      "evidence": "Unnamed export (sub_82BBCF10, 64 B, frameless: five {0, 1} seed entries stored through a four-iteration addic. loop into the result at r3, then a {0x94, 4} temporary copied into entry 0 with one ld / std). It sits between rw::LinearResourceAllocator::Initialize 0x82BBCE30 and rw::LinearResourceAllocator::DoAllocate 0x82BBCF50 (the class's own methods: constructor 0x82BBCC70, deleting destructor 0x82BBCD48), 0x94 is the class's size (static asserted in the tree) and its only caller, CgsResource::ScratchPool::GetOverheadMemoryRequired 0x828E2BB8 (`bl` at 0x828E2BE8, DWARF local `lLinearAllocatorHeaderDesc` at CgsResourceScratchPool.h:228), passes (r4 = &InitOptions::mResource, r5 = &InitOptions::mDescriptor) and adds lane 0's size of the result. The PS3 export has the same function under its symbol: ._ZN2rw23LinearResourceAllocator21GetResourceDescriptorERKNS_8ResourceERKNS_18ResourceDescriptorE (DecFIGS 0xDC134C: both arguments unused, returns {sizeof, 4}), beside the one-argument overload ._ZN2rw23LinearResourceAllocator21GetResourceDescriptorERKNS_18ResourceDescriptorE (ARTIST 0x82BBCD90). Our rw::LinearResourceAllocator::GetResourceDescriptor(const Resource&, const ResourceDescriptor&) in vendor/renderware/src/rwcore_alloc.cpp compiles the 64 bytes identical to ARTIST with no relocations."
     }
   },
   "native_leaf_functions": {
