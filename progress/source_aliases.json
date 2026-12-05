@@ -3803,16 +3803,18 @@
       "byte_match": true
     },
     "BrnDirector::Camera::BehaviourDebugFl": {
-      "symbol": "BrnDirector::Camera::BehaviourHandle<TBehaviour>::AttachTweaker",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker",
       "file": "GameSource/Director/Camera/BrnBehaviourManager.h",
       "x360_address": "0x82213AD0",
-      "evidence": "BehaviourHandle<BehaviourDebugFlyWorld>::AttachTweaker: asserts IsAllocated() (h:623), forwards +0x04 key to BehaviourManager::AttachTweaker on the +0x0C manager; byte-identical to the other two siblings; caller Arbitrator::UpdateDebugCameras."
+      "evidence": "IDA truncated the symbol to `BrnDirector::Camera::BehaviourDebugFl` (96 B). DWARF BrnDirectorArbitrator.cpp:452 lists BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker and ::GetCamera, and BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker and ::GetCamera, in Arbitrator::UpdateDebugCameras (ARTIST 0x822347D0, whose only callers of these four are at 0x82234834 / 0x8223483C and 0x8223485C / 0x82234864). Tree body: BehaviourHandle<T>::AttachTweaker / GetCamera (BrnBehaviourManager.h:623 / :610 asserts); with the four names the function compares exact (its 212 B already equal). This is the fly-world one (called when the fly-world debug camera is active, `addi r3,r31,0x14`, the handle at Arbitrator +0x14). (state lane round 18 re-verified the 2026-10-10 entry, which had the <TBehaviour> placeholder and no flag)",
+      "name_evidence": true
     },
     "BrnDirector::Camera::BehaviourDebugOr": {
-      "symbol": "BrnDirector::Camera::BehaviourHandle<TBehaviour>::AttachTweaker",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker",
       "file": "GameSource/Director/Camera/BrnBehaviourManager.h",
       "x360_address": "0x82213998",
-      "evidence": "BehaviourHandle<BehaviourDebugOrbitPlayer>::AttachTweaker: asserts IsAllocated() (h:623), forwards +0x04 key to BehaviourManager::AttachTweaker on the +0x0C manager; byte-identical to the other two siblings; caller Arbitrator::UpdateDebugCameras."
+      "evidence": "IDA truncated the symbol to `BrnDirector::Camera::BehaviourDebugOr` (96 B). DWARF BrnDirectorArbitrator.cpp:452 lists BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker and ::GetCamera, and BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker and ::GetCamera, in Arbitrator::UpdateDebugCameras (ARTIST 0x822347D0, whose only callers of these four are at 0x82234834 / 0x8223483C and 0x8223485C / 0x82234864). Tree body: BehaviourHandle<T>::AttachTweaker / GetCamera (BrnBehaviourManager.h:623 / :610 asserts); with the four names the function compares exact (its 212 B already equal). This is the orbit-player one (the handle at Arbitrator +0x00, `mr r3,r31`). (state lane round 18 re-verified the 2026-10-10 entry, which had the <TBehaviour> placeholder and no flag)",
+      "name_evidence": true
     },
     "BrnDirector::Camera::BehaviourFailsaf": {
       "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourFailsafe>::Prepare",
@@ -25014,6 +25016,30 @@
       "x360_address": "0x824584E0",
       "byte_match": true,
       "evidence": "IDA truncated the export to `CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourc`. The native CgsResource::SatNavTileDirectoryResourceType::GetSerialisedResourceDescriptor compiled from src/SharedClasses/Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp equals this 172-byte body word for word outside its relocation fields. Its asserts name Gui/SatNav/Resources/BrnSatNavTileResourceType.cpp line 287, as the native body's do."
+    },
+    "CgsInput::InputIO::OutputBuf": {
+      "symbol": "CgsInput::InputIO::OutputBuffer::GetBindResultQueue",
+      "x360_address": "0x823B1038",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `CgsInput::InputIO::OutputBuf` (164 B). DWARF CgsInputModuleIO.h (BrnGameUnity dump, BridgeControllerToGameState's call list) lists OutputBuffer::GetBindResultQueue then GetUnbindResultQueue, and ARTIST's BridgeControllerToGameState 0x823CD738 calls 0x823B1038 then 0x823B10E0 on the input module's OutputBuffer (0x823CD760 / 0x823CD76C), keeping each result as lpInputBindResultQueue / lpInputUnbindResultQueue (DWARF GameBridgeControllerToX.cpp:786/:787). The body is the read-lock accessor: status byte bit 4 test, streamed assert 'Not locked for reading' (line 0x481 = 1153, file string 0x82036CD8), `addi r3,r28,4`, i.e. this+4 (the bind-result queue). The tree's OutputBuffer::GetBindResultQueue const (src/GameShared/GameClasses/System/Input/CgsInputModuleIO.h) is documented as this very address. BridgeControllerToGameState is at 97.6 only because its two callee names are the truncated ones; with this name it compares exact.",
+      "file": "GameShared/GameClasses/System/Input/CgsInputModuleIO.h"
+    },
+    "CgsInput::InputIO::OutputB": {
+      "symbol": "CgsInput::InputIO::OutputBuffer::GetUnbindResultQueue",
+      "x360_address": "0x823B10E0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `CgsInput::InputIO::OutputB` (164 B). The twin of 0x823B1038 above: same read-lock accessor shape (status bit 4, streamed 'Not locked for reading' assert) returning this+0x70, the UnBindResult queue (DWARF OutputBuffer::GetUnbindResultQueue, the second call in BridgeControllerToGameState's list; ARTIST calls it at 0x823CD76C). The tree documents it at this address.",
+      "file": "GameShared/GameClasses/System/Input/CgsInputModuleIO.h"
+    },
+    "CgsSceneManager::SceneManagerIO::InputBuff": {
+      "symbol": "CgsSceneManager::SceneManagerIO::InputBuffer_Query::GetSceneQueryInterface",
+      "x360_address": "0x823B1E28",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `CgsSceneManager::SceneManagerIO::InputBuff` (164 B). DWARF CgsSceneManagerModuleIO.h:528 declares InputBuffer_Query::GetSceneQueryInterface (the producer-facing pointer table, member mSceneQueryInterface at +4). The body is the write-lock accessor: status byte bit 3 test, streamed assert 'Not locked for writing' (line 0x210 = 528, file string 0x82007B98 = the header's FILE1 spelling), `addi r3,r28,4`. Its one caller is BrnGameModule::DoUpdate_Director 0x823E8FF0, which in the DWARF (BrnGameUnity dump) reaches the external scene-query buffer's interface to Append the director's output interface. Same getter family as the :522 / :523 write-lock getters the tree already carries (0x8279BF48 / 0x8279BFF0).",
+      "file": "GameShared/GameClasses/SceneManager/CgsSceneManagerIO.h"
     }
   },
   "sdk_entry_groups": {
@@ -41874,6 +41900,24 @@
       "symbol": "ShaderConstantTable::SetShaderConstantData",
       "size": 232,
       "evidence": "The Matrix44 overload (DWARF CgsShaderConstants.h:424). Asserts on header lines 0x1AA / 0x1AE / 0x1AF (426 / 430 / 431; the last message names lMatrix, string 0x820CB9C4), four lvx / stvx row copies from the pointer in r5. Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9C6C (id 3, the local lCameraViewProjection) and 0x827C9C88 (id 0x22, a returned temporary)."
+    },
+    "0x827C28E8": {
+      "exported_name": "sub_827C28E8",
+      "symbol": "CgsModule::IOHelper<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists>::IOHelper<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists>",
+      "size": 104,
+      "evidence": "DWARF CgsModuleIOHelper.h:1754 (struct CgsModule::IOHelper<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists>, members mpStack / mpBuffer, constructor IOHelper(IOBufferStack*, const char*) declared on the header's line 49). Body (104 B, frame, ARTIST 0x827C28E8..0x827C294C): `this->mpStack = lpStack` (stw r3, 0(r31)); calls IOBufferStack::CreateIOBuffer<InputBuffer_GenerateDispatchLists> (0x827BA0F0, named in the registry) with (&mpBuffer = this + 4, lpName); the bool result is asserted (clrlwi / cmplwi, then BeginAssert, FireAssert with the header path 0x82013644 and the message 0x82013614 on line 0x34 = 52, EndAssert); returns this. Its only caller is WorldModule::GenerateDispatchLists 0x827D1CE8 (export xrefs_to; `bl 0x827C28E8` at 0x827D1F20 with r4 = the IOBufferStack and r5 = the string \"WorldEntity\"), the function-scope IOHelper local of DWARF BrnWorldModule.cpp:2999. The tree defines the constructor header-inline in CgsModuleIOHelper.h (the XDK emits an out-of-line copy per instantiation); Measured EXACT (100.0, 104 B) in BrnWorldModule.cpp with this name applied in memory (msgs/world-r12/tools/wm12_check.py with WM12_NAMES=msgs/world-r13-names.json); the symbol uses the registry's template-instance form (IOHelper<T>::IOHelper<T>) like the round 9 entries."
+    },
+    "0x82213A68": {
+      "exported_name": "sub_82213A68",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::GetCamera",
+      "size": 100,
+      "evidence": "Unnamed in the export (`sub_82213A68`, 100 B): read-lock-free accessor asserting mbAllocated (`li r5,0x262` = line 610, `IsAllocated()`), then `BehaviourManager::HelperPool::operator[](handle+8, handle+4)` + 0x10 = the helper's mCamera. DWARF BrnDirectorArbitrator.cpp:452 lists BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker and ::GetCamera, and BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker and ::GetCamera, in Arbitrator::UpdateDebugCameras (ARTIST 0x822347D0, whose only callers of these four are at 0x82234834 / 0x8223483C and 0x8223485C / 0x82234864). Tree body: BehaviourHandle<T>::AttachTweaker / GetCamera (BrnBehaviourManager.h:623 / :610 asserts); with the four names the function compares exact (its 212 B already equal). Fly-world instantiation (called at 0x8223483C with r3 = Arbitrator+0x14, its result passed to Camera::operator=)."
+    },
+    "0x82213930": {
+      "exported_name": "sub_82213930",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::GetCamera",
+      "size": 100,
+      "evidence": "Unnamed in the export (`sub_82213930`, 100 B): same body as 0x82213A68 above (assert line 610, helper-pool lookup, +0x10). DWARF BrnDirectorArbitrator.cpp:452 lists BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::AttachTweaker and ::GetCamera, and BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugOrbitPlayer>::AttachTweaker and ::GetCamera, in Arbitrator::UpdateDebugCameras (ARTIST 0x822347D0, whose only callers of these four are at 0x82234834 / 0x8223483C and 0x8223485C / 0x82234864). Tree body: BehaviourHandle<T>::AttachTweaker / GetCamera (BrnBehaviourManager.h:623 / :610 asserts); with the four names the function compares exact (its 212 B already equal). Orbit-player instantiation (called at 0x82234864 with r3 = Arbitrator+0x00)."
     }
   },
   "native_leaf_functions": {
