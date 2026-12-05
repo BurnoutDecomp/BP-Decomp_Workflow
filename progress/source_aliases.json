@@ -25064,6 +25064,38 @@
       "byte_match": true,
       "evidence": "The export truncates the name (`ICE::ICETakeData>::iterator::oper`, the template prefix and the operator's tail are missing); the function is the post-increment of the take list's iterator: its body opens with the iterator's validity check (_Ptr && _Lst && _Ptr != _Lst->EndOfList(), ICEMemory.hpp:368, file string 0x8207B190, message 0x8207B1D0), copies the old iterator out through r3 and stores _Ptr = _Ptr->Next. ICEAuthor::FindEditedTakeFromGuid 0x82531878 calls it at 0x82531930 with the loop's iterator (r4) and a zero int (r5), and `ICE::ICETakeData>::iterator::oper` is the only function there that fits. Our ICEMemoryList.cpp instantiates bTList<ICETakeData>::iterator::operator++ and compares 148 B against the ARTIST bytes by explicit pairing: exact (100.0); with this name FindEditedTakeFromGuid's only remaining difference (the callee name, 98.1) closes.",
       "file": "GameSource/Unity/BrnICEUnity.cpp"
+    },
+    "CgsNetwork::StartTimeManager::AreAllPlayersReadyTo": {
+      "symbol": "CgsNetwork::StartTimeManager::AreAllPlayersReadyToStart",
+      "file": "GameShared/GameClasses/Network/StartTime/CgsStartTimeManager.cpp",
+      "x360_address": "0x82891ED0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST's export truncates the name at 'AreAllPlayersReadyTo'. DWARF CgsStartTimeManager.cpp:1054 declares StartTimeManager::AreAllPlayersReadyToStart(const TimerStatus*, Time& lTimeoutForSilentPlayers, Time& lTimeoutForCommunicatingPlayers) with the locals leReadiness (:1056), lPlayerID (:1067), lpNetPlayer / liArrayIndex / lbReady (:1070..:1072), and UpdateHostWaitForClientsReady (0x82892048, the only caller by xrefs_to) passes two Time locals. Our definition is byte-exact against this address (372 B; net_cmpaddr.py CgsNetworkUnity.cpp AreAllPlayersReadyTo 82891ED0, exact 100.0); the alias makes it count and turns the caller's call verified."
+    },
+    "BrnNetwork::LiveRevengeManager::GetRevengeRelationshi": {
+      "symbol": "BrnNetwork::LiveRevengeManager::GetRevengeRelationshipByIndex",
+      "x360_address": "0x8258C540",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST's export truncates the name at 'GetRevengeRelationshi'. DWARF BrnNetworkLiveRevengeManager.h declares GetRevengeRelationshipByIndex inline in the header; the ARTIST body is the out-of-line copy of that inline (assert on mpLiveRevengeProfile at +0x934 with FireAssert line 0x21D = 541, then a call to LiveRevengeRelations... (0x824F7388, truncated) with r3 = profile + 8 and r4 = the index). Our header carries the same body with CGS_ASSERT_AT(..., 541) since net round 19, which makes the callers that ARTIST inlined it into exact.",
+      "file": "GameSource/Network/Managers/BrnNetworkLiveRevengeManager.h"
+    },
+    "BrnNetwork::BrnNetworkModule::": {
+      "symbol": "BrnNetwork::BrnNetworkModule::GetTakedownEventInputQueue",
+      "x360_address": "0x825426C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Export name is empty after the class. Body: assert on the byte at +0x228 (mbIsUpdating, the streamed 'Can not use this function unless module is updating' from BrnNetworkModule.h line 312 = the 0x138 passed to FireAssert), then returns this + 0xD0000 - 0x57C8 = &mTakedownEventInputQueue. DWARF BrnNetworkModule.h:310 declares `const EventQueue<TakedownEvent, 8>* GetTakedownEventInputQueue() const` inline in the header; our BrnNetworkModule.h defines it inline too.",
+      "file": "GameSource/Network/BrnNetworkModule.h"
+    },
+    "BrnNetwork::GamerPictureManagerX36": {
+      "symbol": "BrnNetwork::GamerPictureManagerX360::GetGamerPictureData",
+      "file": "GameSource/Network/Managers/X360/BrnNetworkGamerPictureManagerX360.cpp",
+      "x360_address": "0x8254C310",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export name is cut after the class ('...GamerPictureManagerX36'), so no method name can pair. Body: result preset to null, the local slot's id (+0x150) compared with r4 and returned on a match, otherwise a 7-slot scan with stride 0x30 returning the matching slot or null. This is the const sibling of Get (0x8254C2A8, paired by name, exact) without Get's -1 guard; DWARF's PS3 GamerPictureManagerPS3 declares two GetGamerPictureDataEntry overloads (:486 non-const, :524 const) with the locals lpEntry / liIndex, the same shapes. Its one caller GetGamerPictureTexture (0x8254C370, 76 B) calls it by address (0x8254C38C); our GetGamerPictureTexture is byte-identical (net round 19) and waits only for this name. Our definition (GetGamerPictureData; the DWARF name is GetGamerPictureDataEntry) compares exact against this address (net_cmpaddr.py BrnNetworkGamerPictureManagerX360.cpp GetGamerPictureData 8254C310)."
     }
   },
   "sdk_entry_groups": {
