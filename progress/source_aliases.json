@@ -1786,6 +1786,76 @@
       "call_evidence": {
         "rw::audio::core::System::GetMasteringSubMix": "Snd9::AemsStandardSamplePlayerFactory::CreateInstance 0x82B72448 calls 0x82AD4F88 at 0x82B724D4 where ours calls System::GetMasteringSubMix; the body is byte-identical to the folded 8 B at the address. After the fold the call line of CreateInstance's diff agrees (the function itself stays nonmatching, 67.4)."
       }
+    },
+    "0x8255EAF0": {
+      "exported_name": "BrnNetwork::UsersetParams::`vector deleting destructor'",
+      "aliases": [
+        "BrnNetwork::UsersetParams::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: UsersetParams vtable 0x8208220C slot 0 (slot 1 = UsersetParams::GetPattern). The ARTIST map labels the address with the vector form (the vector and scalar deleting destructors of one class are identical code and fold); our compile emits the scalar form (BrnNetworkManagerUnity.cpp), 72 B, exact against this address."
+    },
+    "0x8255EB38": {
+      "exported_name": "BrnNetwork::QuickJoinParams::`vector deleting destructor'",
+      "aliases": [
+        "BrnNetwork::QuickJoinParams::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: QuickJoinParams vtable 0x82082230 slot 0 (slot 1 = QuickJoinParams::Prepare 0x8258A8B0). Our scalar form (BrnNetworkManagerUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DB3A0": {
+      "exported_name": "CgsNetwork::ServerInterfaceDirtySock::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceDirtySock::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceDirtySock vtable 0x820CDBD0 slot 0 (slots 1.. = Construct, Prepare, Release, Destruct, Update). Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DB3E8": {
+      "exported_name": "CgsNetwork::ServerInterfaceComponent::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceComponent::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceComponent vtable 0x820CDBFC slot 0 (slot 1 = _purecall, slots 2 / 3 = StartActionCore / EndActionCore). Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DE1F0": {
+      "exported_name": "CgsNetwork::ServerInterfaceHttp::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceHttp::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceHttp vtable 0x820CF518 slot 0 (slot 1 = ServerInterfaceHttp::OnEvent 0x82888C38). Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DE280": {
+      "exported_name": "CgsNetwork::ServerInterfaceUsersets::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceUsersets::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceUsersets vtable 0x820CF540 slot 0 (slot 1 = ServerInterfaceUsersets::OnEvent 0x828893B8). Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DE378": {
+      "exported_name": "BrnNetwork::BrnServerInterfaceDownloadableConfig::`vector deleting destructor'",
+      "aliases": [
+        "BrnNetwork::BrnServerInterfaceDownloadableConfig::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: BrnServerInterfaceDownloadableConfig vtable 0x820CF568 slot 0 (slot 4 = BrnServerInterfaceDownloadableConfig::Destruct). Exact (72 B) since net round 20 made both destructors in the chain header-inline / implicit as DWARF has them (BrnServerInterfaceDownloadableConfig.h:56 class line, CgsServerInterfaceDownloadableConfig.h:89), BrnNetworkUnity.cpp."
+    },
+    "0x82890260": {
+      "exported_name": "CgsNetwork::DefaultPlayerParameters::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::DefaultPlayerParameters::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: DefaultPlayerParameters vtable 0x820EF75C slot 0. Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x82541120": {
+      "exported_name": "CgsNetwork::ServerInterfaceStructureInterface::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceStructureInterface::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceStructureInterface vtable 0x8207C88C slot 0 (slots 1.. = _purecall, GetPatternLength 0x82876410): the base every parameter block's deleting destructor ends in. Our scalar form (CgsNetworkUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x82541550": {
+      "exported_name": "CgsNetwork::ServerInterfaceQuickJoinParamsBase::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfaceQuickJoinParamsBase::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder: ServerInterfaceQuickJoinParamsBase vtable 0x8207C91C slot 0 (slot 1 = ServerInterfaceQuickJoinParamsBase::Prepare 0x8287A398). Our scalar form (BrnNetworkManagerUnity.cpp) is 72 B, exact against this address."
     }
   },
   "xdk_functions": {
@@ -25248,6 +25318,38 @@
       "byte_match": true,
       "evidence": "IDA truncates the export name to `BrnSound::Vehicles::Engines::PhysicsControl::GetRawPhys` (88 B, with a frame: stwu / __savegprlr-free std r31 save, so not an export hole). DWARF BrnPhysicsControl.h:260 `const VehicleData* GetRawPhysicsData() const`, header-inline: the body's assert (mpVehiclePhysicsData, li r5,0x1db = line 475 of BrnPhysicsControl.h, 0x82682DC8) names the header, and EnclosureControl::UpdateParams 0x826F4F40 inlines the same body (0x826F4F8C..0x826F4FB8). Compiles exact from the header-inline definition.",
       "file": "GameSource/Sound/Vehicles/Engines/BrnPhysicsControl.h"
+    },
+    "CgsGraphics::BasicCo": {
+      "symbol": "CgsGraphics::ImRenderBuffer<CgsGraphics::BasicColouredTexturedVertex>::RenderStart",
+      "x360_address": "0x827EF548",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsGraphics::BasicCo`. It is the 3D immediate render buffer's RenderStart: RenderDropShadow 0x827FD968 calls it at 0x827FDC94 with `addi r3, r11, 4` (the render-buffer subobject of TextRenderer::mpIm3dRenderBuffer, +4) and the vertex count in r4, and takes the returned vertex pointer (null test, then the 32-byte Im3dVertex walk); the same function ends the run with 0x827F83F8 (named ImRenderBuffer<CgsGraphics::BasicColouredTexturedVertex>::RenderEnd) on the same subobject at 0x827FE040. DWARF CgsFontRenderer.cpp:1515 types that branch's lpOutVerts as Im3dVertex* (= BasicColouredTexturedVertex). Our RenderDropShadow is byte-identical to ARTIST's 1,764 bytes apart from this one call target (diff: 99.8, the only difference is the callee name). Our own RenderStart instance in CgsImRenderBufferNative.cpp is NOT byte-identical to this body (332 vs 284 bytes: the streamed asserts differ), so this is a name on caller evidence alone.",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsImRenderBufferTemplate.h"
+    },
+    "CgsGraphics::Basic": {
+      "symbol": "CgsGraphics::ImRenderBuffer<CgsGraphics::Basic2dColouredTexturedVertex>::RenderStart",
+      "x360_address": "0x827EF748",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsGraphics::Basic`. It is the 2D immediate render buffer's RenderStart: TextRenderer::RenderBufferRenderStart 0x827F7D80 is its only caller (bl at 0x827F7E70, `addi r3, r11, 4` = the render-buffer subobject of the Im2d buffer pointer held at 0(r26), vertex count in r4, after the null test of that pointer at 0x827F7E5C). The body is the same shape as the 3D one named by 0x827EF548 (assert li r5,0x2f3 on the used-count at +0x38, bump the count, the vertex bytes = count * 20 (slwi 2, add, slwi 2: five words, the 2D coloured textured vertex), bound check against the buffer size, dcbzl of the first line, return base + offset). DWARF CgsFontRenderer.cpp RenderBufferRenderStart types the 2D branch's buffer as ImRenderBuffer<Basic2dColouredTexturedVertex>. Our own instance (CgsImRenderBufferNative.cpp) is NOT byte-identical to this body (the streamed asserts differ, see the 3D one), so this is a name on caller evidence alone.",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsImRenderBufferTemplate.h"
+    },
+    "CgsGraphics::PositionOnlyVertex>::SetTransform": {
+      "symbol": "CgsGraphics::Im3dBase<CgsGraphics::PositionOnlyVertex>::SetTransform",
+      "x360_address": "0x827EB160",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to the vertex template argument (`CgsGraphics::PositionOnlyVertex>::SetTransform`). Our tree compiles Im3dBase<PositionOnlyVertex>::SetTransform(Matrix44::InParam) (CgsIm3d.h:96, DWARF CgsIm3d.h) at 148 bytes in CgsOcclusionCullManager.o, compared word for word with ARTIST 0x827EB160 (msgs/core-r18-verify_leaf.py): identical apart from the three relocated call words (__savegprlr_25, renderengine::Device::BeginShaderStates 0x822768D0, __restgprlr_25). Its only caller is OcclusionCullManager::RenderOccludeeBoundingBox 0x827EE010, whose source calls Im3dZOnly::SetTransform(lBoxToClip) on the PositionOnlyVertex Im3dBase (CgsOcclusionCullManager.cpp:395).",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm3d.h"
+    },
+    "BrnGraphics::Im3dSkyDomeVertex>::SetTransform": {
+      "symbol": "CgsGraphics::Im3dBase<BrnGraphics::Im3dSkyDomeVertex>::SetTransform",
+      "x360_address": "0x823FA968",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to the vertex template argument (`BrnGraphics::Im3dSkyDomeVertex>::SetTransform`). Our tree compiles Im3dBase<BrnGraphics::Im3dSkyDomeVertex>::SetTransform(Matrix44::InParam) (CgsIm3d.h:96, DWARF CgsIm3d.h) at 148 bytes in BrnSkyDomeManager.o, compared word for word with ARTIST 0x823FA968 (msgs/core-r18-verify_leaf.py): identical apart from the three relocated call words (__savegprlr_25, renderengine::Device::BeginShaderStates 0x822768D0, __restgprlr_25). Its only caller is the unnamed sub_823FF1D0, a wrapper that BrnSkyDomeManager::Render 0x82400238 and BrnSkyDomeManager::RenderToEnvironmentMap 0x82400580 call; the export name itself carries the template argument BrnGraphics::Im3dSkyDomeVertex, and our BrnSkyDomeManager.o is the object that compiles the 148-byte instance.",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm3d.h"
     }
   },
   "sdk_entry_groups": {
@@ -42203,6 +42305,42 @@
       "symbol": "BrnSound::Logic::IResourceRequester::LoadAsset",
       "size": 136,
       "evidence": "DWARF BrnResourceRegistrar.h LoadAsset(const char* lpcResourceName, BrnResource::EGeneratedPoolIds lePoolId, EType leType) (the BrnSoundUnity CU dump, next to the (lpFilename, lpResourceName, leType) overload that is ARTIST 0x826E2348). Body (136 B, frame): asserts the resource name, builds the QueuedResource with a null file name (0x82697BA0), and passes it to the registrar's AddRequest (the requester's GetResourceRegistrar through vtable slot 1). Same qualified name as 0x826E2348: the two are overloads."
+    },
+    "0x82584568": {
+      "exported_name": "sub_82584568",
+      "symbol": "BrnNetwork::GameResults::GetData",
+      "size": 148,
+      "evidence": "The const overload of GameResults::GetData (the non-const copy is 0x825844D0, already named GameResults::GetData). GameResults vtable 0x820CFA7C: slot 4 = 0x82584568, slot 5 = 0x825844D0 (MSVC lays overloads in reverse declaration order). DWARF BrnNetworkGameResults.cpp:166 / :180 order the two overloads (GetData() then GetData() const); the ARTIST FireAssert lines are 142 (0x825844D0) and 157 (0x82584568, li r5,0x9D), 15 lines apart like the DWARF pair, same file string BrnNetworkGameResults.cpp. Body: streamed redirect assert, then returns this + 4."
+    },
+    "0x82587518": {
+      "exported_name": "sub_82587518",
+      "symbol": "BrnNetwork::GetGameModeContextValue",
+      "size": 232,
+      "evidence": "PROVISIONAL NAME (no DWARF, PS3 or SDK name exists for BrnNetworkParameterData.cpp: it is X360-only). The function sits between TranslateGameMode (0x82587450) and AmendGameModeContexts (0x82587600) in the same source file (assert file string BrnNetworkParameterData.cpp, FireAssert line 140, 'Unknown game mode'), maps game modes 10..17 to the LIVE game-mode context value (switch on the mode: 10 -> 1, 11 -> 2, 12/14/17 -> 3, 13 -> 5, 15 -> 6) and is called only by AmendGameModeContexts (xrefs_to 0x82587600 at 0x825876AC, which stores the result as the context value)."
+    },
+    "0x82881490": {
+      "exported_name": "sub_82881490",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 288,
+      "evidence": "The unsigned-int overload of the Message::PackOrUnpack field primitive (DWARF CgsMessage.h declares the signed overloads as Message members; ARTIST's body has the same shape, switch on mePackOrUnpack at this+4, IntQuantiser::Pack / SmartBitStream::GetQuantisedInt, streamed 'CgsNetwork::Message::PackOrUnpack called without telling it which it is doing' at CgsMessage.cpp line 717, 43 lines after the s32 overload at 674 / 0x82881370). Only caller: BrnNetwork::StuntMultiplierMessage::PackOrUnpack 0x8257D228 (bl at 0x8257D25C, range [1, 0x3FFFF])."
+    },
+    "0x8288DE28": {
+      "exported_name": "sub_8288DE28",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 296,
+      "evidence": "The float overload quantised to a bit count (DWARF CgsMessage.h:1101 PackOrUnpack(float*, float_t, float_t, int32_t)). Body: switch on mePackOrUnpack; FloatQuantiser::Pack + BitStream::AddBits, or SmartBitStream::GetQuantisedFloat(f32*, min, max, bits); streamed failure at CgsMessage.cpp line 759. Called three times by the matrix overload sub_8288E078 (the translation row, bl at 0x8288E2C0 / 0x8288E304 / 0x8288E350)."
+    },
+    "0x8288DF50": {
+      "exported_name": null,
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 292,
+      "evidence": "The float overload quantised to a resolution (DWARF CgsMessage.h:1104 PackOrUnpack(float*, float_t, float_t, float_t)). Export hole (no JSON; ppcdis reads it; framed, __savegprlr_29, so not a leaf). Switch on mePackOrUnpack at this+4; FloatQuantiser::Pack (resolution form) + AddBits / SmartBitStream::GetQuantisedFloat with the resolution; streamed failure at CgsMessage.cpp line 801 (li r5,0x321). Callers: CarSelectMessage::PackOrUnpack (bl 0x8257A610), AggressiveDrivingMessage::PackOrUnpack (0x8257AA5C), PlayerFinishedRoundMessage::PackOrUnpack (0x8257A2C4)."
+    },
+    "0x827FE050": {
+      "exported_name": null,
+      "symbol": "CgsGraphics::TextRenderer::RenderEmboss",
+      "size": 1356,
+      "evidence": "Unnamed in the export (`sub_827FE050`; the export has a hole here, the function has an unwind record: __savegprlr_23, 0xA0-byte frame). DecFIGS dwarfdump CgsFontRenderer.cpp:1549 declares TextRenderer::RenderEmboss(EImRenderingType) with locals luVertex :1551, luVertexCount :1552, lpInVert :1553, lpOutVerts :1554, lpOutVert :1555 and the call list RGBA8::RGBA8 / Vector2Template<float>::operator= x2 / operator+=<float>; CgsFontRenderer.h:365 declares it between RenderDropShadow (:361) and RenderBackground (:372), which is exactly its place in the image (RenderDropShadow ends 0x827FE04C, RenderBackground starts 0x827FE5A0). Body: three asserts at li r5 0x62E / 0x632 / 0x646 (CgsFontRenderer.cpp lines 1582 / 1586 / 1606, between :1549 and RenderBackground's :1609), a white copy of mapaVertices[type] through RGBA8(K_COLOUR_WHITE at .data 0x82F30FE0), the SubtractiveColour blend state (StateLibrary +0xC), a second pass moving the vertices by the (-0, 1) pair at 0x82F3100C with operator+= and inverting each colour (Neg, DWARF :487), mapaVertices[type] cleared, the Standard blend state restored. Called from RenderStringInternal 0x827FF670 (bl at 0x82800740, after the mbEmbossed test at 0x827FFF54). Our CgsFontRenderer.cpp RenderEmboss compiles the 1,356 bytes identical (compared word for word with the diff of every instruction; only the data-relocation words differ)."
     }
   },
   "native_leaf_functions": {
