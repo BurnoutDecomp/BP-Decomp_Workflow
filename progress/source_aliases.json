@@ -25220,6 +25220,13 @@
       "name_evidence": true,
       "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). `const TakedownEventQueue* GetTakedownEventQueue() const` (DWARF :421, baked line 430 = 0x1AE at 0x822B592C). Body: the streamed read-lock assert, then `addis r3, r28, 3 ; addi r3, r3, 0x3050` = this + 208976 = mTakedownEventQueue. Callers (xrefs_to): RaceCarEntityModule::UpdateBoost 0x82304690 and PrePhysicsUpdate 0x82307160. The ledger holds the truncated export name 'BrnWorld::RaceCarEntityModuleI'. Measured exact with this name applied in memory.",
       "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO.h"
+    },
+    "BrnReplays::DirectorBridgeSerialiser::GetPl": {
+      "symbol": "BrnReplays::DirectorBridgeSerialiser::GetPlayerScoreData",
+      "file": "GameSource/Game/BrnGameModule.cpp",
+      "x360_address": "0x823A8850",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnReplays::DirectorBridgeSerialiser::GetPl`. The native BrnReplays::DirectorBridgeSerialiser::GetPlayerScoreData, compiled from src/GameSource/Game/BrnGameModule.cpp (header-inline in src/GameSource/Replays/Serialisers/BrnReplayDirectorBridgeSerialiser.h), equals this 88-byte body word for word outside its relocation fields (return &static_layout->mPlayerScoreData, +0x5DD0, the lpStatic assert on header line 310). DWARF BrnReplayDirectorBridgeSerialiser.h:118 declares the accessor as ReadPlayerScoreData; ARTIST names every sibling reader of this class Get* (GetActivePlayerIndex 0x823A86A8, GetVehicleActive 0x823A8708, GetVehicleInfo 0x823A8770, GetCentreOfMassTransform 0x823A87E0 (alias), GetPlayerTakedownInfo 0x823A88A8; DWARF has Read* for all of them), and the only caller is BrnGame::BrnGameModule::BridgeGameStateToDirector 0x823CD170. Of the three accessors that start `GetPl` (score data, combo warning flag, boost percentage), only the score data returns a member address; the flag and the boost percentage are scalars loaded by value."
     }
   },
   "sdk_entry_groups": {
