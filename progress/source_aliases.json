@@ -25227,6 +25227,27 @@
       "x360_address": "0x823A8850",
       "byte_match": true,
       "evidence": "IDA truncated the export to `BrnReplays::DirectorBridgeSerialiser::GetPl`. The native BrnReplays::DirectorBridgeSerialiser::GetPlayerScoreData, compiled from src/GameSource/Game/BrnGameModule.cpp (header-inline in src/GameSource/Replays/Serialisers/BrnReplayDirectorBridgeSerialiser.h), equals this 88-byte body word for word outside its relocation fields (return &static_layout->mPlayerScoreData, +0x5DD0, the lpStatic assert on header line 310). DWARF BrnReplayDirectorBridgeSerialiser.h:118 declares the accessor as ReadPlayerScoreData; ARTIST names every sibling reader of this class Get* (GetActivePlayerIndex 0x823A86A8, GetVehicleActive 0x823A8708, GetVehicleInfo 0x823A8770, GetCentreOfMassTransform 0x823A87E0 (alias), GetPlayerTakedownInfo 0x823A88A8; DWARF has Read* for all of them), and the only caller is BrnGame::BrnGameModule::BridgeGameStateToDirector 0x823CD170. Of the three accessors that start `GetPl` (score data, combo warning flag, boost percentage), only the score data returns a member address; the flag and the boost percentage are scalars loaded by value."
+    },
+    "BrnSound::Logic::ResourceRegistrar::QueuedR": {
+      "symbol": "BrnSound::Logic::ResourceRegistrar::QueuedResource::operator=",
+      "x360_address": "0x826AA860",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `BrnSound::Logic::ResourceRegistrar::QueuedR`. The compiler-generated member-wise assignment of QueuedResource (DWARF declares no operator=; the BrnSoundUnity CU dump lists the implicit `operator=(const QueuedResource&)` and, beside it, EventReceiverQueue<192,16>::operator=(lRhs) DWARF CgsEventReceiverQueue.h:197). Body (216 B, frame): the queue's six base words copied in a ctr loop, memcpy of the 0xC0-byte macData, the data pointer rebound to the destination's own buffer (`stw r29,0(r31)`), the 64-byte macFileName as a byte loop, the handle (two words), the ResourceId (ld / std), the hash, prepare state, state, type, requester, pool id and mbRelinquished (lbz / stb at +0x140); nothing beyond +0x140. Called through LinkedListNode::SetData by LinkedListHelper<QueuedResource,18>::AddTail 0x826DC900 (bl at 0x826DC9A8) and AddHead 0x826DC838. Compiles from the implicit operator= of src/GameSource/Sound/BrnResourceRegistrar.h's QueuedResource with the DWARF EventReceiverQueue<192,16> member.",
+      "file": "GameSource/Sound/BrnResourceRegistrar.h"
+    },
+    "BrnSound::Logic::ResourceRegistrar::Requ": {
+      "symbol": "BrnSound::Logic::ResourceRegistrar::RequestedResource::operator=",
+      "x360_address": "0x826C6760",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `BrnSound::Logic::ResourceRegistrar::Requ`. RequestedResource's compiler-generated assignment (DWARF BrnResourceRegistrar.h:174 declares no operator=): macFileName, the two hashes, the handle, then LinkedListHelper<IResourceRequester*,16>::operator= (bl 0x826AAA28 at 0x826C67D0), the file type and the pool id. Called by LinkedListHelper<RequestedResource,124>::AddTail 0x826EB100 (bl at 0x826EB1AC).",
+      "file": "GameSource/Sound/BrnResourceRegistrar.h"
+    },
+    "BrnSound::Vehicles::Engines::PhysicsControl::GetRawPhys": {
+      "symbol": "BrnSound::Vehicles::Engines::PhysicsControl::GetRawPhysicsData",
+      "x360_address": "0x82682DA0",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `BrnSound::Vehicles::Engines::PhysicsControl::GetRawPhys` (88 B, with a frame: stwu / __savegprlr-free std r31 save, so not an export hole). DWARF BrnPhysicsControl.h:260 `const VehicleData* GetRawPhysicsData() const`, header-inline: the body's assert (mpVehiclePhysicsData, li r5,0x1db = line 475 of BrnPhysicsControl.h, 0x82682DC8) names the header, and EnclosureControl::UpdateParams 0x826F4F40 inlines the same body (0x826F4F8C..0x826F4FB8). Compiles exact from the header-inline definition.",
+      "file": "GameSource/Sound/Vehicles/Engines/BrnPhysicsControl.h"
     }
   },
   "sdk_entry_groups": {
@@ -41373,11 +41394,11 @@
       "evidence": "DecFIGS CgsResourceBasePool.h:112 declares the stream overload for const Entry&. ARTIST CheckListDependencies calls it at 0x828FF3CC with the linked entry at Entry+0x40, and 0x828E3678 calls it with the same typed BaseResourcePtr handle source at +0x18. The native XDK emits all 252 bytes and reproduces the cached type ID, the resource handle load, all five verified call relocations, five data strings and five StrStreamBase::Append slot dispatches."
     },
     "0x82BC7470": {
-      "symbol": "rw::core::stdc::`anonymous namespace'::AppendDecimalDigits",
-      "size": 92,
       "exported_name": "sub_82BC7470",
+      "symbol": "rw::core::stdc::I64ToARecurse",
+      "size": 92,
       "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
-      "evidence": "ARTIST ConvertI64ToA calls this decimal writer at 82BC78A4 with the positive quotient divided by ten. The writer recursively emits a higher digit before storing its remainder plus ASCII zero, all in signed 64-bit arithmetic. Its production source provider matches the full 92-byte body including its recursive branch operand."
+      "evidence": "The 64-bit twin of 0x82BC7410 (cmpdi, divd by 10, bl self at 0x82BC7498): the recursive decimal digit writer ConvertI64ToA 0x82BC77F0 calls at 0x82BC78A4. PS3 symbol rw::core::stdc::I64ToARecurse(char*, long long). Replaces the registry's earlier name for this address."
     },
     "0x8284FB48": {
       "exported_name": null,
@@ -42135,6 +42156,53 @@
       "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue",
       "size": 168,
       "evidence": "DWARF BrnRaceCarEntityModuleIO.h, InputBuffer_PrePhysics (the dump's lines are the PS3 header; ARTIST's baked assert lines run 9 higher in this buffer, the skew the tree already documents at GetOnlineScoringInterface 0x822B59F8 / GetScoringInterface 0x822B5950). The mutable overload `SceneResultQueue* GetSceneResultQueue()` (DWARF :416, baked line 425 = 0x1A9 at 0x8279DC28): the streamed WRITE-lock assert (status byte bit 3, message 'Not locked for writing\n'), then the same + 163872 as the const twin 0x822B5758. 0x8279DB98 is the first of the buffer's setter run (0x8279DB98 / 0x8279DC40 SetScoringInterface / 0x8279DCF8 SetOnlineScoringInterface). A body with a frame (stwu / __savegprlr), so not an export hole. Measured exact with this name applied in memory."
+    },
+    "0x82BC7410": {
+      "exported_name": "sub_82BC7410",
+      "symbol": "rw::core::stdc::IToARecurse",
+      "size": 92,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "Recursive digit writer, signed 32-bit, base 10: `if (n > 0) { p = self(dst, n / 10); *p = '0' + n - n / 10 * 10; return p + 1; } return dst` (cmpwi, divw by 10, bl self at 0x82BC7438, mulli 10, subf, addi 0x30, stb, addi 1). ConvertIToA 0x82BC76E0 calls it at 0x82BC778C with the quotient on the radix-10 path (its first level is expanded inline). PS3 symbol rw::core::stdc::IToARecurse(char*, int)."
+    },
+    "0x82BC74D0": {
+      "exported_name": "sub_82BC74D0",
+      "symbol": "rw::core::stdc::IToARecurse",
+      "size": 100,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "Recursive digit writer, unsigned 32-bit, any radix: `if (n != 0) { p = self(dst, n / radix, radix); *p = '0' + n - n / radix * radix; return p + 1; } return dst` (cmplwi, divwu with the zero-divisor trap `twi 6,r31,0`, bl self at 0x82BC74FC). ConvertIToA calls it at 0x82BC77B0 with (dst, n / radix, radix). PS3 symbol rw::core::stdc::IToARecurse(char*, unsigned, int)."
+    },
+    "0x82BC7538": {
+      "exported_name": "sub_82BC7538",
+      "symbol": "rw::core::stdc::I64ToARecurse",
+      "size": 100,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "Recursive digit writer, unsigned 64-bit, any radix (cmpldi, clrldi of the radix, divdu with the trap `tdi 6,r31,0`, bl self at 0x82BC7564). ConvertI64ToA calls it at 0x82BC78CC. PS3 symbol rw::core::stdc::I64ToARecurse(char*, unsigned long long, long long)."
+    },
+    "0x82BC75A0": {
+      "exported_name": "sub_82BC75A0",
+      "symbol": "rw::core::stdc::XToARecurseCap",
+      "size": 88,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "Recursive hexadecimal digit writer, upper case (srwi 4, bl self at 0x82BC75C0, `clrlwi 28`, digit < 10 ? '0' + d : 'A' + d - 10 = addi 0x37). ConvertXToA 0x82BC7908 calls it at 0x82BC7950 when its format argument is 0. PS3 symbol rw::core::stdc::XToARecurseCap(char*, unsigned)."
+    },
+    "0x82BC75F8": {
+      "exported_name": "sub_82BC75F8",
+      "symbol": "rw::core::stdc::XToARecurseNoCap",
+      "size": 88,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "The lower-case twin of 0x82BC75A0 (addi 0x57 for digits above 9, bl self at 0x82BC7618). ConvertXToA calls it at 0x82BC797C when its format argument is nonzero. PS3 symbol rw::core::stdc::XToARecurseNoCap(char*, unsigned)."
+    },
+    "0x82697BA0": {
+      "exported_name": "sub_82697BA0",
+      "symbol": "BrnSound::Logic::ResourceRegistrar::QueuedResource::QueuedResource",
+      "size": 448,
+      "evidence": "DWARF BrnResourceRegistrar.h:108 `QueuedResource(const char*, const char*, IResourceRequester*, int32_t, EType)` (the BrnSoundUnity CU dump lists its calls: CgsCore::StrnCpy, ResourceId::Construct, EventReceiverQueue<192,16>::Construct, ResourceId::SetHash, StrStream). Body (448 B, frame): the member stores at +0x12C..+0x140, the `lpcResourceName || lpcFileName` assert (li r5,0x250 = BrnResourceRegistrar.cpp:592 on the unity path), the file-name copy and state (E_IDLE with a name, E_REQUESTING_RESOURCE without), the resource id hash and RwHash32String, the inlined EventReceiverQueue<192,16>::Construct and Clear. Called from IResourceRequester::LoadAsset 0x826E2348 and 0x826E23D0 (their only constructions of a queued item)."
+    },
+    "0x826E23D0": {
+      "exported_name": "sub_826E23D0",
+      "symbol": "BrnSound::Logic::IResourceRequester::LoadAsset",
+      "size": 136,
+      "evidence": "DWARF BrnResourceRegistrar.h LoadAsset(const char* lpcResourceName, BrnResource::EGeneratedPoolIds lePoolId, EType leType) (the BrnSoundUnity CU dump, next to the (lpFilename, lpResourceName, leType) overload that is ARTIST 0x826E2348). Body (136 B, frame): asserts the resource name, builds the QueuedResource with a null file name (0x82697BA0), and passes it to the registrar's AddRequest (the requester's GetResourceRegistrar through vtable slot 1). Same qualified name as 0x826E2348: the two are overloads."
     }
   },
   "native_leaf_functions": {
