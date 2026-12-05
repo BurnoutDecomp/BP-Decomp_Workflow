@@ -1776,6 +1776,16 @@
       "call_evidence": {
         "stdext::unchecked_copy_backward<BrnPhysics::ContactSpy::RaceCarContact *,BrnPhysics::ContactSpy::RaceCarContact *>": "Our unchecked_copy_backward<RaceCarContact *,RaceCarContact *> and <TrafficContact *,TrafficContact *> (100 B each) are the same code and our RaceCarContact copy compares exact against 0x825A9518 by address. ARTIST's std::_Insertion_sort1<RaceCarContact *,RaceCarContact> (0x825AD710, exported under that name, 272 B) calls 0x825A9518 at 0x825AD77C, where our source calls the RaceCarContact copy; it keeps one out-of-line body."
       }
+    },
+    "0x82AD4F88": {
+      "exported_name": "AptRenderItem::GetRefCount",
+      "evidence": "ICF fold of a `lwz r3,0x24(r3) ; blr` body (8 B). ARTIST Snd9::AemsStandardSamplePlayerFactory::CreateInstance 0x82B72448 calls 0x82AD4F88 at 0x82B724D4 with the rw::audio::core::System singleton in r3 (r28 = System::spInstance), inside the one-time plug-in registration block, and stores the result in the AEMS mastering sub-mix cache when the Snd9 flag byte is set. The X360 audio PDB lists rw::audio::core::System::GetMasteringSubMix (and SetMasteringSubMix) as members of the System class, and System's field at +0x24 is mpMasteringSubMix (PDB). Our vendor/renderware/src/rw/audio/core/System.cpp defines System::GetMasteringSubMix (`return mpMasteringSubMix;`), compiled to exactly `lwz r3,0x24(r3) ; blr`, and CreateInstance calls it where ARTIST calls the folded address (explicit pairing of our 8 B function with the ARTIST bytes: exact). D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
+      "aliases": {
+        "rw::audio::core::System::GetMasteringSubMix": "vendor/renderware/src/rw/audio/core/System.cpp"
+      },
+      "call_evidence": {
+        "rw::audio::core::System::GetMasteringSubMix": "Snd9::AemsStandardSamplePlayerFactory::CreateInstance 0x82B72448 calls 0x82AD4F88 at 0x82B724D4 where ours calls System::GetMasteringSubMix; the body is byte-identical to the folded 8 B at the address. After the fold the call line of CreateInstance's diff agrees (the function itself stays nonmatching, 67.4)."
+      }
     }
   },
   "xdk_functions": {
@@ -25040,6 +25050,20 @@
       "name_evidence": true,
       "evidence": "IDA truncated the symbol to `CgsSceneManager::SceneManagerIO::InputBuff` (164 B). DWARF CgsSceneManagerModuleIO.h:528 declares InputBuffer_Query::GetSceneQueryInterface (the producer-facing pointer table, member mSceneQueryInterface at +4). The body is the write-lock accessor: status byte bit 3 test, streamed assert 'Not locked for writing' (line 0x210 = 528, file string 0x82007B98 = the header's FILE1 spelling), `addi r3,r28,4`. Its one caller is BrnGameModule::DoUpdate_Director 0x823E8FF0, which in the DWARF (BrnGameUnity dump) reaches the external scene-query buffer's interface to Append the director's output interface. Same getter family as the :522 / :523 write-lock getters the tree already carries (0x8279BF48 / 0x8279BFF0).",
       "file": "GameShared/GameClasses/SceneManager/CgsSceneManagerIO.h"
+    },
+    "Snd9::AemsStandardSamplePlayer::`vector deleting destructor'": {
+      "x360_address": "0x82B72380",
+      "symbol": "Snd9::AemsStandardSamplePlayer::`scalar deleting destructor'",
+      "byte_match": true,
+      "evidence": "The player's table 0x8214B310 binds its last slot (0x8214B328) to this body, behind Release, Pause, Unpause, SetInput, SetAzimuth and GetOutputs (IAemsSamplePlayer's pure virtuals, then the virtual destructor). The body reinstalls the IAemsSamplePlayer table (0x820AB14C) and only tests deleting flag bit 0 (operator delete 0x82C08FB0). The X360 audio PDB lists Snd9::AemsStandardSamplePlayer::`scalar deleting destructor' (68 B, inline) for this class. Our sndaemssampleplayer.cpp compiles the same 68 B; compared with the ARTIST bytes by explicit pairing: exact.",
+      "file": "SDKs/EATech/include/snd/sndaemssampleplayer.cpp"
+    },
+    "ICE::ICETakeData>::iterator::oper": {
+      "x360_address": "0x82531338",
+      "symbol": "ICE::bTList<ICE::ICETakeData>::iterator::operator++",
+      "byte_match": true,
+      "evidence": "The export truncates the name (`ICE::ICETakeData>::iterator::oper`, the template prefix and the operator's tail are missing); the function is the post-increment of the take list's iterator: its body opens with the iterator's validity check (_Ptr && _Lst && _Ptr != _Lst->EndOfList(), ICEMemory.hpp:368, file string 0x8207B190, message 0x8207B1D0), copies the old iterator out through r3 and stores _Ptr = _Ptr->Next. ICEAuthor::FindEditedTakeFromGuid 0x82531878 calls it at 0x82531930 with the loop's iterator (r4) and a zero int (r5), and `ICE::ICETakeData>::iterator::oper` is the only function there that fits. Our ICEMemoryList.cpp instantiates bTList<ICETakeData>::iterator::operator++ and compares 148 B against the ARTIST bytes by explicit pairing: exact (100.0); with this name FindEditedTakeFromGuid's only remaining difference (the callee name, 98.1) closes.",
+      "file": "GameSource/Unity/BrnICEUnity.cpp"
     }
   },
   "sdk_entry_groups": {
