@@ -25096,6 +25096,69 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The export name is cut after the class ('...GamerPictureManagerX36'), so no method name can pair. Body: result preset to null, the local slot's id (+0x150) compared with r4 and returned on a match, otherwise a 7-slot scan with stride 0x30 returning the matching slot or null. This is the const sibling of Get (0x8254C2A8, paired by name, exact) without Get's -1 guard; DWARF's PS3 GamerPictureManagerPS3 declares two GetGamerPictureDataEntry overloads (:486 non-const, :524 const) with the locals lpEntry / liIndex, the same shapes. Its one caller GetGamerPictureTexture (0x8254C370, 76 B) calls it by address (0x8254C38C); our GetGamerPictureTexture is byte-identical (net round 19) and waits only for this name. Our definition (GetGamerPictureData; the DWARF name is GetGamerPictureDataEntry) compares exact against this address (net_cmpaddr.py BrnNetworkGamerPictureManagerX360.cpp GetGamerPictureData 8254C310)."
+    },
+    "BrnDirector::Camera::BehaviourAftertouchCrash::Get": {
+      "symbol": "BrnDirector::Camera::BehaviourAftertouchCrash::GetCollisionPolicy",
+      "file": "GameSource/Director/Camera/Behaviours/BrnBehaviourAftertouchCrash.cpp",
+      "x360_address": "0x821FA8F8",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::Camera::BehaviourAftertouchCrash::Get`. The native BrnDirector::Camera::BehaviourAftertouchCrash::GetCollisionPolicy compiled from src/GameSource/Director/Camera/Behaviours/BrnBehaviourAftertouchCrash.cpp equals this 24-byte body word for word outside its relocation fields. DWARF BrnBehaviourAftertouchCrash.h:231 declares virtual GetCollisionPolicy (vtable slot 5)."
+    },
+    "BrnDirector::Camera::BehaviourLooseAttachment::Get": {
+      "symbol": "BrnDirector::Camera::BehaviourLooseAttachment::GetCollisionPolicy",
+      "file": "GameSource/Director/Camera/Behaviours/BrnBehaviourLooseAttachment.cpp",
+      "x360_address": "0x821FAA58",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::Camera::BehaviourLooseAttachment::Get`. The native BrnDirector::Camera::BehaviourLooseAttachment::GetCollisionPolicy compiled from src/GameSource/Director/Camera/Behaviours/BrnBehaviourLooseAttachment.cpp equals this 24-byte body word for word outside its relocation fields. DWARF BrnBehaviourLooseAttachment.h:111 declares virtual GetCollisionPolicy (vtable slot 5)."
+    },
+    "BrnDirector::Camera::BehaviourIceAnim::GetCollisio": {
+      "symbol": "BrnDirector::Camera::BehaviourIceAnim::GetCollisionPolicy",
+      "file": "GameSource/Director/Camera/Behaviours/BrnBehaviourIceAnim.cpp",
+      "x360_address": "0x821FACE8",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::Camera::BehaviourIceAnim::GetCollisio`. The native BrnDirector::Camera::BehaviourIceAnim::GetCollisionPolicy compiled from src/GameSource/Director/Camera/Behaviours/BrnBehaviourIceAnim.cpp equals this 48-byte body word for word outside its relocation fields. DWARF BrnBehaviourIceAnim.h:82 declares virtual GetCollisionPolicy (vtable slot 5)."
+    },
+    "BrnDirector::DirectorIO::SceneQueryO": {
+      "symbol": "BrnDirector::DirectorIO::SceneQueryOutputBuffer::GetSceneQueryInterface",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp",
+      "x360_address": "0x823B25F0",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::DirectorIO::SceneQueryO`. The native BrnDirector::DirectorIO::SceneQueryOutputBuffer::GetSceneQueryInterface compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp equals this 164-byte body word for word outside its relocation fields. Its asserts name Director/DirectorModule/BrnDirectorModuleIO.h line 510, as the native body's do. DWARF BrnDirectorModuleIO.h:479 declares SceneQueryOutputBuffer::GetSceneQueryInterface() const; the read-lock overload (its streamed 'Not locked for reading' assert sits on header line 510)."
+    },
+    "BrnDirector::DirectorIO::SceneQueryOutputB": {
+      "symbol": "BrnDirector::DirectorIO::SceneQueryOutputBuffer::GetSceneQueryInterface",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp",
+      "x360_address": "0x82206B00",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::DirectorIO::SceneQueryOutputB`. The native BrnDirector::DirectorIO::SceneQueryOutputBuffer::GetSceneQueryInterface compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp equals this 164-byte body word for word outside its relocation fields. Its asserts name Director/DirectorModule/BrnDirectorModuleIO.h line 511, as the native body's do. DWARF BrnDirectorModuleIO.h:480 declares SceneQueryOutputBuffer::GetSceneQueryInterface(); the write-lock overload (its streamed 'Not locked for writing' assert sits on header line 511)."
+    },
+    "BrnDirector::DirectorIO:": {
+      "symbol": "BrnDirector::DirectorIO::SceneQueryInputBuffer::GetResultsQueue",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp",
+      "x360_address": "0x82206BA8",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::DirectorIO:`. The native BrnDirector::DirectorIO::SceneQueryInputBuffer::GetResultsQueue compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp equals this 164-byte body word for word outside its relocation fields. Its asserts name Director/DirectorModule/BrnDirectorModuleIO.h line 557, as the native body's do. DWARF BrnDirectorModuleIO.h:526 declares SceneQueryInputBuffer::GetResultsQueue() const; the read-lock overload (assert on header line 557)."
+    },
+    "BrnDirector::DirectorIO::Scene": {
+      "symbol": "BrnDirector::DirectorIO::SceneQueryInputBuffer::GetResultsQueue",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp",
+      "x360_address": "0x823B2698",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::DirectorIO::Scene`. The native BrnDirector::DirectorIO::SceneQueryInputBuffer::GetResultsQueue compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOSceneQuery.cpp equals this 164-byte body word for word outside its relocation fields. Its asserts name Director/DirectorModule/BrnDirectorModuleIO.h line 558, as the native body's do. DWARF BrnDirectorModuleIO.h:527 declares SceneQueryInputBuffer::GetResultsQueue(); the write-lock overload (assert on header line 558)."
+    },
+    "BrnDirector::DirectorIO::InputBuffe": {
+      "symbol": "BrnDirector::DirectorIO::InputBuffer::GetGameActionQueue",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOInputBuffer.cpp",
+      "x360_address": "0x823B2740",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::DirectorIO::InputBuffe`. The native BrnDirector::DirectorIO::InputBuffer::GetGameActionQueue compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOInputBuffer.cpp equals this 164-byte body word for word outside its relocation fields. Its asserts name Director/DirectorModule/BrnDirectorModuleIO.h line 574, as the native body's do. DWARF BrnDirectorModuleIO.h declares InputBuffer::GetGameActionQueue() const and the non-const twin; this is the write-lock overload (assert on header line 574, +0x3340), the read-lock overload being the named 0x82206C50 (line 583)."
+    },
+    "BrnDirector::MomentController::MomentHandle::GetMoment_0": {
+      "symbol": "BrnDirector::MomentController::MomentHandle::GetMoment",
+      "file": "GameSource/Director/MomentController/BrnMomentSelector.cpp",
+      "x360_address": "0x821F5798",
+      "byte_match": true,
+      "evidence": "IDA truncated the export to `BrnDirector::MomentController::MomentHandle::GetMoment_0`. The native BrnDirector::MomentController::MomentHandle::GetMoment compiled from src/GameSource/Director/MomentController/BrnMomentSelector.cpp equals this 88-byte body word for word outside its relocation fields. Its asserts name Director/MomentController/BrnMomentController.h line 150, as the native body's do. IDA numbered this second out-of-line copy `GetMoment_0`; the first copy is already paired."
     }
   },
   "sdk_entry_groups": {
