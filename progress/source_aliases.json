@@ -24951,6 +24951,54 @@
       "name_evidence": true,
       "evidence": "IDA truncated the symbol to `BrnGameState::StreetManager::CreateHighScoreEntryFromDown` (152 B). The tree's StreetManager::CreateHighScoreEntryFromDownloadData (src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp) compiles to the same 152 B and differs from this function only in the order of two loop-pointer increments (x360 tree compile paired by address: 97.4). The body builds a ChallengeHighScoreEntry (Construct 0x82317680), walks the three score types (the range-asserting ScoreType operator++, BrnGameStateStreetManager.cpp line 56, `li r5,0x38`) and calls ChallengeHighScoreEntry::SetScore 0x8231C4F0 for each type whose player name byte and score are non-zero; its sibling CreateUserChallengeScoreFromRoadRulesData 0x82324AC0 follows it in the same file. Both are named in the PS3 DWARF as StreetManager members (CreateHighScoreEntryFromDownloadData / CreateUserChallengeScoreFromRoadRulesData).",
       "file": "GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp"
+    },
+    "CgsResource::RwRenderableResourceType::GetRenderableBasicResourceDescript": {
+      "symbol": "CgsResource::RwRenderableResourceType::GetRenderableBasicResourceDescriptor",
+      "x360_address": "0x828A96F0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (228 B at 0x828A96F0). DWARF CgsRwRenderableResourceType.h declares `ResourceDescriptor GetRenderableBasicResourceDescriptor(const Renderable *) const` (cpp:736, locals luSize :738, lpOstInfo :743, i :754) on RwRenderableResourceType, and ARTIST's only caller is GetSerialisedResourceDescriptor 0x828A9AB0 (`bl` at 0x828A9AC4, DWARF cpp:690 seeds lSerialResourceDescriptor from it). The body sizes the mesh table, the object-scope texture-info block and the texture-name pool with alignsize and returns ResourceDescriptor(size, 4). Our CgsRwRenderableResourceType.cpp compiles the 228 bytes identical to ARTIST.",
+      "file": "GameShared/GameClasses/RenderWare/cross/CgsRwRenderableResourceType.cpp"
+    },
+    "CgsResource::RwRenderableResourceType::GetSerialisedResourceDescri": {
+      "symbol": "CgsResource::RwRenderableResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828A9AB0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (340 B at 0x828A9AB0). DWARF CgsRwRenderableResourceType.h:70 declares `virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const` (cpp:685; locals lpRenderable :689, lSerialResourceDescriptor :690, luI :692, lpMesh :694, luJ :701; its call list is three rw::BaseResourceDescriptors<N>::operator+=, ARTIST's 0x8268D9F8 for N = 5). The body seeds the result from GetRenderableBasicResourceDescriptor (0x828A96F0, bl at 0x828A9AC4) and folds in, per mesh, RenderableMesh::GetResourceDescriptor 0x827F7A10, the index buffer's descriptor (IndexBuffer::GetParameters 0x82B60730, header-inline GetResourceDescriptor) and each vertex buffer's (VertexBuffer::GetParameters 0x82B61130, GetResourceDescriptor 0x82B63778). Our CgsRwRenderableResourceType.cpp compiles the 340 bytes identical to ARTIST; the nine differing words of the comparison are the nine `bl` displacements the linker fills.",
+      "file": "GameShared/GameClasses/RenderWare/cross/CgsRwRenderableResourceType.cpp"
+    },
+    "CgsResource::MaterialTechniqueResourceType::GetSerialisedResourceD": {
+      "symbol": "CgsResource::MaterialTechniqueResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828A97D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (124 B at 0x828A97D8). DWARF CgsMaterialTechniqueResourceType.cpp (the CgsRwUnity CU: locals lpMaterial :98, luSize :100, calls rw::ResourceDescriptor::ResourceDescriptor, BaseResourceDescriptor::BaseResourceDescriptor, BaseResourceDescriptors::GetBaseResourceDescriptor) declares GetSerialisedResourceDescriptor(const void *) const on MaterialTechniqueResourceType, which sits at 0x828A97D8 between RwRenderableResourceType::GetRenderableBasicResourceDescriptor 0x828A96F0 and the type's own FixDown 0x828A9858. The body reads the four signed bytes at +0x20..+0x23 of the MaterialTechnique record (the constant and sampler counts), sizes 40 + 4 * constants + samplers and returns ResourceDescriptor(size, 16). Our CgsMaterialTechniqueResourceType.cpp compiles the 124 bytes identical to ARTIST (no relocations).",
+      "file": "GameShared/GameClasses/RenderWare/cross/CgsMaterialTechniqueResourceType.cpp"
+    },
+    "CgsResource::PolygonSoupListResourceType::GetSerialisedResourceDes": {
+      "symbol": "CgsResource::PolygonSoupListResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x82845B68",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (76 B at 0x82845B68). DWARF CgsPolygonSoupListResourceType declares GetSerialisedResourceDescriptor(const void *) const on PolygonSoupListResourceType; the body returns ResourceDescriptor(*(res + 0x2C), 128), the list's data size at alignment 128 (frameless, no relocations). Our CgsPolygonSoupListResourceType.cpp compiles the 76 bytes identical to ARTIST.",
+      "file": "GameShared/GameClasses/Geometric/Primitives/PolygonSoup/CgsPolygonSoupListResourceType.cpp"
+    },
+    "CgsResource::AttribSysVaultResourceType::GetSerialisedResourceDesc": {
+      "symbol": "CgsResource::AttribSysVaultResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828EBA48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (88 B at 0x828EBA48). The AttribSysVaultResourceType handler's virtual (vtable 0x820A1400, registered slot between AttribSysSchema and Model, FixUp 0x828E1598 shared with the schema type) returns ResourceDescriptor(*(res + 0xC) + *(res + 4) + 16, 16). Our CgsAttribSysVaultResourceType.cpp compiles the 88 bytes identical to ARTIST (frameless, no relocations).",
+      "file": "GameShared/GameClasses/System/AttribSys/CgsAttribSysVaultResourceType.cpp"
+    },
+    "CgsResource::VideoDataResourceType::GetSerialisedResourceDescripto": {
+      "symbol": "CgsResource::VideoDataResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x827F8308",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (236 B at 0x827F8308). DWARF CgsVideoDataResource.cpp:79..:93 (the CgsGraphicsUnity CU: luAlignment :81, lpVideoDataResource :83, luSize :85, luVideoFileIndex :89, lpVideoFile :93, GetVideoFile, ResourceDescriptor constructor) declares it on VideoDataResourceType (GetTypeID 0x827EB0E8, FixUp 0x827FB340). The body walks the six VideoFile records (the GetVideoFile range assert is inlined, string 0x8206FBB8, file string 0x820D5C60, line 191), adds each present name's strlen + 1 rounded to four and returns ResourceDescriptor(0x48 + names, 4). Our CgsVideoDataResource.cpp compiles the 236 bytes identical to ARTIST apart from the four call targets (savegprlr, BeginAssert, FireAssert, EndAssert).",
+      "file": "GameShared/GameClasses/Graphics/Resources/CgsVideoDataResource.cpp"
     }
   },
   "sdk_entry_groups": {
@@ -41781,6 +41829,36 @@
       "symbol": "rw::LinearResourceAllocator::GetResourceDescriptor",
       "size": 64,
       "evidence": "Unnamed export (sub_82BBCF10, 64 B, frameless: five {0, 1} seed entries stored through a four-iteration addic. loop into the result at r3, then a {0x94, 4} temporary copied into entry 0 with one ld / std). It sits between rw::LinearResourceAllocator::Initialize 0x82BBCE30 and rw::LinearResourceAllocator::DoAllocate 0x82BBCF50 (the class's own methods: constructor 0x82BBCC70, deleting destructor 0x82BBCD48), 0x94 is the class's size (static asserted in the tree) and its only caller, CgsResource::ScratchPool::GetOverheadMemoryRequired 0x828E2BB8 (`bl` at 0x828E2BE8, DWARF local `lLinearAllocatorHeaderDesc` at CgsResourceScratchPool.h:228), passes (r4 = &InitOptions::mResource, r5 = &InitOptions::mDescriptor) and adds lane 0's size of the result. The PS3 export has the same function under its symbol: ._ZN2rw23LinearResourceAllocator21GetResourceDescriptorERKNS_8ResourceERKNS_18ResourceDescriptorE (DecFIGS 0xDC134C: both arguments unused, returns {sizeof, 4}), beside the one-argument overload ._ZN2rw23LinearResourceAllocator21GetResourceDescriptorERKNS_18ResourceDescriptorE (ARTIST 0x82BBCD90). Our rw::LinearResourceAllocator::GetResourceDescriptor(const Resource&, const ResourceDescriptor&) in vendor/renderware/src/rwcore_alloc.cpp compiles the 64 bytes identical to ARTIST with no relocations."
+    },
+    "0x827BBCF8": {
+      "exported_name": "sub_827BBCF8",
+      "symbol": "BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists::GetSceneResultQueue",
+      "size": 164,
+      "evidence": "DWARF BrnWorldEntityModuleIO.h:276 declares the non-const GetSceneResultQueue() (header-inline, no .cpp body). 164 B: write-lock assert (streamed 'Not locked for writing', FireAssert with the header path and line 0x114 = 276 at 0x827BBD7C), returns this+8 (mSceneResultQueue). Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9AC8 and 0x827C9B20 right before VariableEventQueue<32768,16>::Clear / AddEvent."
+    },
+    "0x827BAFE8": {
+      "exported_name": "sub_827BAFE8",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_GenerateDispatchLists::GetSceneResultQueue",
+      "size": 164,
+      "evidence": "DWARF BrnRaceCarEntityModuleIO.h:631 declares the non-const GetSceneResultQueue() (header-inline). 164 B: write-lock assert on the header path with line 0x280 = 640 (0x827BB06C), returns this+0x170. Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9AD8 and 0x827C9B50 (Clear, AddEvent)."
+    },
+    "0x827BB138": {
+      "exported_name": "sub_827BB138",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_Dispatch::GetSceneResultQueue",
+      "size": 164,
+      "evidence": "DWARF BrnTrafficEntityModuleIO.h non-const GetSceneResultQueue() (header-inline); the sibling PropEntityIO::InputBuffer_Dispatch::GetSceneResultQueue at 0x827BB1E0 (164 B) is already in the registry. Same 164 B shape: write-lock assert on the traffic IO header's line, returns this+4. Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9AE4 and 0x827C9B74 (Clear, AddEvent)."
+    },
+    "0x827BACA8": {
+      "exported_name": "sub_827BACA8",
+      "symbol": "ShaderConstantTable::SetShaderConstantData",
+      "size": 208,
+      "evidence": "The Vector3 overload (DWARF CgsShaderConstants.h:366, header-inline; the other overloads are named at 0x822B32E8 (Vector4) and 0x822B33B8 (Matrix44Affine)). Asserts on the header lines 0x170 / 0x174 / 0x175 (368 / 372 / 373: slot < mu8NumUsedConstants, lpDest, sizeof(lData) == size), vector argument in v1, one stvx128 store. Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9C5C with id 8."
+    },
+    "0x827BAD78": {
+      "exported_name": "sub_827BAD78",
+      "symbol": "ShaderConstantTable::SetShaderConstantData",
+      "size": 232,
+      "evidence": "The Matrix44 overload (DWARF CgsShaderConstants.h:424). Asserts on header lines 0x1AA / 0x1AE / 0x1AF (426 / 430 / 431; the last message names lMatrix, string 0x820CB9C4), four lvx / stvx row copies from the pointer in r5. Called by WorldModule::GenerateShadowMapDispatchLists 0x827C9C6C (id 3, the local lCameraViewProjection) and 0x827C9C88 (id 0x22, a returned temporary)."
     }
   },
   "native_leaf_functions": {
