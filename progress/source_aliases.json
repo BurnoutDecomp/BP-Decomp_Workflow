@@ -672,7 +672,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "Attrib::Attribute::~Attribute": "src/SDKs/Packages/AttribSys/1.2.1.2/AttribSys/runtime/common/attribute.cpp",
         "CgsGui::CustomRenderComponentInterface::Destruct": "src/GameShared/GameClasses/Gui/View/CustomRenderer/CgsCustomRenderer.cpp",
-        "CgsDev::DebugUI::Window::Update": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/CgsWindow.cpp"
+        "CgsDev::DebugUI::Window::Update": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/CgsWindow.cpp",
+        "CgsGraphics::Camera::Prepare": "src/GameShared/GameClasses/Graphics/CgsCamera.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -718,7 +719,8 @@
         "BrnGame::BrnGameModuleIO::InputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x28 calls the InputBuffer method at 0x827E3110. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 34 declares InputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
         "BrnGame::BrnGameModuleIO::OutputBuffer::Destruct": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x2C calls the OutputBuffer method at 0x827E3138. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 61 declares OutputBuffer::Destruct and its native linked body matches all 4 bytes without relocations.",
         "CgsGui::CustomRenderComponentInterface::Destruct": "DWARF CgsCustomRenderer.h puts Construct / Destruct / GetRenderOutput / Render of CustomRenderComponentInterface in CgsCustomRenderer.cpp (:73 / :91 / :112 / :135) and its Destruct is an empty body. ARTIST has no standalone symbol for it: the derived Destruct bodies call the folded 4-byte blr at 0x8284CB38 -- InGameMessageRenderer::Destruct 0x82455758 (`bl 0x8284CB38` at 0x8245576C, then `li r11, 0` / `std r11, 0x12D8(r31)` = the road-rule BitArray<64> cleared), NetworkPlayerImageRenderer::Destruct 0x82445C58 and SatNavRenderer::Destruct 0x82445850. Our native typed Destruct (CgsCustomRenderer.cpp, defined out of line at 86a1a7efb) is the same 4-byte blr with no relocations, and with the call target aliased those three derived bodies are instruction-identical (92-95 percent now, the only difference being this call-target name).",
-        "CgsDev::DebugUI::Window::Update": "DWARF CgsWindow.h declares `virtual void Update(float32_t, CgsDev::DebugUI::InputEvent)` defined at CgsWindow.cpp:216; our body (CgsWindow.cpp, a CgsDevelopmentUnity member) is empty, a 4-byte blr with no relocations. ARTIST has no standalone symbol for it: CgsResource::DebugPoolTypeList::Update 0x828EE9A8 opens with `bl 0x8284CB38` at 0x828EE9B8, exactly where our source calls the base CgsDev::DebugUI::Window::Update(lfTimeStep, leEvent), and with that call target aliased the function is byte-identical (99.1 now, at x360 bm-core after the DebugPoolTypeList change; the only difference is this call's name). 0x8284CB38 is the shared folded blr already aliased for BaseCollisionGenerator::Destruct and others."
+        "CgsDev::DebugUI::Window::Update": "DWARF CgsWindow.h declares `virtual void Update(float32_t, CgsDev::DebugUI::InputEvent)` defined at CgsWindow.cpp:216; our body (CgsWindow.cpp, a CgsDevelopmentUnity member) is empty, a 4-byte blr with no relocations. ARTIST has no standalone symbol for it: CgsResource::DebugPoolTypeList::Update 0x828EE9A8 opens with `bl 0x8284CB38` at 0x828EE9B8, exactly where our source calls the base CgsDev::DebugUI::Window::Update(lfTimeStep, leEvent), and with that call target aliased the function is byte-identical (99.1 now, at x360 bm-core after the DebugPoolTypeList change; the only difference is this call's name). 0x8284CB38 is the shared folded blr already aliased for BaseCollisionGenerator::Destruct and others.",
+        "CgsGraphics::Camera::Prepare": "DWARF CgsCamera.h:69 / CgsCamera.cpp:67 declare Camera::Prepare(), an empty body (the native body is the same 4-byte blr, no relocations). The PS3 export of WorldModule::GenerateFrustumQueries (0xA75930) calls Camera::Construct then Camera::Prepare on its function-static camera, and ARTIST WorldModule::GenerateFrustumQueries 0x827DADF8 calls 0x827F94E8 (Camera::Construct) at 0x827DAF64 and the 0x8284CB38 fold at 0x827DAF6C; GenerateDispatchLists 0x827D1CE8 does the same at 0x827D1FD0 / 0x827D1FD8. With the alias in place GenerateFrustumQueries measures exact (checked in memory)."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -24879,6 +24881,54 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The ledger holds the truncated export name 'BrnWorld::RaceCarStreamer::GetWhee'. The tree's body is src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarStreamer.cpp:165 (@ 0x822CC780, the loaded wheel graphics resource of an already-loaded car, defined at :166). Not yet measured under this name."
+    },
+    "CgsResource::RwColourCubeResourceType::GetSerialisedResourceDescri": {
+      "symbol": "CgsResource::RwColourCubeResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828A8678",
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (60 B at 0x828A8678). DWARF CgsRwColourCubeResourceType.cpp:73 (the struct is declared at CgsRwColourCubeResourceType.h:47) declares `virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const` on RwColourCubeResourceType, and the body is that member: it copies the u32 at *a3 (the cube edge length) into a Parameters block on the stack and calls rw::graphics::postfx::ColourCube::GetResourceDescriptor (0x82402C48, exact) with its own hidden result pointer in r3 (ARTIST 0x828A8688..0x828A8698: lwz r11,0(r5) ; addi r4,r1,0x50 ; mr r31,r3 ; stw r11,0x50(r1) ; bl), returning that pointer unchanged (mr r3,r31 at 0x828A869C). Our CgsRwColourCubeResourceType.cpp compiles the 60 bytes identical to ARTIST apart from the callee's branch target, which names the same function."
+    },
+    "BrnResource::ChallengeListEntryAction::GetLoc": {
+      "symbol": "BrnResource::ChallengeListEntryAction::GetLocationType",
+      "x360_address": "0x8230EF10",
+      "byte_match": true,
+      "evidence": "ARTIST exports it as the truncated name `BrnResource::ChallengeListEntryAction::GetLoc` (100 B). DWARF ChallengeListEntry.h:206 declares `ELocationType GetLocationType(uint8_t) const` between GetNumLocations (:202) and GetDistrict (:210). The body asserts `luLocationIndex < KU_MAX_LOCATIONS_PER_ACTION` (ChallengeListEntry.h line 753, the neighbours GetDistrict / GetTriggerID / GetRoadID assert at 772 / 793 / 812) and returns the byte mauLocationType[index] (lbz 5(this + index)). Its two callers, CompassComponent::ShowChallengeOnCompass 0x82428CC0 and MapIconManager::UpdateFreeburnChallengeIcons 0x82502738, compare the result with the location-type enumerators; ChallengeManager::CheckCurrentLocation 0x82333878 inlines it and the DWARF CheckCurrentLocation block lists GetLocationType. State round 15 gives the tree's accessor the header-inline form with that assert at line 753; it compiles to the 100 B body.",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp"
+    },
+    "BrnGameState::ChallengeManager::GetChalle": {
+      "symbol": "BrnGameState::ChallengeManager::GetChallengeStyle",
+      "x360_address": "0x82355FA8",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to BrnGameState::ChallengeManager::GetChalle (41 characters). DWARF BrnChallengeManager.h:196 declares ChallengeManager::GetChallengeStyle() const returning EFreeburnChallengeStyle. The 128 B body returns E_FREEBURN_STYLE_NONE unless meChallengeManagerStatus (+0xE08) is RUNNING (2), asserts mpCurrentChallenge (BrnChallengeManager.h line 812, string at 0x82022300) and calls ChallengeListEntry::GetChallengeStyle 0x823542A0; its only ARTIST caller is GameStateModule::UpdateRoadRulesManager 0x82381258. Our ChallengeManager::GetChallengeStyle in src/GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp is byte-identical to the function at this address (x360 tree compile paired by address: exact 100.0, state round 15).",
+      "file": "GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManager.cpp"
+    },
+    "BrnGameState::OnlineStuntRunModeScoring::GetWinnerTea": {
+      "symbol": "BrnGameState::OnlineStuntRunModeScoring::GetWinnerTeam",
+      "x360_address": "0x8232F950",
+      "byte_match": true,
+      "evidence": "IDA truncated the symbol to `BrnGameState::OnlineStuntRunModeScoring::GetWinnerTea` (136 B). The body walks the nine team slots with the range-asserting EPlayerTeam postfix operator++ (BrnGameStateSharedEnums.h line 112, `li r5,0x70`, \"leEnumIndex <= E_PLAYER_TEAM_COUNT\"), asks GetTeamScore 0x82321D20 for each and returns the first team that reaches the running maximum (team 0 when nobody scores). Its three callers are OnlineStuntRunModeScoring::UpdatePlayerPoints 0x82338BA8 (the call at the head of that function, `GetWinnerTeam(lpScoringSystem, liNumberOfCars)`), OnlineStuntRunMode::ShouldFinish 0x8233A44C and ModeManager::FinishCurrentMode 0x8234BD2C; the second two load the active-car count (ScoringSystem +0x4EE8) into the unused second argument register. The tree's OnlineStuntRunModeScoring::GetWinnerTeam in BrnOnlineStuntRunModeScoring.cpp is byte-identical to this function (x360 tree compile paired by address: exact 100.0, state round 15), and UpdatePlayerPoints, which calls it, measures 99.5 until the name resolves (its only difference is this callee).",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnOnlineStuntRunModeScoring.cpp"
+    },
+    "BrnGameState::OnlineRaceModeScoring::ClearData": {
+      "symbol": "BrnGameState::BaseOnlineModeScoring::ClearData",
+      "x360_address": "0x82315610",
+      "byte_match": true,
+      "evidence": "Exported as `BrnGameState::OnlineRaceModeScoring::ClearData` (60 B). The body sets the eight award ids at this+4 to E_ONLINE_AWARD_INVALID (-1) and the eight team ids at this+0x44 to E_PLAYER_TEAM_NONE (0): BaseOnlineModeScoring::ClearData (the tree's body in BrnBaseOnlineModeScoring.cpp is byte-identical, paired by address: exact 100.0, state round 15). ARTIST has no per-class body: the eight online-mode vtable slots of OnlineRaceModeScoring, OnlineRoadRageModeScoring, OnlineBurningHomeRunModeScoring and OnlineStuntRunModeScoring point at these shared bodies (the linker folded them), and IDA named each after the first derived class that uses it. The tree's derived overrides are forwarders (4 B tail calls) that the ledger pairs with the folded body by that name, so they measure nonmatching forever; the body itself lives in BaseOnlineModeScoring.",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnBaseOnlineModeScoring.cpp"
+    },
+    "BrnGameState::OnlineRoadRageModeScoring::Prepare": {
+      "symbol": "BrnGameState::BaseOnlineModeScoring::Prepare",
+      "x360_address": "0x82314B28",
+      "byte_match": true,
+      "evidence": "Exported as `BrnGameState::OnlineRoadRageModeScoring::Prepare` (48 B). The body zeroes the eight team ids at this+0x44, stores 8 (E_ACTIVE_RACE_CAR_INDEX_COUNT) into the eight player-position slots at this+0x64 and returns true: BaseOnlineModeScoring::Prepare (the tree's body in BrnBaseOnlineModeScoring.cpp is byte-identical, paired by address: exact 100.0, state round 15). ARTIST has no per-class body: the eight online-mode vtable slots of OnlineRaceModeScoring, OnlineRoadRageModeScoring, OnlineBurningHomeRunModeScoring and OnlineStuntRunModeScoring point at these shared bodies (the linker folded them), and IDA named each after the first derived class that uses it. The tree's derived overrides are forwarders (4 B tail calls) that the ledger pairs with the folded body by that name, so they measure nonmatching forever; the body itself lives in BaseOnlineModeScoring.",
+      "file": "GameSource/GameState/ModeManager/Scoring/BrnBaseOnlineModeScoring.cpp"
+    },
+    "CgsSceneManager::SceneManagerIO::Inp": {
+      "symbol": "CgsSceneManager::SceneManagerIO::InputBuffer_Query::GetCoarseQueryQueue",
+      "x360_address": "0x8279BF48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The ledger holds the truncated export name 'CgsSceneManager::SceneManagerIO::Inp'. 164 B: loads the status byte (`lbz r11, 0(r28)`), tests bit 2 (`rlwinm r11, r11, 29, 31, 31`), on a clear bit streams 'Not locked for writing\\n' (string 0x82006294) and calls FireAssert with the header path (0x82007B98) and line 0x20A = 522 (DWARF CgsSceneManagerModuleIO.h:522 `InSmCoarseQueryQueue* GetCoarseQueryQueue()`, whose dump lists a StrStream local), then returns `r28 + 0x28` (mCoarseQueryQueue; the const read-locked overload at 0x828AF270 returns the same seat at line 509)."
     }
   },
   "sdk_entry_groups": {
@@ -41697,6 +41747,12 @@
       "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnWorld::PropEntityIO::InputBuffer_PrePhysics>",
       "size": 216,
       "evidence": "216 B, the pop twin of the named CreateIOBuffer<BrnWorld::PropEntityIO::InputBuffer_PrePhysics> 0x827B6768: a BasePriorityQueue::Clear 0x82815E58 on the stack, the buffer's Destruct 0x822DC3D0 (the ICF-folded base teardown, named BrnWorld::PropEntityIO::OutputBuffer_PreScene::Destruct), then IOBufferStack::Free 0x8286EF10; same shape as the named sibling 0x827B5AC8's neighbours. Called once, from WorldModule::Update 0x827D7A0C: the third of the five DestroyIOBuffer calls that release the pre-physics buffers after the physics-bridge stage (TrafficOutput_PostScene 0x827C7F48, RaceCarOutput_PreScene 0x827C8020, then this one with r4 = the prop pre-physics input slot, then the named traffic and race-car input twins 0x827C80F8 / 0x827C81D0)."
+    },
+    "0x8231D800": {
+      "exported_name": "sub_8231D800",
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetGameStateToNetworkInterface",
+      "size": 164,
+      "evidence": "Exported unnamed (sub_8231D800, 164 B). DWARF BrnGameStateModuleIO.h:290 declares the non-const `OutputBuffer::GameStateToNetworkInterface * GetGameStateToNetworkInterface()` (h:289 the const twin). The body asserts the write lock (the `Not locked for writing` string at 0x82006294, BrnGameStateModuleIO.h line 290 in the streamed form) and returns this + 0x4190, the offset of mGameStateToNetworkInterface. Its callers are the OutputBuffer users ChallengeManager::WriteDataToOutput 0x82346918 (twice: the `lpOutput->GetGameStateToNetworkInterface()` assert at BrnChallengeManager.cpp line 1787 and the per-player SetPlayerInFreeburnChallenge loop), ModeManager::PreWorldUpdate 0x823537B8, GameStateModule::EmmPreWorldUpdate 0x8238EF50, PaybackManager::Update 0x8239AB78 and GameStateModule::PreWorldUpdate 0x823A5328. WriteDataToOutput is exact once it is named."
     }
   },
   "native_leaf_functions": {
@@ -43220,6 +43276,14 @@
       "caller": "0x82B71408",
       "call_site": "0x82B7141C",
       "evidence": "Export hole directly before SNDSYS_leavecritical 0x82B74678 (named in the export). Body: lis r11,-0x7cd9 ; lwz r3,0x1928(r11) (rw::audio::core::System::spInstance, 0x83271928) ; b 0x82B6BCC8 (System::Lock), the mirror of leavecritical's tail call to System::Unlock. SNDAEMSI_CreateModuleInstance 0x82B71408 calls it first (bl at 0x82B7141C, ahead of its `current < maximum` test) and SNDSYS_leavecritical last (0x82B715D4); SNDAEMSI_resolvemodulebank 0x82B717C8 calls it at 0x82B71848 and leavecritical at 0x82B71AC8. The audio MAP lists ?SNDSYS_entercritical@@YAXXZ (C++ linkage) immediately before ?SNDSYS_leavecritical@@YAXXZ in its rwaudiocore_9 object. Our SNDSYS_entercritical (sndsys.cpp: System::GetInstance()->Lock()) compiles byte-identical, 12 B, exact against the ARTIST bytes."
+    },
+    "0x827F7878": {
+      "symbol": "MaterialCRC32::GetResourceDescriptor",
+      "size": 76,
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/materialcrc32.cpp",
+      "caller": "0x828A88B0",
+      "call_site": "0x828A88C4",
+      "evidence": "Export hole (IDA wrote no function here): 0x827F7878..0x827F78C0, 76 bytes, frameless, ending in blr at 0x827F78C0 with a zero pad word after it; no .pdata record. DWARF materialcrc32.h:47 declares `ResourceDescriptor GetResourceDescriptor()` on MaterialCRC32 (a global-scope struct, so no namespace). The only caller is RwMaterialCRC32ResourceType::GetSerialisedResourceDescriptor 0x828A88B0, a thin forwarder that passes its own hidden result pointer through with the `bl` at 0x828A88C4 (mr r31,r3 ; bl ; mr r3,r31). The body seeds five {0, 1} entries of the result in r3 and copies a {12, 4} temporary into entry 0 with one ld / std (li r9,0xC ; stw r9,-0x10(r1) ; li r9,4 ; stw r9,-0xC(r1) ; ld r9,-0x10(r1) ; std r9,0(r3)): rw::ResourceDescriptor(sizeof(MaterialCRC32), alignof(MaterialCRC32)), DWARF resourcetarget.h:105. Our materialcrc32.cpp compiles the 76 bytes identical to ARTIST with no relocations."
     }
   },
   "sdk_archive_splits": {
@@ -43297,6 +43361,26 @@
         }
       ],
       "evidence": "IDA merged an export hole into the 304-byte row of Snd9::Aems::SetSamplePlayerFactory. The real function is 12 bytes (lis r11,-0x7d08 ; stw r3,0x7dbc(r11) ; blr), the word at 0x82B6FCDC is zero alignment padding, and 0x82B6FCE0..0x82B6FE00 (288 bytes, ending at the next export row 0x82B6FE00 AemsPlayerInputAccessor::GetValueByType) is Snd9::PlayerSetInput, a frameless file-local function with no .pdata record, named by the X360 audio PDB (S_LPROC32, code size 288). The function at 0x82B72C10 (ledger name Snd9::Aems::`anonymous namespace'::CreateSamplePlayer, a 260-byte .pdata function; the sdk lane's notes call it PlayerPlay) calls it with the `bl` at 0x82B72CE8, whose target is 0x82B6FCE0; the function at 0x82B72160 (ledger name RefreshSamplePlayer, 236 bytes, .pdata) calls it too, bl at 0x82B7219C. No .pdata record lies inside 0x82B6FCC0..0x82B6FE10, and the last word of the hole, at 0x82B6FDFC, is blr. Our sndaems.cpp compiles both functions byte-identical (12 B and 288 B, exact against the ARTIST bytes)."
+    },
+    "0x827E9D98": {
+      "exported_name": "CgsGraphics::TextRenderer::Construct",
+      "previous_size": 356,
+      "parts": [
+        {
+          "offset": 0,
+          "size": 28,
+          "symbol": "CgsGraphics::TextRenderer::Construct"
+        },
+        {
+          "offset": 32,
+          "size": 324,
+          "symbol": "CgsGraphics::Interpolate",
+          "tu": "src/GameShared/GameClasses/Graphics/Font/CgsFontRenderer.cpp",
+          "caller": "0x827FF670",
+          "call_site": "0x8280036C"
+        }
+      ],
+      "evidence": "IDA merged an export hole into the 356-byte row of CgsGraphics::TextRenderer::Construct. The real function is 28 bytes (li r11,0 ; stw r11,0(r3) / 4(r3) / 8(r3) / 0xC(r3) ; stb r11,0x10(r3) ; blr, DWARF CgsFontRenderer.h:281 `void Construct()` zeroing the five members at CgsFontRenderer.h:331..:344), the word at 0x827E9DB4 is zero alignment padding, and 0x827E9DB8..0x827E9EFC (324 bytes, ending at the row end) is CgsGraphics::Interpolate, the frameless file-local helper that DWARF CgsFontRenderer.cpp lists in namespace CgsGraphics as `RGBA Interpolate(RGBA, RGBA, float32_t)` (cpp:421, printed without `extern`, so internal linkage; the same dump prints `extern` for external functions such as CgsDebugManager.cpp's _InterpolateColour) and shows called from RenderStringFadingY's gradient scope (lTopColour / lBottomColour, cpp:1334..:1335). The hole takes two packed colours in r4 / r5 and the interpolation factor in f1, lerps each channel on a 1/255 scale and truncates to a byte, and returns the colour through the hidden pointer in r3 (stw r11,0(r3) ; blr at 0x827E9EF8). RenderStringInternal 0x827FF670 (4,388 bytes) calls it with the `bl` at 0x8280036C and again at 0x828003AC (the top and bottom colours of a gradient glyph quad, `mr r5,r23 ; mr r4,r15 ; addi r3,r1,0x170` before the first); RenderStringFadingY 0x82800798 (4,608 bytes) calls it with the `bl` at 0x8280150C and 0x8280154C. No .pdata record lies inside 0x827E9D98..0x827E9F00 and the last word of the hole, at 0x827E9EF8, is blr. Our CgsFontRenderer.cpp compiles the 324-byte body byte-identical to the ARTIST bytes (only the two literal-pool address pairs differ, at offsets 0 / 16 and 68 / 188); it stays a file-local `static` and is emitted once the gradient branches of RenderStringInternal and RenderStringFadingY call it."
     }
   }
 }
