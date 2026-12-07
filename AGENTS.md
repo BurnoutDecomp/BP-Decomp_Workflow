@@ -149,6 +149,19 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
 - **Naming.** New owned C/C++ follows `references/CXX_NAMING_CONVENTIONS.md` (a local
   input): scope+type prefixes (`mpBoostStrategy`, `lfTimeStep`), `KI_`/`KU_`/`KF_`
   constants, `E_` upper-snake enums.
+- **Keep shell commands short, readable and failure-safe.**
+  - Prefer focused commands to one-liners that chain unrelated steps.
+  - Propagate failures: a step that depends on another runs only when that one succeeded
+    (`&&`, `set -e`, a checked exit code), never after a bare `;`.
+  - Do not rebuild a recurring sequence by hand each time: retry loops, log redirection,
+    output filtering, staging and landing. Move a sequence you run more than once into the
+    workflow tooling (`work`, `tools/`) as a command, reusing the scripts already there. Keep
+    throwaway scripts for genuine one-offs.
+  - Batch only where it clearly helps, never at the cost of readability or reliable failure
+    handling.
+
+  The aim is not more tool calls: it is to keep orchestration in maintained tools rather than
+  in ever-longer shell lines.
 
 ## Don't
 

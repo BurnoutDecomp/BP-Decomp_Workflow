@@ -118,12 +118,16 @@ with no name is counted as unverified, not wrong. Read the `calls_unverified` an
 8. Land: commit the source on `x360` and push it (`git -C b5-x360 push origin x360`; the
    [`land-change`](../land-change/SKILL.md) rules apply with `x360` in place of `dev`). Batch:
    push a set of verified functions, not one push per function. Then record it:
-   1. `git -C b5-x360 pull --ff-only` so the tree is at the pushed head, then
-      `work match refresh --record` (it refuses a dirty or unpushed tree). Read its totals: a
-      function that left `exact` is a regression to fix before you publish (compare the changed
-      records with `git diff progress/bytematch/objects/`).
-   2. Commit only the `progress/bytematch/objects/` paths it changed and
-      `progress/bytematch/state.json` in the parent (`git commit -- <paths>`, the `work trailer`
+   1. `work match record --pull --stage`. Its steps:
+      - it pulls the tree to the pushed head;
+      - it rebuilds the universe when `progress/source_aliases.json` changed;
+      - it runs `refresh --record`, which refuses a dirty or unpushed tree;
+      - it compares the exact functions with HEAD's records.
+
+      It stops at the first failing step. A function that left `exact` is a regression to fix
+      before you publish: the command lists it, exits 3 and stages nothing. Otherwise it stages
+      the ledger paths the recording changed, including new and deleted records.
+   2. Commit the staged ledger paths in the parent (`git commit -F <msgfile>`, the `work trailer`
       lines last) and push `main`. CI publishes the summary and the dashboard within minutes.
 
 ## Rules
@@ -199,6 +203,7 @@ with no name is counted as unverified, not wrong. Read the `calls_unverified` an
 | `work match compile SRC... / --all` | compile into the local object cache (`b5-x360/build/x360/bytematch/`) |
 | `work match measure SRC... [--compile] [--record]` | every function of those objects against ARTIST |
 | `work match refresh [--record]` | recompile and re-measure whatever changed; with `--record`, write the ledger |
+| `work match record [--pull] [--stage]` | the recorder's step: `refresh --record` at the pushed head, the exact-count comparison with HEAD (exit 3 on a lost function), the ledger paths staged |
 | `work match status` | the summary of the committed records, locally |
 | `work match gaps [-n N]` | audit bytes outside catalogued function ranges in the mapped ARTIST text span |
 | `tools/bytematch/` | the implementation: `coff.py`, `artist.py`, `compare.py`, `sdk.py`, `ledger.py`, `bytematch.py` |
