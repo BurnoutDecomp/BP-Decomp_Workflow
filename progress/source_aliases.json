@@ -25650,6 +25650,153 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA truncates the export name to `CgsResource::Font>::operator->`. It is a second out-of-line copy of SafeResourceHandle<Font>::operator-> (the first, 0x827EF870, is named and 168 B as well): Debug2DImmediateRender::DrawText 0x82823DE0 calls it at 0x82823ED0 (the handle at this+4) and at 0x82823F78 (the TextObject's own handle, r3 = &lTextObject), then GetStringWidth 0x82834F20 on the returned Font. DecFIGS dwarfdump CgsDebug2DImmediateRender.cpp:361 lists SafeResourceHandle<CgsResource::Font>::operator-> twice in DrawText's call list. Our instance (CgsFontRenderer.cpp, the same 168 B) is exact against 0x827EF870; DrawText compiles word for word identical to 0x82823DE0 apart from the relocated callee words, and only this truncated name keeps its verdict at 97.4 (msgs/core-r18-verify_leaf.py)."
+    },
+    "BrnPhysics::Props::PropGraphicsListResourceType::GetSerialisedReso": {
+      "symbol": "BrnPhysics::Props::PropGraphicsListResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x82846698",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (60 B). DWARF BrnPropGraphicsListResourceType.cpp:66 lists the locals lpPropGraphicsList, luSizeInBytes and the returned lDescriptor of PropGraphicsListResourceType::GetSerialisedResourceDescriptor (`virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const`, declared in the resource type's DWARF class), and the body is that member: it reads the list's first dword (muSizeInBytes), seeds the four identity entries { 0, 1 }, and copies the { size, 16 } temporary into entry 0 with one ld / std (rw::ResourceDescriptor(uint32_t, uint32_t), DWARF resourcetarget.h:105). Our BrnPropGraphicsListResourceType.cpp compiles the 68 bytes identical to ARTIST."
+    },
+    "CgsPhysics::InstanceCollisionListResourceType::GetSerialisedResou": {
+      "symbol": "CgsPhysics::InstanceCollisionListResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828A5FA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (60 B). DWARF CgsInstanceCollisionListResourceType.h:42 declares `virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const` on InstanceCollisionListResourceType (the .cpp lists the locals luSize :69 and lResourceDescriptor :72). The body is that member: entry 0 = { (instance count at +4 << 6) + 0x20, 16 } and four identity entries { 0, 1 }, the same one ld / std shape as its siblings. Our CgsInstanceCollisionListResourceType.cpp compiles the same stores and size (76 B); only the placement of the slwi / addi differs."
+    },
+    "BrnResource::StreamedDeformationSpecResourceType::GetSerialisedRes": {
+      "symbol": "BrnResource::StreamedDeformationSpecResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x8267B020",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (60 B). DWARF StreamedDeformationSpecResourceType.cpp:68 lists the locals luSize (:70) and the returned lResourceDescriptor (:72) of StreamedDeformationSpecResourceType::GetSerialisedResourceDescriptor (`virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const`), and the body is that member: entry 0 = { the byte span from the spec to the end of its last (mLightTags) locator array, 16 } and four identity entries { 0, 1 }. Our StreamedDeformationSpecResourceType.cpp compiles the 92 bytes identical to ARTIST."
+    },
+    "BrnPhysics::Deformation::IKBodyPart::GetAct": {
+      "symbol": "BrnPhysics::Deformation::IKBodyPart::GetActiveJointSpec",
+      "x360_address": "0x825B4110",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (`...IKBodyPart::GetAct`). DWARF BrnIKBodyPart.h:147 declares `const DeformationJointSpec * GetActiveJointSpec() const` on IKBodyPart (its sibling GetActiveJointIndex :144 returns the raw index), and the body is that member: it asserts mu8ActiveJointIndex != KU8_NO_ACTIVE_JOINT (BrnIKBodyPart.h:566) and returns `*(mpSpec + 448) + (mu8ActiveJointIndex << 6)`, i.e. &mpaJointSpecs[mu8ActiveJointIndex] (the export's pseudocode reads byte +14 against 255, then the spec pointer at +8 and its joint table at +448). Its callers in the xref list are DeformableObject::DetachPart and PhysicalBodyPart::TestJointForBreaking. Our BrnIKBodyPart.cpp defines the member; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnPhysics::ContactSpy::ContactSpyInterface:": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyInterface::GetRaceCarContactRunList",
+      "x360_address": "0x82355BF0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (`...ContactSpyInterface:`). DWARF BrnContactSpyInterface.h:110 declares `const ContactSpyData::RaceCarContactRunList * GetRaceCarContactRunList() const` on ContactSpyInterface, and the body is that member: it asserts `mpData != NULL` (BrnContactSpyInterface.h:234; the export's pseudocode) and returns mpData + 104656 (0x198D0), the offset our ContactSpyData.h places mRaceCarContactRunList at (ContactSpyData.h:22). Its callers in the xref list are RumbleManager::UpdateImpacts and BrnGameModule::BridgeWorldToDirector. Our BrnContactSpyInterface.cpp defines the member; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::BrnEffectObject::GetResourceRegistr": {
+      "symbol": "BrnSound::Logic::BrnEffectObject::GetResourceRegistrar",
+      "x360_address": "0x82696850",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnEffectObject.h:64 declares `virtual ResourceRegistrar & GetResourceRegistrar()` on BrnEffectObject (IResourceRequester override); the 24-byte body loads this->mpLogicModule (+0x2C) and tail-calls the module's embedded registrar (+0x4C90). Our BrnEffectObject.cpp defines it; measured 83.3 once named."
+    },
+    "BrnSound::Logic::BrnStateManager::GetResourceRegistr": {
+      "symbol": "BrnSound::Logic::BrnStateManager::GetResourceRegistrar",
+      "x360_address": "0x82696510",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnStateManager.h:53 declares `virtual ResourceRegistrar & GetResourceRegistrar()` on BrnStateManager; the 24-byte body has the sibling BrnEffectObject's shape (this->mpLogicModule at +0x2C, the module's embedded registrar). Our BrnStateManager.cpp defines it; measured 83.3 once named."
+    },
+    "BrnSound::Vehicles::Engines::LoopModelResourceType::GetSerialisedR": {
+      "symbol": "BrnSound::Vehicles::Engines::LoopModelResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x8267AED0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnSoundLoopModelResourceType.h:19 declares `virtual ResourceDescriptor GetSerialisedResourceDescriptor(const void *) const` on LoopModelResourceType; the 64-byte body reads the size word at +0x10 of the loop-model data. Our BrnSoundLoopModelResourceType.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::Passby:": {
+      "symbol": "BrnSound::Logic::Passby::PassbyStateManager::DynamicPropByCache::Find",
+      "x360_address": "0x82683438",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF ePassbyTypes.h (the DynamicPropByCache struct, nested in PassbyStateManager) declares `DynamicPropByCache::Item * Find(const EntityId &)`; the 80-byte body is that linear scan of the 32 cache slots. Our BrnPassbyStateManager.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::PresentationEffect::FindFree": {
+      "symbol": "BrnSound::Logic::PresentationEffect::FindFreeVoice",
+      "x360_address": "0x82687D68",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnPresentationEffect.h:243 declares `AgingVoice * FindFreeVoice()` on PresentationEffect; the 88-byte body returns the first free voice slot. Our BrnPresentationEffect.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::Streaming::StreamingState::Get": {
+      "symbol": "BrnSound::Logic::Streaming::StreamingState::GetRequest",
+      "x360_address": "0x82683A00",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnStreamingState.h:51 declares `const StreamRequest & GetRequest() const` on StreamingState (and the BrnSoundUnity dump lists StreamingState::GetRequest()); the 88-byte body asserts the state is attached and returns its request. Our BrnStreamingState.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::Collision::CollisionStateManager::F": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::FindInScrapeHistory",
+      "x360_address": "0x826889E0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnCollisionStateManager.h:880 declares `ScrapeInfo * FindInScrapeHistory(const ScrapeInfo &)` (and :883 the const overload) on CollisionStateManager; the 120-byte body is the linear scan of the 16-slot scrape history. Our BrnCollisionStateManager.cpp defines the non-const overload; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Vehicles::Engines::HybridEngineControl::CreateO": {
+      "symbol": "BrnSound::Vehicles::Engines::HybridEngineControl::CreateObject",
+      "x360_address": "0x826CC738",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnHybridEngineControl.h:62 declares `EffectControl * CreateObject(uint32_t)` on HybridEngineControl (the RTTI factory hook); the 180-byte body allocates the 0x140-byte object. Our BrnHybridEngineControl.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Vehicles::Environment::CrashStreamEffect::GetContentSpe": {
+      "symbol": "BrnSound::Vehicles::Environment::CrashStreamEffect::GetContentSpecToPlay",
+      "x360_address": "0x8269B908",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnCrashStreamEffect.h:135 declares `const Name GetContentSpecToPlay(bool) const` on CrashStreamEffect; the 188-byte body formats the rotating ShowTime / Crash content-spec name. Our BrnCrashStreamEffect.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnSound::Logic::PresentationEffect::FindOrSt": {
+      "symbol": "BrnSound::Logic::PresentationEffect::FindOrStealAVoice",
+      "x360_address": "0x826D2AD8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnPresentationEffect.h:235 declares `AgingVoice * FindOrStealAVoice(const PresentationEntry &)` on PresentationEffect; the 396-byte body picks the free or steal-candidate slot. Our BrnPresentationEffect.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnPhysics::Deformation::DeformableObject::GetDeform": {
+      "symbol": "BrnPhysics::Deformation::DeformableObject::GetDeformationSensorFromVolumeInstance",
+      "x360_address": "0x825B4338",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnDeformableObject.h:433 declares `DeformationSensor & GetDeformationSensorFromVolumeInstance(VolumeInstanceId)` on DeformableObject; the 240-byte body maps a volume-instance id back to the car's sensor. Our BrnDeformableObject_BBox.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnPhysics::Deformation::DeformableObject::GetDeformationSphereFromVolumeIns": {
+      "symbol": "BrnPhysics::Deformation::DeformableObject::GetDeformationSphereFromVolumeInstance",
+      "x360_address": "0x825B4428",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnDeformableObject.h:436 declares `Sphere GetDeformationSphereFromVolumeInstance(VolumeInstanceId)` on DeformableObject; the 200-byte body maps a volume-instance id back to the car's collision sphere. Our BrnDeformableObject_BBox.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnPhysics::PhysicsModuleIO::PotentialC": {
+      "symbol": "BrnPhysics::PhysicsModuleIO::PotentialContactInterface::GetEvent",
+      "x360_address": "0x825A0578",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnPhysicsModuleIO.h:62 declares `const PotentialContact & GetEvent(int32_t) const` on PotentialContactInterface (:65 the ContactId overload); the 296-byte body is the read-locked checked accessor across the const queue and the custom queues. Our BrnPhysicsModuleIO_PotentialContactInterface.cpp defines the int32_t overload; measured 39.7 once named."
+    },
+    "BrnPhysics::Deformation::PhysicalBodyPartPool::": {
+      "symbol": "BrnPhysics::Deformation::PhysicalBodyPartPool::GetPart",
+      "x360_address": "0x825C1BE0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnPhysicalBodyPartPool.h:52 declares `const PhysicalBodyPart * GetPart(int16_t) const` on PhysicalBodyPartPool (:55 the mutable overload, ARTIST 0x825A0858, already measured); this 348-byte body is the const overload with its own assert set. Our BrnPhysicalBodyPartPool_Accessors.cpp defines it; byte-identical to ARTIST once named (x360 9922ac3c4)."
+    },
+    "BrnPhysics::ExternalPhysicsBody::CalculateCollisionImpulseWithInanimateOb": {
+      "symbol": "BrnPhysics::ExternalPhysicsBody::CalculateCollisionImpulseWithInanimateObject",
+      "x360_address": "0x8259C978",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF ExternalPhysicsBody.h:199 declares `VecFloat CalculateCollisionImpulseWithInanimateObject(Vector3, Vector3, Vector3, VecFloat, Vector3 *, VecFloat *)` on ExternalPhysicsBody (the PS3 mangling is ._ZN10BrnPhysics19ExternalPhysicsBody44CalculateCollisionImpulseWithInanimateObject...); the 364-byte body is the rigid-body impulse solve. Our ExternalPhysicsBody.cpp defines it; measured 68.1 once named."
+    },
+    "BrnPhysics::Vehicle::SimpleVehiclePhysics::GetGraphicsVehicleTransf": {
+      "symbol": "BrnPhysics::Vehicle::SimpleVehiclePhysics::GetGraphicsVehicleTransform",
+      "x360_address": "0x825BF158",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name. DWARF BrnSimpleVehiclePhysics.h:235 declares `Matrix44Affine GetGraphicsVehicleTransform() const` on SimpleVehiclePhysics; the 1212-byte body copies the physics transform and removes the centre-of-mass offset from the translation. Our BrnSimpleVehiclePhysics.cpp defines it; measured 83.1 once named."
     }
   },
   "sdk_entry_groups": {
