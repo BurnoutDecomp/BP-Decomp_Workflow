@@ -678,7 +678,8 @@
         "CgsGraphics::Camera::Prepare": "src/GameShared/GameClasses/Graphics/CgsCamera.cpp",
         "BrnReplays::DebugComponent::Destruct": "src/GameSource/Replays/BrnReplayDebugComponent.cpp",
         "CgsNetwork::NetworkManager::OnGameStart": "src/GameShared/GameClasses/Network/CgsNetworkManager.cpp",
-        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceCustomCommands.cpp"
+        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceCustomCommands.cpp",
+        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "src/GameSource/Network/Managers/X360/BrnNetworkBuddyManagerX360.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -728,7 +729,8 @@
         "CgsGraphics::Camera::Prepare": "DWARF CgsCamera.h:69 / CgsCamera.cpp:67 declare Camera::Prepare(), an empty body (the native body is the same 4-byte blr, no relocations). The PS3 export of WorldModule::GenerateFrustumQueries (0xA75930) calls Camera::Construct then Camera::Prepare on its function-static camera, and ARTIST WorldModule::GenerateFrustumQueries 0x827DADF8 calls 0x827F94E8 (Camera::Construct) at 0x827DAF64 and the 0x8284CB38 fold at 0x827DAF6C; GenerateDispatchLists 0x827D1CE8 does the same at 0x827D1FD0 / 0x827D1FD8. With the alias in place GenerateFrustumQueries measures exact (checked in memory).",
         "BrnReplays::DebugComponent::Destruct": "ReplayModule::Destruct 0x82652878 calls the shared empty body 0x8284CB38 where ours calls BrnReplays::DebugComponent::Destruct (its only statement is the empty base CgsDev::DebugComponent::Destruct); state lane round 21: ReplayModule::Destruct differs only by that callee name (93.8).",
         "CgsNetwork::NetworkManager::OnGameStart": "ARTIST BrnNetworkManager::OnGameStart 0x82588980 calls the relocation-free 4-byte blr 0x8284CB38 at 0x825889F4 with r3 = this, r4 = the Time temporary (the result of CgsSystem::Time::Time at 0x825889E4) and r5 = the frame count narrowed to 16 bits (clrlwi r5,r30,16 at 0x825889F0): the by-value (Time, uint16_t) argument list of NetworkManager::OnGameStart (DWARF CgsNetworkManager.h:276 and :508). The console's base hook is empty, so our CgsNetworkManager.cpp definition is the same four bytes (`blr`, no relocations); the sibling hooks OnGameFinish 0x82894280, OnRoundStart and OnRoundFinish keep real bodies and are called by their own addresses.",
-        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "ARTIST BrnServerInterfaceBase::Destruct 0x82589B88 resets the embedded BrnServerInterfaceCustomCommands inline (r3 = this + 0xBA8: stores to +0x10, +0x24, +0x28, +0x14, +0x18, +0x1C and the constant 11 into +0x20, 0x82589C10..0x82589C28) and then calls the relocation-free 4-byte blr 0x8284CB38 at 0x82589C2C with that same r3: the base component's empty Destruct, called after the leaf reset as every other embedded component's base Destruct is. Our CgsNetwork::ServerInterfaceCustomCommands::Destruct (CgsServerInterfaceCustomCommands.cpp:29) is an empty body, the same four bytes, and its sibling lifecycle hooks Prepare / Release already fold onto the shared `return true` body 0x82C296C8. D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function; CgsDev::DebugComponent::Destruct (the call at 0x82589BA0 with r3 = this + 0xBE0) is already an alias of the same entry."
+        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "ARTIST BrnServerInterfaceBase::Destruct 0x82589B88 resets the embedded BrnServerInterfaceCustomCommands inline (r3 = this + 0xBA8: stores to +0x10, +0x24, +0x28, +0x14, +0x18, +0x1C and the constant 11 into +0x20, 0x82589C10..0x82589C28) and then calls the relocation-free 4-byte blr 0x8284CB38 at 0x82589C2C with that same r3: the base component's empty Destruct, called after the leaf reset as every other embedded component's base Destruct is. Our CgsNetwork::ServerInterfaceCustomCommands::Destruct (CgsServerInterfaceCustomCommands.cpp:29) is an empty body, the same four bytes, and its sibling lifecycle hooks Prepare / Release already fold onto the shared `return true` body 0x82C296C8. D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function; CgsDev::DebugComponent::Destruct (the call at 0x82589BA0 with r3 = this + 0xBE0) is already an alias of the same entry.",
+        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "ARTIST BrnNetworkManager::TriggerEventFromServerInterface 0x82598BE0 calls the relocation-free 4-byte blr 0x8284CB38 with r3 = this + 0x1EFC0 (addis r3,r31,2 ; addi r3,r3,-0x1040), the BuddyManagerX360 member whose vftable the manager constructor stores at 0x827E55F4 (r11 = this + 0x1EFC0), at 0x82598D54 (after OutputGameParameters), 0x825993DC (events 10 and 11) and 0x82599410 (after SuspendToLeaveGame). The PS3 body calls ._ZN10BrnNetwork15BuddyManagerPS320UpdateJoinableStatusEv from the same cases (BrnNetworkManager.cpp:1541, :1759 and the shared tail of cases 10 and 11). Our BuddyManagerX360::UpdateJoinableStatus is an empty body, the same four bytes (blr, no relocations). D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -26239,6 +26241,58 @@
       "x360_address": "0x82368FC8",
       "byte_match": true,
       "evidence": "IDA keeps only `BrnWorld::GlobalColour` of the name. DecFIGS dwarfdump CgsResourcePtr.h:798 declares ResourcePtr<BrnWorld::GlobalColourPalette>::ResourcePtr(const ResourcePtr<BrnWorld::GlobalColourPalette> &), the copy constructor. The only caller, BrnGameState::GameStateModule::Prepare 0x8239E578, copies the GameStateModule member mpPlayerCarColours (DWARF BrnGameStateModule.h) into the by-value argument of DriveThruManager::Prepare 0x8236E3C0: `add r4,r31,r15 ; addi r3,r1,0x80 ; bl 0x82368FC8` at 0x8239EC70, `mr r5,r3` for the call. A toy compile of the header's copy constructor (a by-value pass of a ResourcePtr<GlobalColourPalette> member) emits 88 B word for word identical to the 88 bytes at 0x82368FC8 apart from the relocated call word. NOTE for the caller's owner: BrnGameStateModule.cpp:1028 writes the argument as `ResourcePtr<GlobalColourPalette>(mpPlayerCarColours.GetResourceHandle())`, the handle form; passing `mpPlayerCarColours` is the copy and gives ARTIST's `add r4,r31,rX` shape (a local trial, reverted: Prepare 43.1 -> 43.7)."
+    },
+    "BrnSound::Logic::World::EmitterStateManager::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::World::EmitterStateManager::`scalar deleting destructor'",
+      "x360_address": "0x826FE2E0",
+      "byte_match": true,
+      "evidence": "ARTIST 826FE2E0 (160 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::World::EmitterStateManager::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it: every instruction word, call target and literal-pool value."
+    },
+    "BrnSound::Logic::SpeechEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::SpeechEffect::`scalar deleting destructor'",
+      "x360_address": "0x826BB668",
+      "byte_match": true,
+      "evidence": "ARTIST 826BB668 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::SpeechEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it: every instruction word, call target and literal-pool value."
+    },
+    "CgsSound::Playback::GenericRwacSubmixVoice::`vector deleting destructor'": {
+      "symbol": "CgsSound::Playback::GenericRwacSubmixVoice::`scalar deleting destructor'",
+      "x360_address": "0x826E98B0",
+      "byte_match": true,
+      "evidence": "ARTIST 826E98B0 (116 B, frame) is the deleting destructor ARTIST exports as `CgsSound::Playback::GenericRwacSubmixVoice::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it: every instruction word, call target and literal-pool value."
+    },
+    "BrnSound::Vehicles::Environment::EnclosureControl::Co": {
+      "symbol": "BrnSound::Vehicles::Environment::EnclosureControl::ConvertRegionTypeToPassby",
+      "x360_address": "0x82685FA0",
+      "byte_match": true,
+      "evidence": "ARTIST 82685FA0 (296 B, frame) is exported under IDA's cut name `BrnSound::Vehicles::Environment::EnclosureControl::Co`. DWARF BrnEnclosureControl.h declares ConvertRegionTypeToPassby(BrnTrigger::GenericRegion::Type) const (body at BrnEnclosureControl.cpp:359) and it is the only EnclosureControl member whose name starts with Co; the body asserts the region type is in 19..31 (line 0x16D, \"EnclosureControl : Region type out of range.\") and maps cases 25..30 through a six-entry jump table to the passby types. The native member compiles byte-identical to it."
+    },
+    "BrnSound::Vehicles::Environment::EnclosureControl::Create": {
+      "symbol": "BrnSound::Vehicles::Environment::EnclosureControl::CreateObject",
+      "x360_address": "0x826D0A30",
+      "byte_match": true,
+      "evidence": "ARTIST 826D0A30 (320 B, frame) is exported under IDA's cut name `BrnSound::Vehicles::Environment::EnclosureControl::Create`. DWARF BrnEnclosureControl.h declares CreateObject(uint32_t) (BrnEnclosureControl.cpp:52) and the ClassTypeInfo create slot of the EnclosureControl descriptor 0x82F2F784 points at it; the native member compiles byte-identical to it."
+    },
+    "BrnSound::Logic::World::EmitterEffect::GetSoundEnti": {
+      "symbol": "BrnSound::Logic::World::EmitterEffect::GetSoundEntity",
+      "x360_address": "0x82686708",
+      "byte_match": true,
+      "evidence": "ARTIST 82686708 (128 B, frame) is exported under IDA's cut name `BrnSound::Logic::World::EmitterEffect::GetSoundEnti`. DWARF BrnEmitterEffect.h declares GetSoundEntity() const; the body asserts the effect has a state (line 0x163) and returns the state's entity through the state's own checked accessor (line 0x9D). The native member compiles byte-identical to it."
+    },
+    "CgsGraphics::Basic2dColouredTexturedVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredTexturedVertex>::Construct",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2dColTex.cpp",
+      "x360_address": "0x827F8BA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827FBF28 branches to the named 608-byte export at 0x827F8BA8 from Im2d::Construct. DecFIGS _compile/CgsGraphicsUnity.cpp:5648 names the ImRenderer<Basic2dColouredTexturedVertex> specialization, :5666 names its FillVertexDescriptorParameters and :5734 records that constructor in Im2d::Construct."
+    },
+    "CgsGraphics::Basic2dColouredVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredVertex>::Construct",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2dUntex.cpp",
+      "x360_address": "0x827F8E08",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x827FC64C branches to the named 564-byte export at 0x827F8E08 from Im2dUntex::Construct. DecFIGS _compile/CgsGraphicsUnity.cpp:5544 names the ImRenderer<Basic2dColouredVertex> specialization and :5562 names its FillVertexDescriptorParameters."
     }
   },
   "sdk_entry_groups": {
