@@ -43616,6 +43616,21 @@
       "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetSceneResultQueue",
       "size": 164,
       "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at BrnTrafficEntityModuleIO.h line 354 (tools/assert_kind.py). The write-lock overload (DWARF BrnTrafficEntityModuleIO.h declares the pair); called out of line by the bridge that uses it (WorldModule::BridgeSceneQueryResultsToTriggerModule_PrePhysics / BridgeTriggerModuleToSceneModule_PostScene / BridgeSceneQueryResultsToTrafficModule_PrePhysics), where ours inlined a plain assert body. Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x8281E548": {
+      "exported_name": "sub_8281E548",
+      "symbol": "CgsDev::Debug3DImmediateRender::DrawSolidBox",
+      "size": 376,
+      "tu": "src/GameShared/GameClasses/Development/DebugSystem/Render/CgsDebug3DImmediateRender.cpp",
+      "caller": "0x8281F320",
+      "call_site": "0x8281F330",
+      "evidence": "ARTIST DrawPoint at 0x8281F328-0x8281F330 forms the upper and lower bounds in v2 and v1 and tail-calls this target. The target spills both vectors, sets 3D projection and quad mode, reads the 32 signed indices at 0x820DC2AC and calls AddQuad at 0x8281E6A8. DecFIGS CgsDebug3DImmediateRender.cpp:1086 names the three-argument axis-aligned overload and the PS3 DrawPoint at 0xB31A58 branches to that overload at 0xB318C4. The typed XDK provider scores 60.3; its caller is exact with the target identity verified. Preserve the separate transformed overload at 0x8281E2A0."
+    },
+    "0x826A7F10": {
+      "exported_name": null,
+      "symbol": "CgsResource::ResourcePtr<CgsSound::Playback::Registry>::operator*",
+      "size": 160,
+      "evidence": "Unnamed ARTIST export (160 B, non-leaf: it asserts and calls the resource-handle accessor). BrnSound::Vehicles::VehicleStateManager::AddRegistry (0x826CA070, exact 476 B in BrnSoundUnity) calls it at 0x826CA208 right before StateManager::AddRegistry on the module's PlaybackModule. The DWARF call list of AddRegistry (BrnVehicleStateManager.cpp) names exactly one such callee between GetAsset and Module::AddRegistry, `CgsResource::ResourcePtr<CgsSound::Playback::Registry>::operator*`. The call is counted as unverified in our record today because the target has no name."
     }
   },
   "native_leaf_functions": {
