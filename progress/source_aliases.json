@@ -25818,6 +25818,55 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The export name is cut at 60 characters (`...DebugMenuRemoveData,20,int>::FindOb`, the class prefix `CgsContainers::ObjectPool<` is gone). DWARF names the member: the BrnDirectorUnity compile-unit dump (_compile/BrnDirectorUnity.cpp:18620) defines `CgsContainers::ObjectPool<BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int32_t>::FindObject(const DebugMenuRemoveData & lObject)` with the one local `int32_t liIndex` (CgsObjectPool.h:278) and the inlined BitArray<20>::GetFirstNonZeroBit locals (CgsBitArray.h:543..:559). The body walks the allocation bit set (cntlzd of the lowest set bit, `cmpwi 0x14`), compares each allocated element with the argument and returns the index or -1; it is the only FindObject instance of this pool. Callers: ICEMoviePlaylist::DebugMenuRemoveMovie and the unnamed 0x8224F218. Not a leaf: it has a frame and its own asserts, so no witness is needed. The tree's explicit instantiation (ObjectPool_DebugMenuRemoveData.cpp) is a behavioural walk that scores 23.6 against it (384 B against 736 B): the ARTIST body inlines the BitArray accessors with their streamed asserts, which CgsBitArray.h's plain-inline form does not reproduce (D9). The name only pairs it."
+    },
+    "CgsGraphics::BasicColouredTexturedVertex>::Dispatch": {
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::Dispatch",
+      "x360_address": "0x823FEFE0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsGraphics::BasicColouredTexturedVertex>::Dispatch`. DecFIGS dwarfdump CgsIm3dRenderBuffer.h:15 / :134 declares `void Dispatch(CgsGraphics::Im3dBase<CgsGraphics::BasicColouredTexturedVertex> *) const` on Im3dRenderBufferBase<BasicColouredTexturedVertex> (struct at :12 / :35). The function walks the dispatch buffer's commands through the derived class's virtual HandleCommand (vtable slot 0, bctrl at 0x823FF04C) and asserts each one was handled (li r5,0xCC = line 204, message `HandleCommand( lpCurrentCommand, lpImRenderer )`), with GetFirstCommand / GetNextCommand inlined (the 0x515 = line 1301 assert of GetNextCommand at 0x823FF098). Its caller is BrnRendererModule::Render 0x8240BFA8, which calls this and 0x823FF0D8 back to back. Our Im3dRenderBufferBase<BasicColouredTexturedVertex>::Dispatch compiles 244 B, word for word identical apart from the relocated callee words."
+    },
+    "CgsGraphics::BasicColouredVertex>::Dispatch": {
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredVertex>::Dispatch",
+      "x360_address": "0x823FF0D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsGraphics::BasicColouredVertex>::Dispatch`; the twin of 0x823FEFE0 for the untextured vertex (DWARF CgsIm3dRenderBuffer.h:7 / :88, struct at :4 / :43), the same 244 B body at 0x823FF0D8 with the identical shape (asserts at 0xCC and 0x515, savegprlr_24). Called from BrnRendererModule::Render 0x8240BFA8 (the second Dispatch call). Our Im3dRenderBufferBase<BasicColouredVertex>::Dispatch compiles 244 B, word for word identical apart from the relocated callee words."
+    },
+    "CgsInput::InputIO::": {
+      "symbol": "CgsInput::InputIO::PreWorldInputBuffer::GetPlayJoltEffectEventQueue",
+      "x360_address": "0x828E6740",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA's export name is truncated to `CgsInput::InputIO::`. DecFIGS dwarfdump CgsInputModuleIO.h:665 declares `const PreWorldInputBuffer::... * GetPlayJoltEffectEventQueue() const` on PreWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x391` = line 913) and returns this+4. Its caller is the input module's process pass (one xref). Our PreWorldInputBuffer::GetPlayJoltEffectEventQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "CgsInput::InputIO": {
+      "symbol": "CgsInput::InputIO::PreWorldInputBuffer::GetPlayRumbleEffectEventQueue",
+      "x360_address": "0x828E67E8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA's export name is truncated to `CgsInput::InputIO`. DecFIGS dwarfdump CgsInputModuleIO.h:687 declares `const PreWorldInputBuffer::... * GetPlayRumbleEffectEventQueue() const` on PreWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x39F` = line 927) and returns this+0x100. Its caller is the input module's process pass (one xref). Our PreWorldInputBuffer::GetPlayRumbleEffectEventQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "CgsInput:": {
+      "symbol": "CgsInput::InputIO::PreWorldInputBuffer::GetChangeVolumeRumbleEffectEventQueue",
+      "x360_address": "0x828E6890",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA's export name is truncated to `CgsInput:`. DecFIGS dwarfdump CgsInputModuleIO.h:707 declares `const PreWorldInputBuffer::... * GetChangeVolumeRumbleEffectEventQueue() const` on PreWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x3AD` = line 941) and returns this+0x21C. Its caller is the input module's process pass (one xref). Our PreWorldInputBuffer::GetChangeVolumeRumbleEffectEventQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "CgsInput::InputIO::PostW": {
+      "symbol": "CgsInput::InputIO::PostWorldInputBuffer::GetBindRequestQueue",
+      "x360_address": "0x828E6A88",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA's export name is truncated to `CgsInput::InputIO::PostW`. DecFIGS dwarfdump CgsInputModuleIO.h:811 declares `const PostWorldInputBuffer::... * GetBindRequestQueue() const` on PostWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x438` = line 1080) and returns this+4. Its caller is the input module's process pass (one xref). Our PostWorldInputBuffer::GetBindRequestQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "CgsInput::InputIO::PostWorld": {
+      "symbol": "CgsInput::InputIO::PostWorldInputBuffer::GetPadMappingQueue",
+      "x360_address": "0x828E6BD8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA's export name is truncated to `CgsInput::InputIO::PostWorld`. DecFIGS dwarfdump CgsInputModuleIO.h:819 declares `const PostWorldInputBuffer::... * GetPadMappingQueue() const` on PostWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x454` = line 1108) and returns this+0x9C. Its caller is the input module's process pass (one xref). Our PostWorldInputBuffer::GetPadMappingQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
     }
   },
   "sdk_entry_groups": {
@@ -43208,6 +43257,18 @@
       "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
       "size": 516,
       "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: four asserts on the VMX lanes (vspltw / vcmpgtfp.) naming BrnNetworkSharedIO.h lines 721 / 722 / 724 / 725 (tools/assert_kind.py 8236A8B8), then SPrintf \"%i.%i\" of (int)X and (int)Z and a call to 0x82354010. Callers ProcessTakedownEvents 0x8238FC50 and BridgeWorldToNetwork 0x823E50D0. EXACT against this address since the asserts compare the VecFloatRef lanes instead of floats (net23_cmp.py ... 8236A8B8 --size 516: exact 100.0, 516 B), committed in 72a4cb2ba."
+    },
+    "0x828E6938": {
+      "exported_name": "sub_828E6938",
+      "symbol": "CgsInput::InputIO::PreWorldInputBuffer::GetStopRumbleEffectEventQueue",
+      "size": 164,
+      "evidence": "IDA's export name is truncated to `sub_828E6938`. DecFIGS dwarfdump CgsInputModuleIO.h:722 declares `const PreWorldInputBuffer::... * GetStopRumbleEffectEventQueue() const` on PreWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x3BB` = line 955) and returns this+0x328. Its caller is the input module's process pass (one xref). Our PreWorldInputBuffer::GetStopRumbleEffectEventQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "0x828E6B30": {
+      "exported_name": "sub_828E6B30",
+      "symbol": "CgsInput::InputIO::PostWorldInputBuffer::GetUnBindRequestQueue",
+      "size": 164,
+      "evidence": "IDA's export name is truncated to `<unnamed>`. DecFIGS dwarfdump CgsInputModuleIO.h:815 declares `const PostWorldInputBuffer::... * GetUnBindRequestQueue() const` on PostWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x446` = line 1094) and returns this+0x50. Its caller is the input module's process pass (one xref). Our PostWorldInputBuffer::GetUnBindRequestQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
     }
   },
   "native_leaf_functions": {
