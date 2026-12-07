@@ -7,7 +7,9 @@ EXACT means all of these hold:
   * every call relocation names the function ARTIST calls at that instruction, when
     ARTIST's target is a named function (an unnamed target is counted as unverified);
   * every literal-pool constant we reference (`__real@...`, `__xmm@...`) holds the same
-    value at the address ARTIST loads it from.
+    value at the address ARTIST loads it from;
+  * every pooled string literal we reference (`??_C@...`: an assert's file and message, a
+    format, a name) holds the same bytes, terminator included, at the address ARTIST loads.
 Data relocations to other symbols are masked, not checked (counted as unchecked).
 
 The SCORE is a fuzzy instruction match for everything that is not exact: both bodies
@@ -26,6 +28,8 @@ from coff import (Function, ObjectFile, resolve_symbol, RELOC_FIELD, NOT_A_FIELD
 from artist import Artist, demangle, normal_name
 
 LITERAL = re.compile(r"^__(?:real|xmm|vec|m128)@([0-9a-fA-F]{8}|[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
+# A string literal pooled by /GF: `??_C@_0` narrow, `??_C@_1` wide (UTF-16), in its own COMDAT.
+STRING_LITERAL = re.compile(r"^\?\?_C@_([01])")
 # ARTIST data lives here; a `lis` loading a high half in this range is an address.
 ADDRESS_HI = range(0x8200, 0x8300)
 DFORM_ADDRESS_USERS = {14, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -95,6 +99,49 @@ def refhi_lo_address(high_word, low_word):
 def symbol_name(obj: ObjectFile, index: int) -> str:
     sym = obj.symbols.get(index)
     return sym.name if sym else "?"
+
+
+def string_literal_bytes(obj: ObjectFile, index: int) -> bytes | None:
+    """The bytes of the string literal symbol `index` defines, terminator included, or None when
+    the symbol is not a pooled string literal defined in this object."""
+    sym = obj.symbols.get(index)
+    kind = STRING_LITERAL.match(sym.name) if sym is not None else None
+    section = obj.sections.get(sym.section) if kind is not None and sym.section > 0 else None
+    if section is None or section.is_code:
+        return None
+    data = section.data[sym.value:]
+    if kind.group(1) == "0":
+        end = data.find(b"\0")
+        return data[:end + 1] if end >= 0 else None
+    for k in range(0, len(data) - 1, 2):
+        if data[k:k + 2] == b"\0\0":
+            return data[:k + 2]
+    return None
+
+
+def _artist_string(artist: Artist, address: int, symbol: str, limit: int = 512) -> bytes:
+    """ARTIST's string at `address`, up to its terminator (for the report, not the verdict)."""
+    wide = STRING_LITERAL.match(symbol).group(1) == "1"
+    out = b""
+    while len(out) < limit:
+        try:
+            chunk = artist.bytes(address + len(out), 4)
+        except KeyError:
+            break
+        out += chunk
+        units = [out[k:k + 2] for k in range(0, len(out) - 1, 2)] if wide else list(out)
+        if (b"\0\0" in units) if wide else (0 in units):
+            break
+    return out
+
+
+def _string_text(data: bytes, symbol: str) -> str:
+    wide = STRING_LITERAL.match(symbol).group(1) == "1"
+    if wide:
+        units = [data[k:k + 2] for k in range(0, len(data) - 1, 2)]
+        end = units.index(b"\0\0") if b"\0\0" in units else len(units)
+        return b"".join(units[:end]).decode("utf-16-be", "replace")
+    return data.split(b"\0")[0].decode("latin-1")
 
 
 def call_names(obj: ObjectFile, index: int) -> list:
@@ -244,7 +291,10 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
         elif reloc.type == REL_REFLO:
             symbol = symbol_name(obj, reloc.symbol)
             literal = LITERAL.match(symbol)
-            if not literal:
+            # A string is read from its start: a reference with an addend in the field (an
+            # offset into the literal) stays unchecked.
+            text = None if literal or ours[i] & 0xFFFF else string_literal_bytes(obj, reloc.symbol)
+            if not literal and text is None:
                 result.data_unchecked += 1
                 continue
             highs = [h for h in refhi.get(reloc.symbol, []) if h <= i]
@@ -252,15 +302,19 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
                 result.data_unchecked += 1
                 continue
             target = refhi_lo_address(theirs[highs[-1]], theirs[i])
-            want = bytes.fromhex(literal.group(1))
+            want = bytes.fromhex(literal.group(1)) if literal else text
             try:
                 got = artist.bytes(target, len(want))
             except KeyError:
                 got = b""
             if got == want:
                 result.data_checked += 1
-            else:
+            elif literal:
                 result.data_wrong.append({"at": reloc.offset, "symbol": symbol, "artist": got.hex()})
+            else:
+                result.data_wrong.append({"at": reloc.offset, "symbol": symbol,
+                                          "ours": _string_text(text, symbol),
+                                          "artist": _string_text(_artist_string(artist, target, symbol), symbol)})
 
     exact = aligned and not result.calls_wrong and not result.data_wrong and not unknown
     scope = artist.native_exception_scopes.get(address)

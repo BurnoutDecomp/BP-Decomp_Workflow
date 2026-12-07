@@ -5,7 +5,7 @@ ARTIST's (right, absolute addresses), aligned the way `compare.py` scores them. 
 changed pair, `-` a line only we have, `+` a line only ARTIST has. Call targets are named on both
 sides (`-> Ns::Class::method`); an ARTIST callee with no name prints as `sub_<addr>`. The header
 line gives both sizes, the verdict and the score, and lists `wrong calls` and `wrong constants`
-when a body lines up but a callee or a literal-pool value differs.
+when a body lines up but a callee, a literal-pool value or a string literal differs.
 
 Work from the top of the diff down and change one thing per round: the first difference often
 causes the rest (one extra register live shifts the whole allocation).
@@ -25,6 +25,7 @@ moves the difference. Confirm every change with another `diff --compile`.
 | We call a function ARTIST inlined (or the reverse) | the callee's definition is or is not visible and inline where the original had it | check its owning declaration and definition visibility; use compiler directives only with independent source or SDK evidence |
 | `wrong calls` | a different overload or a different function with the same shape | call the function ARTIST calls; check the argument types that pick the overload |
 | `wrong constants` | a literal with the wrong value | read the value from the image at the address in the report (`python tools/re/x360rd.py <addr> 4`) |
+| `wrong constants` naming a `??_C@` string | a string literal with other text: most often an assert passing `__FILE__` (our repository path) where ARTIST loads its own historical path, or a reworded message | write the text ARTIST loads (the report shows it), in its original spelling; for an assert, that function's own file literal, often a header's path or another `.cpp` than the tree file |
 | Signed/unsigned comparisons or extra/missing extensions (`extsh`, `extsb`, `clrlwi`, `rlwinm`) | a placeholder or a type with the wrong width or signedness | check the owning field, enum, container or API and verify all its consumers; recover that type before adding any cast |
 | Our body is longer or shorter | dropped or invented behaviour: a missing check, an assert the console does not have, a call to a helper it does not make | read ARTIST's extra or missing block; never pad or trim to fit |
 

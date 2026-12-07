@@ -36,6 +36,7 @@ import posixpath
 import re
 import subprocess
 import sys
+import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -600,8 +601,16 @@ def record_cmd(args):
     universe when progress/source_aliases.json differs from HEAD or --universe is given (reusing the
     saved SDK identification); `refresh --record`; compare the exact functions with HEAD's records.
     A lost exact function exits 3 and stages nothing. --stage then stages the ledger paths the
-    recording changed (modified, deleted and new records, state.json, the universe, the aliases);
-    the commit stays with the caller."""
+    recording changed (modified, deleted and new records, state.json, the universe, the aliases).
+    --commit (implies --stage) commits them with a message naming the head and the totals, ended by
+    the `work trailer` lines; --push (implies --commit) rebases onto origin/main and pushes, for the
+    recorder's own checkout. --allow-loss records anyway, listing every lost function in the message:
+    only for a measuring-code change that reclassifies functions (a stricter check), never for a
+    source regression."""
+    if getattr(args, "push", False):
+        args.commit = True
+    if getattr(args, "commit", False):
+        args.stage = True
     tree = need_tree(args)
     if args.pull:
         git(tree, "pull", "-q", "--ff-only")
@@ -618,7 +627,7 @@ def record_cmd(args):
     for address in sorted(lost):
         size, name = lost[address]
         print(f"LOST {address} {size:>6} B  {name}")
-    if lost:
+    if lost and not getattr(args, "allow_loss", False):
         print("Nothing staged: an exact function was lost.")
         return 3
     if args.stage:
@@ -631,7 +640,43 @@ def record_cmd(args):
             if result.returncode:
                 raise SystemExit(f"git add: {result.stderr.strip()}")
         print(f"staged {len(paths)} ledger paths")
+        if args.commit and paths:
+            commit_record(git(tree, "rev-parse", "HEAD").strip(), len(after), gained, lost)
+            if args.push:
+                git(REPO, "fetch", "-q", "origin")
+                git(REPO, "rebase", "-q", "--autostash", "origin/main")
+                git(REPO, "push", "-q", "origin", "HEAD:main")
+                print("pushed " + git(REPO, "log", "--oneline", "-1").strip())
     return 0
+
+
+def record_message(head, exact, gained, lost):
+    """The commit message of a recording: head, totals, every lost function, no trailer."""
+    size = lambda rows: sum(s for s, _ in rows.values())
+    delta = f"+{len(gained)}, " + (f"-{len(lost)}" if lost else "none lost")
+    lines = [f"Record byte-match at x360 {head[:9]}: {exact:,} exact ({delta})", "",
+             f"Gained {len(gained)} functions ({size(gained):,} B); "
+             + (f"lost {len(lost)} ({size(lost):,} B) to a measuring change:" if lost else "no exact function lost.")]
+    lines += [f"- {address} {lost[address][0]} B {lost[address][1]}" for address in sorted(lost)]
+    return "\n".join(lines) + "\n"
+
+
+def commit_record(head, exact, gained, lost):
+    """Commit the staged ledger paths with record_message and the `work trailer` lines."""
+    trailer = subprocess.run([sys.executable, str(REPO / "tools" / "work" / "trailer.py")], cwd=REPO,
+                             capture_output=True, text=True, encoding="utf-8")
+    lines = [l for l in trailer.stdout.splitlines() if l.startswith("Co-Authored-By:")]
+    if trailer.returncode or not lines:
+        raise SystemExit("work trailer gave no Co-Authored-By line; the ledger is staged, commit it by hand: "
+                         + trailer.stderr.strip())
+    message = record_message(head, exact, gained, lost) + "\n" + "\n".join(lines) + "\n"
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as fh:
+        fh.write(message)
+    try:
+        git(REPO, "commit", "-q", "-F", fh.name)
+    finally:
+        os.unlink(fh.name)
+    print("committed " + git(REPO, "log", "--oneline", "-1").strip())
 
 
 # ---------------------------------------------------------------------------- reading
@@ -988,6 +1033,13 @@ def main(argv=None):
     rc.add_argument("--universe", action="store_true",
                     help="rebuild the universe even when progress/source_aliases.json is unchanged")
     rc.add_argument("--stage", action="store_true", help="stage the changed ledger paths when nothing was lost")
+    rc.add_argument("--commit", action="store_true",
+                    help="commit the staged ledger with the totals and the `work trailer` lines (implies --stage)")
+    rc.add_argument("--push", action="store_true",
+                    help="rebase onto origin/main and push the recording commit (implies --commit)")
+    rc.add_argument("--allow-loss", action="store_true",
+                    help="record even when exact functions are lost, listing them: only after a stricter "
+                         "measuring change, never for a source regression")
     rc.add_argument("--jobs", type=int, default=8, help="parallel jobs for compilation and full comparisons")
     rc.set_defaults(fn=record_cmd)
     sub.add_parser("status").set_defaults(fn=status)

@@ -102,26 +102,31 @@ def test_image_reader_keeps_segment_precedence_across_slices(tmp_path, monkeypat
         rd(2, 5)
 
 
-def make_object(functions, extra_symbols=(), weak=None):
+def make_object(functions, extra_symbols=(), weak=None, data=None):
     """A minimal PowerPC COFF: one COMDAT .text per function.
 
     functions: [(name, [words], [(offset, symbol_name, type)])]; relocation targets that
     are not functions become undefined externals. weak: {name: default name}, weak externals
     (storage class 105, one auxiliary record naming the default) placed after every other symbol.
+    data: {name: bytes}, one COMDAT .rdata section per entry, its symbol defined at offset 0
+    (the form the XDK gives a pooled string literal, `??_C@...`).
     """
     weak = dict(weak or {})
+    data = dict(data or {})
     names = [f[0] for f in functions]
+    data_names = list(data)
     externals = []
     for _, _, relocs in functions:
         for _, target, _ in relocs:
-            if target not in names and target not in externals and target not in weak:
+            if target not in names and target not in data and target not in externals and target not in weak:
                 externals.append(target)
     externals += [s for s in extra_symbols if s not in externals]
-    symbols = names + externals
+    symbols = names + data_names + externals
     index = {name: i for i, name in enumerate(symbols)}
     for k, name in enumerate(weak):
         index[name] = len(symbols) + 2 * k
-    nsec = len(functions)
+    nfun = len(functions)
+    nsec = nfun + len(data)
     header_size, section_size = 20, 40
     pos = header_size + nsec * section_size
     sections, blobs = [], []
@@ -131,6 +136,10 @@ def make_object(functions, extra_symbols=(), weak=None):
         sections.append((pos, len(code), pos + len(code) if relocs else 0, len(relocs)))
         blobs.append(code + reloc_blob)
         pos += len(code) + len(reloc_blob)
+    for blob in data.values():
+        sections.append((pos, len(blob), 0, 0))
+        blobs.append(blob)
+        pos += len(blob)
     symptr = pos
     strtab = b""
     symtab = b""
@@ -141,8 +150,10 @@ def make_object(functions, extra_symbols=(), weak=None):
         else:
             field = struct.pack("<II", 0, 4 + len(strtab))
             strtab += raw + b"\0"
-        if i < nsec:
+        if i < nfun:
             symtab += field + struct.pack("<IhHBB", 0, i + 1, 0x20, coff.CLASS_EXTERNAL, 0)
+        elif i < nsec:
+            symtab += field + struct.pack("<IhHBB", 0, i + 1, 0, coff.CLASS_EXTERNAL, 0)
         else:
             symtab += field + struct.pack("<IhHBB", 0, 0, 0x20, coff.CLASS_EXTERNAL, 0)
     for name, default in weak.items():
@@ -158,9 +169,14 @@ def make_object(functions, extra_symbols=(), weak=None):
     nsym = len(symbols) + 2 * len(weak)
     head = struct.pack("<HHIIIHH", coff.MACHINE_PPCBE, nsec, 0, symptr, nsym, 0, 0)
     sect = b""
-    for (rptr, rsize, relptr, nrel) in sections:
-        sect += b".text\0\0\0" + struct.pack("<IIIIIIHHI", 0, 0, rsize, rptr, relptr, 0, nrel, 0,
-                                               coff.SCN_CNT_CODE | coff.SCN_LNK_COMDAT | 0x60000000)
+    for k, (rptr, rsize, relptr, nrel) in enumerate(sections):
+        if k < nfun:
+            sect += b".text\0\0\0" + struct.pack("<IIIIIIHHI", 0, 0, rsize, rptr, relptr, 0, nrel, 0,
+                                                   coff.SCN_CNT_CODE | coff.SCN_LNK_COMDAT | 0x60000000)
+        else:
+            # IMAGE_SCN_CNT_INITIALIZED_DATA | IMAGE_SCN_MEM_READ
+            sect += b".rdata\0\0" + struct.pack("<IIIIIIHHI", 0, 0, rsize, rptr, relptr, 0, nrel, 0,
+                                                  0x40 | coff.SCN_LNK_COMDAT | 0x40000000)
     return head + sect + b"".join(blobs) + symtab + struct.pack("<I", 4 + len(strtab)) + strtab
 
 
@@ -217,6 +233,18 @@ def test_exact_delta_reports_gained_and_lost_exact_functions():
     gained, lost = ledger.exact_delta(before, after)
     assert gained == {"82100020": (4, "F82100020")}
     assert lost == {"82100010": (16, "F82100010")}
+
+
+def test_record_message_names_the_head_totals_and_every_lost_function():
+    gained = {"82100020": (4, "F82100020"), "82100030": (1200, "G")}
+    message = bytematch.record_message("90e8d709920a", 17864, gained, {})
+    assert message.splitlines()[0] == "Record byte-match at x360 90e8d7099: 17,864 exact (+2, none lost)"
+    assert "Gained 2 functions (1,204 B); no exact function lost." in message
+    lost = {"82100010": (16, "F82100010")}
+    message = bytematch.record_message("90e8d709920a", 17000, gained, lost)
+    assert message.splitlines()[0].endswith("17,000 exact (+2, -1)")
+    assert "lost 1 (16 B) to a measuring change:" in message
+    assert "- 82100010 16 B F82100010" in message
 
 
 def test_write_atomic_retries_a_rename_another_process_holds(tmp_path, monkeypatch):
@@ -489,6 +517,71 @@ def test_literal_pool_constant_is_checked_by_value():
     bad = FakeArtist([(address, "F", words)], {pool: struct.pack(">f", 2.0)})
     result = compare(obj.functions()[0], obj, bad, address, 12)
     assert result.status == "nonmatching" and result.data_wrong
+
+
+def _image_string(at, text):
+    padded = text + b"\0" * (-len(text) % 4)
+    return {at + k: padded[k:k + 4] for k in range(0, len(padded), 4)}
+
+
+def _string_load(text_at, name):
+    hi, lo = (text_at + 0x8000) >> 16, text_at & 0xFFFF
+    artist_words = [0x3D600000 | hi, 0x386B0000 | lo, BLR]   # lis r11,@ha ; addi r3,r11,@l ; blr
+    ours = [0x3D600000, 0x386B0000, BLR]
+    relocs = [(0, name, coff.REL_REFHI), (0, name, coff.REL_PAIR), (4, name, coff.REL_REFLO)]
+    return artist_words, ours, relocs
+
+
+def test_string_literal_is_checked_by_content():
+    # An assert that passes our __FILE__ where ARTIST loads its own path compiles to the same
+    # words: only the string the relocation names tells them apart.
+    address, text_at = 0x82100000, 0x82004560
+    name = "??_C@_0M@ABCDEFGH@d?3?2Foo?4cpp?$AA@"
+    words, ours, relocs = _string_load(text_at, name)
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: b"d:\\Foo.cpp\0"}))
+    good = FakeArtist([(address, "F", words)], _image_string(text_at, b"d:\\Foo.cpp\0"))
+    result = compare(obj.functions()[0], obj, good, address, 12)
+    assert result.status == "exact" and result.data_checked == 1 and not result.data_unchecked
+    bad = FakeArtist([(address, "F", words)], _image_string(text_at, b"D:\\Bar.cpp is longer\0"))
+    result = compare(obj.functions()[0], obj, bad, address, 12)
+    assert result.status == "nonmatching" and result.data_wrong[0]["symbol"] == name
+    # The report shows both texts whole, ARTIST's read to its own terminator.
+    assert result.data_wrong[0]["ours"] == "d:\\Foo.cpp"
+    assert result.data_wrong[0]["artist"] == "D:\\Bar.cpp is longer"
+
+
+def test_string_literal_prefix_of_a_longer_artist_string_is_wrong():
+    # The terminator is part of the comparison: "Foo" is not "Foo.cpp".
+    address, text_at = 0x82100000, 0x82004560
+    name = "??_C@_03ABCDEFGH@Foo?$AA@"
+    words, ours, relocs = _string_load(text_at, name)
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: b"Foo\0"}))
+    art = FakeArtist([(address, "F", words)], _image_string(text_at, b"Foo.cpp\0"))
+    assert compare(obj.functions()[0], obj, art, address, 12).status == "nonmatching"
+
+
+def test_wide_string_literal_is_checked_up_to_its_wide_terminator():
+    address, text_at = 0x82100000, 0x82004560
+    name = "??_C@_1M@ABCDEFGH@?$AAa?$AAb?$AA?$AA@"
+    text = "ab".encode("utf-16-be") + b"\0\0"
+    words, ours, relocs = _string_load(text_at, name)
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: text}))
+    good = FakeArtist([(address, "F", words)], _image_string(text_at, text))
+    assert compare(obj.functions()[0], obj, good, address, 12).status == "exact"
+    bad = FakeArtist([(address, "F", words)], _image_string(text_at, "ac".encode("utf-16-be") + b"\0\0"))
+    assert compare(obj.functions()[0], obj, bad, address, 12).status == "nonmatching"
+
+
+def test_reference_into_a_string_literal_is_left_unchecked():
+    # `addi r3,r11,sym+4@l`: the field carries an addend; the check reads strings from their start only.
+    address, text_at = 0x82100000, 0x82004560
+    name = "??_C@_07ABCDEFGH@Foo?4cpp?$AA@"
+    words, ours, relocs = _string_load(text_at + 4, name)
+    ours[1] |= 4
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: b"Foo.cpp\0"}))
+    art = FakeArtist([(address, "F", words)], _image_string(text_at, b"Foo.cpp\0"))
+    result = compare(obj.functions()[0], obj, art, address, 12)
+    assert result.status == "exact" and result.data_unchecked == 1
 
 
 def test_size_difference_is_not_exact():

@@ -78,15 +78,17 @@ Not for:
 
 | Verdict | Meaning |
 |---|---|
-| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from. |
+| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from; every pooled string literal (`??_C@...`: an assert's file and message, a format) holds the same bytes, terminator included, at the address ARTIST loads. |
 | `nonmatching` | A body compiles and pairs by name, but differs. `score` is the fuzzy instruction match (0-100), address-shaped fields abstracted on both sides. Only `exact` scores 100. |
 | `missing` | A named game function no object of the native tree defines. |
 | `sdk` | Byte-identical to code the XDK provides: a function of its `lib/xbox` libraries, one of the CRT's register save/restore entry points (`__savegprlr_N`, `__restfpr_N`, ...), or a XEX import stub the linker emits for a kernel, XAM or network import. Linked, never written. |
 | `unnamed` | Not yet named in the ledger: nothing can pair with it until it is. |
 | `unpaired` | (records only) a function our object defines with no ARTIST function of that name: inlined on the console, a helper of ours, or a name that differs. Not progress either way. |
 
-What `exact` does **not** check: data relocations other than literal pools are masked (a store
-to the wrong global matches if the instruction is the same), and a call to an ARTIST function
+What `exact` does **not** check: data relocations other than literal pools and string literals
+are masked (a store to the wrong global matches if the instruction is the same; so does a string
+outside the XDK's `??_C@` pool, such as DirtySDK's `/GF-` literals, or a reference into the middle of
+a literal), and a call to an ARTIST function
 with no name is counted as unverified, not wrong. Read the `calls_unverified` and
 `data_unchecked` counts in the record before calling a function finished.
 
@@ -129,6 +131,13 @@ with no name is counted as unverified, not wrong. Read the `calls_unverified` an
       the ledger paths the recording changed, including new and deleted records.
    2. Commit the staged ledger paths in the parent (`git commit -F <msgfile>`, the `work trailer`
       lines last) and push `main`. CI publishes the summary and the dashboard within minutes.
+      `work match record --pull --push` does steps 1 and 2 in one command from the recorder's own
+      checkout: `--commit` writes the message from the head and the totals, ending it with the
+      `work trailer` lines, and `--push` rebases onto `origin/main` and pushes.
+
+   `--allow-loss` records even though exact functions were lost, and lists every one in the
+   commit message. It is only for a change to the measuring code that makes a check stricter.
+   Never use it to publish a source regression.
 
 ## Rules
 
@@ -203,7 +212,7 @@ with no name is counted as unverified, not wrong. Read the `calls_unverified` an
 | `work match compile SRC... / --all` | compile into the local object cache (`b5-x360/build/x360/bytematch/`) |
 | `work match measure SRC... [--compile] [--record]` | every function of those objects against ARTIST |
 | `work match refresh [--record]` | recompile and re-measure whatever changed; with `--record`, write the ledger |
-| `work match record [--pull] [--stage]` | the recorder's step: `refresh --record` at the pushed head, the exact-count comparison with HEAD (exit 3 on a lost function), the ledger paths staged |
+| `work match record [--pull] [--stage \| --commit \| --push] [--allow-loss]` | the recorder's step: `refresh --record` at the pushed head, the exact-count comparison with HEAD (exit 3 on a lost function), the ledger paths staged, committed with the totals and trailer, pushed |
 | `work match status` | the summary of the committed records, locally |
 | `work match gaps [-n N]` | audit bytes outside catalogued function ranges in the mapped ARTIST text span |
 | `tools/bytematch/` | the implementation: `coff.py`, `artist.py`, `compare.py`, `sdk.py`, `ledger.py`, `bytematch.py` |
