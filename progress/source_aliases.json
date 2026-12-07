@@ -25623,6 +25623,13 @@
       "name_evidence": true,
       "file": "GameSource/Unity/BrnSoundUnity.cpp",
       "evidence": "ARTIST 826FDBD8 is the deleting destructor ARTIST's name pack labels `vector deleting destructor'; its secondary vtable's adjustor thunk branches to it. The XDK defines ??_E as a weak external defaulting to the class's ??_G (bytematch e97764b5c), so the native `scalar deleting destructor' is the body both slots reach; name evidence only: the body still differs (the base-destructor chain), so it reads nonmatching under its scalar name (conductor, 2026-12-07)."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::RCEntityActiveRaceCarOutputInter": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::RCEntityActiveRaceCarOutputInterface",
+      "x360_address": "0x826BB258",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Compiler-generated copy constructor of the struct (DWARF BrnRaceCarEntityModuleOutputInterface.h:226 declares no constructor). Called by HUDEffect::UpdateSlipStreaming 0x82701DD8 to copy the read-locked interface into a 0x28F0-byte stack value. Body: memcpy(this, src, 0x210); memcpy(this+0x210, src+0x210, 0x120); eight RaceCarState::RaceCarState(this+0x330+i*0x460, src+0x330+i*0x460) (0x8220A4C0); 8-element flat copies at +0x2630, +0x2670, +0x26B0, +0x26D0, +0x26F0; memcpy 0x80 at +0x2700 and +0x2790; the handle block at +0x2864; bool pairs at +0x28E0. Exact against this address from the object that emits it."
     }
   },
   "sdk_entry_groups": {
@@ -42728,6 +42735,12 @@
       "symbol": "ICE::ICEAuthor::GetIntervalBracket",
       "size": 120,
       "evidence": "ICETake::GetIntervalBracket 0x8252D780's body with the take at author + 0x28: the sentinel 0xFFFF stores 0.0f / 1.0f through the two out pointers, else two calls to ICE::ICEChannel::GetIntervalParameter 0x8252BF10 (interval + 1 stored through r7 first, then the interval through r6). Only caller: ICEAuthor::SetParameterChange 0x82537EA8, `li r4,0 ; mr r3,r31 ; bl` at 0x82537F48 (the primary channel's bracket, the out pointers at sp+0x58 / sp+0x5C)."
+    },
+    "0x827DB478": {
+      "exported_name": null,
+      "symbol": "RealmcIface::IGameInterface::`scalar deleting destructor'",
+      "size": 72,
+      "evidence": "Single holder: the IGameInterface vtable 0x820CDC58 holds this address in slot 0 (slots 1..16 are the pure-virtual stub 0x82C08F60), and the SaveLoadSystem deleting destructor 0x827DDEE8 (reached by its adjustor{4} thunk 0x827DDED0, which the export names `CgsGui::SaveLoadSystem::`vector deleting destructor'`adjustor{4}') stores the same table (0x820CDC58) at +4 inline, so the IGameInterface destructor is header-inline and this is its deleting form: restore 0x820CDC58, `if (flags & 1) operator delete(this)`, return this. The body is 72 B and compares exact against this address once ~IGameInterface is defined in the class body (x360 ceceef441): `python msgs/gui-r22/diffas2.py 827DB478 'RealmcIface::IGameInterface::`scalar deleting destructor'' src/GameSource/Gui/BrnGuiProfile.cpp --compile` reports exact 100.0, 72/72 B. The object that constructs a SaveLoadSystem (ProfileManager's constructor inlines it) emits the vtable and with it this function, in BrnGuiProfile.cpp and the BrnGuiUnity.cpp object that includes it. Not a leaf (frame, operator delete call), so no witness is needed."
     }
   },
   "native_leaf_functions": {
