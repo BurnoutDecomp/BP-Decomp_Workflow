@@ -26133,6 +26133,12 @@
       "x360_address": "0x82286980",
       "byte_match": true,
       "evidence": "Truncated export 'BrnParticle::Native::BrnDebris,32>::Clear'. The same 72-byte body for the debris instantiation (96 slots, cmplwi 0x60); its only caller is ARTIST AllocateBucket<FXBucket<BrnDebris,32>> 0x8228E3F0, which calls 0x82286980 at 0x8228E43C. Compiles 100.0."
+    },
+    "BrnEffects::EffectsIO::InputBuffer::G": {
+      "symbol": "BrnEffects::EffectsIO::InputBuffer::GetDeformationInterface",
+      "x360_address": "0x8227DB38",
+      "byte_match": true,
+      "evidence": "Truncated export 'BrnEffects::EffectsIO::InputBuffer::G'; it is exported (a framed body, not an export hole). DWARF EffectsModuleIO.h:131 declares `const DeformationOutputInterface * GetDeformationInterface() const` (the non-const twin is :130), and the DWARF call lists of the effects unit name InputBuffer::GetDeformationInterface (_compile/BrnEffectsUnity.cpp). ARTIST returns this + 0x7BA0, mDeformationInterface (DWARF EffectsModuleIO.h:46), behind the read-lock assert 'Not locked for reading' streamed at EffectsModuleIO.h line 131 (li r5,0x83 at 0x8227DBBC), the same shape as the neighbouring exported getters GetCameraInput 0x8227D940 (:119), GetTimerStatusInterface 0x8227D9E8 (:123) and GetContactSpyInterface 0x8227DA90 (:127). Compiles 100.0 from our InputBuffer::GetDeformationInterface."
     }
   },
   "sdk_entry_groups": {
