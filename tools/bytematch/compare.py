@@ -55,6 +55,7 @@ class Result:
     calls_unverified: int = 0
     calls_wrong: list = field(default_factory=list)
     data_checked: int = 0
+    strings_checked: int = 0      # the part of data_checked that is string literals
     data_unchecked: int = 0
     data_wrong: list = field(default_factory=list)
     unknown_relocs: int = 0
@@ -136,12 +137,16 @@ def _artist_string(artist: Artist, address: int, symbol: str, limit: int = 512) 
 
 
 def _string_text(data: bytes, symbol: str) -> str:
+    """The text for a report: up to the terminator, control characters written as \\xNN (a record
+    row holds no newline)."""
     wide = STRING_LITERAL.match(symbol).group(1) == "1"
     if wide:
         units = [data[k:k + 2] for k in range(0, len(data) - 1, 2)]
         end = units.index(b"\0\0") if b"\0\0" in units else len(units)
-        return b"".join(units[:end]).decode("utf-16-be", "replace")
-    return data.split(b"\0")[0].decode("latin-1")
+        text = b"".join(units[:end]).decode("utf-16-be", "replace")
+    else:
+        text = data.split(b"\0")[0].decode("latin-1")
+    return "".join(c if " " <= c != "\x7f" else f"\\x{ord(c):02x}" for c in text)
 
 
 def call_names(obj: ObjectFile, index: int) -> list:
@@ -309,6 +314,7 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
                 got = b""
             if got == want:
                 result.data_checked += 1
+                result.strings_checked += 0 if literal else 1
             elif literal:
                 result.data_wrong.append({"at": reloc.offset, "symbol": symbol, "artist": got.hex()})
             else:

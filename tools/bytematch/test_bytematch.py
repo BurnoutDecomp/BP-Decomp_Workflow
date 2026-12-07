@@ -542,12 +542,13 @@ def test_string_literal_is_checked_by_content():
     good = FakeArtist([(address, "F", words)], _image_string(text_at, b"d:\\Foo.cpp\0"))
     result = compare(obj.functions()[0], obj, good, address, 12)
     assert result.status == "exact" and result.data_checked == 1 and not result.data_unchecked
-    bad = FakeArtist([(address, "F", words)], _image_string(text_at, b"D:\\Bar.cpp is longer\0"))
+    bad = FakeArtist([(address, "F", words)], _image_string(text_at, b"D:\\Bar.cpp is longer\n\0"))
     result = compare(obj.functions()[0], obj, bad, address, 12)
     assert result.status == "nonmatching" and result.data_wrong[0]["symbol"] == name
-    # The report shows both texts whole, ARTIST's read to its own terminator.
+    # The report shows both texts whole, ARTIST's read to its own terminator, control characters
+    # escaped (a record row holds no newline: remote.check_record refuses one).
     assert result.data_wrong[0]["ours"] == "d:\\Foo.cpp"
-    assert result.data_wrong[0]["artist"] == "D:\\Bar.cpp is longer"
+    assert result.data_wrong[0]["artist"] == "D:\\Bar.cpp is longer\\x0a"
 
 
 def test_string_literal_prefix_of_a_longer_artist_string_is_wrong():
@@ -845,6 +846,31 @@ def test_sdk_address_taken_leaf_requires_matching_pointer_and_archive_data(monke
     image.memory[caller + 4] = struct.pack(">I", 0x386B2004)
     with pytest.raises(ValueError, match="no matching address witness"):
         Artist(pack=pack, read=read)
+
+
+def test_sdk_leaf_archive_string_literal_counts_once_when_the_comparator_checks_it(monkeypatch, tmp_path):
+    # The comparator checks a `??_C@` string by content (data_checked, not data_unchecked); the
+    # archive proof that also names it must still account for every data reference exactly once.
+    caller, leaf, text_at = 0x821F1000, 0x821F2000, 0x832BB854
+    name = "??_C@_03ABCDEFGH@abc?$AA@"
+    image = FakeArtist([(caller, "Setup", [0x3D60821F, 0x386B2000, BLR]),
+                        (leaf, "StringLeaf", [0x3D60832C, 0x386BB854, BLR])], _image_string(text_at, b"abc\0"))
+
+    def read(address, size):
+        return b"" if address == PDATA_START else image.read(address, size)
+
+    proof = {"symbol": "StringLeaf", "size": 12, "lib": "sdk.lib", "member": "text.obj",
+             "archive_symbol": "StringLeaf", "caller": f"0x{caller:08X}",
+             "refhi_site": f"0x{caller:08X}", "reflo_site": f"0x{caller + 4:08X}",
+             "archive_literals": {name: {"address": f"0x{text_at:08X}", "size": 4}}}
+    pack = {f"0x{caller:08X}": {"name": "Setup", "n": 3},
+            f"0x{leaf:08X}": {"unlisted": True, "sdk_leaf": proof}}
+    art = Artist(pack=pack, read=read)
+    obj = coff.ObjectFile(make_object([("StringLeaf", [0x3D600000, 0x386B0000, BLR],
+                                       [(0, name, coff.REL_REFHI), (4, name, coff.REL_REFLO)])],
+                                      data={name: b"abc\0"}))
+    monkeypatch.setattr(sdk, "library_functions", lambda *_, **__: [("sdk.lib", "text.obj", obj, obj.functions()[0], False)])
+    assert sdk.verify_leaf_providers(art, tmp_path)[leaf]["symbol"] == "StringLeaf"
 
 
 def test_sdk_initializer_requires_archive_registration_and_linked_data_target(monkeypatch, tmp_path):
