@@ -679,7 +679,8 @@
         "BrnReplays::DebugComponent::Destruct": "src/GameSource/Replays/BrnReplayDebugComponent.cpp",
         "CgsNetwork::NetworkManager::OnGameStart": "src/GameShared/GameClasses/Network/CgsNetworkManager.cpp",
         "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceCustomCommands.cpp",
-        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "src/GameSource/Network/Managers/X360/BrnNetworkBuddyManagerX360.cpp"
+        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "src/GameSource/Network/Managers/X360/BrnNetworkBuddyManagerX360.cpp",
+        "CgsResource::GtByteSwap": "src/GameShared/GameClasses/System/Resource/CgsResourceID.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -730,7 +731,8 @@
         "BrnReplays::DebugComponent::Destruct": "ReplayModule::Destruct 0x82652878 calls the shared empty body 0x8284CB38 where ours calls BrnReplays::DebugComponent::Destruct (its only statement is the empty base CgsDev::DebugComponent::Destruct); state lane round 21: ReplayModule::Destruct differs only by that callee name (93.8).",
         "CgsNetwork::NetworkManager::OnGameStart": "ARTIST BrnNetworkManager::OnGameStart 0x82588980 calls the relocation-free 4-byte blr 0x8284CB38 at 0x825889F4 with r3 = this, r4 = the Time temporary (the result of CgsSystem::Time::Time at 0x825889E4) and r5 = the frame count narrowed to 16 bits (clrlwi r5,r30,16 at 0x825889F0): the by-value (Time, uint16_t) argument list of NetworkManager::OnGameStart (DWARF CgsNetworkManager.h:276 and :508). The console's base hook is empty, so our CgsNetworkManager.cpp definition is the same four bytes (`blr`, no relocations); the sibling hooks OnGameFinish 0x82894280, OnRoundStart and OnRoundFinish keep real bodies and are called by their own addresses.",
         "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "ARTIST BrnServerInterfaceBase::Destruct 0x82589B88 resets the embedded BrnServerInterfaceCustomCommands inline (r3 = this + 0xBA8: stores to +0x10, +0x24, +0x28, +0x14, +0x18, +0x1C and the constant 11 into +0x20, 0x82589C10..0x82589C28) and then calls the relocation-free 4-byte blr 0x8284CB38 at 0x82589C2C with that same r3: the base component's empty Destruct, called after the leaf reset as every other embedded component's base Destruct is. Our CgsNetwork::ServerInterfaceCustomCommands::Destruct (CgsServerInterfaceCustomCommands.cpp:29) is an empty body, the same four bytes, and its sibling lifecycle hooks Prepare / Release already fold onto the shared `return true` body 0x82C296C8. D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function; CgsDev::DebugComponent::Destruct (the call at 0x82589BA0 with r3 = this + 0xBE0) is already an alias of the same entry.",
-        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "ARTIST BrnNetworkManager::TriggerEventFromServerInterface 0x82598BE0 calls the relocation-free 4-byte blr 0x8284CB38 with r3 = this + 0x1EFC0 (addis r3,r31,2 ; addi r3,r3,-0x1040), the BuddyManagerX360 member whose vftable the manager constructor stores at 0x827E55F4 (r11 = this + 0x1EFC0), at 0x82598D54 (after OutputGameParameters), 0x825993DC (events 10 and 11) and 0x82599410 (after SuspendToLeaveGame). The PS3 body calls ._ZN10BrnNetwork15BuddyManagerPS320UpdateJoinableStatusEv from the same cases (BrnNetworkManager.cpp:1541, :1759 and the shared tail of cases 10 and 11). Our BuddyManagerX360::UpdateJoinableStatus is an empty body, the same four bytes (blr, no relocations). D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function."
+        "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "ARTIST BrnNetworkManager::TriggerEventFromServerInterface 0x82598BE0 calls the relocation-free 4-byte blr 0x8284CB38 with r3 = this + 0x1EFC0 (addis r3,r31,2 ; addi r3,r3,-0x1040), the BuddyManagerX360 member whose vftable the manager constructor stores at 0x827E55F4 (r11 = this + 0x1EFC0), at 0x82598D54 (after OutputGameParameters), 0x825993DC (events 10 and 11) and 0x82599410 (after SuspendToLeaveGame). The PS3 body calls ._ZN10BrnNetwork15BuddyManagerPS320UpdateJoinableStatusEv from the same cases (BrnNetworkManager.cpp:1541, :1759 and the shared tail of cases 10 and 11). Our BuddyManagerX360::UpdateJoinableStatus is an empty body, the same four bytes (blr, no relocations). D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function.",
+        "CgsResource::GtByteSwap": "ARTIST BrnMassive::MassiveLookupTable::FixUp 0x8267F0D8 and FixDown 0x8267F138 loop over the table's items (count at +0, item base at +4, 64-byte items) and call the relocation-free 4-byte blr 0x8284CB38 with r3 = the item base + the running offset + 0x20 (the scene ID inside the item): `addi r3,r11,0x20 ; bl 0x8284CB38` at 0x8267F114 and 0x8267F16C. The PS3 bodies (FixUp 0x80E96C, FixDown 0x80A0E8) call thunk 0x4C20A8 from the same loop, and that thunk branches to ._ZN11CgsResource10GtByteSwapERNS_2IDE, CgsResource::GtByteSwap(CgsResource::ID &). DWARF declares it at CgsResourceID.cpp:86 (`extern void GtByteSwap(ID &)`); the _compile entry of CgsSystemUnity.cpp:2861 (a member of the same unity as ARTIST's range 0x828D6938..0x82907FCC) lists the parameter lID and no local, an empty body. Our CgsResource::GtByteSwap(ID&) is the same four bytes (blr, no relocations). D7 condition met: the ARTIST caller lands on the shared address where our source names the folded function (the shared lane's MassiveLookupTable bodies call it)."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -26293,6 +26295,69 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST 0x827FC64C branches to the named 564-byte export at 0x827F8E08 from Im2dUntex::Construct. DecFIGS _compile/CgsGraphicsUnity.cpp:5544 names the ImRenderer<Basic2dColouredVertex> specialization and :5562 names its FillVertexDescriptorParameters."
+    },
+    "Attrib::Class::TablePolicy,1,96>::Clear": {
+      "symbol": "Attrib::CollectionHashMap::Clear",
+      "x360_address": "0x8280DBA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x8280DBA8 (200 B, frame, savegprlr_27) is VecHashMap<Attrib::Key,Attrib::Collection,Attrib::Class::TablePolicy,1,96>::Clear: it walks the bucket array (lhz count at +4), deletes every live Collection through the scalar deleting destructor 0x8280C510 (li r4,1), decrements the live count at +6 per node, then, when the shared refcount at +8 is zero, frees the bucket block through Attrib::TableFreeFunc 0x82802848 and zeroes the pointer, the capacity and the count (+0 / +4 / +6 / +0xA). Its one caller is ClassPrivate::~ClassPrivate 0x8280F4D8 (bl at 0x8280F56C), on ClassPrivate::mCollections, the CollectionHashMap member (DWARF attribprivate.h:344-351). The cut name is the template instance whose siblings the ledger already shows as CollectionHashMap (the class-keyed VecHashMap<...,96>)."
+    },
+    "MassiveAdClient3::CMassiveAdObjectTextureDynamic::T": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectTextureDynamic::Tick",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectTextureDynamic.cpp",
+      "x360_address": "0x82BDDB78",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectTextureDynamic::Tick. The 120-byte ARTIST body walks the slave list (this + 0x70) and returns the first non-zero result of the slot-3 virtual, exactly what our Tick does; it compiles to the same bytes in the same position among Suspend / Resume (0x82BDDC68 / 0x82BDDCD8).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectTextureDynamic::R": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectTextureDynamic::ReportImpressions",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectTextureDynamic.cpp",
+      "x360_address": "0x82BDDBF0",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectTextureDynamic::ReportImpressions. The 120-byte ARTIST body is the same slave-list walk with the next virtual slot, the shape of our ReportImpressions, and follows Tick at 0x82BDDB78.",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectAudioDynamic::Tic": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectAudioDynamic::Tick",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectAudioDynamic.cpp",
+      "x360_address": "0x82BDE098",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectAudioDynamic::Tick (same family as the TextureDynamic entry 0x82BDDB78).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectAudioDynamic::Rep": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectAudioDynamic::ReportImpressions",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectAudioDynamic.cpp",
+      "x360_address": "0x82BDE110",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectAudioDynamic::ReportImpressions (same family as the TextureDynamic entry 0x82BDDBF0).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectVideoDynamic::Tic": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectVideoDynamic::Tick",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectVideoDynamic.cpp",
+      "x360_address": "0x82BDE5A8",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectVideoDynamic::Tick (same family as the TextureDynamic entry 0x82BDDB78).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectVideoDynamic::Rep": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectVideoDynamic::ReportImpressions",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectVideoDynamic.cpp",
+      "x360_address": "0x82BDE620",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectVideoDynamic::ReportImpressions (same family as the TextureDynamic entry 0x82BDDBF0).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectModelDynamic::Tic": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectModelDynamic::Tick",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectModelDynamic.cpp",
+      "x360_address": "0x82BDEAD8",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectModelDynamic::Tick (same family as the TextureDynamic entry 0x82BDDB78).",
+      "name_evidence": true
+    },
+    "MassiveAdClient3::CMassiveAdObjectModelDynamic::Rep": {
+      "symbol": "MassiveAdClient3::CMassiveAdObjectModelDynamic::ReportImpressions",
+      "file": "SDKs/Packages/MassiveAd/MassiveAdClient3ObjectModelDynamic.cpp",
+      "x360_address": "0x82BDEB50",
+      "evidence": "The export is the exact prefix of CMassiveAdObjectModelDynamic::ReportImpressions (same family as the TextureDynamic entry 0x82BDDBF0).",
+      "name_evidence": true
     }
   },
   "sdk_entry_groups": {
@@ -43911,6 +43976,33 @@
       "caller": "0x8234A9E0",
       "call_site": "0x8234AF64",
       "evidence": "DWARF BrnScoringSystem.h:1146 declares `BurnoutSkillzData* GetBurnoutSkillzData(EActiveRaceCarIndex)`; the by-network-id overload (DWARF :1151) is the named 0x82311110. The body loops over the eight per-car records (stride 0x158 from this+0x5044) for the one whose first word equals its argument, asserting the loop index against 8 (`li r5,0x9b`), and tail-calls the named by-id overload 0x82311110 with that record's next word (this+0x5048+0x158*i). Callers in ARTIST: ModeManager::PostWorldUpdate 0x8234A9E0 (call site 0x8234AF64, the free-burn lobby road-rule-time arm; exact now), BurnoutSkillzManager::UpdateBurnoutSkillzTotals 0x82322C30, PostWorldUpdate 0x8233A560, ProcessGameEventInputQueuePreWorld 0x82345AC0 and PreWorldUpdate 0x8234D410. The native member compiles to this address word for word (144 B)."
+    },
+    "0x821F0FC0": {
+      "exported_name": "sub_821F0FC0",
+      "symbol": "CgsDev::StrStreamBase::operator<<",
+      "size": 376,
+      "tu": "src/GameShared/GameClasses/Development/CgsStrStream.cpp",
+      "caller": "0x825DE370",
+      "call_site": "0x825DE590",
+      "evidence": "DWARF CgsStrStream.h declares operator<<(Matrix44Affine) (h:1119 in the class dump; the _compile entries, e.g. BrnPhysicsUnity2.cpp:23076, name the parameter lMat and the sixteen float32_t locals lf00..lf33 at CgsStrStream.h:761..:776, none of them a call). The body: it loads the three axis rows and the translation row of the matrix (lvx128 at 0/0x10/0x20/0x30 of r4), spills each lane (lfs / stfd, the float arguments promoted to double for the vararg call), sets the fourth lane of the first three rows to 0.0 and the last to 1.0 (lfd 0x82001CA0 = 1.0, 0x82001CA8 = 0.0), loads the format pointer from the .data word 0x82F31970 (the KAC_MATRIX44 slot, DWARF CgsStrStream.h:61: its string at 0x820DBED8 is `\\n(%f, %f, %f, %f)\\n` four times) and calls StrStreamBase::AppendFormat 0x82817720 with those 16 doubles, then returns the stream (`mr r3,r31`). 25 callers (xrefs_to), among them PropInstance::SetTransform 0x825DE370, whose DWARF local lStrStream (BrnPropInstance.h:243) is the streamed assert that prints the transform: `bl 0x821F0FC0` at 0x825DE590. The sibling copies of the other value types are already identified the same way (0x82203F70 Vector3, 0x821F0F40 f32, 0x821F0EC8 u32). Physnd's CreatePart (0x826269A0 calls it) waits on the name."
+    },
+    "0x82208958": {
+      "exported_name": "sub_82208958",
+      "symbol": "BrnDirector::Camera::TextFileWriteSerialiser::Serialise",
+      "size": 104,
+      "tu": "src/GameSource/Director/Camera/Utils/BrnLookerSerialise.cpp",
+      "caller": "0x82216198",
+      "call_site": "0x82216424",
+      "evidence": "DWARF Serialisation.h:754 declares `void Serialise(const char*, bool&)` on TextFileWriteSerialiser (the _compile hint entry lists `lacBuffer` :758 and the int `liTemp` :759). ARTIST's body loads the flag into a saved register before the FormatName call (0x82216164-style order), calls FormatName 0x821F6128 and fprintf('%s : %d\\n'). Called out of line by Looker::Parameters::Serialise<TextFileWriteSerialiser> 0x82216198 at 0x82216424, 0x82216438, 0x8221644C and 0x82216460 (the other Write instances inline it). The native header-inline member compiles to this address word for word (104 B); its siblings 0x82208878 (f32, registry-named) and 0x822089C0 (Vector3, the next entry) carry the same name."
+    },
+    "0x822089C0": {
+      "exported_name": "sub_822089C0",
+      "symbol": "BrnDirector::Camera::TextFileWriteSerialiser::Serialise",
+      "size": 488,
+      "tu": "src/GameSource/Director/Camera/Utils/BrnTextFileWriteSerialiser.cpp",
+      "caller": "0x82216020",
+      "call_site": "0x82216044",
+      "evidence": "DWARF Serialisation.h:768 declares `void Serialise(const char*, Vector3&)` on TextFileWriteSerialiser (the _compile hint entry lists the locals `lacBuffer` :770 and `lStrStream` :771). ARTIST's body writes the three components as three unrolled blocks: it constructs a 64-byte label StrStream on its frame, then per component resets it, streams the name (operator<<(const char*) substitutes <NULLSTRING> for a null) and the suffix literal (': x' 0x8200653C, ': y' 0x82006538, ': z' 0x82006534), and when the file is open calls the private FormatName 0x821F6128 and fprintf('%s : %f\\n') with the lane's float. Callers: CameraRig::Params::Serialise<TextFileWriteSerialiser> 0x82216020 (call sites 0x82216044 and 0x82216058), and the other Parameters::Serialise<TextFileWriteSerialiser> instances with a Vector3 field. The native member compiles to this address word for word (488 B); the Read counterpart (0x82219AE0, named) is exact the same way."
     }
   },
   "native_leaf_functions": {
