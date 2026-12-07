@@ -10,7 +10,9 @@ EXACT means all of these hold:
     value at the address ARTIST loads it from;
   * every pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal we reference
     (an assert's file and message, a format, a name) holds the same bytes, terminator
-    included, at the address ARTIST loads.
+    included, at the address ARTIST loads;
+  * every function address we load as data (a callback, a function-pointer argument)
+    names the function ARTIST loads there, when ARTIST names it.
 Data relocations to other symbols are masked, not checked (counted as unchecked).
 
 The SCORE is a fuzzy instruction match for everything that is not exact: both bodies
@@ -26,7 +28,7 @@ import struct
 
 from coff import (Function, ObjectFile, resolve_symbol, RELOC_FIELD, NOT_A_FIELD, REL_REL24, REL_REL14,
                   REL_REFHI, REL_REFLO, REL_ADDR32, be_words, function_unwind_records)
-from artist import Artist, demangle, normal_name
+from artist import Artist, TEXT_END, TEXT_START, demangle, normal_name
 
 LITERAL = re.compile(r"^__(?:real|xmm|vec|m128)@([0-9a-fA-F]{8}|[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
 # A string literal pooled by /GF: `??_C@_0` narrow, `??_C@_1` wide (UTF-16), in its own COMDAT.
@@ -59,6 +61,7 @@ class Result:
     calls_wrong: list = field(default_factory=list)
     data_checked: int = 0
     strings_checked: int = 0      # the part of data_checked that is string literals
+    code_refs_checked: int = 0    # the part of data_checked that is a function address loaded as data
     data_unchecked: int = 0
     data_wrong: list = field(default_factory=list)
     unknown_relocs: int = 0
@@ -326,10 +329,27 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
             # Pooled `??_C@` strings require a zero addend; unpooled `/GF-` `$SG<N>` strings allow
             # a signed 16-bit addend off their anchor within the same pure data section.
             text = None if literal else string_literal_bytes(obj, reloc.symbol, ours[i] & 0xFFFF)
-            if not literal and text is None:
-                result.data_unchecked += 1
-                continue
             highs = [h for h in refhi.get(reloc.symbol, []) if h <= i]
+            if not literal and text is None:
+                # A function's address loaded as data (a callback, a function-pointer argument or
+                # table entry): the words match whatever function the relocation names, so the
+                # name is checked as a call target is. Other data stays masked (unchecked).
+                target = refhi_lo_address(theirs[highs[-1]], theirs[i]) if highs else None
+                name = artist.name_at(target) if target is not None and not ours[i] & 0xFFFF \
+                    and TEXT_START <= target < TEXT_END else None
+                if name is None:
+                    result.data_unchecked += 1
+                elif any(artist.matches_name(target, candidate) for candidate in call_names(obj, reloc.symbol)):
+                    result.data_checked += 1
+                    result.code_refs_checked += 1
+                elif artist.folded_names.get(target):
+                    # A linker-folded body: its exported name is one of several identical functions,
+                    # and the registry's alias list may not name ours yet. Unverified, not wrong.
+                    result.data_unchecked += 1
+                else:
+                    result.data_wrong.append({"at": reloc.offset, "symbol": symbol,
+                                              "ours": call_names(obj, reloc.symbol)[0], "artist": name})
+                continue
             if not highs:
                 result.data_unchecked += 1
                 continue

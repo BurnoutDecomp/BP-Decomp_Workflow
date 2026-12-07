@@ -78,17 +78,18 @@ Not for:
 
 | Verdict | Meaning |
 |---|---|
-| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from; every pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal (an assert's file and message, a format) holds the same bytes, terminator included, at the address ARTIST loads. |
+| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from; every pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal (an assert's file and message, a format) holds the same bytes, terminator included, at the address ARTIST loads; every function address the code loads as data (a callback, a job entry) names the function ARTIST loads there (when ARTIST names it and the address is not a recorded linker fold). |
 | `nonmatching` | A body compiles and pairs by name, but differs. `score` is the fuzzy instruction match (0-100), address-shaped fields abstracted on both sides. Only `exact` scores 100. |
 | `missing` | A named game function no object of the native tree defines. |
 | `sdk` | Byte-identical to code the XDK provides: a function of its `lib/xbox` libraries, one of the CRT's register save/restore entry points (`__savegprlr_N`, `__restfpr_N`, ...), or a XEX import stub the linker emits for a kernel, XAM or network import. Linked, never written. |
 | `unnamed` | Not yet named in the ledger: nothing can pair with it until it is. |
 | `unpaired` | (records only) a function our object defines with no ARTIST function of that name: inlined on the console, a helper of ours, or a name that differs. Not progress either way. |
 
-What `exact` does **not** check: data relocations other than literal pools, pooled `??_C@`
-strings and unpooled `/GF-` `$SG<N>` strings are masked (a store to the wrong global matches if
+What `exact` does **not** check: data relocations other than literal pools, function addresses,
+pooled `??_C@` strings and unpooled `/GF-` `$SG<N>` strings are masked (a store to the wrong global matches if
 the instruction is the same, as does a reference into the middle of a `??_C@` literal), and a
-call to an ARTIST function with no name is counted as unverified, not wrong. Read the
+call to an ARTIST function with no name, or a function address loaded where ARTIST's target is
+unnamed or a recorded fold, is counted as unverified, not wrong. Read the
 `calls_unverified` and `data_unchecked` counts in the record before calling a function finished.
 
 ## The loop

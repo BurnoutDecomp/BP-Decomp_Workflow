@@ -9,6 +9,7 @@ import gzip
 import json
 import runpy
 import struct
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -1950,3 +1951,46 @@ def test_attested_native_exception_scope_requires_matching_metadata(monkeypatch)
     obj.sections[3].data = xdata
     obj.sections[2].relocs.pop()
     assert compare(fn, obj, art, begin, 12).status == "nonmatching"
+
+
+def _code_address_load(target, name):
+    hi, lo = (target + 0x8000) >> 16, target & 0xFFFF
+    artist_words = [0x3D600000 | hi, 0x388B0000 | lo, BLR]   # lis r11,@ha ; addi r4,r11,@l ; blr
+    ours = [0x3D600000, 0x388B0000, BLR]
+    relocs = [(0, name, coff.REL_REFHI), (0, name, coff.REL_PAIR), (4, name, coff.REL_REFLO)]
+    return artist_words, ours, relocs
+
+
+def test_function_address_loaded_as_data_is_checked_by_name():
+    # A callback or a function-pointer argument: `lis/addi` of a code address. The words match
+    # whatever function the relocation names, so the name must be checked like a call target.
+    address, callee = 0x82200000, 0x82200100
+    words, ours, relocs = _code_address_load(callee, "Callback")
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)]))
+    good = FakeArtist([(address, "F", words), (callee, "Callback", [BLR])])
+    result = compare(obj.functions()[0], obj, good, address, 12)
+    assert result.status == "exact" and result.data_checked == 1 and result.code_refs_checked == 1
+    assert not result.data_unchecked
+    bad = FakeArtist([(address, "F", words), (callee, "OtherCallback", [BLR])])
+    result = compare(obj.functions()[0], obj, bad, address, 12)
+    assert result.status == "nonmatching"
+    assert result.data_wrong == [{"at": 4, "symbol": "Callback", "ours": "Callback", "artist": "OtherCallback"}]
+
+
+def test_unnamed_function_address_loaded_as_data_stays_unchecked():
+    address, callee = 0x82200000, 0x82200100
+    words, ours, relocs = _code_address_load(callee, "Callback")
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)]))
+    art = FakeArtist([(address, "F", words), (callee, "sub_82200100", [BLR])])
+    result = compare(obj.functions()[0], obj, art, address, 12)
+    assert result.status == "exact" and result.data_unchecked == 1 and not result.code_refs_checked
+
+
+def test_data_address_outside_code_stays_unchecked():
+    # A global in .data: not a function, so the name check does not apply (still masked).
+    address, slot = 0x82200000, 0x82F00010
+    words, ours, relocs = _code_address_load(slot, "?gpGlobal@@3PAHA")
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)]))
+    art = FakeArtist([(address, "F", words)])
+    result = compare(obj.functions()[0], obj, art, address, 12)
+    assert result.status == "exact" and result.data_unchecked == 1 and not result.code_refs_checked

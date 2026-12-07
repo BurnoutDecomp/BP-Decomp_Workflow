@@ -194,9 +194,10 @@ def _verify_archive_data(artist, address, fn, obj, proof, result, *, local_branc
 
 def _verify_data_targets(artist, address, fn, obj, expected, result):
     # The proof must account for every data reference the comparator could not check by value,
-    # plus the string literals it checked by content (which the proof also names, by address).
+    # plus the string literals and function addresses it checked (which the proof also names).
     checked = _linked_data_targets(artist, address, fn, obj, expected.keys())
-    return (checked is not None and len(checked) == result.data_unchecked + result.strings_checked
+    return (checked is not None
+            and len(checked) == result.data_unchecked + result.strings_checked + result.code_refs_checked
             and {name: address for _, name, address in checked} == expected
             and all(expected[name] == address for _, name, address in checked))
 
