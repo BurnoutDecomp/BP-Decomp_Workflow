@@ -43848,6 +43848,15 @@
       "tu": "src/GameShared/GameClasses/Network/Time/CgsStartTimeManager.cpp",
       "caller": "0x8289B068",
       "call_site": "0x8289B090"
+    },
+    "0x8231E408": {
+      "exported_name": "sub_8231E408",
+      "symbol": "BrnGameState::ScoringSystem::GetBurnoutSkillzData",
+      "size": 144,
+      "tu": "src/GameSource/GameState/ModeManager/Scoring/BrnScoringSystem_Lookup.cpp",
+      "caller": "0x8234A9E0",
+      "call_site": "0x8234AF64",
+      "evidence": "DWARF BrnScoringSystem.h:1146 declares `BurnoutSkillzData* GetBurnoutSkillzData(EActiveRaceCarIndex)`; the by-network-id overload (DWARF :1151) is the named 0x82311110. The body loops over the eight per-car records (stride 0x158 from this+0x5044) for the one whose first word equals its argument, asserting the loop index against 8 (`li r5,0x9b`), and tail-calls the named by-id overload 0x82311110 with that record's next word (this+0x5048+0x158*i). Callers in ARTIST: ModeManager::PostWorldUpdate 0x8234A9E0 (call site 0x8234AF64, the free-burn lobby road-rule-time arm; exact now), BurnoutSkillzManager::UpdateBurnoutSkillzTotals 0x82322C30, PostWorldUpdate 0x8233A560, ProcessGameEventInputQueuePreWorld 0x82345AC0 and PreWorldUpdate 0x8234D410. The native member compiles to this address word for word (144 B)."
     }
   },
   "native_leaf_functions": {
