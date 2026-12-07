@@ -25637,6 +25637,12 @@
       "x360_address": "0x82876F18",
       "byte_match": true,
       "evidence": "TRUNCATED EXPORT (the name ends after `GetLogi`). DWARF CgsServerInterfaceConnection.h:185 declares `ELoginStatus GetLoginStatus()` (_compile/CgsNetworkUnity.cpp:2356). The body (the lobby login ref at server interface +0x7C: ref == 0 -> E_LOGIN_STATUS_NUM 14, LobbyLoginGetContext, LobbyLoginGetStatus != 0 -> E_LOGIN_STATUS_BUSY 13, else the context) is exact against this address (net_cmpaddr.py CgsServerInterfaceConnection.cpp GetLoginStatus 82876F18: exact 100.0, 140 B). Its caller LoginManagerBase::UpdateLoggingIn 0x8254FA10 (576 B) switches on the result (bl 0x82876F18 at 0x8254FA78) and is 91.7 with that call name the only differing line."
+    },
+    "BrnDirector::WorldMap::GetLanePositionNearestPointWithDispla": {
+      "symbol": "BrnDirector::WorldMap::GetLanePositionNearestPointWithDisplacement",
+      "x360_address": "0x8221D078",
+      "byte_match": true,
+      "evidence": "The export name is truncated at 60 characters. DWARF BrnDirectorWorldMap.h:87 declares `LanePosition GetLanePositionNearestPointWithDisplacement(Vector3, Vector3) const` and the compile-unit dump of BrnDirectorWorldMap.cpp:398 lists its locals (lNearest, lpHull, lProspectivePosition, luSection, lRung, lNearestDistance, lpSection, luRung, lSqDistance) and call list (operator->, GetHullIndexForPoint, GetSection, GetVecFloat_Zero, CalcPositionAtParameter, operator-, MagnitudeSquared, operator<, operator+=, GetNumSegments, Max<int32_t>, Dot, operator>). ARTIST's only caller is BrnDirector::WorldMap::GetSafePositionNearestPointWithDisplacement 0x8223BA78. The native body (552 B, sret LanePosition, v1 / v2 the two Vector3 arguments) equals the address word for word outside its relocation fields."
     }
   },
   "sdk_entry_groups": {
@@ -44279,6 +44285,14 @@
       "caller": "0x828A88B0",
       "call_site": "0x828A88C4",
       "evidence": "Export hole (IDA wrote no function here): 0x827F7878..0x827F78C0, 76 bytes, frameless, ending in blr at 0x827F78C0 with a zero pad word after it; no .pdata record. DWARF materialcrc32.h:47 declares `ResourceDescriptor GetResourceDescriptor()` on MaterialCRC32 (a global-scope struct, so no namespace). The only caller is RwMaterialCRC32ResourceType::GetSerialisedResourceDescriptor 0x828A88B0, a thin forwarder that passes its own hidden result pointer through with the `bl` at 0x828A88C4 (mr r31,r3 ; bl ; mr r3,r31). The body seeds five {0, 1} entries of the result in r3 and copies a {12, 4} temporary into entry 0 with one ld / std (li r9,0xC ; stw r9,-0x10(r1) ; li r9,4 ; stw r9,-0xC(r1) ; ld r9,-0x10(r1) ; std r9,0(r3)): rw::ResourceDescriptor(sizeof(MaterialCRC32), alignof(MaterialCRC32)), DWARF resourcetarget.h:105. Our materialcrc32.cpp compiles the 76 bytes identical to ARTIST with no relocations."
+    },
+    "0x8232FDA0": {
+      "exported_name": "BrnGameState::GameMode::SendEvent",
+      "symbol": "BrnGameState::GameMode::SendEvent",
+      "previous_size": 168,
+      "size": 180,
+      "fallthrough": true,
+      "evidence": "IDA cut the export at 0x8232FE48 (168 B), after an instruction (4C9A0020) that falls through into 3 more word(s) ending with an unconditional transfer (4E800020) at 0x8232FE50; the next word is alignment padding."
     }
   },
   "sdk_archive_splits": {
