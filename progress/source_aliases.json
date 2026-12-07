@@ -677,7 +677,8 @@
         "CgsDev::DebugUI::Window::Update": "src/GameShared/GameClasses/Development/DebugSystem/Core/UI/CgsWindow.cpp",
         "CgsGraphics::Camera::Prepare": "src/GameShared/GameClasses/Graphics/CgsCamera.cpp",
         "BrnReplays::DebugComponent::Destruct": "src/GameSource/Replays/BrnReplayDebugComponent.cpp",
-        "CgsNetwork::NetworkManager::OnGameStart": "src/GameShared/GameClasses/Network/CgsNetworkManager.cpp"
+        "CgsNetwork::NetworkManager::OnGameStart": "src/GameShared/GameClasses/Network/CgsNetworkManager.cpp",
+        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceCustomCommands.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -726,7 +727,8 @@
         "CgsDev::DebugUI::Window::Update": "DWARF CgsWindow.h declares `virtual void Update(float32_t, CgsDev::DebugUI::InputEvent)` defined at CgsWindow.cpp:216; our body (CgsWindow.cpp, a CgsDevelopmentUnity member) is empty, a 4-byte blr with no relocations. ARTIST has no standalone symbol for it: CgsResource::DebugPoolTypeList::Update 0x828EE9A8 opens with `bl 0x8284CB38` at 0x828EE9B8, exactly where our source calls the base CgsDev::DebugUI::Window::Update(lfTimeStep, leEvent), and with that call target aliased the function is byte-identical (99.1 now, at x360 bm-core after the DebugPoolTypeList change; the only difference is this call's name). 0x8284CB38 is the shared folded blr already aliased for BaseCollisionGenerator::Destruct and others.",
         "CgsGraphics::Camera::Prepare": "DWARF CgsCamera.h:69 / CgsCamera.cpp:67 declare Camera::Prepare(), an empty body (the native body is the same 4-byte blr, no relocations). The PS3 export of WorldModule::GenerateFrustumQueries (0xA75930) calls Camera::Construct then Camera::Prepare on its function-static camera, and ARTIST WorldModule::GenerateFrustumQueries 0x827DADF8 calls 0x827F94E8 (Camera::Construct) at 0x827DAF64 and the 0x8284CB38 fold at 0x827DAF6C; GenerateDispatchLists 0x827D1CE8 does the same at 0x827D1FD0 / 0x827D1FD8. With the alias in place GenerateFrustumQueries measures exact (checked in memory).",
         "BrnReplays::DebugComponent::Destruct": "ReplayModule::Destruct 0x82652878 calls the shared empty body 0x8284CB38 where ours calls BrnReplays::DebugComponent::Destruct (its only statement is the empty base CgsDev::DebugComponent::Destruct); state lane round 21: ReplayModule::Destruct differs only by that callee name (93.8).",
-        "CgsNetwork::NetworkManager::OnGameStart": "ARTIST BrnNetworkManager::OnGameStart 0x82588980 calls the relocation-free 4-byte blr 0x8284CB38 at 0x825889F4 with r3 = this, r4 = the Time temporary (the result of CgsSystem::Time::Time at 0x825889E4) and r5 = the frame count narrowed to 16 bits (clrlwi r5,r30,16 at 0x825889F0): the by-value (Time, uint16_t) argument list of NetworkManager::OnGameStart (DWARF CgsNetworkManager.h:276 and :508). The console's base hook is empty, so our CgsNetworkManager.cpp definition is the same four bytes (`blr`, no relocations); the sibling hooks OnGameFinish 0x82894280, OnRoundStart and OnRoundFinish keep real bodies and are called by their own addresses."
+        "CgsNetwork::NetworkManager::OnGameStart": "ARTIST BrnNetworkManager::OnGameStart 0x82588980 calls the relocation-free 4-byte blr 0x8284CB38 at 0x825889F4 with r3 = this, r4 = the Time temporary (the result of CgsSystem::Time::Time at 0x825889E4) and r5 = the frame count narrowed to 16 bits (clrlwi r5,r30,16 at 0x825889F0): the by-value (Time, uint16_t) argument list of NetworkManager::OnGameStart (DWARF CgsNetworkManager.h:276 and :508). The console's base hook is empty, so our CgsNetworkManager.cpp definition is the same four bytes (`blr`, no relocations); the sibling hooks OnGameFinish 0x82894280, OnRoundStart and OnRoundFinish keep real bodies and are called by their own addresses.",
+        "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "ARTIST BrnServerInterfaceBase::Destruct 0x82589B88 resets the embedded BrnServerInterfaceCustomCommands inline (r3 = this + 0xBA8: stores to +0x10, +0x24, +0x28, +0x14, +0x18, +0x1C and the constant 11 into +0x20, 0x82589C10..0x82589C28) and then calls the relocation-free 4-byte blr 0x8284CB38 at 0x82589C2C with that same r3: the base component's empty Destruct, called after the leaf reset as every other embedded component's base Destruct is. Our CgsNetwork::ServerInterfaceCustomCommands::Destruct (CgsServerInterfaceCustomCommands.cpp:29) is an empty body, the same four bytes, and its sibling lifecycle hooks Prepare / Release already fold onto the shared `return true` body 0x82C296C8. D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function; CgsDev::DebugComponent::Destruct (the call at 0x82589BA0 with r3 = this + 0xBE0) is already an alias of the same entry."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -26204,6 +26206,12 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "DecFIGS BrnStaticSoundMap.cpp:241 declares GetSubRegionDescriptor; the symbol at 0x809BE8 names the same const scalar Vector3Template<float>& method. Its scalar bounds copies, half-open X/Z bounds tests and signed cell lookup match ARTIST 0x8267AF10-0x8267AFBC. The XDK comparison of the current truncated spelling verifies all 176 bytes."
+    },
+    "CgsContainers:": {
+      "symbol": "CgsResource::ResourcePtr<CgsContainers::Dictionary<ICE::ICETakeData>>::GetMemoryResource",
+      "x360_address": "0x82679020",
+      "name_evidence": true,
+      "evidence": "The mutable (non-const) overload; IDA truncates its export to CgsContainers:. ARTIST 0x8267BDC8 branches to this extent. The callee loads line 581 at 0x826790A0 and calls FireAssert at 0x826790AC. DecFIGS ICEList.h:62 gives a mutable resource reference and PS3 0x8197C0 identifies the mutable call. The distinct const copy at 0x82678F80 asserts at line 599 and has its own registry entry. Called from ICEList 0x8267BD18 at 0x8267BDC8. Pairing: both overloads share one normalized name, and measure_object pairs each emitted body with its best-scoring ARTIST address, so the exact const copy keeps 0x82678F80."
     }
   },
   "sdk_entry_groups": {
@@ -43805,14 +43813,14 @@
       "evidence": "DWARF BrnScoringSystem.h:907 declares `bool GetPlayerDisconnected(EActiveRaceCarIndex) const` (the by-player-id overload at :911 is the named 0x8231DA00). The body's assert names that header (line 1900, the range check on the active race-car index) and it calls the const GetCarData (0x8231DC18) twice, once for the null test and once for the read of the disconnected byte at +0x69. ARTIST inlines it into ModeManager::HandleOnlineTeamCheckForModeFinished (0x82328910, exact now) and calls this standalone copy from StartModeIntro 0x82343018, SendModeStopMessages 0x8234BEC0 and HandleNewHostEvent 0x8234CC48. The native header-inline member compiles to this address word for word (136 B).",
       "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp"
     },
-    "0x82679020": {
-      "exported_name": "CgsContainers:",
-      "symbol": "CgsResource::ResourcePtr<CgsContainers::Dictionary<ICE::ICETakeData>>::GetMemoryResource",
-      "size": 160,
-      "tu": "src/SharedClasses/DataLists/ICEList.cpp",
-      "caller": "0x8267BD18",
-      "call_site": "0x8267BDC8",
-      "evidence": "The mutable (non-const) overload; IDA truncates its export to CgsContainers:. ARTIST 0x8267BDC8 branches to this extent. The callee loads line 581 at 0x826790A0 and calls FireAssert at 0x826790AC. DecFIGS ICEList.h:62 gives a mutable resource reference and PS3 0x8197C0 identifies the mutable call. The distinct const copy at 0x82678F80 asserts at line 599 and has its own registry entry. Pairing: both overloads share one normalized name, and measure_object pairs each emitted body with its best-scoring ARTIST address, so the exact const copy keeps 0x82678F80."
+    "0x82891BF0": {
+      "exported_name": "sub_82891BF0",
+      "symbol": "CgsNetwork::StartTimeManager::UnregisterMessages",
+      "size": 244,
+      "evidence": "The no-argument overload of the private StartTimeManager::UnregisterMessages (the one-argument overload is 0x8287CE00, already named UnregisterMessages). DWARF CgsStartTimeManager.h:179 declares `void UnregisterMessages()` and h:183 `void UnregisterMessages(NetworkPlayerID)`; CgsStartTimeManager.cpp:726 defines the no-argument one with the locals lPlayerID (:730, loop scope) and lpNetPlayer (:733, loop scope), :684 the one-argument one. ARTIST body (244 B, frame 0x70, r31 = this): asserts mpPlayerManager (this+0x714, FireAssert line 0x327 = 807 in the CgsStartTimeManager.cpp file string 0x820EC420), starts a player id at -1, loops PlayerManager::GetNextPlayerID(&id, 1) (0x8288FC40), looks the player up in the manager's player table (the inlined GetPlayerByID: count at +0x23E0, 12-byte entries at +0x2378) and, when the player exists, calls UnregisterMessages(id) 0x8287CE00 at 0x82891CB0. The line is the same +81 shift from DWARF's :726 that the neighbours show (AddPlayer :754 -> assert 839, RemovePlayer :796 -> 877, Disconnected :821 -> 902). Callers: StartTimeManager::Release 0x8289B068 (bl at 0x8289B090, r3 = this) and StartTimeManager::Disconnected 0x8289B1E8 (bl at 0x8289B270, r3 = this); both are named exports whose DWARF members call it (Release :497, Disconnected :821 through its inlined TimeManager::Disconnected). Our no-argument overload (CgsStartTimeManager.cpp:426) is the same loop; with the entry it measures exact.",
+      "tu": "src/GameShared/GameClasses/Network/Time/CgsStartTimeManager.cpp",
+      "caller": "0x8289B068",
+      "call_site": "0x8289B090"
     }
   },
   "native_leaf_functions": {
