@@ -26154,6 +26154,56 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA truncates the export name to `CgsSceneManager::SceneManagerEntity,10000,int>::GetNextObjectIndex`. DecFIGS dwarfdump CgsObjectPool.h:66 declares `int32_t GetNextObjectIndex(int) const` on ObjectPool<SceneManagerEntity,10000,int>. Its only caller is SceneManagerModule::RemoveAllOwnerVolumeInstances 0x828CDA70 (bl at 0x828CDB64, r3 = &mEntityManager, r4 = the previous index, result compared with -1 for the loop end). The body scans the occupancy BitArray<10000> (the +0x27108 field address, 0x2710 = 10000 bound at 0x828C35BC / 0x828C35C4) above the index it is given."
+    },
+    "??$ImportContactSpies@V?$ContactSpyQueue@VTrafficContact@ContactSpy@BrnPhysics@@$0BJA@@ContactSpy@BrnPhysics@@@Collisio": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::TrafficContact,400>>",
+      "x360_address": "0x826DD128",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<TrafficContact, 400> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F93C0 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "??$ImportContactSpies@V?$EventQueue@VDiscardedContact@ContactSpy@BrnPhysics@@$0BE@@CgsModule@@@CollisionStateManager@Co": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<CgsModule::EventQueue<BrnPhysics::ContactSpy::DiscardedContact,20>>",
+      "x360_address": "0x826DD1C0",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<DiscardedContact, 20> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F9408 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "??$ImportContactSpies@V?$EventQueue@VBrokenJointNotificationEvent@Deformation@BrnPhysics@@$09@CgsModule@@@CollisionStat": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<CgsModule::EventQueue<BrnPhysics::Deformation::BrokenJointNotificationEvent,10>>",
+      "x360_address": "0x826DD258",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<BrokenJointNotificationEvent, 10> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F9450 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "??$ImportContactSpies@V?$EventQueue@VDetachedPartNotificationEvent@Deformation@BrnPhysics@@$0DC@@CgsModule@@@CollisionS": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<CgsModule::EventQueue<BrnPhysics::Deformation::DetachedPartNotificationEvent,50>>",
+      "x360_address": "0x826DD2F0",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<DetachedPartNotificationEvent, 50> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F9468 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "??$ImportContactSpies@V?$ContactSpyQueue@VPhysicalCarPartContact@ContactSpy@BrnPhysics@@$0JG@@ContactSpy@BrnPhysics@@@C": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PhysicalCarPartContact,150>>",
+      "x360_address": "0x826DD388",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<PhysicalCarPartContact, 150> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F94B0 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "??$ImportContactSpies@V?$ContactSpyQueue@VPropContact@ContactSpy@BrnPhysics@@$0GE@@ContactSpy@BrnPhysics@@@CollisionSta": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::PropContact,100>>",
+      "x360_address": "0x826EB490",
+      "byte_match": true,
+      "evidence": "ImportContactSpies<PropContact, 100> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F9504 (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The universe keeps IDA's cut raw mangled name, which no demangled symbol can pair with."
+    },
+    "BrnPhysics::Deformation::PhysicalBodyPartPool::Create": {
+      "symbol": "BrnPhysics::Deformation::PhysicalBodyPartPool::CreatePart",
+      "x360_address": "0x826269A0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (53 characters: `...PhysicalBodyPartPool::Create`). DWARF BrnPhysicalBodyPartPool.h:43 declares `PhysicalBodyPart * CreatePart(InputBuffer *, uint16_t, const DeformableObject *, RigidBodyId, EntityId, int32_t, const IKBodyPart *, Matrix44Affine, Matrix44Affine, Vector3, Vector3)` (BrnPhysicalBodyPartPool.cpp:273 lists its locals), and the export is that member: its only caller is DetachedPartManager::MakePar[t] (0x82626E30, xrefs_to), and its callees are BurnoutBodyPartID::Set and PhysicalBodyPart::Prepare, which DWARF's call list of CreatePart names in that order, with the streamed assert helpers. The pool has no other member whose name starts with Create. Our BrnPhysicalBodyPartPool.cpp defines CreatePart from the same declaration (388 B today against ARTIST's 1,168 B: a PC-shaped body, 15.9 once paired; the name only lets the ledger see it)."
+    },
+    "BrnSound::World::StaticSoundMap::GetSubRegionDescrip": {
+      "symbol": "BrnSound::World::StaticSoundMap::GetSubRegionDescriptor",
+      "x360_address": "0x8267AF10",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS BrnStaticSoundMap.cpp:241 declares GetSubRegionDescriptor; the symbol at 0x809BE8 names the same const scalar Vector3Template<float>& method. Its scalar bounds copies, half-open X/Z bounds tests and signed cell lookup match ARTIST 0x8267AF10-0x8267AFBC. The XDK comparison of the current truncated spelling verifies all 176 bytes."
     }
   },
   "sdk_entry_groups": {
@@ -43738,6 +43788,15 @@
       "tu": "src/GameShared/GameClasses/Language/CgsLanguageManager.cpp",
       "file": "GameShared/GameClasses/Language/CgsLanguageManager.cpp",
       "evidence": "DWARF declares and DEFINES the ellipsis overload out of line: references/DecFIGS/dwarfdump/GameShared/GameClasses/Language/CgsLanguageManager.h:223 `bool FormatTextV(char*, uint32_t, const char*, ParameterFormatType, int32_t, ...)` and CgsLanguageManager.cpp:985 `void LanguageManager::FormatTextV(char* lpcTarget, uint32_t liTargetLength, const char* lpcText, ParameterFormatType leFormat, int32_t liParameterCount, ...)` with the locals `bool lbResult` (:987) and `va_list lpArgument` (:988); the va_list overload is :240 / :1324 (already ARTIST 0x828651E8). The ARTIST body is that wrapper: it spills the two variadic register arguments (`std r9,0x40(r1)` ; `std r10,0x48(r1)`), builds the va cursor `r1+0xA0` (the caller's parameter save area past the six fixed arguments) in a local at r1+0x50, loads it into r9 and tail-calls `bl 0x828651E8` (FormatTextV, va_list form) with r3-r8 untouched, returning its result. It is the exact twin of FormatAndAddText(..., ...) 0x82866450 (DWARF :1011, spill r8/r9/r10, same va cursor) which sits right behind it and is already in identified_functions; the DWARF source order (:985 FormatTextV, :1011 FormatAndAddText) matches the address order. Callers (every `bl 0x82866418` in the image, six, found by scanning the exports): BrnGui::BoostMessageManager::UpdateOncoming 0x8242EDC0 (@0x8242EEC8: r3 = GetLanguageManager(), r4 = 0x90(r1) buffer, r5 = 0x100, r6 = \"GENERAL_SEPARATOR\", r7 = 9 E_FORMAT_ID_LOOKUP, r8 = 2 parameters, r9 = table string, r10 = 9, stack: the value text and 0x11 E_FORMAT_SMALL_DISTANCE), UpdateDrift 0x8242EFA8, UpdateTailgating 0x8242F2E0, UpdateStuntsJumpsAndSmashes 0x8242F4C8 (three calls, \"HUD_BOOST_COLLECTABLE\", 3 parameters), UpdateAir 0x824378C8 (E_FORMAT_SECONDS_HUNDREDTHS), GuiNetworkPlayerStats::FormatNetworkStats 0x82416E88 (\"ONLINE_STAT_X_OF_Y\"). All six pass the six fixed arguments of the ellipsis overload and the (text, format) pairs after them. Overloads share one identity key; the address is the pairing, as for 0x82866450 and the GetGuiEvents / GetResourceRequestQueue overload identities of round 23."
+    },
+    "0x826DD090": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::ImportContactSpies<BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::RaceCarContact,300>>",
+      "size": 148,
+      "evidence": "ImportContactSpies<RaceCarContact, 300> (DWARF BrnCollisionStateManager.cpp:1509, one instance per queue type; locals lCameraInfo :1511, lu32SpyCount :1512, lu32I :1515, lSpy :1517, lCollision :1518). ARTIST's UpdateResolver 0x826F8F20 calls it at 0x826F937C (the export names the callee in its xref list) and the 148-byte body is the instance of our template for that queue type; with the element reference local lSpy it compiles byte-identical (148 B, exact) (src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp on x360). The address is an export hole (no function export, a framed body with an unwind extent: `stwu`, __savegprlr_26).",
+      "tu": "src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp",
+      "caller": "0x826F8F20",
+      "call_site": "0x826F937C"
     }
   },
   "native_leaf_functions": {
