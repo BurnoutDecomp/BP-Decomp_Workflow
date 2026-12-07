@@ -116,9 +116,9 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
 - **Check the model and reasoning effort before launching an authorized subagent.** Do this
   in the parent agent, including when you launch through a CLI. Check that the effective
   settings, including inherited defaults, fit the hardest judgment in the assignment.
-  Honor settings the user specified. The maintainer's standing choices per provider (which
-  model and effort for which job, and the tiers never to use) are in `campaign-conductor`,
-  references/launch-and-recovery.md "Models and effort".
+  Honor settings the user specified. This effort rule is the same for every provider; the
+  maintainer's standing model choices per provider (which model for which job, and the tiers
+  never to use) are in `campaign-conductor`, references/launch-and-recovery.md "Models and effort".
 - **Use other providers' agents when available, within their usage limits.** Where a task
   already allows subagents, a session that can reach another provider's agents (Codex or
   Antigravity from Claude Code; Claude Code from Codex or Antigravity) may use them as extra

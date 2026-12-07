@@ -58,33 +58,32 @@ started on its own.
 
 ## Models and effort
 
-The maintainer's standing choices (2026-12-07). A request or a campaign that names a model or an
-effort overrides them. Set both explicitly on every launch, never inherit a default (Codex's config
-default effort is `xhigh`), and confirm the effective settings before launching (AGENTS.md).
+**Effort: one rule for every provider,** AGENTS.md's: the effective effort fits the hardest judgment
+in the assignment. Claude, Codex and Antigravity name their levels alike (low, medium, high,
+xhigh), so the same assignment gets the same level whichever provider runs it. Set it explicitly on
+every launch rather than inheriting a default (Codex's config default is `xhigh`), and confirm the
+effective settings before launching.
 
-**Effort follows the hardest judgment in the job:** mechanical work (a scan, a rename, a digest of a
-large read) is low or medium; judgment (a review, a diagnosis, choosing between source forms) is
-high; a long autonomous lane is Claude Sonnet at xhigh. Go one step higher only after the lower
-setting demonstrably failed at the job, and say so in the report.
+**Models: the maintainer's standing choices (2026-12-07),** overridden by any request or campaign
+that names a model:
 
-| Provider | Job | Model | Effort |
-|---|---|---|---|
-| Claude (most headroom: all lanes) | a lane: reconstruction, byte matching, a fix round | Sonnet | xhigh |
-| Claude | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus | medium (high if medium failed) |
-| Claude | the hardest problems, a few agents at a time, only when the maintainer allows | Opus | xhigh |
-| Codex (bounded jobs) | cross-model review, a second diagnosis | `gpt-6.2-sol` | high |
-| Codex | a mechanical job: a scan, a digest | `gpt-6.2-sol` | medium |
-| Antigravity (bounded jobs) | a bulk read or a digest | Gemini 4 Hydrogen High (`agy-delegate -t flash`, the default) | the tier's High |
-| Antigravity | cross-model review, judgment | Gemini 4 Neon High (`-t pro`) | the tier's High |
+| Provider | Job | Model |
+|---|---|---|
+| Claude (most headroom: all lanes) | a lane: reconstruction, byte matching, a fix round | Sonnet |
+| Claude | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus |
+| Codex (bounded jobs only) | any | `gpt-6.2-sol` |
+| Antigravity (bounded jobs only) | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
+| Antigravity | cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
 
 Never, unless the maintainer asks for it by name:
 - the providers' top tiers: Claude Fable, Codex `gpt-*-astra` (Astra is the Fable equivalent);
 - Gemini Carbon or Argon (`-t carbon` / `-t argon`), and the Antigravity "Orchestrator" models;
-- Codex effort `max` or `ultra` (`ultra` delegates to sub-agents of its own), or Antigravity XHigh;
+- Codex effort `max` or `ultra` (`ultra` delegates to sub-agents of its own);
 - Claude models through Antigravity (`agy models` lists them): Claude work runs in Claude Code.
 
-Six Opus xhigh lanes used about 90% of a weekly Claude quota in 18 h (2026-12-03): xhigh on Opus is
-for a few agents, not a swarm.
+A stronger model at a higher effort costs more of that provider's quota: six Opus xhigh lanes used
+about 90% of a weekly Claude quota in 18 h (2026-12-03), so Opus at xhigh is for a few agents, not
+a swarm.
 
 A TU review in the reconstruction loop keeps its own rule (reconstruct-tu's review policy: the
 configured reviewer, else the cheapest model that can do it).
