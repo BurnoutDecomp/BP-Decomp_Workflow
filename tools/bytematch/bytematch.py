@@ -14,9 +14,14 @@ with the ARTIST body of the same name (see compare.py for what "exact" means).
                             on a lost exact function) and stage the changed ledger paths
   status                    totals from the committed records
   gaps                      audit mapped ARTIST bytes outside the function catalogue
-  next                      functions worth working on next
+  next                      functions worth working on next (--tier small|assert-only)
   show NAME                 a function's ledger row and verdict details
-  diff NAME                 our instructions beside ARTIST's, for one function
+  diff NAME                 our instructions beside ARTIST's, for one function (--diagnose)
+  dossier NAME              pre-assembled function brief (DWARF, constants, asserts, diff)
+  lint                      fidelity, DWARF-local (D20), directive and scope linter
+  check                     regression, unity/header dependent, symbol-survival and SDK gate
+  try NAME                  bounded small-model iteration loop with strict lint and auto-revert
+  review-packet             pre-merge fidelity review packet (diffs + DWARF locals/calls + lint)
   universe                  rebuild progress/bytematch/universe.json.gz (maintainers)
   summary                   build progress/bytematch.json + BYTEMATCH.md (CI)
 
@@ -733,6 +738,31 @@ def find_rows(summary, query):
 
 def next_cmd(args):
     s = local_summary()
+    if getattr(args, "tier", None):
+        import worker
+        art = None
+        if args.tier == "small" and not getattr(args, "no_vmx_filter", False):
+            try:
+                from artist import Artist
+                art = Artist()
+                art.bytes(0x821F0000, 4)
+            except BaseException:
+                art = None
+        cands = worker.filter_candidates(
+            s, ledger.load_records(),
+            tier=args.tier,
+            min_score=args.min_score,
+            max_size=args.max_size,
+            area=args.area,
+            prefix=args.prefix,
+            log_path=Path(args.log) if args.log else None,
+            allow_unverified=args.allow_unverified,
+            artist=art,
+        )
+        for r in cands[: args.n]:
+            print(f"{r['artist']}  {r['size']:6d} B  nonmatching {r['score']:5.1f}  {r['name']}  [{r['source']}]")
+        print(f"({len(cands)} {args.tier}-tier candidates)")
+        return
     rows = s["functions"]
     if args.missing:
         pick = sorted((r for r in rows if r[3] == "missing"), key=lambda r: (r[2], r[1]))
@@ -743,6 +773,8 @@ def next_cmd(args):
         for row in ledger.load_universe()["functions"]:
             area_of[row[0]] = row[4]
         pick = [r for r in pick if args.area.lower() in area_of.get(r[0], "").lower()]
+    if getattr(args, "prefix", None):
+        pick = [r for r in pick if r[5] >= 0 and s["sources"][r[5]].startswith(args.prefix)]
     for r in pick[: args.n]:
         source = s["sources"][r[5]] if r[5] >= 0 else "(no compiled body)"
         print(f"{r[0]}  {r[2]:6d} B  {r[3]:<11} {r[4]:5.1f}  {r[1]}  [{source}]")
@@ -851,6 +883,11 @@ def diff(args):
         print("  wrong constants: " + json.dumps(result.data_wrong))
     if result.exception_scope_wrong:
         print("  native exception scope metadata differs")
+    if getattr(args, "diagnose", False):
+        import dossier as dossier_mod
+        for h in dossier_mod.diagnose_diff(ours, theirs, left, right, result, ours_tokens=a, theirs_tokens=b):
+            loc = f" @ {h['at']}" if h.get("at") else ""
+            print(f"  DIAG [{h['kind']}{loc}]: {h['detail']}")
     width = 52
     sm = difflib.SequenceMatcher(None, a, b, autojunk=False)
     for tag, i1, i2, j1, j2 in sm.get_opcodes():
@@ -1049,7 +1086,15 @@ def main(argv=None):
     n = sub.add_parser("next")
     n.add_argument("-n", type=int, default=15)
     n.add_argument("--area")
+    n.add_argument("--prefix", help="filter by source path prefix (e.g. src/GameSource/Gui/)")
     n.add_argument("--missing", action="store_true", help="smallest functions with no compiled body")
+    n.add_argument("--tier", choices=("small", "assert-only"),
+                   help="small-model-safe queue (non-VMX, high score, <=max-size, .cpp only) or assert-only string mismatches")
+    n.add_argument("--min-score", type=float, default=75.0)
+    n.add_argument("--max-size", type=int, default=800)
+    n.add_argument("--log", help="skip ARTIST addresses already listed in this lane/worker log")
+    n.add_argument("--allow-unverified", action="store_true")
+    n.add_argument("--no-vmx-filter", action="store_true")
     n.set_defaults(fn=next_cmd)
     s = sub.add_parser("show")
     s.add_argument("name")
@@ -1058,7 +1103,152 @@ def main(argv=None):
     d.add_argument("name")
     d.add_argument("--source")
     d.add_argument("--compile", action="store_true", help="recompile the source first")
+    d.add_argument("--diagnose", action="store_true", help="print automated pattern diagnostics before the diff")
     d.set_defaults(fn=diff)
+
+    def _forward_lint(ns):
+        import lint as lint_mod
+        argv_ = []
+        if ns.tree:
+            argv_ += ["--tree", ns.tree]
+        if ns.staged:
+            argv_.append("--staged")
+        elif ns.diff is not None:
+            argv_ += ["--diff", ns.diff] if ns.diff else ["--diff"]
+        elif ns.files:
+            argv_ += ["--files", *ns.files]
+        if ns.profile:
+            argv_ += ["--profile", ns.profile]
+        if ns.scope_file:
+            argv_ += ["--scope-file", str(ns.scope_file)]
+        if ns.dwarf_dir:
+            argv_ += ["--dwarf-dir", str(ns.dwarf_dir)]
+        if ns.allow_build_script:
+            argv_.append("--allow-build-script")
+        if ns.json:
+            argv_.append("--json")
+        return lint_mod.main(argv_)
+
+    lt = sub.add_parser("lint", help="fidelity, DWARF-local (D20), directive and scope linter")
+    lt_mode = lt.add_mutually_exclusive_group()
+    lt_mode.add_argument("--staged", action="store_true")
+    lt_mode.add_argument("--diff", nargs="?", const="", metavar="BASE")
+    lt_mode.add_argument("--files", nargs="+")
+    lt.add_argument("--profile", choices=("standard", "strict"), default=None)
+    lt.add_argument("--scope-file", type=Path)
+    lt.add_argument("--dwarf-dir", type=Path)
+    lt.add_argument("--allow-build-script", action="store_true")
+    lt.add_argument("--json", action="store_true")
+    lt.set_defaults(fn=_forward_lint)
+
+    def _forward_check(ns):
+        import check as check_mod
+        argv_ = [*ns.sources]
+        if ns.tree:
+            argv_ += ["--tree", ns.tree]
+        if ns.xdk:
+            argv_ += ["--xdk", ns.xdk]
+        for h in ns.header:
+            argv_ += ["--header", h]
+        if ns.changed:
+            argv_.append("--changed")
+        if ns.lint:
+            argv_.append("--lint")
+        if ns.profile:
+            argv_ += ["--profile", ns.profile]
+        if ns.scope_file:
+            argv_ += ["--scope-file", str(ns.scope_file)]
+        if ns.dwarf_dir:
+            argv_ += ["--dwarf-dir", str(ns.dwarf_dir)]
+        if ns.strict_verify:
+            argv_.append("--strict-verify")
+        if ns.no_compile:
+            argv_.append("--no-compile")
+        argv_ += ["--jobs", str(ns.jobs)]
+        if ns.quiet:
+            argv_.append("-q")
+        if ns.json:
+            argv_.append("--json")
+        return check_mod.main(argv_)
+
+    ck = sub.add_parser("check", help="regression, unity/header dependent, symbol-survival and SDK gate")
+    ck.add_argument("sources", nargs="*")
+    ck.add_argument("--header", action="append", default=[])
+    ck.add_argument("--changed", action="store_true")
+    ck.add_argument("--lint", action="store_true")
+    ck.add_argument("--profile", choices=("standard", "strict"), default="standard")
+    ck.add_argument("--scope-file", type=Path)
+    ck.add_argument("--dwarf-dir", type=Path)
+    ck.add_argument("--strict-verify", action="store_true")
+    ck.add_argument("--no-compile", action="store_true")
+    ck.add_argument("--jobs", type=int, default=8)
+    ck.add_argument("-q", "--quiet", action="store_true")
+    ck.add_argument("--json", action="store_true")
+    ck.set_defaults(fn=_forward_check)
+
+    def _forward_dossier(ns):
+        import dossier as dossier_mod
+        argv_ = [ns.name]
+        if ns.tree:
+            argv_ += ["--tree", ns.tree]
+        if ns.xdk:
+            argv_ += ["--xdk", ns.xdk]
+        if ns.source:
+            argv_ += ["--source", ns.source]
+        if ns.compile:
+            argv_.append("--compile")
+        if ns.ps3_lineinfo:
+            argv_ += ["--ps3-lineinfo", str(ns.ps3_lineinfo)]
+        if ns.dwarf_dir:
+            argv_ += ["--dwarf-dir", str(ns.dwarf_dir)]
+        if ns.micro_brief:
+            argv_.append("--micro-brief")
+        if ns.json:
+            argv_.append("--json")
+        return dossier_mod.main(argv_)
+
+    ds = sub.add_parser("dossier", help="pre-assembled function brief (DWARF, constants, asserts, diff)")
+    ds.add_argument("name")
+    ds.add_argument("--source")
+    ds.add_argument("--compile", action="store_true")
+    ds.add_argument("--ps3-lineinfo", type=Path)
+    ds.add_argument("--dwarf-dir", type=Path)
+    ds.add_argument("--micro-brief", action="store_true")
+    ds.add_argument("--json", action="store_true")
+    ds.set_defaults(fn=_forward_dossier)
+
+    def _forward_try(ns):
+        import worker
+        return worker.try_cmd(ns)
+
+    tr = sub.add_parser("try", help="bounded small-model iteration loop with strict lint and auto-revert")
+    tr.add_argument("name")
+    tr.add_argument("--source")
+    tr.add_argument("--max-attempts", type=int, default=5)
+    tr.add_argument("--max-lint-fails", type=int, default=2)
+    tr.add_argument("--profile", choices=("standard", "strict"), default="strict")
+    tr.add_argument("--scope-file", type=Path)
+    tr.add_argument("--dwarf-dir", type=Path)
+    tr.add_argument("--with-unity", action="store_true", help="also compile and check the owning unity TU")
+    tr.add_argument("--strict-verify", action="store_true")
+    tr.add_argument("--save-patch", type=Path, help="export verified exact diff as a patch into this directory")
+    tr.add_argument("--escalate", choices=("needs_header", "needs_unity", "needs_alias", "dev_bug", "vmx", "stuck"))
+    tr.add_argument("--reason", default="")
+    tr.add_argument("--reset", action="store_true")
+    tr.add_argument("--json", action="store_true")
+    tr.set_defaults(fn=_forward_try)
+
+    def _forward_review_packet(ns):
+        import worker
+        return worker.review_packet_cmd(ns)
+
+    rp = sub.add_parser("review-packet", help="pre-merge fidelity review packet (diffs + DWARF locals/calls + lint)")
+    rp.add_argument("--base", help="base revision (default: merge-base HEAD origin/x360)")
+    rp.add_argument("--head", default="HEAD")
+    rp.add_argument("--profile", choices=("standard", "strict"), default="standard")
+    rp.add_argument("--dwarf-dir", type=Path)
+    rp.add_argument("--out", type=Path)
+    rp.set_defaults(fn=_forward_review_packet)
     u = sub.add_parser("universe")
     u.add_argument("--providers", help="reuse an SDK identification saved as JSON {ARTIST hex: {lib, member, symbol}}")
     u.set_defaults(fn=universe)

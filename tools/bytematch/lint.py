@@ -1,0 +1,699 @@
+#!/usr/bin/env python3
+"""Mechanical fidelity and scope linter for Xbox 360 byte-matching changes.
+
+Turns the prose rules of the `byte-match` skill and campaign decisions (D1, D10, D12, D13,
+D17-D20, R0-R8) into a diff-ratcheted hard gate so smaller models cannot reward-hack their
+way to 100% score with directives, invented locals, raw casts, or out-of-scope edits.
+
+Profiles:
+  standard  Regular lanes / contributors: blocks hard-banned constructs (inline asm outside
+            D13, pragmas, IDA placeholder names, broken asserts, unescaped paths, src/pc,
+            DWARF-undeclared locals) and requires an ARTIST/DWARF comment citation for
+            inlining directives, volatile, casts, and non-trivial float constants.
+  strict    Small-model worker lanes: zero-exemption mode. Forbids ALL inlining directives,
+            volatile, casts/goto/friend, FAKEMATCH comments, header edits, new headers,
+            and any edit outside the worker's `.lane-scope` allowlist.
+
+Usage:
+  work match lint [--staged | --diff [BASE] | --files F...] [--profile standard|strict]
+                  [--scope-file PATH] [--dwarf-dir DIR] [--json]
+"""
+from __future__ import annotations
+
+import argparse
+from dataclasses import dataclass
+import fnmatch
+import json
+from pathlib import Path
+import re
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import dwarf  # noqa: E402
+
+REPO = Path(__file__).resolve().parents[2]
+SOURCE_SUFFIXES = (".cpp", ".c", ".cc", ".cxx", ".h", ".hpp", ".inl", ".inc")
+HEADER_SUFFIXES = (".h", ".hpp", ".inl", ".inc")
+
+# Approved D13 exception: the single 5-instruction MSR[SE] job-assert trap macro.
+D13_ALLOWED_PATH = "src/GameShared/Jobs/CgsJobAssertBuffer.h"
+
+# Protected repository paths a matching worker may never touch without explicit override.
+PROTECTED_PREFIXES = ("src/pc/", "tools/", "progress/")
+PROTECTED_EXACT = {"tools/build_x360.py"}
+
+# Regexes over MASKED code (comments and string interiors blanked)
+INLINE_ASM_RE = re.compile(r"\b(?:__asm|asm|__emit)\b")
+VOLATILE_RE = re.compile(r"\bvolatile\b")
+PRAGMA_CODEGEN_RE = re.compile(
+    r"#\s*pragma\s+(?:optimize|auto_inline|inline_depth|inline_recursion|pack)\b"
+)
+INLINE_DIRECTIVE_RE = re.compile(r"\b__forceinline\b|__declspec\s*\(\s*noinline\s*\)")
+GOTO_RE = re.compile(r"\bgoto\b")
+UNSAFE_CAST_RE = re.compile(r"\b(?:const_cast|reinterpret_cast)\s*<")
+OFFSET_HACK_RES = (
+    re.compile(r"\*\s*reinterpret_cast\s*<[^>;\n]+>\s*\(\s*[A-Za-z_]\w*\s*\+\s*(?:0[xX][0-9A-Fa-f]+|\d+)"),
+    re.compile(r"\*\s*\(\s*[A-Za-z_][\w:\s]*\*\s*\)\s*\(\s*[A-Za-z_]\w*\s*\+\s*(?:0[xX][0-9A-Fa-f]+|\d+)"),
+)
+FRIEND_CLASS_RE = re.compile(r"\bfriend\s+(?:class|struct)\b")
+IDA_PLACEHOLDER_RE = re.compile(
+    r"\b(?:sub|off|dword|unk|byte|word|qword|flt|dbl|stru|loc)_[0-9A-Fa-f]{6,8}\b"
+)
+RETIRED_ASSERT_RE = re.compile(r"\bCGS_ASSERT(?:_STREAM)?_MESSAGE_AT\b")
+ASSERT_FILE_MACRO_RE = re.compile(r"\bCGS_(?:ASSERT|FAIL)(?:_STREAM)?_AT\s*\([^;\n]*\b__FILE__\b")
+STATIC_ASSERT_FILE_ARR_RE = re.compile(r"\bstatic\s+const\s+char\s+KAC_ARTIST_ASSERT_FILE\s*\[")
+HASH_LINE_RE = re.compile(r"^\s*#\s*line\b")
+ASSERT_DO_WHILE_RE = re.compile(r"#\s*define\s+CGS_(?:ASSERT|FAIL)\w*[^\n]*\bdo\s*\{")
+STATIC_CONST_FLOAT_RE = re.compile(r"\bstatic\s+const\s+(?:f32|f64|float|double)\s+[A-Za-z_]\w*")
+DEBUG_PRINT_GUARD_RE = re.compile(r"\bif\s*\(\s*(?:gpDebugPrint\s*(?:!=\s*(?:0|NULL|nullptr))?|(?:0|NULL|nullptr)\s*!=\s*gpDebugPrint)\s*\)")
+FLOAT_LITERAL_RE = re.compile(r"(?<![\w.])(-?(?:\d+\.\d*|\.\d+)(?:[eE][+-]?\d+)?[fF]?)\b")
+TRIVIAL_FLOATS = {0.0, 1.0, -1.0, 0.5, -0.5, 2.0, -2.0}
+
+# Regexes over RAW lines (comments & string literals visible)
+FAKEMATCH_RE = re.compile(r"\bFAKEMATCH\b")
+ARTIST_ADDR_RE = re.compile(r"\b0[xX]8[0-9A-Fa-f]{7}\b")
+EVIDENCE_RE = re.compile(r"\b(?:0[xX]8[0-9A-Fa-f]{7}|DWARF|DecFIGS|SDK|XDK|LegacySrc|D1[0-9]|D20|no\s+DWARF)\b", re.I)
+# Single unescaped backslash in a Windows path string literal: e.g. "d:\p4\b5_main" or "..\..\..\Game"
+LONE_BACKSLASH_PATH_RE = re.compile(r'"[^"\n]*(?:[A-Za-z]:\\|\.\.\\)[^"\n]*"')
+DOUBLE_BACKSLASH_CLEAN_RE = re.compile(r"\\\\")
+
+# Function header and local-variable extraction over masked C++03 code
+FUNC_DEF_RE = re.compile(
+    r"(?P<name>(?:[A-Za-z_~]\w*(?:<[^(){};]+>)?\s*::\s*)+"
+    r"(?:operator\s*(?:<<|>>|<=|>=|==|!=|\+=|-=|\*=|/=|%=|&=|\|=|\^=|\+\+|--|->\*|->|\[\]|\(\)|[+\-*/%^&|~!=<>])"
+    r"|~?[A-Za-z_]\w*))\s*"
+    r"\((?P<params>(?:[^;{}()]|\([^()]*\))*)\)\s*"
+    r"(?:const\b\s*)?(?:volatile\b\s*)?(?:override\b\s*)?"
+    r"(?:\s*:\s*[^{};]*)?\{"
+)
+LOCAL_DECL_RE = re.compile(
+    r"^\s*(?:const\s+|volatile\s+|register\s+|static\s+|unsigned\s+|signed\s+|struct\s+|enum\s+|class\s+)*"
+    r"(?P<type>[A-Za-z_][\w:]*(?:\s*<[^;{}<>]+>)?(?:\s*::\s*[A-Za-z_]\w*)*"
+    r"(?:\s+(?:const|volatile|int|long|short|char))*)"
+    r"(?P<ptr>(?:\s*[*&]+\s*(?:const\s+|volatile\s+)*|\s+))"
+    r"(?P<name>[A-Za-z_]\w*)\s*"
+    r"(?:\[[^\]]*\])*\s*(?:=|;|\()"
+)
+FOR_LOCAL_DECL_RE = re.compile(
+    r"\bfor\s*\(\s*(?:const\s+|unsigned\s+|signed\s+)*"
+    r"(?P<type>[A-Za-z_][\w:]*(?:\s*<[^;{}<>]+>)?)"
+    r"(?:\s*[*&]+\s*(?:const\s+)?|\s+)"
+    r"(?P<name>[A-Za-z_]\w*)\s*="
+)
+NON_TYPE_WORDS = {
+    "return", "else", "if", "while", "for", "switch", "case", "default", "break", "continue",
+    "goto", "delete", "new", "sizeof", "typedef", "using", "namespace", "public", "private",
+    "protected", "throw", "try", "catch", "do", "struct", "class", "enum", "union", "friend",
+    "CGS_ASSERT", "CGS_ASSERT_AT", "CGS_ASSERT_STREAM", "CGS_ASSERT_STREAM_AT",
+    "CGS_FAIL", "CGS_FAIL_AT", "CGS_FAIL_STREAM", "CGS_FAIL_STREAM_AT",
+}
+REMOVED_CONST_RE = re.compile(r"\b(?:const|static)\b[^;\n]*\b(?P<name>(?:KAC|KAPC|KF|KI|KU|KB|KA)_[A-Z0-9_]+)\b")
+
+
+@dataclass(frozen=True)
+class Violation:
+    path: str
+    line: int
+    rule: str
+    severity: str       # "error" | "warn"
+    message: str
+    snippet: str = ""
+
+    def to_dict(self) -> dict:
+        return {
+            "path": self.path, "line": self.line, "rule": self.rule,
+            "severity": self.severity, "message": self.message, "snippet": self.snippet,
+        }
+
+
+def mask_code(text: str) -> str:
+    """Blank comments and string/char interiors, keeping length and newlines identical."""
+    out: list[str] = []
+    i, n = 0, len(text)
+    state = None
+    while i < n:
+        c = text[i]
+        two = text[i:i + 2]
+        if state is None:
+            if two == "//":
+                out.append("  "); i += 2; state = "line"; continue
+            if two == "/*":
+                out.append("  "); i += 2; state = "block"; continue
+            if c == '"':
+                out.append(c); i += 1; state = "str"; continue
+            if c == "'":
+                out.append(c); i += 1; state = "char"; continue
+            out.append(c); i += 1; continue
+        if state == "line":
+            if c == "\n":
+                out.append("\n"); state = None
+            else:
+                out.append(" ")
+            i += 1; continue
+        if state == "block":
+            if two == "*/":
+                out.append("  "); i += 2; state = None
+            else:
+                out.append("\n" if c == "\n" else " ")
+            i += 1; continue
+        if c == "\\":
+            out.append("  " if i + 1 < n else " "); i += 2; continue
+        if (state == "str" and c == '"') or (state == "char" and c == "'"):
+            out.append(c); state = None
+        elif c == "\n":
+            out.append("\n")
+        else:
+            out.append(" ")
+        i += 1
+    return "".join(out)
+
+
+def _has_lone_backslash_path(raw_line: str) -> bool:
+    for m in LONE_BACKSLASH_PATH_RE.finditer(raw_line):
+        lit = m.group(0)[1:-1]
+        cleaned = DOUBLE_BACKSLASH_CLEAN_RE.sub("", lit)
+        if "\\" in cleaned:
+            return True
+    return False
+
+
+def _context_comment(raw_lines: list[str], line_idx_0: int, window: int = 3) -> str:
+    lo = max(0, line_idx_0 - window)
+    return "\n".join(raw_lines[lo:line_idx_0 + 1])
+
+
+def _find_enclosing_functions(masked_text: str) -> list[tuple[str, int, int, str]]:
+    """Return [(qualified_name, start_line_1, end_line_1, body_masked)] for definitions in masked_text."""
+    n = len(masked_text)
+    line_starts = [0] + [m.end() for m in re.finditer(r"\n", masked_text)]
+
+    def lineno(off: int) -> int:
+        lo, hi = 0, len(line_starts) - 1
+        while lo < hi:
+            mid = (lo + hi + 1) // 2
+            if line_starts[mid] <= off:
+                lo = mid
+            else:
+                hi = mid - 1
+        return lo + 1
+
+    out = []
+    for m in FUNC_DEF_RE.finditer(masked_text):
+        name = re.sub(r"\s+", "", m.group("name"))
+        tail = name.split("::")[-1].lstrip("~")
+        if tail in NON_TYPE_WORDS:
+            continue
+        open_idx = m.end() - 1
+        depth, j = 0, open_idx
+        while j < n:
+            ch = masked_text[j]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        out.append((name, lineno(m.start()), lineno(j), masked_text[open_idx + 1:j]))
+    return out
+
+
+def _extract_added_locals(masked_lines: list[str], added_line_nums: set[int],
+                          start_line: int, end_line: int) -> list[tuple[int, str]]:
+    """Return [(line_1, var_name)] for local variable declarations introduced on added lines."""
+    found: list[tuple[int, str]] = []
+    for ln in sorted(added_line_nums):
+        if not (start_line < ln < end_line):
+            continue
+        line = masked_lines[ln - 1]
+        stripped = line.strip()
+        if not stripped or stripped.startswith(("#", "case ", "default:", "return ", "return;")):
+            continue
+        fm = FOR_LOCAL_DECL_RE.search(line)
+        if fm:
+            ty = fm.group("type").split("::")[-1]
+            if ty not in NON_TYPE_WORDS:
+                found.append((ln, fm.group("name")))
+            continue
+        lm = LOCAL_DECL_RE.match(line)
+        if not lm:
+            continue
+        ty_first = lm.group("type").split()[0].split("::")[-1]
+        name = lm.group("name")
+        if ty_first in NON_TYPE_WORDS or name in NON_TYPE_WORDS:
+            continue
+        # Reject function calls like `Foo(x)` or `obj.Method(x)` mistakenly matched as ctor decls:
+        # a ctor local decl `Type name(args)` has NO `.` or `->` before name and is followed by `(`
+        # only when `type` is clearly a type (not a lowercase call).
+        if stripped.endswith(")") or stripped.endswith(");"):
+            after_name = line[lm.end("name"):].lstrip()
+            if after_name.startswith("(") and ty_first[0].islower() and ty_first not in (
+                "int", "float", "double", "char", "bool", "long", "short", "s8", "s16", "s32", "s64",
+                "u8", "u16", "u32", "u64", "f32", "f64", "size_t", "uintptr_t", "intptr_t",
+            ):
+                continue
+        found.append((ln, name))
+    return found
+
+
+def _count_bare_scopes_added(masked_lines: list[str], added_line_nums: set[int],
+                             start_line: int, end_line: int) -> list[int]:
+    """Find added standalone `{` lines (bare lexical blocks, not control-flow/switch/macro)."""
+    bare: list[int] = []
+    ctrl = re.compile(r"\b(?:if|else|for|while|switch|do|try|catch|namespace|struct|class|enum|union)\b|:\s*$")
+    for ln in sorted(added_line_nums):
+        if not (start_line < ln < end_line):
+            continue
+        if masked_lines[ln - 1].strip() != "{":
+            continue
+        prev = ""
+        for k in range(ln - 2, max(start_line - 1, ln - 5), -1):
+            s = masked_lines[k].strip()
+            if s:
+                prev = s
+                break
+        if prev and (prev.endswith(";") or prev.endswith("{") or prev.endswith("}")):
+            if not ctrl.search(prev):
+                bare.append(ln)
+    return bare
+
+
+def load_scope_patterns(scope_file: Path | None) -> list[str]:
+    if scope_file is None or not scope_file.is_file():
+        return []
+    out = []
+    for raw in scope_file.read_text(encoding="utf-8").splitlines():
+        s = raw.strip()
+        if s and not s.startswith("#"):
+            out.append(s.replace("\\", "/"))
+    return out
+
+
+def _matches_scope(rel_path: str, patterns: list[str]) -> bool:
+    norm = rel_path.replace("\\", "/")
+    for pat in patterns:
+        if pat.endswith("/") and norm.startswith(pat):
+            return True
+        if fnmatch.fnmatch(norm, pat) or norm == pat:
+            return True
+    return False
+
+
+def lint_file_diff(
+    rel_path: str,
+    text: str,
+    added_lines: set[int],
+    removed_lines: list[str] | None = None,
+    *,
+    is_new_file: bool = False,
+    profile: str = "standard",
+    scope_patterns: list[str] | None = None,
+    dwarf_root: Path | str | None = None,
+    allow_build_script: bool = False,
+    unity_tu: str | None = None,
+) -> list[Violation]:
+    """Lint one file's added/removed diff lines under `profile` ('standard' or 'strict')."""
+    rel = rel_path.replace("\\", "/")
+    strict = profile == "strict"
+    violations: list[Violation] = []
+
+    # 1. File-level path and scope constraints
+    if rel.startswith("src/pc/") or "/pc/" in rel.lower():
+        violations.append(Violation(rel, 1, "pc_path_forbidden", "error",
+                                    "PC source paths are never modified or built on x360"))
+        return violations
+
+    if (rel in PROTECTED_EXACT or rel.startswith(PROTECTED_PREFIXES)) and not (
+        allow_build_script and rel == "tools/build_x360.py"
+    ):
+        violations.append(Violation(rel, 1, "protected_path", "error",
+                                    f"modifying protected path {rel} is forbidden in byte-match lanes"))
+        return violations
+
+    if scope_patterns and not _matches_scope(rel, scope_patterns):
+        violations.append(Violation(rel, 1, "out_of_scope", "error",
+                                    f"{rel} is outside the lane's allowed scope"))
+
+    suffix = Path(rel).suffix.lower()
+    if strict:
+        if is_new_file and suffix in HEADER_SUFFIXES:
+            violations.append(Violation(rel, 1, "new_header_forbidden", "error",
+                                        "creating new header files is forbidden in strict mode (prevents invented headers)"))
+        elif suffix in HEADER_SUFFIXES:
+            violations.append(Violation(rel, 1, "header_edit_forbidden", "error",
+                                        "header edits are forbidden in strict/small-model mode; escalate needs_header"))
+
+    if suffix not in SOURCE_SUFFIXES:
+        return violations
+
+    raw_lines = text.splitlines()
+    masked_text = mask_code(text)
+    masked_lines = masked_text.splitlines()
+
+    # 2. Line-level checks over added lines
+    for ln in sorted(added_lines):
+        if ln < 1 or ln > len(raw_lines):
+            continue
+        raw = raw_lines[ln - 1]
+        masked = masked_lines[ln - 1] if ln <= len(masked_lines) else ""
+        ctx = _context_comment(raw_lines, ln - 1, window=3)
+        snippet = raw.strip()[:140]
+
+        if INLINE_ASM_RE.search(masked) and rel != D13_ALLOWED_PATH:
+            violations.append(Violation(rel, ln, "inline_asm", "error",
+                                        "inline assembly / __emit is forbidden (D13 covers only CgsJobAssertBuffer.h)",
+                                        snippet))
+
+        if PRAGMA_CODEGEN_RE.search(masked):
+            violations.append(Violation(rel, ln, "pragma_codegen", "error",
+                                        "codegen #pragma (optimize/auto_inline/inline_depth/pack) is forbidden (D10/D17/D19)",
+                                        snippet))
+
+        if VOLATILE_RE.search(masked):
+            if strict or not EVIDENCE_RE.search(ctx):
+                violations.append(Violation(rel, ln, "volatile_added", "error",
+                                            "volatile is forbidden without DWARF/SDK/sibling evidence (and always banned in strict mode)",
+                                            snippet))
+
+        if INLINE_DIRECTIVE_RE.search(masked):
+            if strict:
+                violations.append(Violation(rel, ln, "inline_directive", "error",
+                                            "__forceinline / __declspec(noinline) are forbidden in strict/small-model mode",
+                                            snippet))
+            elif not EVIDENCE_RE.search(ctx):
+                violations.append(Violation(rel, ln, "inline_directive_uncited", "error",
+                                            "inlining directive requires an adjacent comment citing ARTIST address or DWARF/SDK evidence (D19)",
+                                            snippet))
+
+        if GOTO_RE.search(masked) and (strict or not EVIDENCE_RE.search(ctx)):
+            violations.append(Violation(rel, ln, "goto_added", "error",
+                                        "goto is forbidden without explicit ARTIST/DWARF evidence (banned in strict mode)",
+                                        snippet))
+
+        if UNSAFE_CAST_RE.search(masked) and (strict or not EVIDENCE_RE.search(ctx)):
+            violations.append(Violation(rel, ln, "unsafe_cast", "error",
+                                        "const_cast / reinterpret_cast forbidden in strict mode (needs citation in standard mode)",
+                                        snippet))
+
+        for rx in OFFSET_HACK_RES:
+            if rx.search(masked):
+                violations.append(Violation(rel, ln, "offset_hack", "error",
+                                            "raw pointer offset cast `*(T*)(p + N)` is forbidden; recover the struct field",
+                                            snippet))
+                break
+
+        if FRIEND_CLASS_RE.search(masked) and (strict or not EVIDENCE_RE.search(ctx)):
+            violations.append(Violation(rel, ln, "friend_added", "error",
+                                        "adding `friend class` requires DWARF evidence (banned in strict mode)",
+                                        snippet))
+
+        if FAKEMATCH_RE.search(raw) and strict:
+            violations.append(Violation(rel, ln, "fakematch_forbidden", "error",
+                                        "FAKEMATCH grants no exception and is forbidden in strict/small-model mode",
+                                        snippet))
+
+        ida_m = IDA_PLACEHOLDER_RE.search(masked)
+        if ida_m:
+            violations.append(Violation(rel, ln, "ida_placeholder", "error",
+                                        f"IDA placeholder identifier `{ida_m.group(0)}` is forbidden in code",
+                                        snippet))
+
+        if RETIRED_ASSERT_RE.search(masked):
+            violations.append(Violation(rel, ln, "retired_assert", "error",
+                                        "retired CGS_ASSERT*_MESSAGE_AT wrapper; use CGS_ASSERT_AT / CGS_ASSERT_STREAM_AT",
+                                        snippet))
+
+        if ASSERT_FILE_MACRO_RE.search(masked):
+            violations.append(Violation(rel, ln, "assert_uses_file_macro", "error",
+                                        "CGS_ASSERT*_AT must pass ARTIST's historical path literal, never __FILE__",
+                                        snippet))
+
+        if STATIC_ASSERT_FILE_ARR_RE.search(masked):
+            violations.append(Violation(rel, ln, "assert_file_array", "error",
+                                        "use `#define CGS_ARTIST_FILE \"...\"` literal, not `static const char[]`",
+                                        snippet))
+
+        if HASH_LINE_RE.search(masked):
+            violations.append(Violation(rel, ln, "hash_line_forbidden", "error",
+                                        "never use `#line` for assertion locations",
+                                        snippet))
+
+        if ASSERT_DO_WHILE_RE.search(masked):
+            violations.append(Violation(rel, ln, "assert_do_while", "error",
+                                        "assert macros must use plain `if` / bare block, never `do { } while (0)` (D12)",
+                                        snippet))
+
+        if _has_lone_backslash_path(raw):
+            violations.append(Violation(rel, ln, "lone_backslash_path", "error",
+                                        "unescaped single backslash in Windows path string literal; double backslashes `\\\\`",
+                                        snippet))
+
+        if STATIC_CONST_FLOAT_RE.search(masked) and (strict or not EVIDENCE_RE.search(ctx)):
+            violations.append(Violation(rel, ln, "invented_static_const_float", "error",
+                                        "static const float breaks unity .rdata literal pooling unless DWARF/ARTIST attests it",
+                                        snippet))
+
+        if DEBUG_PRINT_GUARD_RE.search(masked):
+            violations.append(Violation(rel, ln, "debug_print_null_guard", "error",
+                                        "ARTIST does not null-guard gpDebugPrint; write `if ((gxMessageFilterFlags & 1) != 0) *gpDebugPrint << ...`",
+                                        snippet))
+
+        # Uncited non-trivial float literals (R8)
+        for fm in FLOAT_LITERAL_RE.finditer(masked):
+            lit = fm.group(1)
+            try:
+                val = float(lit.rstrip("fF"))
+            except ValueError:
+                continue
+            if val in TRIVIAL_FLOATS:
+                continue
+            if not ARTIST_ADDR_RE.search(ctx):
+                violations.append(Violation(rel, ln, "uncited_float_constant", "error",
+                                            f"non-trivial float constant `{lit}` must cite its ARTIST 0x82...... address (R8)",
+                                            snippet))
+                break
+
+    # 3. DWARF-backed D20 (undeclared locals & nested bare scopes) and R5 (removed DWARF constants)
+    droot = dwarf.find_dwarfdump_root(dwarf_root)
+    if droot is not None:
+        funcs = _find_enclosing_functions(masked_text)
+        for fn_name, start_ln, end_ln, _body in funcs:
+            touched = {ln for ln in added_lines if start_ln <= ln <= end_ln}
+            if not touched:
+                continue
+            d_entries = dwarf.lookup_function(fn_name, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot)
+            if not d_entries:
+                continue
+            # Union allowed locals across overloads with the same name when DWARF has multiple
+            allowed = set()
+            max_blocks = 0
+            for de in d_entries:
+                allowed |= de.allowed_local_names
+                max_blocks = max(max_blocks, de.nested_blocks)
+            for ln, var_name in _extract_added_locals(masked_lines, touched, start_ln, end_ln):
+                if var_name not in allowed:
+                    violations.append(Violation(
+                        rel, ln, "dwarf_undeclared_local", "error",
+                        f"local `{var_name}` in `{fn_name}` is absent from DecFIGS DWARF ({sorted(allowed)[:12]}) (D20)",
+                        raw_lines[ln - 1].strip()[:140],
+                    ))
+            if max_blocks == 0:
+                for ln in _count_bare_scopes_added(masked_lines, touched, start_ln, end_ln):
+                    violations.append(Violation(
+                        rel, ln, "dwarf_extra_scope", "error",
+                        f"bare nested `{{ }}` scope in `{fn_name}` is absent from DecFIGS DWARF (D20)",
+                        raw_lines[ln - 1].strip()[:140],
+                    ))
+
+        if removed_lines:
+            fvars = dwarf.lookup_file_vars(rel, dwarf_root=droot)
+            dwarf_const_names = {v.name for v in fvars if v.name.startswith(("KAC_", "KAPC_", "KF_", "KI_", "KU_", "KB_", "KA_"))}
+            if dwarf_const_names:
+                for rline in removed_lines:
+                    cm = REMOVED_CONST_RE.search(rline)
+                    if cm and cm.group("name") in dwarf_const_names:
+                        if cm.group("name") not in text:
+                            violations.append(Violation(
+                                rel, 1, "dwarf_removed_constant", "error",
+                                f"removed DWARF-declared constant `{cm.group('name')}` (R5)",
+                                rline.strip()[:140],
+                            ))
+
+    return violations
+
+
+def parse_unified_diff(diff_text: str) -> dict[str, tuple[set[int], list[str], bool]]:
+    """Parse `git diff -U0` into `{rel_path: (added_line_numbers_1based, removed_lines, is_new_file)}`."""
+    result: dict[str, tuple[set[int], list[str], bool]] = {}
+    cur_path: str | None = None
+    cur_line = 0
+    is_new = False
+
+    for line in diff_text.splitlines():
+        if line.startswith("diff --git "):
+            cur_path = None
+            is_new = False
+            continue
+        if line.startswith("new file mode "):
+            is_new = True
+            continue
+        if line.startswith("+++ b/"):
+            cur_path = line[6:].strip()
+            result.setdefault(cur_path, (set(), [], is_new))
+            continue
+        if line.startswith("+++ /dev/null"):
+            cur_path = None
+            continue
+        if cur_path is None:
+            continue
+        if line.startswith("@@"):
+            m = re.search(r"\+(\d+)(?:,(\d+))?", line)
+            if m:
+                cur_line = int(m.group(1))
+            continue
+        if line.startswith("+") and not line.startswith("+++"):
+            result[cur_path][0].add(cur_line)
+            cur_line += 1
+        elif line.startswith("-") and not line.startswith("---"):
+            result[cur_path][1].append(line[1:])
+        else:
+            cur_line += 1
+    return result
+
+
+def _git(tree: Path, *args: str) -> str:
+    res = subprocess.run(["git", "-C", str(tree), *args], capture_output=True, text=True,
+                         encoding="utf-8", errors="replace")
+    if res.returncode != 0:
+        raise SystemExit(f"git {' '.join(args)}: {res.stderr.strip()}")
+    return res.stdout
+
+
+def lint_git_diff(
+    tree: Path,
+    *,
+    staged: bool = False,
+    base: str | None = None,
+    profile: str = "standard",
+    scope_file: Path | None = None,
+    dwarf_root: Path | str | None = None,
+    allow_build_script: bool = False,
+) -> list[Violation]:
+    if scope_file is None and (tree / ".lane-scope").is_file():
+        scope_file = tree / ".lane-scope"
+    patterns = load_scope_patterns(scope_file)
+    if staged:
+        diff_text = _git(tree, "diff", "--cached", "-U0", "--no-color")
+    else:
+        if base is None:
+            res = subprocess.run(["git", "-C", str(tree), "merge-base", "HEAD", "origin/x360"],
+                                 capture_output=True, text=True)
+            base = res.stdout.strip() if res.returncode == 0 and res.stdout.strip() else "HEAD"
+        diff_text = _git(tree, "diff", "-U0", "--no-color", base)
+
+    parsed = parse_unified_diff(diff_text)
+    violations: list[Violation] = []
+    for rel, (added, removed, is_new) in sorted(parsed.items()):
+        if staged:
+            blob = subprocess.run(["git", "-C", str(tree), "show", f":{rel}"],
+                                  capture_output=True, text=True, encoding="utf-8", errors="replace")
+            if blob.returncode != 0:
+                continue
+            text = blob.stdout
+        else:
+            fp = tree / rel
+            if not fp.is_file():
+                continue
+            text = fp.read_text(encoding="utf-8", errors="replace")
+        unity = None
+        unities = dwarf.find_unity_tu(rel, tree)
+        if unities:
+            unity = unities[0]
+        violations.extend(lint_file_diff(
+            rel, text, added, removed,
+            is_new_file=is_new, profile=profile, scope_patterns=patterns,
+            dwarf_root=dwarf_root, allow_build_script=allow_build_script, unity_tu=unity,
+        ))
+    return violations
+
+
+def format_violations(violations: list[Violation]) -> str:
+    if not violations:
+        return "BYTEMATCH LINT: PASS (0 violations)"
+    lines = [f"BYTEMATCH LINT: FAIL ({len(violations)} violation(s))"]
+    for v in violations:
+        lines.append(f"  [{v.rule}] {v.path}:{v.line}: {v.message}")
+        if v.snippet:
+            lines.append(f"      {v.snippet}")
+    return "\n".join(lines)
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(prog="work match lint", description=__doc__.splitlines()[0])
+    ap.add_argument("--tree", help="native x360 checkout (default: [x360].tree, BRN_X360_TREE or ./b5-x360)")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--staged", action="store_true", help="lint staged changes (used by pre-commit)")
+    mode.add_argument("--diff", nargs="?", const="", metavar="BASE",
+                      help="lint working diff vs BASE (default: merge-base HEAD origin/x360)")
+    mode.add_argument("--files", nargs="+", help="lint every line of explicit source paths in --tree")
+    ap.add_argument("--profile", choices=("standard", "strict"), default=None,
+                    help="strict forbids directives/volatile/casts/headers (reads <tree>/.lane-profile if omitted)")
+    ap.add_argument("--scope-file", type=Path, help="file of allowed path globs/prefixes (default: <tree>/.lane-scope)")
+    ap.add_argument("--dwarf-dir", type=Path, help="override references/DecFIGS/dwarfdump location")
+    ap.add_argument("--allow-build-script", action="store_true")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args(argv)
+
+    import bytematch
+    tree = bytematch.find_tree(args.tree)
+    profile = args.profile
+    if profile is None:
+        pf = tree / ".lane-profile"
+        if pf.is_file() and pf.read_text(encoding="utf-8").strip() in ("standard", "strict"):
+            profile = pf.read_text(encoding="utf-8").strip()
+        else:
+            profile = "standard"
+
+    if args.files:
+        scope_file = args.scope_file or (tree / ".lane-scope" if (tree / ".lane-scope").is_file() else None)
+        patterns = load_scope_patterns(scope_file)
+        violations: list[Violation] = []
+        for f in args.files:
+            rel = f.replace("\\", "/")
+            fp = Path(f) if Path(f).is_absolute() else tree / rel
+            if not fp.is_file():
+                continue
+            try:
+                rel = fp.resolve().relative_to(tree.resolve()).as_posix()
+            except ValueError:
+                pass
+            text = fp.read_text(encoding="utf-8", errors="replace")
+            all_lines = set(range(1, len(text.splitlines()) + 1))
+            violations.extend(lint_file_diff(
+                rel, text, all_lines, profile=profile, scope_patterns=patterns,
+                dwarf_root=args.dwarf_dir, allow_build_script=args.allow_build_script,
+            ))
+    else:
+        violations = lint_git_diff(
+            tree,
+            staged=args.staged,
+            base=(args.diff or None) if args.diff is not None else None,
+            profile=profile,
+            scope_file=args.scope_file,
+            dwarf_root=args.dwarf_dir,
+            allow_build_script=args.allow_build_script,
+        )
+
+    if args.json:
+        print(json.dumps({"passed": not violations, "profile": profile,
+                          "violations": [v.to_dict() for v in violations]}, indent=1))
+    else:
+        print(format_violations(violations))
+    return 1 if violations else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

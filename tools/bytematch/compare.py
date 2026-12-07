@@ -8,8 +8,9 @@ EXACT means all of these hold:
     ARTIST's target is a named function (an unnamed target is counted as unverified);
   * every literal-pool constant we reference (`__real@...`, `__xmm@...`) holds the same
     value at the address ARTIST loads it from;
-  * every pooled string literal we reference (`??_C@...`: an assert's file and message, a
-    format, a name) holds the same bytes, terminator included, at the address ARTIST loads.
+  * every pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal we reference
+    (an assert's file and message, a format, a name) holds the same bytes, terminator
+    included, at the address ARTIST loads.
 Data relocations to other symbols are masked, not checked (counted as unchecked).
 
 The SCORE is a fuzzy instruction match for everything that is not exact: both bodies
@@ -30,6 +31,8 @@ from artist import Artist, demangle, normal_name
 LITERAL = re.compile(r"^__(?:real|xmm|vec|m128)@([0-9a-fA-F]{8}|[0-9a-fA-F]{16}|[0-9a-fA-F]{32})$")
 # A string literal pooled by /GF: `??_C@_0` narrow, `??_C@_1` wide (UTF-16), in its own COMDAT.
 STRING_LITERAL = re.compile(r"^\?\?_C@_([01])")
+# An unpooled string literal emitted under /GF- (e.g. DirtySDK, VP6): `$SG<digits>` in .rdata.
+UNPOOLED_STRING = re.compile(r"^\$SG\d+$")
 # ARTIST data lives here; a `lis` loading a high half in this range is an address.
 ADDRESS_HI = range(0x8200, 0x8300)
 DFORM_ADDRESS_USERS = {14, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47,
@@ -102,27 +105,51 @@ def symbol_name(obj: ObjectFile, index: int) -> str:
     return sym.name if sym else "?"
 
 
-def string_literal_bytes(obj: ObjectFile, index: int) -> bytes | None:
+def _is_wide_string_symbol(symbol: str) -> bool:
+    kind = STRING_LITERAL.match(symbol)
+    return bool(kind and kind.group(1) == "1")
+
+
+def string_literal_bytes(obj: ObjectFile, index: int, addend: int = 0) -> bytes | None:
     """The bytes of the string literal symbol `index` defines, terminator included, or None when
-    the symbol is not a pooled string literal defined in this object."""
+    the symbol is not a pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal in this
+    object."""
     sym = obj.symbols.get(index)
-    kind = STRING_LITERAL.match(sym.name) if sym is not None else None
-    section = obj.sections.get(sym.section) if kind is not None and sym.section > 0 else None
+    if sym is None or sym.section <= 0:
+        return None
+    kind = STRING_LITERAL.match(sym.name)
+    unpooled = UNPOOLED_STRING.match(sym.name) if kind is None else None
+    if kind is None and unpooled is None:
+        return None
+    section = obj.sections.get(sym.section)
     if section is None or section.is_code:
         return None
-    data = section.data[sym.value:]
-    if kind.group(1) == "0":
-        end = data.find(b"\0")
-        return data[:end + 1] if end >= 0 else None
-    for k in range(0, len(data) - 1, 2):
-        if data[k:k + 2] == b"\0\0":
-            return data[:k + 2]
-    return None
+    if kind is not None:
+        # A pooled string is read from its start only; a non-zero addend stays unchecked.
+        if addend != 0:
+            return None
+        data = section.data[sym.value:]
+        if kind.group(1) == "0":
+            end = data.find(b"\0")
+            return data[:end + 1] if end >= 0 else None
+        for k in range(0, len(data) - 1, 2):
+            if data[k:k + 2] == b"\0\0":
+                return data[:k + 2]
+        return None
+    # Unpooled `/GF-` `$SG<N>` string in pure initialized data (may use signed addend off anchor).
+    if section.relocs:
+        return None
+    signed = addend - 0x10000 if addend & 0x8000 else addend
+    start = sym.value + signed
+    if not (0 <= start < len(section.data)):
+        return None
+    end = section.data.find(b"\0", start)
+    return section.data[start:end + 1] if end >= start else None
 
 
 def _artist_string(artist: Artist, address: int, symbol: str, limit: int = 512) -> bytes:
     """ARTIST's string at `address`, up to its terminator (for the report, not the verdict)."""
-    wide = STRING_LITERAL.match(symbol).group(1) == "1"
+    wide = _is_wide_string_symbol(symbol)
     out = b""
     while len(out) < limit:
         try:
@@ -139,7 +166,7 @@ def _artist_string(artist: Artist, address: int, symbol: str, limit: int = 512) 
 def _string_text(data: bytes, symbol: str) -> str:
     """The text for a report: up to the terminator, control characters written as \\xNN (a record
     row holds no newline)."""
-    wide = STRING_LITERAL.match(symbol).group(1) == "1"
+    wide = _is_wide_string_symbol(symbol)
     if wide:
         units = [data[k:k + 2] for k in range(0, len(data) - 1, 2)]
         end = units.index(b"\0\0") if b"\0\0" in units else len(units)
@@ -296,9 +323,9 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
         elif reloc.type == REL_REFLO:
             symbol = symbol_name(obj, reloc.symbol)
             literal = LITERAL.match(symbol)
-            # A string is read from its start: a reference with an addend in the field (an
-            # offset into the literal) stays unchecked.
-            text = None if literal or ours[i] & 0xFFFF else string_literal_bytes(obj, reloc.symbol)
+            # Pooled `??_C@` strings require a zero addend; unpooled `/GF-` `$SG<N>` strings allow
+            # a signed 16-bit addend off their anchor within the same pure data section.
+            text = None if literal else string_literal_bytes(obj, reloc.symbol, ours[i] & 0xFFFF)
             if not literal and text is None:
                 result.data_unchecked += 1
                 continue

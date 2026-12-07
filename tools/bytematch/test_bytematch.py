@@ -585,6 +585,39 @@ def test_reference_into_a_string_literal_is_left_unchecked():
     assert result.status == "exact" and result.data_unchecked == 1
 
 
+def test_unpooled_sg_string_literal_is_checked_by_content():
+    # DirtySDK / VP6 compile with /GF-, emitting unpooled `$SG<N>` string symbols in .rdata.
+    address, text_at = 0x82100000, 0x82004560
+    name = "$SG12345"
+    words, ours, relocs = _string_load(text_at, name)
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: b"LobbyRankData: %d\0"}))
+    good = FakeArtist([(address, "F", words)], _image_string(text_at, b"LobbyRankData: %d\0"))
+    result = compare(obj.functions()[0], obj, good, address, 12)
+    assert result.status == "exact" and result.data_checked == 1 and result.strings_checked == 1 and not result.data_unchecked
+    bad = FakeArtist([(address, "F", words)], _image_string(text_at, b"LobbyRankData: %s\0"))
+    result = compare(obj.functions()[0], obj, bad, address, 12)
+    assert result.status == "nonmatching" and result.data_wrong[0]["symbol"] == name
+    assert result.data_wrong[0]["ours"] == "LobbyRankData: %d"
+    assert result.data_wrong[0]["artist"] == "LobbyRankData: %s"
+
+
+def test_unpooled_sg_string_with_addend_offset_is_checked():
+    # Under /GF-, the XDK addresses sibling strings from one $SG anchor using a signed addend.
+    address, text_at = 0x82100000, 0x82004568
+    name = "$SG67890"
+    blob = b"first\0\0\0second\0\0"
+    words, ours, relocs = _string_load(text_at, name)
+    ours[1] |= 8   # points to "second\0" at offset +8 inside the section
+    obj = coff.ObjectFile(make_object([("F", ours, relocs)], data={name: blob}))
+    good = FakeArtist([(address, "F", words)], _image_string(text_at, b"second\0"))
+    result = compare(obj.functions()[0], obj, good, address, 12)
+    assert result.status == "exact" and result.strings_checked == 1 and not result.data_unchecked
+    bad = FakeArtist([(address, "F", words)], _image_string(text_at, b"wrong!\0"))
+    result = compare(obj.functions()[0], obj, bad, address, 12)
+    assert result.status == "nonmatching" and result.data_wrong[0]["ours"] == "second"
+    assert result.data_wrong[0]["artist"] == "wrong!"
+
+
 def test_size_difference_is_not_exact():
     address = 0x82100000
     art = FakeArtist([(address, "F", [0x38600000, BLR, 0x60000000])])
