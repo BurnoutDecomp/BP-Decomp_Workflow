@@ -56,6 +56,43 @@ started on its own.
   be settable through an agent definition, and a definition created mid-session may not load
   until the next session. Create it before the session that launches the lanes.
 
+## Models and effort
+
+The maintainer's standing choices (2026-12-07). A request or a campaign that names a model or an
+effort overrides them. Set both explicitly on every launch, never inherit a default (Codex's config
+default effort is `xhigh`), and confirm the effective settings before launching (AGENTS.md).
+
+**Effort follows the hardest judgment in the job:** mechanical work (a scan, a rename, a digest of a
+large read) is low or medium; judgment (a review, a diagnosis, choosing between source forms) is
+high; a long autonomous lane is Claude Sonnet at xhigh. Go one step higher only after the lower
+setting demonstrably failed at the job, and say so in the report.
+
+| Provider | Job | Model | Effort |
+|---|---|---|---|
+| Claude (most headroom: all lanes) | a lane: reconstruction, byte matching, a fix round | Sonnet | xhigh |
+| Claude | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus | medium (high if medium failed) |
+| Claude | the hardest problems, a few agents at a time, only when the maintainer allows | Opus | xhigh |
+| Codex (bounded jobs) | cross-model review, a second diagnosis | `gpt-6.2-sol` | high |
+| Codex | a mechanical job: a scan, a digest | `gpt-6.2-sol` | medium |
+| Antigravity (bounded jobs) | a bulk read or a digest | Gemini 4 Hydrogen High (`agy-delegate -t flash`, the default) | the tier's High |
+| Antigravity | cross-model review, judgment | Gemini 4 Neon High (`-t pro`) | the tier's High |
+
+Never, unless the maintainer asks for it by name:
+- the providers' top tiers: Claude Fable, Codex `gpt-*-astra` (Astra is the Fable equivalent);
+- Gemini Carbon or Argon (`-t carbon` / `-t argon`), and the Antigravity "Orchestrator" models;
+- Codex effort `max` or `ultra` (`ultra` delegates to sub-agents of its own), or Antigravity XHigh;
+- Claude models through Antigravity (`agy models` lists them): Claude work runs in Claude Code.
+
+Six Opus xhigh lanes used about 90% of a weekly Claude quota in 18 h (2026-12-03): xhigh on Opus is
+for a few agents, not a swarm.
+
+A TU review in the reconstruction loop keeps its own rule (reconstruct-tu's review policy: the
+configured reviewer, else the cheapest model that can do it).
+
+A provider's catalog ranks models but does not choose for you: `codex debug models` gives a
+description and a `priority` per model (Astra ranks near the top; it is still not the choice);
+`agy models` lists names only, and the plugin's tiers are its only ranking.
+
 ## Agents from other providers
 
 Another provider's agents are extra capacity when the session can reach them: from Claude Code,
@@ -76,12 +113,30 @@ Claude Code (`claude -p`) when it is installed and signed in.
 - **Stop at the first quota or rate-limit error** from a provider: no retry loop, no other account,
   no switch to a costlier model to get round it. Say so in the next report.
 - **Verify what comes back.** Another provider's findings are leads, checked against the source
-  before acting; its commits pass the same gates as any lane's (compile, bmcheck, review).
-- **Pin the model.** A provider's configured default may not exist on the maintainer's plan: Codex
-  with a ChatGPT login rejected the config's `gpt-6.2-sol` (the task died in seconds), while
-  `gpt-6-sol` ran. Diagnose a failed Codex task with `codex-companion.mjs status --json`.
-- **Windows traps:** in Git Bash export `MSYS_NO_PATHCONV=1` before `agy` (otherwise `/model` is
-  rewritten to a path and the tier silently does nothing) and before `taskkill /PID`.
+  before acting; its commits pass the same gates as any lane's (compile, bmcheck, review). The first
+  Gemini fidelity review (74 commits, 23 findings) mixed real violations with wrong details: the gui
+  lane refuted parts of two of its four items with ARTIST evidence. Route each finding to the lane
+  that owns the file, as a lead to verify (scratch/BYTEMATCH_1123/msgs/fidelity-review-1207.md is
+  the worked example).
+- **Pick the model and effort from [Models and effort](#models-and-effort).** An outdated client can
+  hide the chosen model: Codex CLI 0.157.1 was served a catalog without the `gpt-6.2-*` models, so
+  the config's `gpt-6.2-sol` died in seconds ("model_not_found"). `codex update` fixed it (ask the
+  maintainer first: it downloads and installs). Check `codex debug models` for the model, and
+  diagnose a failed task with `codex-companion.mjs status --json`.
+- **After a Codex update, restart the plugin's runtime:** the `codex app-server` the plugin's broker
+  started (node `app-server-broker.mjs`, parent of a `codex.exe app-server`) keeps the old binary.
+  Stop that pair only if this session started it (check the parent chain and start time; never the
+  maintainer's Codex desktop app processes); the next task starts a fresh broker.
+- **Windows traps:**
+  - In Git Bash, export `MSYS_NO_PATHCONV=1` before `agy` (otherwise `/model` is rewritten to a
+    path and the tier silently does nothing) and before `taskkill /PID`.
+  - Run `codex update` from PowerShell: under Git Bash its installer calls GNU `tar`, which reads
+    `C:` as a remote host.
+  - `agy-trace` hands a Git Bash path to Windows Python and fails; read a run's transcript
+    directly from `~/.gemini/antigravity-cli/brain/<conversation id>/.system_generated/logs/`.
+- **A long agy run can return empty output** (`agy-delegate: agy returned empty output`) after doing
+  the work: the final answer is in that conversation's `transcript_full.jsonl` (`transcript.jsonl`
+  truncates long messages). Do not re-run the job.
 - **Sandboxes differ:** Codex `--write` runs workspace-write rooted at the working directory's
   repository, and its network may be off, so it commits locally and the conductor pushes; `agy
   --read-only` denies shell commands, so split a large input into parts and tell it to read files

@@ -36,7 +36,9 @@ Depth: [brief templates](references/brief-templates.md) ·
    exception, bounded by the maintainer's cap.
 2. **Get the parameters from the maintainer:** the goal in their own words, the concurrency cap,
    and the model (and reasoning effort) the lanes run on. Briefs say "the maintainer's cap" and
-   "the model the maintainer chose"; never pick numbers or models of your own.
+   "the model the maintainer chose"; never pick numbers or models of your own. Where the
+   maintainer names none, their standing choices apply
+   ([Models and effort](references/launch-and-recovery.md#models-and-effort)).
 3. **Look for concurrent work in the same tree:** `git reflog` in both repositories for rebases
    or commits you did not make, `git log --oneline <base>..origin/dev` (b5-decomp) and
    `<base>..origin/main` (parent), dirty files nobody in the campaign owns. If another session or
@@ -127,7 +129,8 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
   the model. A brief that says "audit these twelve functions" invites the lane to parallelise by
   spawning agents of its own.
 - **Check the model and reasoning effort before launching a batch.** Confirm the effective
-  settings match the maintainer's choice for each distinct launch configuration. If an
+  settings match the maintainer's choice for each distinct launch configuration (the standing
+  table: [Models and effort](references/launch-and-recovery.md#models-and-effort)). If an
   assignment calls for different settings, explain why to the maintainer.
 - **Other providers' agents are extra capacity, within their own limits:** Codex or Antigravity
   from Claude Code, Claude Code from Codex or Antigravity, when installed and signed in. Long lanes
