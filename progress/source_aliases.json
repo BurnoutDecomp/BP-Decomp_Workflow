@@ -42433,6 +42433,24 @@
       "symbol": "BrnReplays::ReplayIO::RequestInterface::GetSerialiser",
       "size": 208,
       "evidence": "ARTIST 0x8264B1A0 (208 B, unnamed) is RequestInterface::GetSerialiser(int32_t) const: the range assert on the header's line 112 (`li r5,0x70`, file string 0x82002928 = the BrnReplayRequestInterface.h path, streamed message 'Index ' << liIndex << ' is out of range') followed by `lwzx mapSerialisers[index]`. DWARF BrnReplayRequestInterface.h:62 declares it (`BaseSerialiser * GetSerialiser(int32_t) const`) and DWARF's StoreSerialisers dump lists it twice, which is how ReplayModule::StoreSerialisers 0x8264B600 calls it (`bl 0x8264B1A0` at 0x8264B670 and 0x8264B684, twice per slot). The native header-inline member (src/GameSource/Replays/BrnReplayRequestInterface.h, compiled as an out-of-line copy in BrnReplayModule_Prepare.cpp) equals the body word for word outside its relocation fields."
+    },
+    "0x82847190": {
+      "exported_name": "sub_82847190",
+      "symbol": "CgsGui::operator++",
+      "size": 92,
+      "evidence": "GuiResourceModule::EReleaseStage post-increment (DWARF CgsGuiResourceModule.h:236 declares `operator++(GuiResourceModule::EReleaseStage&, int)`): reads the stage, stores stage+1, asserts `leEnumIndex <= GuiResourceModule::E_RELEASESTAGE_DONE` (header line 236, li r5,0xec), returns the old value. Same shape and size as the named siblings 0x828470D0 / 0x82847130. Callers: GuiResourceModule::Release 0x8284FD90 calls it at 0x8284FDFC and 0x8284FE24 (`meReleaseStage++`)."
+    },
+    "0x828471F0": {
+      "exported_name": "sub_828471F0",
+      "symbol": "CgsGui::operator++",
+      "size": 92,
+      "evidence": "ModelModule::ModelReleaseStage post-increment: stage+1 stored, asserts `leEnumIndex <= ModelModule::E_RELEASE_DONE` (header line 229, li r5,0xe5). Callers: ModelModule::Release 0x82847920 calls it after each successful stage (0x8284797C, 0x8284799C, 0x828479C8, 0x828479F8); Release is exact (296 B) with the helper as a call. The tree had written the post-increment out by hand in every arm."
+    },
+    "0x828474A0": {
+      "exported_name": "sub_828474A0",
+      "symbol": "CgsGui::operator++",
+      "size": 92,
+      "evidence": "ViewModule::EReleaseStage post-increment: stage+1 stored, asserts `leEnumIndex <= ViewModule::E_RELEASESTAGE_DONE` (header line 340, li r5,0x154, path ...Gui/View/CgsGuiViewModule.h). Caller: ViewModule::Release 0x82858568 calls it at 0x8285861C after LanguageManager::Release; Release is exact (288 B)."
     }
   },
   "native_leaf_functions": {
