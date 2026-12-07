@@ -44,7 +44,7 @@ SMALL_MODEL_MICRO_BRIEF = """## Small-model byte-match worker rules (strict mode
 3. **Never add** `__forceinline`, `__declspec(noinline)`, `volatile`, `#pragma`, `__asm`, `__emit`, `goto`, `const_cast`, `reinterpret_cast`, raw `*(T*)(p + N)` casts, `friend`, `FAKEMATCH`, `#line`, or `sub_XXXXXXXX` identifiers.
 4. **Constants come only from the Decoded ARTIST Constants table below** and must carry a `// 0x82......` comment.
 5. **Asserts use `CGS_ASSERT_AT` / `CGS_ASSERT_STREAM_AT` / `CGS_FAIL_AT`** with exact escaped `\\\\` path literals from the Decoded ARTIST Asserts table — never `__FILE__`, never `do { } while (0)`.
-6. **Iterate ONLY via `work match try <NAME>`** (max 5 attempts; auto-reverts on failure). Change one thing per round, top of diff down.
+6. **Before editing, run `work match try <NAME> --begin` to snapshot the revert point, then iterate ONLY via `work match try <NAME>`** (max 5 attempts; auto-reverts to that snapshot on failure). Change one thing per round, top of diff down.
 7. **If the fix requires a header edit, unity TU membership, an alias, or a VMX/layout change, STOP immediately** and call `work match try <NAME> --escalate needs_header|needs_unity|needs_alias|stuck --reason "..."`.
 """
 

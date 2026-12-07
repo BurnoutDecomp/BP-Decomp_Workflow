@@ -372,6 +372,37 @@ def test_lint_reads_the_whole_evidence_comment_block_above_a_directive():
     assert "inline_directive_uncited" in {v.rule for v in viols}
 
 
+    # A blank line ends the block even inside the immediate 3-line window.
+    detached_near = "\n".join([
+        "// ARTIST 0x82898F4C", "", "// no address here",
+        "__forceinline void G() {}",
+    ]) + "\n"
+    viols_near = lint.lint_file_diff("src/GameShared/Time.h", detached_near, {4}, profile="standard")
+    assert "inline_directive_uncited" in {v.rule for v in viols_near}
+
+
+def test_lint_moved_lines_do_not_hide_added_bare_scopes(tmp_path):
+    (tmp_path / "GameSource" / "Gui").mkdir(parents=True)
+    (tmp_path / "GameSource" / "Gui" / "BrnOnlineNews.cpp").write_text(SAMPLE_DWARF, encoding="utf-8")
+    code = "\n".join([
+        "void BrnGui::OnlineNews::NoScopes(int32_t liMode) {",
+        "    int32_t liCount = 0;",
+        "    {",
+        "        liCount += liMode;",
+        "    }",
+        "}",
+    ]) + "\n"
+    viols = lint.lint_file_diff(
+        "src/GameSource/Gui/BrnOnlineNews.cpp", code, {3}, profile="strict",
+        dwarf_root=tmp_path, moved_lines={"{", "}"},
+    )
+    assert "dwarf_extra_scope" in {v.rule for v in viols}
+
+
+def test_micro_brief_instructs_begin_before_editing():
+    assert "--begin" in dossier.SMALL_MODEL_MICRO_BRIEF
+
+
 def test_lint_skips_lines_the_same_change_moved():
     moved = "    lfZAxis += 50.0f;"
     code = "void Foo::Bar()\n{\n" + moved + "\n    lfY += 75.0f;\n}\n"

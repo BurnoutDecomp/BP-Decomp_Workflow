@@ -189,20 +189,27 @@ def _has_lone_backslash_path(raw_line: str) -> bool:
 
 COMMENT_LINE_RE = re.compile(r"^\s*(?://|/\*|\*)")
 EVIDENCE_BLOCK_MAX = 60
+# Generic structural lines that should never suppress content/scope checks when removed elsewhere.
+TRIVIAL_MOVED_LINES = frozenset({"{", "}", "};", ");", "else", "else {", "} else {", "break;", "continue;", "return;"})
 
 
 def _context_comment(raw_lines: list[str], line_idx_0: int, window: int = 3) -> str:
-    """The line, the `window` lines above it, and the whole comment block those lines continue.
+    """The line, up to `window` contiguous non-blank lines above it, and any contiguous comment
+    block those lines continue.
 
     An evidence comment often runs longer than the window: a directive's citation can open a
-    ten-line block whose last lines hold no address. The block is followed upward while the lines
-    are comment lines (no blank line in between), at most EVIDENCE_BLOCK_MAX lines.
+    ten-line block whose last lines hold no address. A blank line always ends the block so a
+    detached comment above a blank line cannot satisfy a citation below it.
     """
-    lo = max(0, line_idx_0 - window)
+    lo = line_idx_0
+    min_win = max(0, line_idx_0 - window)
+    while lo > min_win and raw_lines[lo - 1].strip():
+        lo -= 1
     k = lo - 1
-    floor = max(0, lo - EVIDENCE_BLOCK_MAX)
-    while k >= floor and COMMENT_LINE_RE.match(raw_lines[k]):
-        k -= 1
+    if COMMENT_LINE_RE.match(raw_lines[lo]):
+        floor = max(0, lo - EVIDENCE_BLOCK_MAX)
+        while k >= floor and COMMENT_LINE_RE.match(raw_lines[k]):
+            k -= 1
     return "\n".join(raw_lines[k + 1:line_idx_0 + 1])
 
 
@@ -351,8 +358,9 @@ def lint_file_diff(
     rel = rel_path.replace("\\", "/")
     if moved_lines:
         all_lines = text.splitlines()
+        effective_moved = {m for m in moved_lines if m and m not in TRIVIAL_MOVED_LINES}
         added_lines = {ln for ln in added_lines
-                       if not (1 <= ln <= len(all_lines) and normalize_line(all_lines[ln - 1]) in moved_lines)}
+                       if not (1 <= ln <= len(all_lines) and normalize_line(all_lines[ln - 1]) in effective_moved)}
     strict = profile == "strict"
     violations: list[Violation] = []
 
@@ -631,8 +639,11 @@ def lint_git_diff(
         diff_text = _git(tree, "diff", "-U0", "--no-color", base)
 
     parsed = parse_unified_diff(diff_text)
-    # Every line the change removes, in any file: an added line with the same text was moved.
-    moved = frozenset(filter(None, (normalize_line(line) for _, removed, _ in parsed.values() for line in removed)))
+    # Every non-trivial line the change removes, in any file: an added line with the same text was moved.
+    moved = frozenset(
+        norm for _, removed, _ in parsed.values() for line in removed
+        if (norm := normalize_line(line)) and norm not in TRIVIAL_MOVED_LINES
+    )
     violations: list[Violation] = []
     for rel, (added, removed, is_new) in sorted(parsed.items()):
         if staged:
