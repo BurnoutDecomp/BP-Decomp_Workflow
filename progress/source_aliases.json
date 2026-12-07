@@ -1021,7 +1021,12 @@
         "CgsSceneManager::SceneManagerIO::InputBuffer_Query::Destruct": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerIO_InputBuffer_Query.cpp",
         "RendererIO::InputBuffer::Destruct": "src/GameSource/Graphics/BrnRendererModuleIO.cpp",
         "RendererIO::OutputBuffer::Destruct": "src/GameSource/Graphics/BrnRendererModuleIO.cpp",
-        "BrnDirector::DirectorIO::OutputBuffer::Destruct": "src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp"
+        "BrnDirector::DirectorIO::OutputBuffer::Destruct": "src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp",
+        "BrnWorld::WorldEntityIO::OutputBuffer_PostScene::Destruct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::WorldEntityIO::InputBuffer_PostScene::Destruct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::WorldEntityIO::InputBuffer_PrePhysics::Destruct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::WorldEntityIO::OutputBuffer_PrePhysics::Destruct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::PropEntityIO::InputBuffer_PrePhysics::Destruct": "src/GameSource/World/EntityModules/PropEntityModule/BrnPropEntityModuleIO_InputBuffer_PrePhysics.cpp"
       },
       "evidence": "CgsGui::CgsGuiModuleIO::OutputBuffer::Destruct compares exact across 4 bytes and the aligned caller at 0x823ACF1C targets this address. CgsResource::ResourceIO::OutputBuffer::Destruct compares exact across 4 bytes and the aligned caller at 0x8266389C targets this address. BrnReplays::ReplayIO::OutputBuffer_PostSim::Destruct compares exact across 4 bytes and the aligned caller at 0x823AE744 targets this address. BrnReplays::ReplayIO::OutputBuffer_PreSim::Destruct compares exact across 4 bytes and the aligned caller at 0x823AE59C targets this address.",
       "call_evidence": {
@@ -1056,7 +1061,12 @@
         "CgsSceneManager::SceneManagerIO::InputBuffer_Query::Destruct": "CgsSceneManager::SceneManagerIO::InputBuffer_Query::Destruct is the DecFIGS out-of-line `CgsModule::IOBuffer::Destruct()` body and the DestroyIOBuffer call at 0x823AF2E4 targets 0x822DC3D0.",
         "RendererIO::InputBuffer::Destruct": "RendererIO::InputBuffer::Destruct is the DecFIGS out-of-line `CgsModule::IOBuffer::Destruct()` body and the DestroyIOBuffer call at 0x823AE174 targets 0x822DC3D0.",
         "RendererIO::OutputBuffer::Destruct": "RendererIO::OutputBuffer::Destruct is the DecFIGS out-of-line `CgsModule::IOBuffer::Destruct()` body and the DestroyIOBuffer call at 0x823AE24C targets 0x822DC3D0.",
-        "BrnDirector::DirectorIO::OutputBuffer::Destruct": "BrnDirector::DirectorIO::OutputBuffer::Destruct is the DecFIGS out-of-line `CgsModule::IOBuffer::Destruct()` body and the DestroyIOBuffer call at 0x823ACD6C targets 0x822DC3D0."
+        "BrnDirector::DirectorIO::OutputBuffer::Destruct": "BrnDirector::DirectorIO::OutputBuffer::Destruct is the DecFIGS out-of-line `CgsModule::IOBuffer::Destruct()` body and the DestroyIOBuffer call at 0x823ACD6C targets 0x822DC3D0.",
+        "BrnWorld::WorldEntityIO::OutputBuffer_PostScene::Destruct": "Our copy is 4 bytes (the base-only Destruct), equal to the fold's 4 bytes. ARTIST DestroyIOBuffer<WorldEntityIO::OutputBuffer_PostScene> 0x827B6D40 calls 0x822DC3D0 where ours calls OutputBuffer_PostScene::Destruct.",
+        "BrnWorld::WorldEntityIO::InputBuffer_PostScene::Destruct": "Same 4-byte body. ARTIST DestroyIOBuffer<WorldEntityIO::InputBuffer_PostScene> 0x827B8F68 calls 0x822DC3D0 where ours calls InputBuffer_PostScene::Destruct.",
+        "BrnWorld::WorldEntityIO::InputBuffer_PrePhysics::Destruct": "Same 4-byte body. ARTIST DestroyIOBuffer<WorldEntityIO::InputBuffer_PrePhysics> 0x827B9618 calls 0x822DC3D0 where ours calls InputBuffer_PrePhysics::Destruct.",
+        "BrnWorld::WorldEntityIO::OutputBuffer_PrePhysics::Destruct": "Same 4-byte body. ARTIST DestroyIOBuffer<WorldEntityIO::OutputBuffer_PrePhysics> 0x827B97C0 calls 0x822DC3D0 where ours calls OutputBuffer_PrePhysics::Destruct.",
+        "BrnWorld::PropEntityIO::InputBuffer_PrePhysics::Destruct": "DWARF BrnPropEntityModuleIO.h:538 declares it and DecFIGS BrnPropEntityModuleIO.cpp:319 defines it out of line; ours is the base-only 4-byte body (now out of line in the tree, it was header-inline). ARTIST DestroyIOBuffer<PropEntityIO::InputBuffer_PrePhysics> 0x827B6EF0 calls 0x822DC3D0 where ours calls it."
       }
     },
     "0x822D8BA0": {
@@ -1064,9 +1074,17 @@
       "aliases": {
         "CgsModule::IOBuffer::Construct": "src/GameShared/GameClasses/Module/CgsIOBuffer.h",
         "BrnWorldIO::DispatchOutputBuffer::Construct": "src/GameSource/World/BrnWorldModuleIO_DispatchOutputBuffer.h",
-        "BrnWorld::PropEntityIO::OutputBuffer_PostScene::Construct": "src/GameSource/World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h"
+        "BrnWorld::PropEntityIO::OutputBuffer_PostScene::Construct": "src/GameSource/World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h",
+        "BrnWorld::WorldEntityIO::OutputBuffer_PostScene::Construct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::WorldEntityIO::InputBuffer_PostScene::Construct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp",
+        "BrnWorld::WorldEntityIO::InputBuffer_PrePhysics::Construct": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModuleIO_EmptyBuffers.cpp"
       },
-      "evidence": "The native Construct wrappers compare exact across 12 bytes. The aligned typed CreateIOBuffer callers at 0x823AEB7C and 0x827B6C54 branch to this folded initializer."
+      "evidence": "The native Construct wrappers compare exact across 12 bytes. The aligned typed CreateIOBuffer callers at 0x823AEB7C and 0x827B6C54 branch to this folded initializer.",
+      "call_evidence": {
+        "BrnWorld::WorldEntityIO::OutputBuffer_PostScene::Construct": "Our copy is 12 bytes, `CgsModule::IOBuffer::Construct()` inlined (stb 1,0(r3)), equal to the fold's 12 bytes. ARTIST CreateIOBuffer<WorldEntityIO::OutputBuffer_PostScene> 0x827B6C70 calls 0x822D8BA0 where ours calls OutputBuffer_PostScene::Construct.",
+        "BrnWorld::WorldEntityIO::InputBuffer_PostScene::Construct": "Same 12-byte body. ARTIST CreateIOBuffer<WorldEntityIO::InputBuffer_PostScene> 0x827B8E98 calls 0x822D8BA0 where ours calls InputBuffer_PostScene::Construct.",
+        "BrnWorld::WorldEntityIO::InputBuffer_PrePhysics::Construct": "Same 12-byte body. ARTIST CreateIOBuffer<WorldEntityIO::InputBuffer_PrePhysics> 0x827B9548 calls 0x822D8BA0 where ours calls InputBuffer_PrePhysics::Construct."
+      }
     },
     "0x82BDBCC8": {
       "exported_name": "MassiveAdClient3::CMassiveAdObjectTexture::`vector deleting destructor'",
@@ -26016,6 +26034,13 @@
       "x360_address": "0x825505A8",
       "byte_match": true,
       "evidence": "The export name is the class name with its '::operator=' cut off (a truncated name): the 300 B body copies this+4 / +8 / +0xC / +0x10 (four words), the byte at +0x14 and ten 8-byte {lwz,lwz / stw,stw} entries at +0x18..+0x68 plus the count word at +0x68 (the vptr at +0 is not copied), i.e. the compiler-generated copy assignment of CgsNetwork::ServerInterfaceGameSearchParamsX360 (base members miNumGames .. mbReturnPlayers, then the context payload). Its only ARTIST caller is BrnNetwork::GameSearchParamsBase::operator= 0x8255EA80 (`bl 0x825505A8` at 0x8255EA9C, xrefs_to), where ours calls CgsNetwork::ServerInterfaceGameSearchParamsX360::operator=. With the payload typed as ten 8-byte records (x360 push after 144c05d64) our implicit operator= is 300 B and exact against this address (net23_cmp.py on BrnNetworkManagerUnity.cpp / BrnNetworkStateManager.cpp: exact 100.0, calls_wrong=[]); GameSearchParamsBase::operator= then reads 96.4 in the unity with calls_wrong the call name only, so this alias also takes it to exact."
+    },
+    "short,25>::Append": {
+      "symbol": "CgsContainers::Array<unsigned short,25>::Append",
+      "x360_address": "0x8279BB90",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Truncated export 'short,25>::Append' (the demangled name cut at its space). The out-of-line Append of the GuiRemovedTrafficEvent array (DWARF BrnGuiEventTypeDefs.h:1994 Array<uint16_t,25u>; CgsContainers::Array<uint16_t,25u>::Append is in the call list of WorldModule::BridgeTrafficCarEntityInfoToOutput_PrePhysics). Its one ARTIST caller is that bridge 0x827ADBF8; the body asserts the count word (-1 and >= 25 tests, CgsArray.h:218 streamed message), and the bridge is structurally identical to ours apart from this call's name."
     }
   },
   "sdk_entry_groups": {
@@ -43527,6 +43552,48 @@
       "size": 152,
       "evidence": "Called once from PfxHelper::PfxHelper 0x824085E4 as `bl sub_82B64070` with r3 = a 4-word rw::ResourceDescriptor out parameter (sp+0x280) and r4 = the MeshHelper::Parameters block built just before (sp+0x230: a 16-word vertex-buffer pointer list plus one more list, the vertex buffer stored at word 1); its result is the descriptor handed to the allocator's virtual (slot +0x10) before MeshHelper::Initialize 0x82B63EB8. Body: count the non-null entries of the two pointer lists (the first bounded by 16, the second by 1), the size is (count + 2) * 4 with alignment 4, and the descriptor's four base-resource slots are zeroed / 1-initialised (`li 1 ; li 0` x4) before the size / alignment pair is stored as one doubleword: DWARF meshHelper.h:123 declares MeshHelper::Parameters and the static GetResourceDescriptor(const Parameters&) beside Initialize (the PfxHelper constructor's local meshStateResDesc :165 is its result).",
       "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp"
+    },
+    "0x822B50C8": {
+      "exported_name": "sub_822B50C8",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetGlobalRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at the header's own line 292 (tools/assert_kind.py): the non-const (write-lock) overload at DWARF BrnRaceCarEntityModuleIO.h:292; returns this + 0xED2B0 (&mGlobalRaceCarOutputInterface). Called by RaceCarEntityModule::PreSceneUpdate 0x8230D928 (the four-accessor fetch before UpdateOutputInterfaces) and, for the global accessor, by RaceCarEntityModule::UpdateActiveToAICarLookup 0x822BD4A0 (ours inlined it through a plain assert). Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x822B5170": {
+      "exported_name": "sub_822B5170",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetReplayActiveRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at the header's own line 295 (tools/assert_kind.py): the non-const (write-lock) overload at DWARF h:295; returns this + 0xEDC20 (&mReplayActiveRaceCarOutputInterface). Called by RaceCarEntityModule::PreSceneUpdate 0x8230D928 (the four-accessor fetch before UpdateOutputInterfaces) and, for the global accessor, by RaceCarEntityModule::UpdateActiveToAICarLookup 0x822BD4A0 (ours inlined it through a plain assert). Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x822B5218": {
+      "exported_name": "sub_822B5218",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetReplayGlobalRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at the header's own line 298 (tools/assert_kind.py): the non-const (write-lock) overload at DWARF h:298; returns this + 0xF0510 (&mReplayGlobalRaceCarOutputInterface). Called by RaceCarEntityModule::PreSceneUpdate 0x8230D928 (the four-accessor fetch before UpdateOutputInterfaces) and, for the global accessor, by RaceCarEntityModule::UpdateActiveToAICarLookup 0x822BD4A0 (ours inlined it through a plain assert). Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x827A33C0": {
+      "exported_name": "sub_827A33C0",
+      "symbol": "BrnWorld::TriggerEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue",
+      "size": 164,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at BrnTriggerEntityModuleIO.h line 173 (tools/assert_kind.py). The write-lock overload (DWARF BrnTriggerEntityModuleIO.h declares the pair); called out of line by the bridge that uses it (WorldModule::BridgeSceneQueryResultsToTriggerModule_PrePhysics / BridgeTriggerModuleToSceneModule_PostScene / BridgeSceneQueryResultsToTrafficModule_PrePhysics), where ours inlined a plain assert body. Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x827A3318": {
+      "exported_name": "sub_827A3318",
+      "symbol": "BrnWorld::TriggerEntityModuleIO::OutputBuffer_PostScene::GetSceneFineQueryQueue",
+      "size": 164,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for reading' assert at BrnTriggerEntityModuleIO.h line 144 (tools/assert_kind.py). The read-lock overload (DWARF BrnTriggerEntityModuleIO.h declares the pair); called out of line by the bridge that uses it (WorldModule::BridgeSceneQueryResultsToTriggerModule_PrePhysics / BridgeTriggerModuleToSceneModule_PostScene / BridgeSceneQueryResultsToTrafficModule_PrePhysics), where ours inlined a plain assert body. Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x827A0228": {
+      "exported_name": "sub_827A0228",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PrePhysics::GetSceneResultQueue",
+      "size": 168,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at BrnTrafficEntityModuleIO.h line 291 (tools/assert_kind.py). The write-lock overload (DWARF BrnTrafficEntityModuleIO.h declares the pair); called out of line by the bridge that uses it (WorldModule::BridgeSceneQueryResultsToTriggerModule_PrePhysics / BridgeTriggerModuleToSceneModule_PostScene / BridgeSceneQueryResultsToTrafficModule_PrePhysics), where ours inlined a plain assert body. Our body measures exact with the streamed assert (in memory)."
+    },
+    "0x827A0570": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetSceneResultQueue",
+      "size": 164,
+      "evidence": "Unnamed export (framed, mflr / BeginAssert: not an export hole). Streamed 'Not locked for writing' assert at BrnTrafficEntityModuleIO.h line 354 (tools/assert_kind.py). The write-lock overload (DWARF BrnTrafficEntityModuleIO.h declares the pair); called out of line by the bridge that uses it (WorldModule::BridgeSceneQueryResultsToTriggerModule_PrePhysics / BridgeTriggerModuleToSceneModule_PostScene / BridgeSceneQueryResultsToTrafficModule_PrePhysics), where ours inlined a plain assert body. Our body measures exact with the streamed assert (in memory)."
     }
   },
   "native_leaf_functions": {
