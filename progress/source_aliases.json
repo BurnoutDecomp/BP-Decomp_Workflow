@@ -25860,6 +25860,130 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA's export name is truncated to `CgsInput::InputIO::PostWorld`. DecFIGS dwarfdump CgsInputModuleIO.h:819 declares `const PostWorldInputBuffer::... * GetPadMappingQueue() const` on PostWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x454` = line 1108) and returns this+0x9C. Its caller is the input module's process pass (one xref). Our PostWorldInputBuffer::GetPadMappingQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "BrnWorld::CrashIO::OutputBuffer_PostPhysi": {
+      "symbol": "BrnWorld::CrashIO::OutputBuffer_PostPhysics::GetGameEventQueue",
+      "x360_address": "0x827A2680",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Truncated export 'BrnWorld::CrashIO::OutputBuffer_PostPhysi'. Read-lock accessor, streamed assert BrnCrashModuleIO.h:210; called by BridgeCrashModuleToOutput 0x827AD654 and followed by UpdateOutputBuffer::GetGameEventQueue / VariableEventQueue<1536,16>::Append."
+    },
+    "BrnTraffic::GraphicsStubResourceType::GetSerialisedResourceDescrip": {
+      "symbol": "BrnTraffic::GraphicsStubResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Traffic/BrnTrafficGraphicsStubResourceType.cpp",
+      "x360_address": "0x82760708",
+      "byte_match": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1554 points to 0x82760708 and follows 0x82752770 (GraphicsStubResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is exact across 68 bytes."
+    },
+    "BrnWorld::EnvironmentSettings::KeyframeResourceType::GetSerialised": {
+      "symbol": "BrnWorld::EnvironmentSettings::KeyframeResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/World/BrnEnvironmentKeyframeResourceType.cpp",
+      "x360_address": "0x8267D220",
+      "byte_match": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A192C points to 0x8267D220 and follows 0x82676380 (KeyframeResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is exact across 76 bytes."
+    },
+    "BrnResource::ChallengeListResourceType::GetSerialisedResourceDescr": {
+      "symbol": "BrnResource::ChallengeListResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/DataLists/ChallengeListResourceType.cpp",
+      "x360_address": "0x8267BCC0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A15E4 points to 0x8267BCC0 and follows 0x826757A8 (ChallengeListResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 41.9, 88 B versus 84 B."
+    },
+    "BrnParticle::ParticleDescriptionCollectionResourceType::GetSeriali": {
+      "symbol": "BrnParticle::ParticleDescriptionCollectionResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/ParticleDescriptionResourceType.cpp",
+      "x360_address": "0x8267C1C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A16A4 points to 0x8267C1C8 and follows 0x826757C8 (ParticleDescriptionCollectionResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 23.1, 124 B versus 84 B."
+    },
+    "BrnParticle::ParticleDescriptionResourceType::GetSerialisedResourc": {
+      "symbol": "BrnParticle::ParticleDescriptionResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/ParticleDescriptionResourceType.cpp",
+      "x360_address": "0x8267C288",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A16D8 points to 0x8267C288 and follows 0x82675858 (ParticleDescriptionResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 83.3, 184 B versus 200 B."
+    },
+    "BrnParticle::TextureNameMapResourceType::GetSerialisedResourceDesc": {
+      "symbol": "BrnParticle::TextureNameMapResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/TextureNameMapResourceType.cpp",
+      "x360_address": "0x8267C350",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A170C points to 0x8267C350 and follows 0x826758B8 (TextureNameMapResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 45.2, 204 B versus 168 B."
+    },
+    "BrnParticle::BrnVFXMeshCollectionResourceType::GetSerialisedResour": {
+      "symbol": "BrnParticle::BrnVFXMeshCollectionResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/BrnVFXMeshCollectionResourceType.cpp",
+      "x360_address": "0x8267C3F8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1740 points to 0x8267C3F8 and follows 0x82675908 (BrnVFXMeshCollectionResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 71.8, 172 B versus 140 B."
+    },
+    "BrnParticle::VFXPropCollectionResourceType::GetSerialisedResourceD": {
+      "symbol": "BrnParticle::VFXPropCollectionResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/VFXPropsResourceType.cpp",
+      "x360_address": "0x8267C488",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1774 points to 0x8267C488 and follows 0x82675998 (VFXPropCollectionResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 16.4, 264 B versus 224 B."
+    },
+    "CgsResource::PlayerCarColoursResourceType::GetSerialisedResourceDe": {
+      "symbol": "CgsResource::PlayerCarColoursResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Graphics/PlayerCarColoursResourceType.cpp",
+      "x360_address": "0x8267C568",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1B48 points to 0x8267C568 and follows 0x826759B8 (type ID) with FixDown 0x8267E090 two slots later. Fresh XDK COFF comparison at the attested address is 36.4, 92 B versus 84 B."
+    },
+    "CgsResource::MassiveLookupTableResourceType::GetSerialisedResource": {
+      "symbol": "CgsResource::MassiveLookupTableResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Massive/Resources/MassiveLookupTableResourceType.cpp",
+      "x360_address": "0x8267D818",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1B14 points to 0x8267D818 and follows 0x826767A8 (MassiveLookupTableResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 61.9, 84 B versus 84 B."
+    },
+    "BrnProgression::ProfileUpgradeResourceType::GetSerialisedResourceD": {
+      "symbol": "BrnProgression::ProfileUpgradeResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Progression/BrnProfileUpgradeResourceType.cpp",
+      "x360_address": "0x8267D870",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1B7C points to 0x8267D870 and follows 0x82676B98 (type ID) with FixDown 0x8267DF70 two slots later. Fresh XDK COFF comparison at the attested address is 24.0, 116 B versus 84 B."
+    },
+    "BrnProgression::ProgressionData::GetInterpolatedAIBalanceGrap": {
+      "symbol": "BrnProgression::ProgressionData::GetInterpolatedAIBalanceGraph",
+      "file": "SharedClasses/Progression/BrnProgressionData.cpp",
+      "x360_address": "0x82676820",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST ModeManager::SetupOpponentData 0x82329348 calls this address at 0x82329668. DecFIGS BrnProgressionData.h:132 declares GetInterpolatedAIBalanceGraph and BrnProgressionData.cpp:132 identifies its argument types. Fresh XDK COFF comparison at the attested address is 37.9, 536 B versus 624 B."
+    },
+    "BrnSound::Logic::World::SoundWorldScene::GetResource": {
+      "symbol": "BrnSound::Logic::World::SoundWorldScene::GetResourceRegistrar",
+      "file": "SharedClasses/Sound/World/BrnSoundWorldScene.cpp",
+      "x360_address": "0x82686590",
+      "byte_match": true,
+      "evidence": "ARTIST SoundWorldScene vtable slot 0x820B173C follows ResourcesAreReady 0x826BA9C8. DecFIGS _compile/BrnSoundUnity.cpp:1592 gives the full name. The ARTIST path, message and line are at 0x820ACB90, 0x820ACBE8 and 0x826865B8 respectively; the native literals match both masked string relocations. Fresh XDK COFF comparison at the attested address is exact across 108 bytes."
+    },
+    "BrnTraffic::TrafficLightCollection::CalcArbitraryAmberCoronaT": {
+      "symbol": "BrnTraffic::TrafficLightCollection::CalcArbitraryAmberCoronaTransform",
+      "file": "SharedClasses/Traffic/Junctions/BrnTrafficLightCollection.cpp",
+      "x360_address": "0x82757478",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST MainDirector::CalcTrafficLightSpace 0x8221A3A8 calls this address at 0x8221A640. DecFIGS BrnTrafficLightCollection.h:70 declares the full name, with a Matrix44Affine return and uint32_t argument. Fresh XDK COFF comparison at the attested address is 50.3, 984 B versus 732 B."
+    },
+    "BrnProgression::ProfileUpgrad": {
+      "symbol": "CgsResource::ResourcePtr<BrnProgression::ProfileUpgradeTable>::GetMemoryResource",
+      "file": "GameSource/Gui/BrnGuiProfile.cpp",
+      "x360_address": "0x824FBDD8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST calls the accessor at 0x824FF2DC from ProfileManager::ReadProfileData and at 0x82513F6C from ProfileManager::ReportTaskCompleted. Both paths use the profile upgrade resource slot, declared as ResourcePtr<BrnProgression::ProfileUpgradeTable> in BrnGuiProfile.h. The callee asserts the main memory resource at CgsResourcePtr.h line 581 at 0x824FBE58 and returns the first pointer word at 0x824FBE6C."
     }
   },
   "sdk_entry_groups": {
@@ -43262,6 +43386,108 @@
       "symbol": "CgsInput::InputIO::PostWorldInputBuffer::GetUnBindRequestQueue",
       "size": 164,
       "evidence": "IDA's export name is truncated to `<unnamed>`. DecFIGS dwarfdump CgsInputModuleIO.h:815 declares `const PostWorldInputBuffer::... * GetUnBindRequestQueue() const` on PostWorldInputBuffer. The body is the read-lock accessor: tests the IOBuffer status bit (`lbz r11,0(this); rlwinm r11,r11,28,31,31`), fires the streamed assert `Not locked for reading\\n` (file CgsInputModuleIO.h, string 0x82036CD8, `li r5, 0x446` = line 1094) and returns this+0x50. Its caller is the input module's process pass (one xref). Our PostWorldInputBuffer::GetUnBindRequestQueue compiles to 164 B, word for word identical to ARTIST apart from the six relocated call words (msgs/core-r18-verify_leaf.py against the XDK object)."
+    },
+    "0x827A25D8": {
+      "exported_name": null,
+      "symbol": "BrnWorld::CrashIO::OutputBuffer_PostPhysics::GetNetworkOutputInterface",
+      "size": 164,
+      "evidence": "Read-lock accessor, streamed 'Not locked for reading' at BrnCrashModuleIO.h:207; called by WorldModule::BridgeCrashModuleToOutput 0x827AD640 as the source getter of SetCrashNetworkOutputInterface (the sibling GetGameEventQueue const 0x827A2680 at :210 is already exported, name cut at 100 characters)."
+    },
+    "0x8279E1C0": {
+      "exported_name": "sub_8279E1C0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PrePhysics::GetPlayerResetInterface",
+      "size": 168,
+      "evidence": "Read-lock accessor, streamed assert BrnRaceCarEntityModuleIO.h:488; called by WorldModule::BridgeRaceCarModuleToTrafficModule_PrePhysics 0x827A5288 as the source getter of InputBuffer_PrePhysics::SetPlayerResetInterface."
+    },
+    "0x8276AEA8": {
+      "exported_name": null,
+      "symbol": "BrnAI::RouteMapModuleIO::InputBuffer::GetRaceRouteRequestQueue",
+      "size": 164,
+      "evidence": "The const (read-lock) overload, streamed assert BrnRouteMapModuleIO.h:590; the non-const write-lock one is 0x8276AE00 (:583). Called by RouteMapModule::Update; our header carries both bodies inline (batch 2)."
+    },
+    "0x8276AFF8": {
+      "exported_name": "sub_8276AFF8",
+      "symbol": "BrnAI::RouteMapModuleIO::InputBuffer::GetExtrapolatedRouteRequestQueue",
+      "size": 164,
+      "evidence": "The const (read-lock) overload, streamed assert BrnRouteMapModuleIO.h:604; the non-const one is 0x8276AF50 (:597). Called by RouteMapModule::Update."
+    },
+    "0x82710C80": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PreScene::GetTrafficNetworkInputInterface",
+      "size": 164,
+      "evidence": "Read-lock accessor, streamed assert BrnTrafficEntityModuleIO.h:163; called twice by TrafficEntityModule::HandleIncomingNetworkData 0x82741AF8 (our caller calls GetTrafficNetworkInputInterface twice at the same positions)."
+    },
+    "0x82710FC8": {
+      "exported_name": "sub_82710FC8",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostScene::GetActiveRaceCarOutputInterface",
+      "size": 164,
+      "evidence": "Read-lock accessor, streamed assert BrnTrafficEntityModuleIO.h:235; called by TrafficEntityModule::PostNearbyTrafficSceneQueryRequest 0x827478C8."
+    },
+    "0x82711310": {
+      "exported_name": "sub_82711310",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PrePhysics::GetSceneResultQueue",
+      "size": 168,
+      "evidence": "Read-lock accessor, streamed assert BrnTrafficEntityModuleIO.h:290; called by TrafficEntityModule::StoreAISceneResultsForNextFrame 0x82728400."
+    },
+    "0x82711850": {
+      "exported_name": "sub_82711850",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetActiveRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Read-lock accessor, streamed assert BrnTrafficEntityModuleIO.h:362; called by TrafficEntityModule::UpdateDecisionFrame / UpdateNonDecisionFrame / UpdateVehicles / HandlePrepareForModeAction (four callers, our named call at the same position in each)."
+    },
+    "0x82711F88": {
+      "exported_name": "sub_82711F88",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetResourceRequestInterface",
+      "size": 168,
+      "evidence": "Write-lock accessor, streamed 'Not locked for writing' at BrnTrafficEntityModuleIO.h:416; called by TrafficEntityModule::UpdateStreaming 0x82748848."
+    },
+    "0x8279CBF8": {
+      "exported_name": null,
+      "symbol": "BrnAI::AIModuleIO::OutputBuffer::GetAIRaceCarInterface",
+      "size": 168,
+      "evidence": "Read-lock accessor, streamed assert BrnAIModuleIO.h:451 (return this + 0x165D0); called by WorldModule::BridgeAIToEntityModules_PostPhysics 0x827A4F80."
+    },
+    "0x8279EDD0": {
+      "exported_name": "sub_8279EDD0",
+      "symbol": "BrnPhysics::PhysicsModuleIO::InputBuffer::GetVehicleDriverInterface",
+      "size": 168,
+      "evidence": "Write-lock accessor, streamed 'Not locked for writing' at BrnPhysicsModuleIO.h:279; called by WorldModule::BridgeAIModuleToPhysicsModule 0x827AAAFC and BridgeEntityModulesToPhysicsModule_PrePhysics (four calls)."
+    },
+    "0x8279FF60": {
+      "exported_name": "sub_8279FF60",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostScene::GetSceneCoarseQueryQueue",
+      "size": 164,
+      "evidence": "Read-lock accessor, streamed assert BrnTrafficEntityModuleIO.h:256; called by WorldModule::BridgeTrafficModuleToSceneModule_PostScene."
+    },
+    "0x827A3D98": {
+      "exported_name": null,
+      "symbol": "BrnWorldIO::UpdateInputBuffer::GetOnlineScoringInterface",
+      "size": 168,
+      "evidence": "Read-lock accessor, streamed assert BrnWorldModuleIO.h:300; called by WorldModule::BridgeInputToEntityModules."
+    },
+    "0x827A4D60": {
+      "exported_name": "sub_827A4D60",
+      "symbol": "BrnWorldIO::UpdateOutputBuffer::GetAudioCarLoadedDataQueue",
+      "size": 168,
+      "evidence": "Write-lock accessor, streamed 'Not locked for writing' at BrnWorldModuleIO.h:605; called by WorldModule::BridgeRaceCarEntityInfoToOutput_PreScene 0x827AF378."
+    },
+    "0x8269C9B8": {
+      "exported_name": "sub_8269C9B8",
+      "symbol": "Attrib::Gen::languagestreamconfiguration::languagestreamconfiguration",
+      "size": 168,
+      "evidence": "PlaySpeech(const Attrib::RefSpec&, bool) 0x826BCC68 (exact, 236 B): `li r5,0 ; addi r3,r1,0x50 ; bl 0x8269C9B8` builds the stack local `languagestreamconfiguration lLanguageStream` from the RefSpec argument (r4 untouched) and DWARF BrnSoundUnity.cpp lists `Attrib::Gen::languagestreamconfiguration::languagestreamconfiguration` first among that function's callees, followed by Instance::SetDefaultLayout, Num_ContentSpecs, ContentSpecs and the destructor. The body is Instance(const RefSpec&, void*) 0x8280A248, the class check against languagestreamconfiguration's 64-bit class key and DefaultDataArea, the RefSpec twin of the named Collection form 0x8269C910."
+    },
+    "0x827DC9C0": {
+      "exported_name": "sub_827DC9C0",
+      "symbol": "Attrib::Gen::burnoutglobaldata::burnoutglobaldata",
+      "size": 168,
+      "evidence": "SoundLogicModule::SoundLogicModule 0x827E3DA8 calls it as `addis r3,r31,1 ; li r5,0 ; li r4,0 ; addi r3,r3,0x3508 ; bl 0x827DC9C0` (the embedded burnoutglobaldata member at +0x13508, DWARF BrnSoundLogicModule.h member mBurnoutGlobalData, Collection 0 and owner 0), and the body compares Instance::GetClass() against 0x03FAC7F352E51383, the class key burnoutglobaldata.h carries as KU_BURNOUTGLOBALDATA_CLASS_KEY, then DefaultDataArea(0x5C0): the generated Collection constructor, whose own object in the tree compiles into the same bytes."
+    },
+    "0x82354200": {
+      "exported_name": "sub_82354200",
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
+      "size": 76,
+      "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: SPrintf(buf, 16, \"%i\", liParam) then 0x82354010. EXACT against this address (net23_cmp.py BrnNetworkSharedIO.cpp TelemetryData::AddParameter 82354200: exact 100.0, 76 B)."
     }
   },
   "native_leaf_functions": {
