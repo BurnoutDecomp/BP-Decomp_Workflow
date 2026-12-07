@@ -127,6 +127,13 @@ Claude Code (`claude -p`) when it is installed and signed in.
   lane refuted parts of two of its four items with ARTIST evidence. Route each finding to the lane
   that owns the file, as a lead to verify (scratch/BYTEMATCH_1123/msgs/fidelity-review-1207.md is
   the worked example).
+- **Call the other provider directly; a relay subagent gets the cheapest model.** The Codex and
+  Antigravity plugin subagents (`codex:codex-rescue`, `antigravity-delegate`) only forward the task
+  and wait for it. The work runs on the model and effort passed to the other provider. Prefer no
+  relay at all: run `node <codex plugin>/scripts/codex-companion.mjs task --write --model gpt-6.2-sol
+  --effort <level> --cwd <root> --prompt-file <file>` (or `agy-delegate ...`) in a background shell,
+  which reports when it exits. When a relay subagent is needed, launch it on the cheapest model
+  (Haiku), never on a lane's model.
 - **Pick the model and effort from [Models and effort](#models-and-effort).** An outdated client can
   hide the chosen model: Codex CLI 0.157.1 was served a catalog without the `gpt-6.2-*` models, so
   the config's `gpt-6.2-sol` died in seconds ("model_not_found"). `codex update` fixed it (ask the
