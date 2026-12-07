@@ -1858,6 +1858,13 @@
         "CgsNetwork::ServerInterfaceQuickJoinParamsBase::`scalar deleting destructor'"
       ],
       "evidence": "Single holder: ServerInterfaceQuickJoinParamsBase vtable 0x8207C91C slot 0 (slot 1 = ServerInterfaceQuickJoinParamsBase::Prepare 0x8287A398). Our scalar form (BrnNetworkManagerUnity.cpp) is 72 B, exact against this address."
+    },
+    "0x827DBC00": {
+      "exported_name": "CgsGui::MemcardAllocator::`vector deleting destructor'",
+      "aliases": [
+        "CgsGui::MemcardAllocator::`scalar deleting destructor'"
+      ],
+      "evidence": "Single holder (vtable 0x820CE2E0 slot 0). The ARTIST map labels the address with the vector form; our compile emits the scalar form, 72 B, exact against this address (see the functions entry)."
     }
   },
   "xdk_functions": {
@@ -4129,7 +4136,8 @@
       "symbol": "BrnWorld::ActiveRaceCar::RenderParams::operator=",
       "file": "GameSource/World/EntityModules/RaceCarEntityModule/BrnActiveRaceCarRenderParams.cpp",
       "x360_address": "0x822E6AD8",
-      "evidence": "0x822E6AD8 is the 0x14A0-byte member-wise copy that BrnReplays::RaceCarSerialiserFrame::operator= calls 8 times at stride 0x14A0 over its maRenderParams[8] (DWARF type BrnWorld::ActiveRaceCar::RenderParams[8]); its stores walk exactly the ActiveRaceCar::RenderParams member offsets (24-word maLightLocatorType loop at +0xD20, six mabWheelExists bytes at +0xD80, DetachedPartRenderQueue Append at +0xDB0, mLOD at +0x1400, glass arrays to +0x1497). No RaceCarRenderParams type exists in the DWARF; the name is the inline-bucket owner label."
+      "evidence": "0x822E6AD8 is the 0x14A0-byte member-wise copy that BrnReplays::RaceCarSerialiserFrame::operator= calls 8 times at stride 0x14A0 over its maRenderParams[8] (DWARF type BrnWorld::ActiveRaceCar::RenderParams[8]); its stores walk exactly the ActiveRaceCar::RenderParams member offsets (24-word maLightLocatorType loop at +0xD20, six mabWheelExists bytes at +0xD80, DetachedPartRenderQueue Append at +0xDB0, mLOD at +0x1400, glass arrays to +0x1497). No RaceCarRenderParams type exists in the DWARF; the name is the inline-bucket owner label. Validated exact 2026-12-07 (3,168 B, in BrnActiveRaceCarRenderParams.cpp at x360 7f9f83ed1; world lane round 16 request).",
+      "byte_match": true
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGe": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::GetResultList",
@@ -25424,10 +25432,10 @@
       "evidence": "Single holder: ServerInterfaceQuickJoinParamsBase vtable 0x8207C91C slot 0 (slot 1 = ServerInterfaceQuickJoinParamsBase::Prepare 0x8287A398). Our scalar form (BrnNetworkManagerUnity.cpp) is 72 B, exact against this address. Pairs through this alias; the folded_functions entry at the same address keeps the vector label for call verification."
     },
     "BrnDirector::GameState::": {
-      "symbol": "BrnDirector::DataJournal<BrnDirector::GameState::EEventState,2>::GetCurrent",
+      "symbol": "BrnDirector::DataJournal<enum BrnDirector::GameState::EEventState,2>::GetCurrent",
       "x360_address": "0x821FBB80",
       "byte_match": true,
-      "evidence": "ARTIST 0x821FBB80 (96 B; the export name is cut to `BrnDirector::GameState::`) is the out-of-line copy of DataJournal<GameState::EEventState,2>::GetCurrent: `lwz 0xC(this)` (miSize) tested `> 0` with the assert on the header's line 103 (`li r5,0x67`, message 'miSize > 0' 0x820056D4, file 0x820056E0 = BrnDirectorDataJournal.h), then `this + 4 * lwz 8(this)` (maData[miHead]). DWARF BrnDirectorDataJournal.h:101 declares `GetCurrent() const`, and the BrnDirectorUnity compile-unit dump lists it as a member of this instantiation, called by ArbStateRoaming::ProcessPossibleStateChanges and the other arbitrator states (the callers named in the export's xrefs: ArbStateCrashMode::Update, ArbStatePostEvent::Update, ArbStateOnlineCarSelect::Update, ArbStateCrashing::ProcessPossibleStateChanges). The native instance (src/GameSource/Director/DirectorModule/BrnDirectorGameState.cpp, explicit member instantiation of the header's GetCurrent) equals the body word for word outside its relocation fields (cmpaddr.py: exact 100.0).",
+      "evidence": "ARTIST 0x821FBB80 (96 B; the export name is cut to `BrnDirector::GameState::`) is the out-of-line copy of DataJournal<GameState::EEventState,2>::GetCurrent: `lwz 0xC(this)` (miSize) tested `> 0` with the assert on the header's line 103 (`li r5,0x67`, message 'miSize > 0' 0x820056D4, file 0x820056E0 = BrnDirectorDataJournal.h), then `this + 4 * lwz 8(this)` (maData[miHead]). DWARF BrnDirectorDataJournal.h:101 declares `GetCurrent() const`; ARTIST's callers (ArbStateRoaming::ProcessPossibleStateChanges 0x82219C58, ProcessPossibleFX 0x82234A00, ArbStateCrashMode::Update, ArbStatePostEvent::Update, ArbStateOnlineCarSelect::Update, ArbStateCrashing::ProcessPossibleStateChanges, ArbStateRaceIntro::Update, ArbStateOnlineRaceIntro::Update) all call it out of line, and our arbitrator-state objects emit the same 96 B copy as a COMDAT of the header's GetCurrent. The native instance equals the body word for word outside its relocation fields (cmpaddr.py: exact 100.0; the same body is emitted by BrnDirectorGameState.cpp's explicit member instantiation and by six arbitrator-state objects).",
       "file": "GameSource/Director/Utils/BrnDirectorDataJournal.h"
     },
     "rw::math::vpu::Vector3,8>::GetCurre": {
@@ -25436,6 +25444,112 @@
       "byte_match": true,
       "evidence": "ARTIST 0x821FBBE0 (export name cut to `rw::math::vpu::Vector3,8>::GetCurre`) is the Vector3 journal's out-of-line GetCurrent: the same miSize > 0 assert (header line 103) and `base + 16 * miHead` (the journal's cursor at +0x80, size at +0x84). DWARF BrnDirectorDataJournal.h declares the instantiation DataJournal<rw::math::vpu::Vector3,8> with `GetCurrent() const` at :101. The native instance (src/GameSource/Director/Utils/BrnDirectorVector3Journal8.cpp) equals the body word for word outside its relocation fields (cmpaddr.py: exact 100.0). The sibling GetPrevious(int) 0x82210C50 is named by the same truncation family (`rw::math::vpu::Vector3,8>::GetPrevi`) and is not part of this request.",
       "file": "GameSource/Director/Utils/BrnDirectorDataJournal.h"
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuff": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetDirectorVehicleInputInterface",
+      "x360_address": "0x8279E678",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Read accessor of mDirectorVehicleInputInterface (this + 826992 = `addis 0xd ; addi -0x6190`), assert line 0x242 = 578 = DWARF :569 + 9."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_Pos": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetDirectorVehicleInputInterface",
+      "x360_address": "0x822B6488",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Write accessor of mDirectorVehicleInputInterface (this + 826992), assert line 0x243 = 579 = DWARF :570 + 9."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_Post": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetReplayRequestInterface",
+      "x360_address": "0x8279E9C0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Read accessor of mReplayRequestInterface (this + 855152 = `addis 0xd ; addi 0xc70`), assert line 0x254 = 596 = DWARF :587 + 9."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysic": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetReplayRequestInterface",
+      "x360_address": "0x822B6878",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Write accessor of mReplayRequestInterface (this + 855152), assert line 0x255 = 597 = DWARF :588 + 9; PostPhysicsUpdate 0x82307970 calls it and passes the result to RequestInterface::RegisterSerialiser 0x821F34A0."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPh": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetVehicleInputInterface",
+      "x360_address": "0x822B6920",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Write accessor of mVehicleInputInterface (this + 855200 = `addis 0xd ; addi 0xca0`), assert line 0x258 = 600 = DWARF :591 + 9."
+    },
+    "BrnNetwork::NetworkImageManager::CheckMugshotP": {
+      "symbol": "BrnNetwork::NetworkImageManager::CheckMugshotPrivilege",
+      "file": "GameSource/Network/Managers/BrnNetworkImageManager.cpp",
+      "x360_address": "0x8254A9C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "TRUNCATED EXPORT (the name ends after `CheckMugshotP`). The body asserts mpNetworkModule / GetNetworkManager (BrnNetworkImageManager.cpp lines 1542 / 1543: strings 'mpNetworkModule', 'mpNetworkModule->GetNetworkManager()'), the controller port 'liActiveUserIndex >= 0' / 'liActiveUserIndex < CgsInput::KU_NUMBER_OF_PADS', queries XUserCheckPrivilege with 0xF7 (communications) then 0xF6 (friends only) and reads the camera's user setting (lpCamera, line 1586); its only caller is NetworkImageManager::AreMugshotsDisabledForPlayer 0x8254AE68 (bl at 0x8254AFB4). AreMugshotsDisabledForPlayer is 99.2 with this call the only line that differs (the truncated name)."
+    },
+    "rw::audio::core::GinsuPlayer::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::GinsuPlayer::`scalar deleting destructor'",
+      "x360_address": "0x826AA938",
+      "byte_match": true,
+      "evidence": "ARTIST 826AA938 (72 B, frame) is the deleting destructor ARTIST exports as `rw::audio::core::GinsuPlayer::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Logic::Explosion::ExplosionState::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::Explosion::ExplosionState::`scalar deleting destructor'",
+      "x360_address": "0x826D5740",
+      "byte_match": true,
+      "evidence": "ARTIST 826D5740 (156 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::Explosion::ExplosionState::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Logic::Brn3DUserSpaceEffectControl::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::Brn3DUserSpaceEffectControl::`scalar deleting destructor'",
+      "x360_address": "0x826E0D60",
+      "byte_match": true,
+      "evidence": "ARTIST 826E0D60 (176 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::Brn3DUserSpaceEffectControl::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::Engine3dControl::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Engine3dControl::`scalar deleting destructor'",
+      "x360_address": "0x826E4D70",
+      "byte_match": true,
+      "evidence": "ARTIST 826E4D70 (164 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::Engine3dControl::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Logic::BrnStateManager::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::BrnStateManager::`scalar deleting destructor'",
+      "x360_address": "0x826FAB58",
+      "byte_match": true,
+      "evidence": "ARTIST 826FAB58 (160 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::BrnStateManager::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Logic::Collision::CollisionStateManager::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::`scalar deleting destructor'",
+      "x360_address": "0x826FFE50",
+      "byte_match": true,
+      "evidence": "ARTIST 826FFE50 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::Collision::CollisionStateManager::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::AIVehicleStateManager::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::AIVehicleStateManager::`scalar deleting destructor'",
+      "x360_address": "0x82701180",
+      "byte_match": true,
+      "evidence": "ARTIST 82701180 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::AIVehicleStateManager::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "CgsGui::MemcardAllocator::`vector deleting destructor'": {
+      "symbol": "CgsGui::MemcardAllocator::`scalar deleting destructor'",
+      "file": "GameSource/Gui/BrnGuiProfile.cpp",
+      "x360_address": "0x827DBC00",
+      "byte_match": true,
+      "evidence": "Single holder: the MemcardAllocator vtable 0x820CE2E0 holds {0x827DBC00, 0x827DBBB0, 0x827DBB08, 0x827DBBC8} = {deleting destructor, aligned Alloc, plain Alloc, Free}, so slot 0 is the destructor. The ARTIST map labels the address with the vector form; our compile emits the scalar form. The body is 72 B and compares exact against this address once ~MemcardAllocator is header-inline (ARTIST has no standalone ~MemcardAllocator: the body stores the ICoreAllocator vftable at 0x827DBC10..0x827DBC24 and conditionally calls operator delete): `python msgs/gui-r22/diffas2.py 827DBC00 'CgsGui::MemcardAllocator::`scalar deleting destructor'' src/GameSource/Gui/BrnGuiProfile.cpp --compile` reports exact 100.0, 72/72 B. The vtable is emitted by the objects that construct the allocator (ProfileManager's constructor inlines SaveLoadSystem's), so the copy lives in BrnGuiProfile.cpp and in the BrnGuiUnity.cpp object that includes it."
+    },
+    "BrnResource::HeapResourceAllocator::`vector deleting destructor'": {
+      "symbol": "BrnResource::HeapResourceAllocator::`scalar deleting destructor'",
+      "x360_address": "0x82664698",
+      "byte_match": true,
+      "evidence": "Single holder: HeapResourceAllocator's vtable at 0x820A09D4 holds this address in slot 0, followed by the class's own DoAllocate 0x82664BF0 (slot 4), DoFree 0x82664FD8 (slot 5) and DoFreeDisposable 0x82661E18 (slot 6). The body (72 B) stores the IResourceAllocator base vtable (0x8200F5B4) and frees `this` when the delete flag is set. Our scalar form (BrnResourceAllocator.cpp and BrnResourceUnity.cpp) is 72 B, exact against this address (cmpaddr.py: exact 100.0, no wrong calls). The export label is the vector form; the registry pairs it through a functions alias like the other deleting destructors.",
+      "file": "GameSource/Unity/BrnResourceUnity.cpp"
     }
   },
   "sdk_entry_groups": {
@@ -42451,6 +42565,72 @@
       "symbol": "CgsGui::operator++",
       "size": 92,
       "evidence": "ViewModule::EReleaseStage post-increment: stage+1 stored, asserts `leEnumIndex <= ViewModule::E_RELEASESTAGE_DONE` (header line 340, li r5,0x154, path ...Gui/View/CgsGuiViewModule.h). Caller: ViewModule::Release 0x82858568 calls it at 0x8285861C after LanguageManager::Release; Release is exact (288 B)."
+    },
+    "0x8229FE90": {
+      "exported_name": "sub_8229FE90",
+      "symbol": "??E@YAAAW4EActiveRaceCarIndex@@AAW40@@Z",
+      "size": 96,
+      "evidence": "Prefix operator++(EActiveRaceCarIndex&), DWARF BurnoutConstants.h:39. Body (96 B, frame): `lwz r11, 0(r31) ; addi r11, r11, 1 ; cmpwi r11, 8 ; stw r11, 0(r31) ; ble`, then BeginAssert / FireAssert(\"leEnumIndex <= E_ACTIVE_RACE_CAR_INDEX_COUNT\", \"..\\\\..\\\\..\\\\GameSource\\\\BurnoutConstants.h\", 39) / EndAssert, and `mr r3, r31` (the reference). Callers: RaceCarEntityModule::UpdateSerialiser's first loop (0x82306254, `addi r3, r1, var_B0` with no second argument, where the postfix 0x821F1DB8 is called with `li r4, 0`) and five other sites."
+    },
+    "0x822CC6E8": {
+      "exported_name": "sub_822CC6E8",
+      "symbol": "BrnWorld::RaceCarStreamer::GetPhysicsResource",
+      "size": 152,
+      "evidence": "DWARF BrnRaceCarStreamer.h:157 `const PhysicsResourcePtr & GetPhysicsResource(int32_t) const` between GetGraphicsResource (:152, ARTIST 0x822CC650) and GetWheelGraphicsResource (:162, 0x822CC780). Body (152 B, frame): the header-inline asserts IsRaceCarLoaded( liActiveRaceCar ) (line 486) and maPhysicsResources[liActiveRaceCar] != CgsResource::NULLResourcePtr (line 487) and then the address of the indexed `maPhysicsResources` element. Measured exact in the world tree's BrnRaceCarEntityModule.cpp object (it emits the out-of-line copy since UpdateSerialiser calls it)."
+    },
+    "0x8279E528": {
+      "exported_name": "sub_8279E528",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetResourceRequestInterface",
+      "size": 164,
+      "evidence": "Read accessor of mResourceRequestInterface (`addi r3, r28, 4`), assert line 0x23C = 572 = DWARF :563 + 9. Write twin 0x822B6338 (line 0x23D = 573, DWARF :564)."
+    },
+    "0x822B6338": {
+      "exported_name": "sub_822B6338",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetResourceRequestInterface",
+      "size": 164,
+      "evidence": "Write accessor of mResourceRequestInterface (`addi r3, r28, 4`), assert line 0x23D = 573 = DWARF :564 + 9."
+    },
+    "0x8279E5D0": {
+      "exported_name": "sub_8279E5D0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetSceneInputInterface",
+      "size": 164,
+      "evidence": "Read accessor of mSceneInputInterface (`addi r3, r28, 0x2020`), assert line 0x23F = 575 = DWARF :566 + 9; WorldModule::BridgeEntityModulesToScene_PostPhysics 0x827AB608 calls it at 0x827AB6E0."
+    },
+    "0x822B63E0": {
+      "exported_name": "sub_822B63E0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetSceneInputInterface",
+      "size": 164,
+      "evidence": "Write accessor of mSceneInputInterface (`addi r3, r28, 0x2020`), assert line 0x240 = 576 = DWARF :567 + 9."
+    },
+    "0x8279E870": {
+      "exported_name": "sub_8279E870",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetReplayActiveRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Read accessor of mReplayActiveRaceCarOutputInterface (this + 840704 = `addis 0xd ; addi -0x2c00`), assert line 0x24B = 587 = DWARF :578 + 9."
+    },
+    "0x822B6680": {
+      "exported_name": "sub_822B6680",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetReplayActiveRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Write accessor of mReplayActiveRaceCarOutputInterface (this + 840704), assert line 0x24C = 588 = DWARF :579 + 9. RaceCarEntityModule::PostPhysicsUpdate 0x823076EC passes its result as the third argument of UpdateOutputInterfaces."
+    },
+    "0x822B6728": {
+      "exported_name": "sub_822B6728",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetReplayGlobalRaceCarOutputInterface",
+      "size": 168,
+      "evidence": "Write accessor of mReplayGlobalRaceCarOutputInterface (this + 851184 = `addis 0xd ; addi -0x310`), assert line 0x24F = 591 = DWARF :582 + 9. PostPhysicsUpdate 0x823076E0 passes its result as the fourth argument of UpdateOutputInterfaces."
+    },
+    "0x8279E918": {
+      "exported_name": "sub_8279E918",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetGameEventQueue",
+      "size": 168,
+      "evidence": "Read accessor of mGameEventQueue (this + 853600 = `addis 0xd ; addi 0x660`), assert line 0x251 = 593 = DWARF :584 + 9."
+    },
+    "0x822B67D0": {
+      "exported_name": "sub_822B67D0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetGameEventQueue",
+      "size": 168,
+      "evidence": "Write accessor of mGameEventQueue (this + 853600), assert line 0x252 = 594 = DWARF :585 + 9. PostPhysicsUpdate calls it at 0x82307690, 0x823076A4, 0x823078A0 and 0x82307910 (UpdateCurrentWorldRegion, UpdateHidingEvents, AirTimeManager::Update, TrafficCheckManager::Update)."
     }
   },
   "native_leaf_functions": {
