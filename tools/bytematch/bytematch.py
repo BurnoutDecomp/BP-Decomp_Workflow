@@ -10,6 +10,8 @@ with the ARTIST body of the same name (see compare.py for what "exact" means).
   compile [SRC...|--all]    compile native sources into the local object cache
   measure [SRC...|--all]    compare compiled objects with ARTIST; --record writes the ledger
   refresh [--record]        recompile and re-measure every object whose inputs changed
+  record [--pull] [--stage] refresh --record, then compare exact counts with HEAD's records (exit 3
+                            on a lost exact function) and stage the changed ledger paths
   status                    totals from the committed records
   gaps                      audit mapped ARTIST bytes outside the function catalogue
   next                      functions worth working on next
@@ -130,9 +132,8 @@ def load_index(tree):
 def save_index(tree, index):
     path = cache_dir(tree) / "index.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(index, indent=0, sort_keys=True), encoding="utf-8")
-    tmp.replace(path)
+    # Retried rename: a lane's regression check may hold the index open (WinError 5 on Windows).
+    ledger.write_atomic(path, json.dumps(index, indent=0, sort_keys=True))
 
 
 def includes_from_log(log_text, tree):
@@ -365,9 +366,7 @@ def load_deps(tree, *, recorded=False):
 def save_deps(tree, deps, *, recorded=False):
     path = cache_dir(tree) / ("measurements.json" if recorded else "deps.json")
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(deps, sort_keys=True), encoding="utf-8")
-    tmp.replace(path)
+    ledger.write_atomic(path, json.dumps(deps, sort_keys=True))
 
 
 def object_stamp(entry):
@@ -563,6 +562,76 @@ def refresh(args):
                  "toolchain": toolchain(next(iter(index.values()))["command"], tree, xdk) if index else None}
         ledger.STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         print(f"state: every record verified at {head[:12]}")
+
+
+LEDGER_PATHS = ("progress/bytematch/objects", "progress/bytematch/state.json",
+                "progress/bytematch/universe.json.gz", "progress/source_aliases.json")
+
+
+def _git_paths(*args):
+    return [p for p in git(REPO, *args).split("\0") if p]
+
+
+def ledger_exact_before_after():
+    """Exact functions in HEAD's committed records and in the working records. Only the record
+    files git reports as changed or new are read twice."""
+    root = "progress/bytematch/objects"
+    changed = set(_git_paths("diff", "-z", "--name-only", "--", root))
+    changed |= set(_git_paths("ls-files", "-z", "--others", "--exclude-standard", "--", root))
+    before, after = {}, {}
+    for path in set(_git_paths("ls-files", "-z", "--", root)) | changed:
+        if path not in changed:
+            exact = ledger.exact_functions([json.loads((REPO / path).read_text(encoding="utf-8"))])
+            before.update(exact)
+            after.update(exact)
+            continue
+        old = git(REPO, "show", f"HEAD:{path}", check=False)
+        if old:
+            before.update(ledger.exact_functions([json.loads(old)]))
+        if (REPO / path).is_file():
+            after.update(ledger.exact_functions([json.loads((REPO / path).read_text(encoding="utf-8"))]))
+    return before, after
+
+
+def record_cmd(args):
+    """Record the ledger at the native tree's pushed head and report what changed.
+
+    Steps, each stopping the command when it fails: pull the native tree (--pull); rebuild the
+    universe when progress/source_aliases.json differs from HEAD or --universe is given (reusing the
+    saved SDK identification); `refresh --record`; compare the exact functions with HEAD's records.
+    A lost exact function exits 3 and stages nothing. --stage then stages the ledger paths the
+    recording changed (modified, deleted and new records, state.json, the universe, the aliases);
+    the commit stays with the caller."""
+    tree = need_tree(args)
+    if args.pull:
+        git(tree, "pull", "-q", "--ff-only")
+    if args.universe or git(REPO, "diff", "--name-only", "HEAD", "--", "progress/source_aliases.json").strip():
+        providers = cache_dir(tree) / "sdk_providers.json"
+        print("rebuilding the universe" + (" (saved SDK identification)" if providers.is_file() else ""), flush=True)
+        universe(argparse.Namespace(**{**vars(args), "providers": str(providers) if providers.is_file() else None}))
+    refresh(argparse.Namespace(**{**vars(args), "record": True}))
+    before, after = ledger_exact_before_after()
+    gained, lost = ledger.exact_delta(before, after)
+    print(f"exact before {len(before)}, after {len(after)}: gained {len(gained)} "
+          f"({sum(size for size, _ in gained.values())} B), lost {len(lost)} "
+          f"({sum(size for size, _ in lost.values())} B)")
+    for address in sorted(lost):
+        size, name = lost[address]
+        print(f"LOST {address} {size:>6} B  {name}")
+    if lost:
+        print("Nothing staged: an exact function was lost.")
+        return 3
+    if args.stage:
+        paths = _git_paths("diff", "-z", "--name-only", "--", *LEDGER_PATHS)
+        paths += _git_paths("ls-files", "-z", "--others", "--exclude-standard", "--", LEDGER_PATHS[0])
+        if paths:   # on stdin: a full re-measure changes thousands of records, past the command-line limit
+            result = subprocess.run(["git", "-C", str(REPO), "-c", "core.safecrlf=false", "add",
+                                     "--pathspec-from-file=-", "--pathspec-file-nul"],
+                                    input="\0".join(paths), capture_output=True, text=True, encoding="utf-8")
+            if result.returncode:
+                raise SystemExit(f"git add: {result.stderr.strip()}")
+        print(f"staged {len(paths)} ledger paths")
+    return 0
 
 
 # ---------------------------------------------------------------------------- reading
@@ -914,6 +983,13 @@ def main(argv=None):
     r.add_argument("--record", action="store_true")
     r.add_argument("--jobs", type=int, default=8, help="parallel jobs for compilation and full comparisons")
     r.set_defaults(fn=refresh)
+    rc = sub.add_parser("record", help="record at the pushed head, compare exact counts with HEAD, stage the ledger")
+    rc.add_argument("--pull", action="store_true", help="git pull --ff-only the native tree first")
+    rc.add_argument("--universe", action="store_true",
+                    help="rebuild the universe even when progress/source_aliases.json is unchanged")
+    rc.add_argument("--stage", action="store_true", help="stage the changed ledger paths when nothing was lost")
+    rc.add_argument("--jobs", type=int, default=8, help="parallel jobs for compilation and full comparisons")
+    rc.set_defaults(fn=record_cmd)
     sub.add_parser("status").set_defaults(fn=status)
     g = sub.add_parser("gaps", help="audit the ARTIST text range against the function catalogue")
     g.add_argument("-n", type=int, default=10, help="maximum number of nonzero gaps to list")

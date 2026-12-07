@@ -205,6 +205,37 @@ def test_long_symbol_names_come_from_the_string_table():
     assert [f.symbol for f in obj.functions()] == [long_name]
 
 
+def test_exact_delta_reports_gained_and_lost_exact_functions():
+    def record(*rows):
+        return {"functions": [{"artist": a, "artist_size": n, "name": f"F{a}", "status": s} for a, n, s in rows]}
+
+    before = ledger.exact_functions([record(("82100000", 8, "exact"), ("82100010", 16, "exact"),
+                                            ("82100020", 4, "nonmatching"))])
+    # A function counts as exact when any record holds it exact (best copy across objects).
+    after = ledger.exact_functions([record(("82100000", 8, "nonmatching"), ("82100020", 4, "exact")),
+                                    record(("82100000", 8, "exact"))])
+    gained, lost = ledger.exact_delta(before, after)
+    assert gained == {"82100020": (4, "F82100020")}
+    assert lost == {"82100010": (16, "F82100010")}
+
+
+def test_write_atomic_retries_a_rename_another_process_holds(tmp_path, monkeypatch):
+    # On Windows a reader holding the target open makes the rename fail (WinError 5) for a moment.
+    real, calls = ledger.os.replace, []
+
+    def flaky(src, dst):
+        calls.append(dst)
+        if len(calls) == 1:
+            raise PermissionError(13, "Access is denied")
+        return real(src, dst)
+
+    monkeypatch.setattr(ledger.os, "replace", flaky)
+    monkeypatch.setattr(ledger.time, "sleep", lambda seconds: None)
+    target = tmp_path / "index.json"
+    ledger.write_atomic(target, "{}")
+    assert target.read_text(encoding="utf-8") == "{}" and len(calls) == 2
+
+
 def test_rejects_other_machines():
     data = bytearray(make_object([("F", [BLR], [])]))
     data[0:2] = struct.pack("<H", 0x8664)

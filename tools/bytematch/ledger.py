@@ -102,11 +102,11 @@ def write_record(record: dict, root: Path = RECORDS) -> Path:
         old = path.read_text(encoding="utf-8")
         if _same_measurement(old, record):
             return path
-    _write_atomic(path, dump_record(record))
+    write_atomic(path, dump_record(record))
     return path
 
 
-def _write_atomic(path: Path, text: str, attempts: int = 40) -> None:
+def write_atomic(path: Path, text: str, attempts: int = 40) -> None:
     """Write through a temporary file and rename it over the record, so a reader never sees half a
     record. On Windows the rename fails while another process (a lane's regression check reading
     the records) holds the file open, so it is retried for a few seconds before giving up."""
@@ -121,6 +121,23 @@ def _write_atomic(path: Path, text: str, attempts: int = 40) -> None:
                 tmp.unlink(missing_ok=True)
                 raise
             time.sleep(min(0.05 * (attempt + 1), 0.5))
+
+
+def exact_functions(records) -> dict:
+    """ARTIST address -> (size, name) of every function some record holds exact."""
+    out = {}
+    for record in records:
+        for row in record.get("functions", ()):
+            if row.get("status") == "exact" and row.get("artist"):
+                out[row["artist"]] = (row.get("artist_size", 0), row.get("name", ""))
+    return out
+
+
+def exact_delta(before: dict, after: dict):
+    """The exact functions `after` gains and loses against `before` (both from exact_functions)."""
+    gained = {address: after[address] for address in after.keys() - before.keys()}
+    lost = {address: before[address] for address in before.keys() - after.keys()}
+    return gained, lost
 
 
 def load_records(root: Path = RECORDS):
