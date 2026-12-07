@@ -226,6 +226,10 @@ models to work safely on bounded `.cpp`-only slices:
       not hold the literal (a cited load site counts when its `lfs`/`lfd` reads the value).
     - With the image available, it flags a removed assert whose line ARTIST's function still
       asserts at (R6).
+    - Its last line, `BYTEMATCH LINT evidence:`, says how each of these evidence-backed checks
+      ended: checked, unverifiable (a citation the image cannot resolve, a function DWARF does
+      not list) or skipped (no image, no DWARF dumps). A pass with checks skipped proves less
+      than it looks.
   - **Strict profile:** with `--profile strict`, or a `<tree>/.lane-profile` file holding
     `strict`, it also bans all inlining directives, `volatile`, casts/`goto`/`friend`,
     `FAKEMATCH`, header edits, new headers, and paths outside `<tree>/.lane-scope`.

@@ -244,6 +244,47 @@ class ArtistEvidence:
         return lines
 
 
+class Coverage:
+    """How each evidence-backed check ended, so a check that could not run never reads as one that
+    passed. `checked`: the evidence answered. `unverifiable`: the evidence is there but cannot
+    answer (a citation the image cannot resolve, a function DWARF does not list). `skipped`: the
+    evidence is absent (no ARTIST image, as in CI; no DWARF dumps)."""
+
+    LABELS = {"float_citation": "float citations", "assert_removed": "removed asserts",
+              "dwarf_function": "DWARF functions"}
+    MISSING = {"float_citation": "no ARTIST image", "assert_removed": "no ARTIST image",
+               "dwarf_function": "no DWARF dumps"}
+
+    def __init__(self):
+        self.counts: dict[tuple[str, str], int] = {}
+
+    def add(self, check: str, outcome: str) -> None:
+        self.counts[(check, outcome)] = self.counts.get((check, outcome), 0) + 1
+
+    def to_dict(self) -> dict:
+        out: dict[str, dict[str, int]] = {}
+        for (check, outcome), n in sorted(self.counts.items()):
+            out.setdefault(check, {})[outcome] = n
+        return out
+
+    def summary(self) -> str:
+        parts = []
+        for check, label in self.LABELS.items():
+            got = {o: n for (c, o), n in self.counts.items() if c == check}
+            if not got:
+                continue
+            bits = [f"{got[o]} {o}" for o in ("checked", "unverifiable") if got.get(o)]
+            if got.get("skipped"):
+                bits.append(f"{got['skipped']} skipped ({self.MISSING[check]})")
+            parts.append(f"{label} {', '.join(bits)}")
+        return "BYTEMATCH LINT evidence: " + ("; ".join(parts) if parts else "no evidence-backed check applied")
+
+
+def _count(coverage: Coverage | None, check: str, outcome: str) -> None:
+    if coverage is not None:
+        coverage.add(check, outcome)
+
+
 @dataclass(frozen=True)
 class Violation:
     path: str
@@ -500,6 +541,7 @@ def lint_file_diff(
     moved_lines: frozenset[str] | set[str] | None = None,
     removed_at: list[tuple[int, str]] | None = None,
     evidence=None,
+    coverage: Coverage | None = None,
 ) -> list[Violation]:
     """Lint one file's added/removed diff lines under `profile` ('standard' or 'strict').
 
@@ -510,7 +552,7 @@ def lint_file_diff(
     `removed_at` lists this file's removed lines with their position in the new text, so a removal
     can be tied to the function it came from. `evidence` (an ArtistEvidence) lets the checks that
     need ARTIST run: a cited constant's value, a removed assert ARTIST still has. Without it they
-    are skipped.
+    are skipped, and `coverage` (a Coverage) records how every evidence-backed check ended.
     """
     rel = rel_path.replace("\\", "/")
     if moved_lines:
@@ -679,25 +721,30 @@ def lint_file_diff(
                 break
             # The citation must be real: a cited data address holds the value; a cited load site
             # reads it. One that cannot be read (a function's own address) proves nothing either way.
-            verdicts = [evidence.holds_float(a, val) for a in cited] if evidence is not None else []
-            if verdicts and all(v is False for v in verdicts):
+            if evidence is None:
+                _count(coverage, "float_citation", "skipped")
+                continue
+            verdicts = [evidence.holds_float(a, val) for a in cited]
+            if all(v is False for v in verdicts):
+                _count(coverage, "float_citation", "checked")
                 violations.append(Violation(rel, ln, "float_citation_mismatch", "error",
                                             f"`{lit}` cites {', '.join('0x%08X' % a for a in cited)}, but ARTIST's image "
                                             "holds no such value there (R8: read the constant from the image)",
                                             snippet))
                 break
+            _count(coverage, "float_citation", "checked" if any(v is True for v in verdicts) else "unverifiable")
 
     # 3. DWARF-backed D20 (undeclared locals & nested bare scopes) and R5 (removed DWARF constants),
     #    R1 (a call DWARF lists, removed: a hand expansion) and R6 (an assert ARTIST still has, removed)
     droot = dwarf.find_dwarfdump_root(dwarf_root)
-    funcs = _find_enclosing_functions(masked_text) if (droot is not None or removed_at) else []
+    funcs = _find_enclosing_functions(masked_text) if (added_lines or removed_at) else []
     removed_in: dict[int, list[tuple[int, str]]] = {}
     for pos, rtext in removed_at or ():
         inside = [k for k, (_, start_ln, end_ln, _) in enumerate(funcs) if start_ln <= pos <= end_ln]
         if inside:
             removed_in.setdefault(inside[-1], []).append((pos, rtext))
 
-    if evidence is not None and removed_in:
+    if removed_in:
         present = {normalize_line(line) for line in raw_lines}
         for k, removed in removed_in.items():
             fn_name, start_ln, end_ln, _body = funcs[k]
@@ -707,7 +754,11 @@ def lint_file_diff(
                 m = ASSERT_AT_LINE_RE.search(rtext)
                 if not m or normalize_line(rtext) in present or int(m.group(1)) in ours:
                     continue
+                if evidence is None:
+                    _count(coverage, "assert_removed", "skipped")
+                    continue
                 artist_lines = evidence.assert_lines(fn_name)
+                _count(coverage, "assert_removed", "unverifiable" if artist_lines is None else "checked")
                 if artist_lines and int(m.group(1)) in artist_lines:
                     violations.append(Violation(
                         rel, pos, "assert_removed", "error",
@@ -716,12 +767,17 @@ def lint_file_diff(
                         rtext.strip()[:140],
                     ))
 
-    if droot is not None:
+    if droot is None:
+        for k, (_fn, start_ln, end_ln, _body) in enumerate(funcs):
+            if k in removed_in or any(start_ln <= ln <= end_ln for ln in added_lines):
+                _count(coverage, "dwarf_function", "skipped")
+    else:
         for k, (fn_name, start_ln, end_ln, body) in enumerate(funcs):
             touched = {ln for ln in added_lines if start_ln <= ln <= end_ln}
             if not touched and k not in removed_in:
                 continue
             d_entries = dwarf.lookup_function(fn_name, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot)
+            _count(coverage, "dwarf_function", "checked" if d_entries else "unverifiable")
             if not d_entries:
                 continue
             if k in removed_in:
@@ -835,9 +891,11 @@ def lint_git_diff(
     dwarf_root: Path | str | None = None,
     allow_build_script: bool = False,
     evidence=None,
+    coverage: Coverage | None = None,
 ) -> list[Violation]:
     """Lint a staged or working diff. `evidence` defaults to ARTIST from the local image (the
-    constant and assert checks), when the image is there."""
+    constant and assert checks), when the image is there. `coverage` collects how every
+    evidence-backed check ended."""
     if evidence is None:
         evidence = ArtistEvidence.load()
     if scope_file is None and (tree / ".lane-scope").is_file():
@@ -880,7 +938,7 @@ def lint_git_diff(
             rel, text, added, removed,
             is_new_file=is_new, profile=profile, scope_patterns=patterns,
             dwarf_root=dwarf_root, allow_build_script=allow_build_script, unity_tu=unity,
-            moved_lines=moved, removed_at=positions.get(rel), evidence=evidence,
+            moved_lines=moved, removed_at=positions.get(rel), evidence=evidence, coverage=coverage,
         ))
     return violations
 
@@ -946,6 +1004,7 @@ def main(argv=None) -> int:
         else:
             profile = "standard"
 
+    coverage = Coverage()
     if args.files:
         scope_file = args.scope_file or (tree / ".lane-scope" if (tree / ".lane-scope").is_file() else None)
         patterns = load_scope_patterns(scope_file)
@@ -965,7 +1024,7 @@ def main(argv=None) -> int:
             violations.extend(lint_file_diff(
                 rel, text, all_lines, profile=profile, scope_patterns=patterns,
                 dwarf_root=args.dwarf_dir, allow_build_script=args.allow_build_script,
-                evidence=evidence,
+                evidence=evidence, coverage=coverage,
             ))
     else:
         violations = lint_git_diff(
@@ -976,14 +1035,17 @@ def main(argv=None) -> int:
             scope_file=args.scope_file,
             dwarf_root=args.dwarf_dir,
             allow_build_script=args.allow_build_script,
+            coverage=coverage,
         )
 
     blocking = bool(violations) and (not args.hook or hook_blocks(profile, tree))
     if args.json:
         print(json.dumps({"passed": not violations, "blocking": blocking, "profile": profile,
-                          "violations": [v.to_dict() for v in violations]}, indent=1))
+                          "violations": [v.to_dict() for v in violations],
+                          "coverage": coverage.to_dict()}, indent=1))
     else:
         print(format_violations(violations, "FAIL" if blocking else "WARN"))
+        print(coverage.summary())
         if violations and not blocking:
             print("BYTEMATCH LINT: warnings only (standard lane, enforcement off); the commit proceeds. "
                   "Fix them or cite the evidence; enforcement: "

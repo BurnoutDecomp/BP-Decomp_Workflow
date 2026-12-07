@@ -342,6 +342,28 @@ def _drop_session(tree: Path, all_state: dict, key: str) -> None:
     _baseline_path(tree, key).unlink(missing_ok=True)
 
 
+def _check_compiled(index: dict, sources: list[str], committed: dict, artist, strict_verify: bool,
+                    *, measure=None, categories=None):
+    """The regression check over `sources`: each one that compiled is measured, and each one that
+    did not is a compile failure, so a dependent that breaks can never pass silently."""
+    if measure is None:
+        import bytematch
+        measure = bytematch.measure_object
+    measured, failed = {}, {}
+    for src in sources:
+        entry = index.get(src) or {}
+        if entry.get("passed"):
+            measured[src] = measure(entry["object"], artist)
+        else:
+            failed[src] = entry.get("errors") or ["not compiled"]
+    return check_mod.evaluate_results(
+        measured, committed,
+        universe_categories=check_mod._universe_categories() if categories is None else categories,
+        compile_failures=failed,
+        strict_verify=strict_verify,
+    )
+
+
 def try_cmd(args) -> int:
     import bytematch
 
@@ -480,9 +502,11 @@ def try_cmd(args) -> int:
         print(f"attempt {st['attempts']}/{args.max_attempts} (lint fail {st['consecutive_lint_fails']}/{args.max_lint_fails}): fix lint violations before retrying.")
         return 2
 
-    # Compile and check target + its unity TU(s)
+    # Compile and check the target, with its unity TU(s) on every attempt under --with-unity.
+    # An EXACT is accepted only once the unity TUs have compiled and checked too (below).
     xdk = bytematch.need_xdk(args)
-    compile_list = [source] + ([u for u in unity_tus if u != source] if args.with_unity else [])
+    unity_list = [u for u in unity_tus if u != source]
+    compile_list = [source] + (unity_list if args.with_unity else [])
     index = bytematch.compile_sources(tree, xdk, compile_list, jobs=min(4, len(compile_list)))
     entry = index.get(source)
     if not entry or not entry.get("passed"):
@@ -506,12 +530,7 @@ def try_cmd(args) -> int:
 
     # Measure compiled objects & check regressions
     committed = {r["source"]: r for r in ledger.load_records()}
-    measured = {s: bytematch.measure_object(index[s]["object"], artist) for s in compile_list if index.get(s, {}).get("passed")}
-    chk = check_mod.evaluate_results(
-        measured, committed,
-        universe_categories=check_mod._universe_categories(),
-        strict_verify=args.strict_verify,
-    )
+    chk = _check_compiled(index, compile_list, committed, artist, args.strict_verify)
 
     # Locate target function result
     obj = coff.read_object(entry["object"])
@@ -536,7 +555,18 @@ def try_cmd(args) -> int:
                 if best is None or (res.status == "exact", res.score) > (best[0].status == "exact", best[0].score):
                     best = (res, fn, addr_c, sz_c)
     res, fn, address, size = best
+    # The ARTIST function the comparison matched, which for an ambiguous name need not be the
+    # address the session started from (`addr_hex`, which keys the session state).
+    matched_hex = f"{address:08X}"
     st["best_score"] = max(float(st.get("best_score", 0.0)), float(res.score))
+
+    pending_unity = [u for u in unity_list if u not in compile_list]
+    if res.status == "exact" and chk.passed and pending_unity:
+        # ARTIST links the unity build, so its objects decide: a unity that fails to compile, or
+        # loses an exact function, rejects the EXACT.
+        index = bytematch.compile_sources(tree, xdk, pending_unity, jobs=min(4, len(pending_unity)))
+        compile_list = compile_list + pending_unity
+        chk = _check_compiled(index, compile_list, committed, artist, args.strict_verify)
 
     if res.status == "exact" and chk.passed:
         patch_file = None
@@ -544,10 +574,10 @@ def try_cmd(args) -> int:
             args.save_patch.mkdir(parents=True, exist_ok=True)
             _, _, udiff = _compute_line_diff(baseline_text, current_text)
             udiff = udiff.replace("a/file", f"a/{source}").replace("b/file", f"b/{source}")
-            patch_file = args.save_patch / f"{addr_hex}_{_safe_filename(name)}.patch"
+            patch_file = args.save_patch / f"{matched_hex}_{_safe_filename(name)}.patch"
             patch_file.write_text(udiff, encoding="utf-8", newline="\n")
         row = {
-            "event": "EXACT", "artist": addr_hex, "name": name, "size": size,
+            "event": "EXACT", "artist": matched_hex, "name": artist.name_at(address) or name, "size": size,
             "source": source, "attempts": st["attempts"],
             "calls_unverified": res.calls_unverified, "data_unchecked": res.data_unchecked,
             "patch": str(patch_file) if patch_file else None, "at": ledger.now_iso(),
@@ -560,7 +590,7 @@ def try_cmd(args) -> int:
         if args.json:
             print(json.dumps(row, indent=1))
         else:
-            print(f"EXACT {addr_hex} ({size} B) {name} [{source}] in {st['attempts']} attempt(s)!")
+            print(f"EXACT {matched_hex} ({size} B) {row['name']} [{source}] in {st['attempts']} attempt(s)!")
             if chk.needs_review:
                 print(check_mod.format_report(chk, quiet=True))
             if patch_file:
@@ -588,7 +618,7 @@ def try_cmd(args) -> int:
     if st["attempts"] >= args.max_attempts:
         _revert_source(tree, source, baseline)
         row = {
-            "event": "STUCK", "cause": "attempt_limit", "artist": addr_hex, "name": name,
+            "event": "STUCK", "cause": "attempt_limit", "artist": matched_hex, "name": artist.name_at(address) or name,
             "source": source, "attempts": st["attempts"], "score": res.score,
             "best_score": st["best_score"], "diagnostics": diags,
             "regressions": chk.regressions, "at": ledger.now_iso(),
@@ -596,7 +626,7 @@ def try_cmd(args) -> int:
         _append_jsonl(_log_path(tree), row)
         _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
-        print(f"STUCK {addr_hex} {name}: score {res.score} (best {st['best_score']}).")
+        print(f"STUCK {matched_hex} {row['name']}: score {res.score} (best {st['best_score']}).")
         for h in diags:
             print(f"  [{h['kind']}] {h['detail']}")
         if not chk.passed:
@@ -606,7 +636,7 @@ def try_cmd(args) -> int:
 
     all_state[key] = st
     _save_state(tree, all_state)
-    print(f"{name}  ARTIST {addr_hex} ({len(fn.code)}/{size} B)  {res.status} {res.score}  [attempt {st['attempts']}/{args.max_attempts}]")
+    print(f"{name}  ARTIST {matched_hex} ({len(fn.code)}/{size} B)  {res.status} {res.score}  [attempt {st['attempts']}/{args.max_attempts}]")
     if not chk.passed:
         print(check_mod.format_report(chk, quiet=True))
     for h in diags:

@@ -610,3 +610,54 @@ def test_dwarf_call_tail_ends_on_unbalanced_operator_names():
     assert lint._dwarf_call_tail("rw::math::vpu::operator<") is None
     assert lint._dwarf_call_tail("CgsContainers::FifoQueue<Foo<int>,32>::Push") == "Push"
     assert lint._dwarf_call_tail("Foo::Foo") is None
+
+
+def test_lint_coverage_tells_skipped_and_unverifiable_from_checked(tmp_path):
+    code = "\n".join([
+        "// 0x82001DA0",
+        "float a = 0.25f;",
+        "// 0x82001DA4",
+        "float b = 0.75f;",
+        "// 0x82001DA8 (unreadable)",
+        "float c = 0.125f;",
+    ]) + "\n"
+    no_dwarf = tmp_path / "no-dwarf"
+    evidence = _FakeEvidence(floats={0x82001DA0: 0.25, 0x82001DA4: 0.5, 0x82001DA8: None})
+    seen = lint.Coverage()
+    lint.lint_file_diff("src/Foo.cpp", code, {2, 4, 6}, evidence=evidence, coverage=seen, dwarf_root=no_dwarf)
+    assert seen.to_dict() == {"float_citation": {"checked": 2, "unverifiable": 1}}
+    # Without the image (CI) the same citations are skipped, and the summary says so.
+    blind = lint.Coverage()
+    lint.lint_file_diff("src/Foo.cpp", code, {2, 4, 6}, coverage=blind, dwarf_root=no_dwarf)
+    assert blind.to_dict() == {"float_citation": {"skipped": 3}}
+    assert "float citations 3 skipped (no ARTIST image)" in blind.summary()
+    assert lint.Coverage().summary().endswith("no evidence-backed check applied")
+
+
+def test_lint_coverage_counts_functions_dwarf_could_not_check(tmp_path):
+    code = "void Foo::Bar()\n{\n    int liCount = 0;\n}\n"
+    skipped = lint.Coverage()
+    lint.lint_file_diff("src/Foo.cpp", code, {3}, coverage=skipped, dwarf_root=tmp_path / "no-dwarf")
+    assert skipped.to_dict() == {"dwarf_function": {"skipped": 1}}
+    assert "DWARF functions 1 skipped (no DWARF dumps)" in skipped.summary()
+    (tmp_path / "dumps").mkdir()
+    unlisted = lint.Coverage()
+    lint.lint_file_diff("src/Foo.cpp", code, {3}, coverage=unlisted, dwarf_root=tmp_path / "dumps")
+    assert unlisted.to_dict() == {"dwarf_function": {"unverifiable": 1}}
+
+
+def test_try_counts_a_unity_that_fails_or_never_compiled():
+    def measure(obj, artist):
+        return [{"artist": "82000000", "name": "A::f", "status": "exact", "size": 8}]
+    target = {"passed": True, "object": "a.obj"}
+    broken = {"src/A.cpp": target, "src/Unity.cpp": {"passed": False, "errors": ["error C2065"]}}
+    chk = worker._check_compiled(broken, ["src/A.cpp", "src/Unity.cpp"], {}, None, False,
+                                 measure=measure, categories={})
+    assert not chk.passed
+    assert chk.compile_failures == [{"source": "src/Unity.cpp", "errors": ["error C2065"]}]
+    # A unity the attempt never compiled is a failure too, never a silent pass.
+    chk = worker._check_compiled({"src/A.cpp": target}, ["src/A.cpp", "src/Unity.cpp"], {}, None, False,
+                                 measure=measure, categories={})
+    assert chk.compile_failures == [{"source": "src/Unity.cpp", "errors": ["not compiled"]}]
+    assert worker._check_compiled({"src/A.cpp": target}, ["src/A.cpp"], {}, None, False,
+                                  measure=measure, categories={}).passed
