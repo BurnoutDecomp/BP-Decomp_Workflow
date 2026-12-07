@@ -4228,7 +4228,9 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::GetResultList",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x825B2AE0",
-      "evidence": "Asserts 'luIndex < mu16NumUsedResultLists' against the halfword at +0x123BC, then copies the 16-byte list header from mapCollisionResultLists[luIndex] (+0x12080) into the sret buffer: the by-value GetResultList(u16) const."
+      "evidence": "Asserts 'luIndex < mu16NumUsedResultLists' against the halfword at +0x123BC, then copies the 16-byte list header from mapCollisionResultLists[luIndex] (+0x12080) into the sret buffer: the by-value GetResultList(u16) const. | core r31 re-verification: RE-VERIFIED for the flag (an inert 2026-10-10 alias keyed `CgsSceneManager::CgsCollision::BaseCollisionGe`, msgs/conductor-inert-aliases-1010.json). IDA keeps only `CgsSceneManager::CgsCollision::BaseCollisionGe`. DecFIGS dwarfdump CgsCollisionGenerator.h:153 declares `CollisionResultList GetResultList(uint16_t) const`; the body asserts `luIndex < mu16NumUsedResultLists` (header line 303) and copies the 16-byte list header out through the sret pointer. Callers: ProcessLineTestFastDoubleSided 0x828D3DB0 (`bl 0x825B2AE0` at 0x828D3E30, `addi r3,r1,0x50` is the return slot, then `lhz r11,0xC(r3)`). Our BaseCollisionGenerator::GetResultList (CgsCollisionGenerator.cpp object) compiles 132 B word for word identical to the 132 bytes at 0x825B2AE0 apart from the relocated call words (msgs/core-r18-verify_leaf.py).",
+      "byte_match": true,
+      "name_evidence": true
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSphereListWithSphereListToStre": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSphereListWithSphereListToStream",
@@ -4312,7 +4314,8 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::TestLineAgainstPolySoupListDoubleSided",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x82813978",
-      "evidence": "The 'Invalid line' assert at :1193 and two calls of CgsGeometric::TestLinePolygonSoupDoubleSided; caller ProcessLineTestFastDoubleSided: TestLineAgainstPolySoupListDoubleSided (h:84)."
+      "evidence": "The 'Invalid line' assert at :1193 and two calls of CgsGeometric::TestLinePolygonSoupDoubleSided; caller ProcessLineTestFastDoubleSided: TestLineAgainstPolySoupListDoubleSided (h:84). | core r31 re-verification: RE-VERIFIED for the flag (an inert 2026-10-10 alias keyed `...BaseCollisionGenerator::TestLineAgainstPolySoupListDouble`). IDA cuts the name at 100 characters. DecFIGS dwarfdump CgsCollisionGenerator.h:84 declares `uint16_t TestLineAgainstPolySoupListDoubleSided(const Line *, const PolygonSoupListSpatialMap *, uint32_t, uint16_t)` and its _compile entries list the call from ProcessLineTestFastDoubleSided; ARTIST 0x828D3DB0 calls it at 0x828D3E14 with r4 = &line, r5 = the TriangleCollisionManager's poly-soup spatial map, r6 = r7 = 0 and uses the returned halfword as the result-list index. Our body is 1,268 B against ARTIST's 1,800 B, so the name stands on the evidence alone (byte_match false).",
+      "name_evidence": true
     },
     "CgsSceneManager::CgsCollision::CollisionJobD": {
       "symbol": "CgsSceneManager::CgsCollision::CollisionJobDescription::GetResultsList",
@@ -26212,6 +26215,30 @@
       "x360_address": "0x82679020",
       "name_evidence": true,
       "evidence": "The mutable (non-const) overload; IDA truncates its export to CgsContainers:. ARTIST 0x8267BDC8 branches to this extent. The callee loads line 581 at 0x826790A0 and calls FireAssert at 0x826790AC. DecFIGS ICEList.h:62 gives a mutable resource reference and PS3 0x8197C0 identifies the mutable call. The distinct const copy at 0x82678F80 asserts at line 599 and has its own registry entry. Called from ICEList 0x8267BD18 at 0x8267BDC8. Pairing: both overloads share one normalized name, and measure_object pairs each emitted body with its best-scoring ARTIST address, so the exact const copy keeps 0x82678F80."
+    },
+    "BrnAI::AISectionsData>": {
+      "symbol": "CgsResource::ResourcePtr<BrnAI::AISectionsData>::ResourcePtr<BrnAI::AISectionsData>",
+      "x360_address": "0x8277AE28",
+      "byte_match": true,
+      "evidence": "IDA keeps only `BrnAI::AISectionsData>` of the name. DecFIGS dwarfdump CgsResourcePtr.h:135 declares ResourcePtr<BrnAI::AISectionsData> with its ResourceHandle constructor (:144) and ARTIST has no other function of this shape for that type. The only caller, BrnAI::AIModule::Prepare 0x82798070, builds the by-value argument of ResetOnTrackManager::Construct with it: `addi r3,r1,0x50 ; mr r4,r29` (r29 = the address of the member ResourceHandle it has just loaded 8 bytes from) then `bl 0x8277AE28` at 0x827981D4, and passes the result in r4 (0x827981D8 `mr r4,r3`). Our ResourcePtr<AISectionsData>::ResourcePtr(const ResourceHandle &) (BrnAIDebugComponent object) compiles 84 B word for word identical to the 84 bytes at 0x8277AE28 apart from the relocated call word."
+    },
+    "BrnPhysics:": {
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader>::ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader>",
+      "x360_address": "0x82286888",
+      "byte_match": true,
+      "evidence": "IDA keeps only `BrnPhysics:` of the name. DecFIGS dwarfdump CgsResourcePtr.h declares ResourcePtr<BrnPhysics::Props::PropPhysicsDataHeader> (copy constructor :503, ResourceHandle constructor next to it). The only caller, BrnSound::Logic::Collision::CollisionStateManager::MapPropTypeToMaterial 0x826BEE00, builds the local `lpPhysics` with it at 0x826BEE48 (`addi r3,r1,0xA0+var_50 ; addi r4,r4,-0x7D98 ; bl 0x82286888`, r4 = the physics handle member of the sound object) and uses it as `lpPhysics->GetNumber...` in the assert at 0x826BEE68 ('luPropTypeFromSpy < lpPhysics->GetNumbe...'): the typed pointer's operator-> (ARTIST 0x822868E0 / 0x822CA0A8, named ResourcePtr<PropPhysicsDataHeader>::operator->) and PropPhysicsDataHeader::GetType follow it. Our ResourcePtr<PropPhysicsDataHeader>::ResourcePtr(const ResourceHandle &) (BrnEffectsUnity object) compiles 84 B word for word identical to the 84 bytes at 0x82286888 apart from the relocated call word."
+    },
+    "BrnResource::VehicleListResourc": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::VehicleListResource>::operator*",
+      "x360_address": "0x82665E88",
+      "byte_match": true,
+      "evidence": "IDA keeps only `BrnResource::VehicleListResourc` of the name. DecFIGS dwarfdump CgsResourcePtr.h:73 declares ResourcePtr<BrnResource::VehicleListResource> with `VehicleListResource & operator*()` (h:103 of the dump, the only operator* the dump declares; non-const). Its only caller, BrnResource::GameDataModule::PrepareVehicleList 0x8266C410, dereferences the list pointer through it; the body is the stream assert `Can not dereference resource pointer - it has no main memory resource\\n` (0x820A1CC8) on the absolute-spelling CgsResourcePtr.h string (0x8201AE48) at li r5,0x27d (line 637, the same line ResourcePtr<CgsSound::Playback::Registry>::operator* 0x826A7F10 bakes) around a null test of the cached main-memory word (`cmplwi r11,0`), then `lwz r3,0(r28)`. Our non-const ResourcePtr<VehicleListResource>::operator* (BrnGameDataModule object, absolute spelling) compiles 160 B word for word identical to the 160 bytes at 0x82665E88 apart from the six relocated call words (msgs/core-r18-verify_leaf.py). The tree's const overload compiled with a signed `cmpwi` and is not this function: LogVehicleListResource now takes the non-const reference."
+    },
+    "BrnWorld::GlobalColour": {
+      "symbol": "CgsResource::ResourcePtr<BrnWorld::GlobalColourPalette>::ResourcePtr<BrnWorld::GlobalColourPalette>",
+      "x360_address": "0x82368FC8",
+      "byte_match": true,
+      "evidence": "IDA keeps only `BrnWorld::GlobalColour` of the name. DecFIGS dwarfdump CgsResourcePtr.h:798 declares ResourcePtr<BrnWorld::GlobalColourPalette>::ResourcePtr(const ResourcePtr<BrnWorld::GlobalColourPalette> &), the copy constructor. The only caller, BrnGameState::GameStateModule::Prepare 0x8239E578, copies the GameStateModule member mpPlayerCarColours (DWARF BrnGameStateModule.h) into the by-value argument of DriveThruManager::Prepare 0x8236E3C0: `add r4,r31,r15 ; addi r3,r1,0x80 ; bl 0x82368FC8` at 0x8239EC70, `mr r5,r3` for the call. A toy compile of the header's copy constructor (a by-value pass of a ResourcePtr<GlobalColourPalette> member) emits 88 B word for word identical to the 88 bytes at 0x82368FC8 apart from the relocated call word. NOTE for the caller's owner: BrnGameStateModule.cpp:1028 writes the argument as `ResourcePtr<GlobalColourPalette>(mpPlayerCarColours.GetResourceHandle())`, the handle form; passing `mpPlayerCarColours` is the copy and gives ARTIST's `add r4,r31,rX` shape (a local trial, reverted: Prepare 43.1 -> 43.7)."
     }
   },
   "sdk_entry_groups": {
