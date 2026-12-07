@@ -1235,6 +1235,8 @@ def main(argv=None):
     tr.add_argument("--escalate", choices=("needs_header", "needs_unity", "needs_alias", "dev_bug", "vmx", "stuck"))
     tr.add_argument("--reason", default="")
     tr.add_argument("--reset", action="store_true")
+    tr.add_argument("--begin", action="store_true",
+                    help="open the session now, BEFORE editing: the file as it is becomes the revert point")
     tr.add_argument("--json", action="store_true")
     tr.set_defaults(fn=_forward_try)
 

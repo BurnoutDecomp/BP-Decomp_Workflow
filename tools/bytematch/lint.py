@@ -14,6 +14,12 @@ Profiles:
             volatile, casts/goto/friend, FAKEMATCH comments, header edits, new headers,
             and any edit outside the worker's `.lane-scope` allowlist.
 
+From the pre-commit hook (`--hook`), a strict lane is blocked, while a standard lane is warned
+until enforcement is switched on (`BP_BYTEMATCH_LINT=enforce` or
+`git config bytematch.lintEnforce true`). An evidence comment is the whole comment block above
+the line, not only the nearest lines. A line the same change removes elsewhere was moved, not
+written, so its content is not re-linted.
+
 Usage:
   work match lint [--staged | --diff [BASE] | --files F...] [--profile standard|strict]
                   [--scope-file PATH] [--dwarf-dir DIR] [--json]
@@ -24,6 +30,7 @@ import argparse
 from dataclasses import dataclass
 import fnmatch
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -180,9 +187,28 @@ def _has_lone_backslash_path(raw_line: str) -> bool:
     return False
 
 
+COMMENT_LINE_RE = re.compile(r"^\s*(?://|/\*|\*)")
+EVIDENCE_BLOCK_MAX = 60
+
+
 def _context_comment(raw_lines: list[str], line_idx_0: int, window: int = 3) -> str:
+    """The line, the `window` lines above it, and the whole comment block those lines continue.
+
+    An evidence comment often runs longer than the window: a directive's citation can open a
+    ten-line block whose last lines hold no address. The block is followed upward while the lines
+    are comment lines (no blank line in between), at most EVIDENCE_BLOCK_MAX lines.
+    """
     lo = max(0, line_idx_0 - window)
-    return "\n".join(raw_lines[lo:line_idx_0 + 1])
+    k = lo - 1
+    floor = max(0, lo - EVIDENCE_BLOCK_MAX)
+    while k >= floor and COMMENT_LINE_RE.match(raw_lines[k]):
+        k -= 1
+    return "\n".join(raw_lines[k + 1:line_idx_0 + 1])
+
+
+def normalize_line(line: str) -> str:
+    """A line's text with whitespace runs collapsed: the key that recognises a moved line."""
+    return " ".join(line.split())
 
 
 def _find_enclosing_functions(masked_text: str) -> list[tuple[str, int, int, str]]:
@@ -314,9 +340,19 @@ def lint_file_diff(
     dwarf_root: Path | str | None = None,
     allow_build_script: bool = False,
     unity_tu: str | None = None,
+    moved_lines: frozenset[str] | set[str] | None = None,
 ) -> list[Violation]:
-    """Lint one file's added/removed diff lines under `profile` ('standard' or 'strict')."""
+    """Lint one file's added/removed diff lines under `profile` ('standard' or 'strict').
+
+    `moved_lines` holds the normalized text of every line the same change removes, in any file.
+    An added line whose text is among them was moved (a body moved into its header, a block
+    reordered), not written: the content checks skip it, since it was already in the tree.
+    """
     rel = rel_path.replace("\\", "/")
+    if moved_lines:
+        all_lines = text.splitlines()
+        added_lines = {ln for ln in added_lines
+                       if not (1 <= ln <= len(all_lines) and normalize_line(all_lines[ln - 1]) in moved_lines)}
     strict = profile == "strict"
     violations: list[Violation] = []
 
@@ -595,6 +631,8 @@ def lint_git_diff(
         diff_text = _git(tree, "diff", "-U0", "--no-color", base)
 
     parsed = parse_unified_diff(diff_text)
+    # Every line the change removes, in any file: an added line with the same text was moved.
+    moved = frozenset(filter(None, (normalize_line(line) for _, removed, _ in parsed.values() for line in removed)))
     violations: list[Violation] = []
     for rel, (added, removed, is_new) in sorted(parsed.items()):
         if staged:
@@ -616,14 +654,36 @@ def lint_git_diff(
             rel, text, added, removed,
             is_new_file=is_new, profile=profile, scope_patterns=patterns,
             dwarf_root=dwarf_root, allow_build_script=allow_build_script, unity_tu=unity,
+            moved_lines=moved,
         ))
     return violations
 
 
-def format_violations(violations: list[Violation]) -> str:
+LINT_ENFORCE_ENV = "BP_BYTEMATCH_LINT"
+
+
+def hook_blocks(profile: str, tree: Path, environ=None) -> bool:
+    """Whether a failing lint refuses the commit when the pre-commit hook runs it.
+
+    A strict lane (`<tree>/.lane-profile` = strict) always blocks. A standard lane only warns until
+    the maintainer turns enforcement on: `BP_BYTEMATCH_LINT=enforce` for one shell, or
+    `git config bytematch.lintEnforce true` in the native repository for every checkout of it.
+    Warning first keeps a false positive from stalling lanes that may not bypass hooks.
+    """
+    if profile == "strict":
+        return True
+    environ = os.environ if environ is None else environ
+    if environ.get(LINT_ENFORCE_ENV, "").strip().lower() == "enforce":
+        return True
+    res = subprocess.run(["git", "-C", str(tree), "config", "--bool", "--get", "bytematch.lintEnforce"],
+                         capture_output=True, text=True)
+    return res.returncode == 0 and res.stdout.strip() == "true"
+
+
+def format_violations(violations: list[Violation], verdict: str = "FAIL") -> str:
     if not violations:
         return "BYTEMATCH LINT: PASS (0 violations)"
-    lines = [f"BYTEMATCH LINT: FAIL ({len(violations)} violation(s))"]
+    lines = [f"BYTEMATCH LINT: {verdict} ({len(violations)} violation(s))"]
     for v in violations:
         lines.append(f"  [{v.rule}] {v.path}:{v.line}: {v.message}")
         if v.snippet:
@@ -645,6 +705,9 @@ def main(argv=None) -> int:
     ap.add_argument("--dwarf-dir", type=Path, help="override references/DecFIGS/dwarfdump location")
     ap.add_argument("--allow-build-script", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--hook", action="store_true",
+                    help="pre-commit mode: violations block only a strict lane or when enforcement is on "
+                         f"({LINT_ENFORCE_ENV}=enforce or `git config bytematch.lintEnforce true`), else they warn")
     args = ap.parse_args(argv)
 
     import bytematch
@@ -687,12 +750,17 @@ def main(argv=None) -> int:
             allow_build_script=args.allow_build_script,
         )
 
+    blocking = bool(violations) and (not args.hook or hook_blocks(profile, tree))
     if args.json:
-        print(json.dumps({"passed": not violations, "profile": profile,
+        print(json.dumps({"passed": not violations, "blocking": blocking, "profile": profile,
                           "violations": [v.to_dict() for v in violations]}, indent=1))
     else:
-        print(format_violations(violations))
-    return 1 if violations else 0
+        print(format_violations(violations, "FAIL" if blocking else "WARN"))
+        if violations and not blocking:
+            print("BYTEMATCH LINT: warnings only (standard lane, enforcement off); the commit proceeds. "
+                  "Fix them or cite the evidence; enforcement: "
+                  f"{LINT_ENFORCE_ENV}=enforce or `git config bytematch.lintEnforce true`.")
+    return 1 if blocking else 0
 
 
 if __name__ == "__main__":

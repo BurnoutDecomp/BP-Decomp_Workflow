@@ -4,8 +4,11 @@
 Constrains weaker/cheaper models to a safe, bounded loop without raw git push/rebase access:
   - `filter_candidates`: selects small-model-safe functions (`--tier small`, `--tier assert-only`)
   - `work match try NAME`: enforces single-file edit radius, strict lint, compile + regression
-    check, hard attempt / lint-failure caps with automatic revert to baseline, structured
-    escalation tickets (`--escalate`), and optional patch export (`--save-patch`)
+    check, hard attempt / lint-failure caps with a byte-exact revert to the session's revert
+    point (`--begin` before editing, else HEAD when the file is clean, else the accepted snapshot
+    of an earlier exact function still uncommitted in the file; edits of unknown origin are
+    refused, never overwritten), structured escalation tickets (`--escalate`), and optional patch
+    export (`--save-patch`)
   - `work match review-packet`: assembles a compact diff + DWARF locals/calls + lint packet
     for a strong-model fidelity reviewer BEFORE pushing a batch to `x360`
 """
@@ -13,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -242,13 +246,97 @@ def evaluate_try_step(
     return "proceed", state, []
 
 
-def _revert_source(tree: Path, source: str, baseline_text: str) -> None:
-    target = tree / source
-    target.write_text(baseline_text, encoding="utf-8")
+def _revert_source(tree: Path, source: str, baseline: bytes) -> None:
+    """Put the source back to the session's revert point, byte for byte (encoding, line endings
+    and every byte that is not UTF-8 included)."""
+    (tree / source).write_bytes(baseline)
 
 
 def _safe_filename(name: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", name).strip("_")[:64] or "fn"
+
+
+def _stable_name(text: str) -> str:
+    """A file name for `text` that two long paths with the same prefix cannot share."""
+    return f"{_safe_filename(text)[:48]}-{hashlib.sha1(text.encode('utf-8')).hexdigest()[:12]}"
+
+
+def _baseline_path(tree: Path, key: str) -> Path:
+    return _worker_dir(tree) / "baselines" / f"{_stable_name(key)}.bin"
+
+
+def _accepted_paths(tree: Path, source: str) -> tuple[Path, Path]:
+    stem = _worker_dir(tree) / "accepted" / _stable_name(source)
+    return stem.with_suffix(".bin"), stem.with_suffix(".json")
+
+
+def _head_bytes(tree: Path, source: str) -> bytes | None:
+    res = subprocess.run(["git", "-C", str(tree), "show", f"HEAD:{source}"], capture_output=True)
+    return res.stdout if res.returncode == 0 else None
+
+
+def _head_commit(tree: Path) -> str:
+    res = subprocess.run(["git", "-C", str(tree), "rev-parse", "HEAD"], capture_output=True, text=True)
+    return res.stdout.strip() if res.returncode == 0 else ""
+
+
+def save_accepted(tree: Path, source: str, data: bytes, head_commit: str) -> None:
+    """Remember the file as it stood when a function in it went exact (still uncommitted: workers
+    do not commit), so the next session in the same file reverts to it and not to HEAD."""
+    blob, meta = _accepted_paths(tree, source)
+    blob.parent.mkdir(parents=True, exist_ok=True)
+    blob.write_bytes(data)
+    meta.write_text(json.dumps({"source": source, "head": head_commit,
+                                "sha256": hashlib.sha256(data).hexdigest()}) + "\n", encoding="utf-8")
+
+
+def load_accepted(tree: Path, source: str, head_commit: str, head: bytes | None) -> bytes | None:
+    """The accepted snapshot of `source`, while it still describes this checkout: saved at the
+    current HEAD, or already committed as it is. A snapshot from before a rebase is not used."""
+    blob, meta = _accepted_paths(tree, source)
+    if not (blob.is_file() and meta.is_file()):
+        return None
+    data = blob.read_bytes()
+    info = json.loads(meta.read_text(encoding="utf-8"))
+    if info.get("sha256") != hashlib.sha256(data).hexdigest():
+        return None
+    if info.get("head") == head_commit or data == head:
+        return data
+    return None
+
+
+def session_baseline(current: bytes, head: bytes | None, accepted: bytes | None, *,
+                     begin: bool) -> tuple[bytes | None, str]:
+    """The bytes a new `try` session reverts to, and where they came from.
+
+    `--begin` snapshots the file as it is (run it before editing). Otherwise a file equal to HEAD,
+    or a file with no HEAD version, is its own revert point; a file that differs from HEAD reverts
+    to the accepted snapshot of an earlier exact function in it. Anything else holds edits of
+    unknown origin, and there is no safe revert point: None (the caller refuses to start).
+    """
+    if begin:
+        return current, "begin"
+    if head is None:
+        return current, "new_file"
+    if current == head:
+        return head, "head"
+    if accepted is not None:
+        return accepted, "accepted"
+    return None, "unknown"
+
+
+def _read_baseline(tree: Path, key: str, st: dict) -> bytes:
+    path = _baseline_path(tree, key)
+    data = path.read_bytes() if path.is_file() else None
+    if data is None or hashlib.sha256(data).hexdigest() != st.get("baseline_sha256"):
+        raise SystemExit(f"{key}: the session's revert point is missing or damaged ({path}); "
+                         "nothing was reverted. Check the file by hand, then `--reset`.")
+    return data
+
+
+def _drop_session(tree: Path, all_state: dict, key: str) -> None:
+    all_state.pop(key, None)
+    _baseline_path(tree, key).unlink(missing_ok=True)
 
 
 def try_cmd(args) -> int:
@@ -283,18 +371,27 @@ def try_cmd(args) -> int:
     key = f"{addr_hex}:{source}"
 
     if args.reset:
-        all_state.pop(key, None)
+        _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
         print(f"reset worker state for {addr_hex} {name} [{source}]")
         return 0
 
+    current = src_path.read_bytes()
     if key not in all_state:
-        # Capture baseline from HEAD (or current file if HEAD lacks it)
-        head_blob = subprocess.run(
-            ["git", "-C", str(tree), "show", f"HEAD:{source}"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace",
-        )
-        baseline_text = head_blob.stdout if head_blob.returncode == 0 else src_path.read_text(encoding="utf-8", errors="replace")
+        # The revert point is the file before this function's edits, never simply HEAD: an
+        # earlier exact function in the same file may still be uncommitted.
+        head = _head_bytes(tree, source)
+        accepted = load_accepted(tree, source, _head_commit(tree), head)
+        baseline, origin = session_baseline(current, head, accepted, begin=getattr(args, "begin", False))
+        if baseline is None:
+            print(f"REFUSED {addr_hex} {name}: {source} differs from HEAD by edits no recorded session "
+                  "made, so there is no safe revert point. Run `work match try NAME --begin` BEFORE "
+                  "editing (it snapshots the file), or commit / save the earlier work first. "
+                  "Nothing was changed.")
+            return 2
+        bpath = _baseline_path(tree, key)
+        bpath.parent.mkdir(parents=True, exist_ok=True)
+        bpath.write_bytes(baseline)
         all_state[key] = {
             "artist": addr_hex,
             "name": name,
@@ -302,15 +399,22 @@ def try_cmd(args) -> int:
             "attempts": 0,
             "consecutive_lint_fails": 0,
             "best_score": 0.0,
-            "baseline_text": baseline_text,
+            "baseline_origin": origin,
+            "baseline_sha256": hashlib.sha256(baseline).hexdigest(),
         }
         _save_state(tree, all_state)
+        if getattr(args, "begin", False):
+            print(f"session opened for {addr_hex} {name} [{source}]: revert point = the file as it is now")
+            return 0
+    elif getattr(args, "begin", False):
+        raise SystemExit(f"a session is already open for {addr_hex} {name} [{source}]: finish it or `--reset` first")
 
     st = all_state[key]
-    baseline_text = st["baseline_text"]
+    baseline = _read_baseline(tree, key, st)
+    baseline_text = baseline.decode("utf-8", errors="replace")
 
     if args.escalate:
-        _revert_source(tree, source, baseline_text)
+        _revert_source(tree, source, baseline)
         ticket = {
             "event": "ESCALATE",
             "artist": addr_hex,
@@ -324,13 +428,13 @@ def try_cmd(args) -> int:
         }
         _append_jsonl(_escalations_path(tree), ticket)
         _append_jsonl(_log_path(tree), ticket)
-        all_state.pop(key, None)
+        _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
         print(json.dumps(ticket, indent=1) if args.json else
               f"ESCALATED {addr_hex} {name} ({args.escalate}): reverted {source}. {args.reason or ''}")
         return 0
 
-    current_text = src_path.read_text(encoding="utf-8", errors="replace")
+    current_text = current.decode("utf-8", errors="replace")
     scope_file = args.scope_file or (tree / ".lane-scope" if (tree / ".lane-scope").is_file() else None)
     scope_patterns = lint.load_scope_patterns(scope_file)
     unity_tus = dwarf.find_unity_tu(source, tree)
@@ -353,14 +457,14 @@ def try_cmd(args) -> int:
         return 2
 
     if action == "auto_revert_lint":
-        _revert_source(tree, source, baseline_text)
+        _revert_source(tree, source, baseline)
         row = {
             "event": "STUCK", "cause": "lint_limit", "artist": addr_hex, "name": name,
             "source": source, "attempts": st["attempts"], "best_score": st["best_score"],
             "violations": [v.to_dict() for v in violations], "at": ledger.now_iso(),
         }
         _append_jsonl(_log_path(tree), row)
-        all_state.pop(key, None)
+        _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
         print(lint.format_violations(violations))
         print(f"AUTO-REVERTED {source}: exceeded lint/attempt limit ({st['attempts']}/{args.max_attempts}). Move on.")
@@ -383,12 +487,12 @@ def try_cmd(args) -> int:
         _save_state(tree, all_state)
         errs = (entry or {}).get("errors", ["compile failed"])
         if st["attempts"] >= args.max_attempts:
-            _revert_source(tree, source, baseline_text)
+            _revert_source(tree, source, baseline)
             _append_jsonl(_log_path(tree), {
                 "event": "STUCK", "cause": "compile_fail_limit", "artist": addr_hex, "name": name,
                 "source": source, "attempts": st["attempts"], "errors": errs, "at": ledger.now_iso(),
             })
-            all_state.pop(key, None)
+            _drop_session(tree, all_state, key)
             _save_state(tree, all_state)
             print("COMPILE FAIL:\n  " + "\n  ".join(errs))
             print(f"AUTO-REVERTED {source}: reached attempt limit ({st['attempts']}/{args.max_attempts}).")
@@ -412,8 +516,8 @@ def try_cmd(args) -> int:
     if not fns:
         print(f"ERROR: {source} no longer defines {name}!")
         if st["attempts"] >= args.max_attempts:
-            _revert_source(tree, source, baseline_text)
-            all_state.pop(key, None)
+            _revert_source(tree, source, baseline)
+            _drop_session(tree, all_state, key)
             _save_state(tree, all_state)
             return 4
         all_state[key] = st
@@ -446,7 +550,9 @@ def try_cmd(args) -> int:
             "patch": str(patch_file) if patch_file else None, "at": ledger.now_iso(),
         }
         _append_jsonl(_log_path(tree), row)
-        all_state.pop(key, None)
+        # The exact edit stays uncommitted: the next session in this file reverts to it.
+        save_accepted(tree, source, current, _head_commit(tree))
+        _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
         if args.json:
             print(json.dumps(row, indent=1))
@@ -477,7 +583,7 @@ def try_cmd(args) -> int:
     diags = dossier_mod.diagnose_diff(ours_words, theirs_words, left, right, res, ours_tokens=a_tok, theirs_tokens=b_tok)
 
     if st["attempts"] >= args.max_attempts:
-        _revert_source(tree, source, baseline_text)
+        _revert_source(tree, source, baseline)
         row = {
             "event": "STUCK", "cause": "attempt_limit", "artist": addr_hex, "name": name,
             "source": source, "attempts": st["attempts"], "score": res.score,
@@ -485,7 +591,7 @@ def try_cmd(args) -> int:
             "regressions": chk.regressions, "at": ledger.now_iso(),
         }
         _append_jsonl(_log_path(tree), row)
-        all_state.pop(key, None)
+        _drop_session(tree, all_state, key)
         _save_state(tree, all_state)
         print(f"STUCK {addr_hex} {name}: score {res.score} (best {st['best_score']}).")
         for h in diags:

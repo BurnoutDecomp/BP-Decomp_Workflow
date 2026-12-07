@@ -21,6 +21,10 @@
 #    D13, IDA placeholder names, broken asserts, DWARF-undeclared locals, .lane-scope).
 #    Profile defaults to <tree>/.lane-profile (strict for small-model lanes) or standard,
 #    overridable with BP_BYTEMATCH_LINT_PROFILE=standard|strict.
+#    A strict lane is blocked on a violation. A standard lane is only WARNED until the
+#    maintainer turns enforcement on for everyone (`git -C <native tree> config
+#    bytematch.lintEnforce true`) or for one shell (BP_BYTEMATCH_LINT=enforce): every lane
+#    checkout runs this hook, and a false positive must not stall agents that may not bypass it.
 #    Maintainer override for one deliberate commit:  BP_ALLOW_BYTEMATCH_LINT=1 git commit ...
 
 # Merges, cherry-picks, reverts and rebases replay commits that already exist; the bot's
@@ -82,7 +86,7 @@ if [ "${BP_ALLOW_BYTEMATCH_LINT:-}" != "1" ]; then
         profile_args="--profile $BP_BYTEMATCH_LINT_PROFILE"
       fi
       # shellcheck disable=SC2086
-      if ! "$py" "$linter" --staged --tree "$top" $profile_args; then
+      if ! "$py" "$linter" --staged --hook --tree "$top" $profile_args; then
         echo "pre-commit: byte-match fidelity lint failed on staged x360 changes." >&2
         echo "Fix the violation(s) above. Maintainer override: BP_ALLOW_BYTEMATCH_LINT=1 git commit ..." >&2
         status=1

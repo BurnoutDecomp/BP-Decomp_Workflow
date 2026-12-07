@@ -205,14 +205,26 @@ call to an ARTIST function with no name is counted as unverified, not wrong. Rea
 Mechanical checks enforce source fidelity before code is committed or pushed, allowing smaller
 models to work safely on bounded `.cpp`-only slices:
 
-- **Fidelity lint (`work match lint`)**: runs automatically from `tools/githooks/pre-commit` on
-  staged `x360` commits (override for one deliberate maintainer commit:
-  `BP_ALLOW_BYTEMATCH_LINT=1`). Blocks inline asm outside the D13 macro, codegen `#pragma`s,
-  IDA placeholder identifiers, retired or `__FILE__` assert forms, lone backslashes in path
-  strings, uncited float constants, and DecFIGS DWARF-undeclared locals or bare scopes (D20).
-  With `--profile strict` (or a `<tree>/.lane-profile` file holding `strict`), also bans all
-  inlining directives, `volatile`, casts/`goto`/`friend`, `FAKEMATCH`, header edits, new headers,
-  and paths outside `<tree>/.lane-scope`.
+- **Fidelity lint (`work match lint`)**:
+  - **What it flags:** inline asm outside the D13 macro, codegen `#pragma`s, IDA placeholder
+    identifiers, retired or `__FILE__` assert forms, lone backslashes in path strings, uncited
+    float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20).
+  - **Strict profile:** with `--profile strict`, or a `<tree>/.lane-profile` file holding
+    `strict`, it also bans all inlining directives, `volatile`, casts/`goto`/`friend`,
+    `FAKEMATCH`, header edits, new headers, and paths outside `<tree>/.lane-scope`.
+  - **Evidence comment:** the whole comment block directly above the line counts, not only its
+    nearest lines.
+  - **Moved lines:** a line the same change removes elsewhere was moved (a body moved into its
+    header, a reordered block), so its content is not re-linted.
+  - **From the pre-commit hook** (`tools/githooks/pre-commit`, on staged `x360` commits):
+    - It **blocks** a strict lane.
+    - It only **warns** a standard lane until the maintainer turns enforcement on, either
+      `git -C b5-x360 config bytematch.lintEnforce true` for every checkout of the native
+      repository, or `BP_BYTEMATCH_LINT=enforce` for one shell. Every lane worktree runs the main
+      checkout's hooks, so enforcement starts only between lane rounds, once the lint is quiet on
+      their recent landed work.
+    - A warning is a review item: fix it or cite the evidence; do not ignore it.
+    - Override for one deliberate maintainer commit: `BP_ALLOW_BYTEMATCH_LINT=1`.
 - **Regression and symbol gate (`work match check`)**: compiles changed sources, header
   dependents and owning unity TUs, blocks any exact regression, any vanished `(no longer defined)`
   exact address with no surviving holder, and any new `sdk`-category reimplementation; flags
@@ -222,11 +234,20 @@ models to work safely on bounded `.cpp`-only slices:
   decoded `.rdata`/`.data` constants, decoded `FireAssert` sites, optional PS3 line order, and
   automated diff diagnostics (`work match diff --diagnose`).
 - **Bounded small-model loop (`work match next --tier small|assert-only`, `work match try NAME`)**:
-  picks non-VMX, high-score, `.cpp`-only candidates and iterates inside a single-file edit radius
-  with strict lint, hard attempt / lint-failure limits that auto-revert on exhaustion, structured
-  escalation (`--escalate`), and optional patch export (`--save-patch`) so workers never run raw
-  `git push` or `rebase`. Run `work match review-packet` before merging a batch to hand diffs +
-  DWARF ground truth to a strong-model fidelity reviewer.
+  - **Candidates:** non-VMX, high-score, `.cpp`-only functions.
+  - **Iteration:** inside a single-file edit radius, with strict lint and hard attempt /
+    lint-failure limits.
+  - **Auto-revert on exhaustion:** it restores the file **byte for byte** to the session's revert
+    point, never simply to HEAD:
+    - `try NAME --begin`, run before editing, snapshots the file as it is.
+    - Otherwise a file equal to HEAD is its own revert point.
+    - A file still holding an earlier exact function's uncommitted edit reverts to that accepted
+      snapshot, valid while HEAD has not moved under it.
+    - A file with edits of unknown origin is refused, unchanged.
+  - **Escalation and export:** structured escalation (`--escalate`) and optional patch export
+    (`--save-patch`), so workers never run raw `git push` or `rebase`.
+  - **Before merging a batch:** run `work match review-packet` to hand the diffs and DWARF ground
+    truth to a strong-model fidelity reviewer.
 
 ## Tools
 
@@ -239,7 +260,7 @@ models to work safely on bounded `.cpp`-only slices:
 | `work match dossier NAME [--source S] [--compile] [--micro-brief]` | pre-assembled brief: DWARF locals/calls, decoded constants/asserts, unity TU, annotated diff |
 | `work match lint [--staged \| --diff [BASE] \| --files ...] [--profile standard\|strict]` | mechanical fidelity, DWARF-local (D20), directive, assert and `.lane-scope` linter |
 | `work match check [SRC...] [--header H] [--changed] [--lint] [--strict-verify]` | regression, unity/header dependent, global symbol-survival and SDK-reimplementation gate |
-| `work match try NAME [--max-attempts 5] [--escalate REASON] [--save-patch DIR]` | bounded small-model iteration loop with single-file edit radius, strict lint and auto-revert |
+| `work match try NAME [--begin] [--max-attempts 5] [--escalate REASON] [--save-patch DIR]` | bounded small-model iteration loop with single-file edit radius, strict lint and byte-exact auto-revert (`--begin` before editing sets the revert point) |
 | `work match review-packet [--base REV] [--head REV] [--out FILE]` | pre-merge fidelity review packet pairing diffs with lint results and DWARF locals/calls |
 | `work match compile SRC... / --all` | compile into the local object cache (`b5-x360/build/x360/bytematch/`) |
 | `work match measure SRC... [--compile] [--record]` | every function of those objects against ARTIST |

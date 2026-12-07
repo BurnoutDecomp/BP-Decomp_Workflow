@@ -6,6 +6,7 @@ Pure Python (runs in Linux CI with no XDK, no ARTIST image, and no local DecFIGS
 from __future__ import annotations
 
 import struct
+import subprocess
 import sys
 from pathlib import Path
 
@@ -330,3 +331,107 @@ def test_worker_evaluate_try_step_enforces_edit_radius_lint_and_auto_revert():
         max_attempts=5, max_lint_fails=2, profile="strict",
     )
     assert act3 == "proceed" and not viols3 and st3["consecutive_lint_fails"] == 0
+
+
+def _git(cwd, *args):
+    subprocess.run(["git", "-C", str(cwd), *args], check=True, capture_output=True)
+
+
+def _repo(tmp_path):
+    """A throwaway repository: no global hooks, no line-ending conversion."""
+    hooks = tmp_path / ".no-hooks"
+    hooks.mkdir()
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q")
+    _git(repo, "config", "user.email", "test@example.invalid")
+    _git(repo, "config", "user.name", "test")
+    _git(repo, "config", "core.autocrlf", "false")
+    _git(repo, "config", "core.hooksPath", str(hooks))
+    return repo
+
+
+def test_lint_reads_the_whole_evidence_comment_block_above_a_directive():
+    code = "\n".join([
+        "// __forceinline (D19 verified baseline): ARTIST 0x82898F4C, 0x8289903C and 0x828990A4",
+        "// expand it at every caller and hold no out-of-line copy.",
+        "// Under plain `inline` the XDK keeps a call in the three members.",
+        "// Tried without effect: the keyword, the definition order,",
+        "// the unity member order, a single call site.",
+        "__forceinline void TimeManager::ResetNetworkTime()",
+    ]) + "\n"
+    viols = lint.lint_file_diff("src/GameShared/Time.h", code, {6}, profile="standard")
+    assert "inline_directive_uncited" not in {v.rule for v in viols}
+
+    # A blank line ends the block: a citation above it does not cover the directive.
+    detached = "\n".join([
+        "// ARTIST 0x82898F4C", "", "// no address here", "// nor here", "// nor here", "// nor here",
+        "__forceinline void F() {}",
+    ]) + "\n"
+    viols = lint.lint_file_diff("src/GameShared/Time.h", detached, {7}, profile="standard")
+    assert "inline_directive_uncited" in {v.rule for v in viols}
+
+
+def test_lint_skips_lines_the_same_change_moved():
+    moved = "    lfZAxis += 50.0f;"
+    code = "void Foo::Bar()\n{\n" + moved + "\n    lfY += 75.0f;\n}\n"
+    viols = lint.lint_file_diff("src/GameSource/Gui/Foo.h", code, {3, 4}, profile="standard",
+                                moved_lines={lint.normalize_line(moved)})
+    assert {v.line for v in viols if v.rule == "uncited_float_constant"} == {4}
+
+
+def test_lint_git_diff_treats_a_body_moved_into_its_header_as_moved(tmp_path):
+    repo = _repo(tmp_path)
+    src = repo / "src" / "Gui"
+    src.mkdir(parents=True)
+    (src / "Foo.cpp").write_text("void Foo::Bar()\n{\n    lfZAxis += 50.0f;\n}\n", encoding="utf-8")
+    (src / "Foo.h").write_text("struct Foo { void Bar(); };\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base")
+    (src / "Foo.cpp").write_text("// moved into the header\n", encoding="utf-8")
+    (src / "Foo.h").write_text("struct Foo {\nvoid Bar()\n{\n    lfZAxis += 50.0f;\n}\n};\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    viols = lint.lint_git_diff(repo, staged=True, profile="standard")
+    assert not [v for v in viols if v.rule == "uncited_float_constant"]
+
+
+def test_hook_blocks_only_strict_lanes_or_when_enforcement_is_on(tmp_path):
+    repo = _repo(tmp_path)
+    assert lint.hook_blocks("strict", repo, environ={})
+    assert not lint.hook_blocks("standard", repo, environ={})
+    assert lint.hook_blocks("standard", repo, environ={"BP_BYTEMATCH_LINT": "enforce"})
+    _git(repo, "config", "bytematch.lintEnforce", "true")
+    assert lint.hook_blocks("standard", repo, environ={})
+
+
+def test_worker_session_baseline_never_discards_uncommitted_exact_work():
+    head = b"int a;\r\n"
+    accepted = b"int a; // exact A\r\n"
+    edited = b"int a; // exact A\r\nint b; // trying B\r\n"
+    assert worker.session_baseline(head, head, None, begin=False) == (head, "head")
+    assert worker.session_baseline(edited, head, accepted, begin=False) == (accepted, "accepted")
+    assert worker.session_baseline(edited, head, None, begin=False) == (None, "unknown")
+    assert worker.session_baseline(edited, head, None, begin=True) == (edited, "begin")
+    assert worker.session_baseline(edited, None, None, begin=False) == (edited, "new_file")
+
+
+def test_worker_accepted_snapshot_is_dropped_after_head_moves(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / "a.cpp").write_bytes(b"int a;\r\n")
+    _git(repo, "add", "a.cpp")
+    _git(repo, "commit", "-q", "-m", "base")
+    head1 = worker._head_commit(repo)
+    snap = b"int a; // exact\r\n\xe9\r\n"   # CRLF and a byte that is not UTF-8
+    worker.save_accepted(repo, "a.cpp", snap, head1)
+    assert worker.load_accepted(repo, "a.cpp", head1, b"int a;\r\n") == snap
+    # HEAD moved (a rebase) and does not hold the snapshot: it no longer describes the file.
+    assert worker.load_accepted(repo, "a.cpp", "0" * 40, b"int a;\r\n") is None
+    # HEAD moved because the snapshot was committed as it is: still the right revert point.
+    assert worker.load_accepted(repo, "a.cpp", "0" * 40, snap) == snap
+
+
+def test_worker_revert_restores_exact_bytes(tmp_path):
+    (tmp_path / "a.cpp").write_bytes(b"x\r\n")
+    baseline = b"int a; // \xe9t\xe9\r\nint b;\n"
+    worker._revert_source(tmp_path, "a.cpp", baseline)
+    assert (tmp_path / "a.cpp").read_bytes() == baseline
