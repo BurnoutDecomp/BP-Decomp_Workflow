@@ -56,6 +56,40 @@ started on its own.
   be settable through an agent definition, and a definition created mid-session may not load
   until the next session. Create it before the session that launches the lanes.
 
+## Agents from other providers
+
+Another provider's agents are extra capacity when the session can reach them: from Claude Code,
+Codex (the `codex` plugin's `codex:codex-rescue` subagent, or `codex exec`) and Antigravity /
+Gemini (the `antigravity` plugin: `agy-delegate`, `antigravity:review`); from Codex or Antigravity,
+Claude Code (`claude -p`) when it is installed and signed in.
+
+- **Check before you count on one:** `node <codex plugin>/scripts/codex-companion.mjs setup --json`,
+  `agy-doctor`, `claude --version`. A provider that is not installed or not signed in is not
+  capacity; do not install or sign in on the maintainer's behalf.
+- **Each provider has its own usage limits,** separate from the session's. The maintainer says which
+  one has the most headroom; long work (lanes, multi-hour rounds) goes there. As of 2026-12-07 the
+  maintainer has far more Claude usage than Codex or Antigravity: lanes run on Claude models, and
+  Codex and Antigravity get bounded jobs only.
+- **Bounded jobs** for a provider with less headroom: an independent cross-model review of a batch
+  of diffs, a second diagnosis of a STUCK function, a digest of a large read. Never a multi-hour
+  lane and never a fan-out.
+- **Stop at the first quota or rate-limit error** from a provider: no retry loop, no other account,
+  no switch to a costlier model to get round it. Say so in the next report.
+- **Verify what comes back.** Another provider's findings are leads, checked against the source
+  before acting; its commits pass the same gates as any lane's (compile, bmcheck, review).
+- **Pin the model.** A provider's configured default may not exist on the maintainer's plan: Codex
+  with a ChatGPT login rejected the config's `gpt-6.2-sol` (the task died in seconds), while
+  `gpt-6-sol` ran. Diagnose a failed Codex task with `codex-companion.mjs status --json`.
+- **Windows traps:** in Git Bash export `MSYS_NO_PATHCONV=1` before `agy` (otherwise `/model` is
+  rewritten to a path and the tier silently does nothing) and before `taskkill /PID`.
+- **Sandboxes differ:** Codex `--write` runs workspace-write rooted at the working directory's
+  repository, and its network may be off, so it commits locally and the conductor pushes; `agy
+  --read-only` denies shell commands, so split a large input into parts and tell it to read files
+  with its file tool.
+- **Trailer:** every model that edited a staged file belongs in the commit trailer
+  ([`commit-trailer`](../../commit-trailer/SKILL.md)); check `work trailer --why` lists the other
+  provider's model, and pass `--model` when its log cannot be read.
+
 ## Usage and session limits
 
 A limit kills every running agent at once. Agents that committed and pushed per defect keep their

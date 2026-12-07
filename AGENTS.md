@@ -117,6 +117,14 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
   in the parent agent, including when you launch through a CLI. Check that the effective
   settings, including inherited defaults, fit the hardest judgment in the assignment.
   Honor settings the user specified.
+- **Use other providers' agents when available, within their usage limits.** Where a task
+  already allows subagents, a session that can reach another provider's agents (Codex or
+  Antigravity from Claude Code; Claude Code from Codex or Antigravity) may use them as extra
+  capacity. Each provider's limits are separate: send long work to the provider with the most
+  headroom (the maintainer says which; currently Claude, by far), give the others bounded jobs
+  (cross-model review, a second diagnosis, a digest of a large read), stop sending work to a
+  provider at its first quota or rate-limit error, and verify what comes back. Details:
+  `campaign-conductor`.
 - **Identity is the normalized qualified name** (`Namespace::Class::method`), not an
   address. Never assume an address means the same thing in two builds.
 - **Never invent.** A missing body is a loud trap stub (`__debugbreak()`), never a quiet

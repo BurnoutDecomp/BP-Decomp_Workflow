@@ -129,6 +129,11 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
 - **Check the model and reasoning effort before launching a batch.** Confirm the effective
   settings match the maintainer's choice for each distinct launch configuration. If an
   assignment calls for different settings, explain why to the maintainer.
+- **Other providers' agents are extra capacity, within their own limits:** Codex or Antigravity
+  from Claude Code, Claude Code from Codex or Antigravity, when installed and signed in. Long lanes
+  go to the provider with the most headroom (the maintainer says which), bounded jobs (cross-model
+  review, second diagnosis, large-read digests) to the others, and nothing more after a provider's
+  first quota error ([details](references/launch-and-recovery.md#agents-from-other-providers)).
 - **Each lane gets its own scratch subfolder** and lane-unique file names.
 - **Read-only lanes** (audit, chain check, review) may run beside writing lanes; they never
   edit, build or commit.
