@@ -43692,6 +43692,21 @@
       "symbol": "CgsResource::ResourcePtr<CgsSound::Playback::Registry>::operator*",
       "size": 160,
       "evidence": "Unnamed ARTIST export (160 B, non-leaf: it asserts and calls the resource-handle accessor). BrnSound::Vehicles::VehicleStateManager::AddRegistry (0x826CA070, exact 476 B in BrnSoundUnity) calls it at 0x826CA208 right before StateManager::AddRegistry on the module's PlaybackModule. The DWARF call list of AddRegistry (BrnVehicleStateManager.cpp) names exactly one such callee between GetAsset and Module::AddRegistry, `CgsResource::ResourcePtr<CgsSound::Playback::Registry>::operator*`. The call is counted as unverified in our record today because the target has no name."
+    },
+    "0x8281AB50": {
+      "exported_name": null,
+      "symbol": "CgsDev::Internal::DebugStaticArray<CgsDev::DebugUI::MenuItemVariable>::Construct",
+      "size": 156,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x8281B268",
+      "call_site": "0x8281B300",
+      "evidence": "The exact MenuItemVariable pool caller passes mActive and mFree to this function at 0x8281B300 and 0x8281B310. DecFIGS _compile/CgsDevelopmentUnity.cpp:3145 names the typed member. The native unity member compares exact to all 156 ARTIST bytes with its operator new[] relocation verified."
+    },
+    "0x828AA2D8": {
+      "exported_name": "sub_828AA2D8",
+      "symbol": "CgsSceneManager::operator++",
+      "size": 92,
+      "evidence": "Unnamed in the export (`sub_828AA2D8`, an unwind record: frame 0x60, r31 saved). DecFIGS dwarfdump CgsOverlapCullingModule.h:183 declares `extern OverlapCullingModule::EReleaseStage operator++(OverlapCullingModule::EReleaseStage &, int)` in namespace CgsSceneManager (:182 is the EPrepareStage twin, which ARTIST inlines into OverlapCullingModule::Prepare 0x828B52B8 at 0x828B5330), and the _compile dump lists its local leOldEnumIndex (h:183). The body loads the old stage word (`lwz r31, 0(r3)`), stores old + 1 (`addi r11, r31, 1 ; stw r11, 0(r3)`), asserts the new value `<= 2` (cmpwi / ble) with the message `leEnumIndex <= OverlapCullingModule::RELEASESTAGE_DONE` (0x820F2CCC) and the header file `...scenemanager\\ContactGen/CgsOverlapCullingModule.h` (0x820F2C60) at li r5,0xB7 = line 183, and returns the old value. Its callers are OverlapCullingModule::Release 0x828AB448 (bl at 0x828AB4AC and 0x828AB4D4, r3 = this+0x22C = meReleaseStage, r4 = 0)."
     }
   },
   "native_leaf_functions": {
@@ -45239,6 +45254,22 @@
       "caller": "0x82408348",
       "call_site": "0x824085E4",
       "evidence": "Export hole (IDA wrote no function here): 0x82B64070..0x82B64104, 152 bytes, frameless, ending in blr at 0x82B64104; the next function (0x82B64108) opens with mflr. DWARF meshHelper.h:123 declares MeshHelper::Parameters and the static GetResourceDescriptor(const Parameters&) beside Initialize. The only caller is PfxHelper::PfxHelper 0x82408348: the `bl 0x82B64070` at 0x824085E4 passes r3 = a 4-word rw::ResourceDescriptor result at sp+0x280 and r4 = the MeshHelper::Parameters block built just before (sp+0x230: a 16-word vertex-buffer pointer list plus one more list); the result is the descriptor handed to the allocator's virtual (slot +0x10) before MeshHelper::Initialize 0x82B63EB8, and DWARF rwgpfxhelper.cpp:165 names that local meshStateResDesc. Body: count the non-null entries of the first pointer list (bounded by 16) and of the second (bounded by 1), the size is (count + 2) * 4 with alignment 4, entry 0..3 are seeded {0, 1} (li 1 ; li 0 x4), and the {size, 4} pair is stored into entry 0 with one ld / std (stw -0x10(r1) ; stw -0xC(r1) ; ld ; std 0(r3)): rw::ResourceDescriptor(size, align), the shape the other GetResourceDescriptor leaves use. Our meshhelper.cpp:30 defines MeshHelper::GetResourceDescriptor(const Parameters&)."
+    },
+    "0x828DC7E0": {
+      "symbol": "CgsInput::DeviceX360Pad::IsConnected",
+      "size": 32,
+      "tu": "src/GameShared/GameClasses/System/Input/Devices/X360/CgsInputDeviceX360Pad.cpp",
+      "caller": "0x828181A8",
+      "call_site": "0x82818200",
+      "evidence": "ARTIST calls this after loading the bound DeviceX360Pad at +0x14 in DebugController and branches on the returned bool. The target tests the automated-test flag at 0x83085F80, otherwise returning the pad connected state at +0x10. The typed native caller compares exact apart from the unnamed call target. The Input provider is currently 96 bytes and differs from the original 32-byte body."
+    },
+    "0x8267D978": {
+      "symbol": "BrnAI::AISection::FixDown",
+      "size": 172,
+      "tu": "src/SharedClasses/AI/AISection.cpp",
+      "caller": "0x8267DAA0",
+      "call_site": "0x8267DADC",
+      "evidence": "AISectionsData::FixDown passes each 0x18-byte section and the memory base to this body at 0x8267DADC. DecFIGS AISectionsData.cpp:340/:521 supplies both declarations. The body subtracts the base from the guarded portal and no-go arrays and from the corner pointer unconditionally, mirroring AISection::FixUp at 0x8267D8C8. The split compiler still calls Portal::FixDown."
     }
   },
   "sdk_archive_splits": {
