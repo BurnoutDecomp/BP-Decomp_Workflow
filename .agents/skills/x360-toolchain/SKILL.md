@@ -128,6 +128,12 @@ compile gate of `work submit` ([`reconstruct-tu`](../reconstruct-tu/SKILL.md)).
 One command builds the whole native image from a clean `x360` checkout, links it strictly and
 checks it statically. Do not search for another pipeline: this is it.
 
+**It runs automatically.** `work match record --push` builds the XEX at every head it records,
+through `work match xex` (tools/bytematch/xex.py), which keeps its own detached worktree
+`build/x360/xex-tree/` (tool-owned: never edit it) and skips a head already built. Run
+`work match xex` by hand only for a head the recorder did not build (`--head REV`), or with
+`--force` to rebuild one. The manual steps below are what it automates.
+
 ```powershell
 python -B <W>/tools/x360/build_xex.py --compile --jobs 6
 ```

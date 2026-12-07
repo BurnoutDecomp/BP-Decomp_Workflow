@@ -147,6 +147,13 @@ unnamed or a recorded fold, is counted as unverified, not wrong. Read the
    `--allow-loss` records even though exact functions were lost, and lists every one in the
    commit message. It is only for a change to the measuring code that makes a check stricter.
    Never use it to publish a source regression.
+   3. The link. Exact objects do not prove the image links: an unresolved or duplicate symbol
+      only shows when every object is linked. `work match record --push` therefore builds the XEX
+      at the recorded head right after it pushes (`work match xex`, about 7 minutes; `--no-xex`
+      skips it), and exits 4 when the image does not link and verify. Read the report it prints
+      and `build/x360/xex/<date>_<head12>/diagnostics.json`: a link failure is a source bug on
+      `x360` to fix like a regression. `build/x360/xex/latest/` is always the newest verified
+      image, the one the maintainer tries. Never launch it.
 
 ## Rules
 
@@ -289,6 +296,7 @@ models to work safely on bounded `.cpp`-only slices:
 | `work match record [--pull] [--stage \| --commit \| --push] [--allow-loss]` | the recorder's step: `refresh --record` at the pushed head, the exact-count comparison with HEAD (exit 3 on a lost function), the ledger paths staged, committed with the totals and trailer, pushed |
 | `work match status` | the summary of the committed records, locally |
 | `work match gaps [-n N]` | audit bytes outside catalogued function ranges in the mapped ARTIST text span |
+| `work match xex [--head REV] [--force]` | link and verify the native XEX at the recorded head, once per head (`record --push` runs it) |
 | `tools/bytematch/` | the implementation: `coff.py`, `artist.py`, `compare.py`, `sdk.py`, `ledger.py`, `dwarf.py`, `lint.py`, `check.py`, `dossier.py`, `worker.py`, `bytematch.py` |
 | `tools/bytematch/wine.py` | the server's measurer (in the `tools/bytematch/docker` image); `export-xdk` and `export-image` make its inputs |
 | `tools/bytematch/remote.py` | CI's side: ask the server to measure a commit, check and adopt its records |

@@ -1,0 +1,81 @@
+"""Tests for `work match xex` and the XEX build after `work match record --push`."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "work"))
+
+import xex  # noqa: E402
+import match  # noqa: E402
+
+HEAD = "a70486d3fb569816c689b91d6e2805037017bcac"
+
+
+def _build(out: Path, name: str, *, linked: bool, diagnostics=None) -> Path:
+    folder = out / name
+    folder.mkdir(parents=True)
+    (folder / "result.json").write_text(json.dumps({
+        "head": HEAD, "compiled_objects": 1826, "link_returncode": 0 if linked else 1,
+        "unresolved_symbols": 0 if linked else 3, "duplicate_symbols": 0,
+    }), encoding="utf-8")
+    if linked:
+        (folder / "default.xex").write_bytes(b"XEX2")
+    if diagnostics is not None:
+        (folder / "diagnostics.json").write_text(json.dumps(diagnostics), encoding="utf-8")
+    return folder
+
+
+def test_build_folder_finds_a_head_clean_or_dirty(tmp_path):
+    assert xex.build_folder(tmp_path / "none", HEAD) is None
+    _build(tmp_path, "2026-12-05_8f62d7135ba7", linked=True)
+    assert xex.build_folder(tmp_path, HEAD) is None
+    dirty = _build(tmp_path, f"2026-12-06_{HEAD[:12]}_dirty", linked=True)
+    assert xex.build_folder(tmp_path, HEAD) == dirty
+
+
+def test_summarize_reports_a_linked_build_and_a_failed_one(tmp_path):
+    linked, report = xex.summarize(_build(tmp_path, f"2026-12-06_{HEAD[:12]}", linked=True))
+    assert linked and "linked and verified" in report and "default.xex" in report
+    failed, report = xex.summarize(_build(
+        tmp_path, "2026-12-07_0123456789ab", linked=False,
+        diagnostics={"unresolved": {"src/GameSource/Network": ["a", "b"], "src/SDKs": ["c"]}, "duplicate": {}}))
+    assert not failed and "FAILED" in report and "3 unresolved" in report
+    assert "src/GameSource/Network" in report.splitlines()[2]   # the biggest folder first
+
+
+def _hook(monkeypatch, record_rc=0, xex_rc=0):
+    calls = {"bytematch": [], "xex": []}
+    monkeypatch.setattr(match.bytematch, "main", lambda argv: calls["bytematch"].append(argv) or record_rc)
+    monkeypatch.setattr(xex, "main", lambda argv: calls["xex"].append(argv) or xex_rc)
+    return calls
+
+
+def test_record_push_builds_the_xex(monkeypatch):
+    calls = _hook(monkeypatch)
+    assert match.main(["record", "--pull", "--push"]) == 0
+    assert calls == {"bytematch": [["record", "--pull", "--push"]], "xex": [[]]}
+
+
+def test_record_skips_the_xex_without_push_with_no_xex_or_on_failure(monkeypatch):
+    calls = _hook(monkeypatch)
+    match.main(["record", "--stage"])
+    match.main(["record", "--push", "--no-xex"])
+    assert calls["xex"] == []
+    assert calls["bytematch"][-1] == ["record", "--push"]   # the flag never reaches bytematch
+    calls = _hook(monkeypatch, record_rc=3)
+    assert match.main(["record", "--push"]) == 3
+    assert calls["xex"] == []
+
+
+def test_a_failed_xex_after_a_record_exits_4(monkeypatch):
+    _hook(monkeypatch, xex_rc=1)
+    assert match.main(["record", "--push"]) == match.XEX_FAILED
+
+
+def test_work_match_xex_routes_to_the_builder(monkeypatch):
+    calls = _hook(monkeypatch)
+    match.main(["xex", "--head", "abc", "--force"])
+    assert calls == {"bytematch": [], "xex": [["--head", "abc", "--force"]]}
