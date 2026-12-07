@@ -466,3 +466,147 @@ def test_worker_revert_restores_exact_bytes(tmp_path):
     baseline = b"int a; // \xe9t\xe9\r\nint b;\n"
     worker._revert_source(tmp_path, "a.cpp", baseline)
     assert (tmp_path / "a.cpp").read_bytes() == baseline
+
+
+class _FakeEvidence:
+    """ArtistEvidence's two questions, answered from fixed tables."""
+
+    def __init__(self, floats=None, asserts=None):
+        self.floats = floats or {}      # address -> value it holds (None: unreadable)
+        self.asserts = asserts or {}    # function name -> assert lines
+
+    def holds_float(self, address, value):
+        if address not in self.floats:
+            return False
+        held = self.floats[address]
+        return None if held is None else abs(held) == abs(value)
+
+    def assert_lines(self, func_name):
+        return self.asserts.get(func_name)
+
+
+def test_lint_flags_a_dropped_call_dwarf_lists(tmp_path):
+    (tmp_path / "GameSource" / "Gui").mkdir(parents=True)
+    (tmp_path / "GameSource" / "Gui" / "BrnOnlineNews.cpp").write_text(SAMPLE_DWARF, encoding="utf-8")
+    # ResetScroll's call was replaced by a hand expansion of its body.
+    code = "\n".join([
+        "void BrnGui::OnlineNews::ShowText() {",
+        "    mNewsText.miScroll = 0;",
+        "    OptionsDataProfile::SetUnreadNews(false);",
+        "}",
+    ]) + "\n"
+    viols = lint.lint_file_diff(
+        "src/GameSource/Gui/BrnOnlineNews.cpp", code, {2},
+        removed_lines=["    mNewsText.ResetScroll();"], removed_at=[(2, "    mNewsText.ResetScroll();")],
+        profile="standard", dwarf_root=tmp_path,
+    )
+    dropped = [v for v in viols if v.rule == "dwarf_call_dropped"]
+    assert len(dropped) == 1 and "ResetScroll" in dropped[0].message
+
+    # Still called (moved within the function): nothing to report.
+    kept = code.replace("    mNewsText.miScroll = 0;", "    mNewsText.ResetScroll();")
+    viols = lint.lint_file_diff(
+        "src/GameSource/Gui/BrnOnlineNews.cpp", kept, {2},
+        removed_lines=["    mNewsText.ResetScroll();"], removed_at=[(3, "    mNewsText.ResetScroll();")],
+        profile="standard", dwarf_root=tmp_path,
+    )
+    assert not [v for v in viols if v.rule == "dwarf_call_dropped"]
+
+
+def test_lint_flags_a_removed_assert_artist_still_makes():
+    code = "\n".join([
+        "void Foo::Bar(int liIndex)",
+        "{",
+        "    Use(liIndex);",
+        "}",
+    ]) + "\n"
+    removed = '    CGS_ASSERT_AT(liIndex < 8, "liIndex", KAC_FILE, 0x9b);'
+    removed_dec = '    CGS_ASSERT_AT(liIndex < 8, "liIndex", KAC_FILE, 155);'
+    evidence = _FakeEvidence(asserts={"Foo::Bar": {155}})
+    viols = lint.lint_file_diff("src/Foo.cpp", code, set(), removed_lines=[removed_dec],
+                                removed_at=[(3, removed_dec)], evidence=evidence)
+    assert [v.rule for v in viols] == ["assert_removed"]
+    # A line ARTIST does not assert at (a hand-written duplicate of an accessor's own assert): fine.
+    evidence = _FakeEvidence(asserts={"Foo::Bar": {200}})
+    viols = lint.lint_file_diff("src/Foo.cpp", code, set(), removed_lines=[removed_dec],
+                                removed_at=[(3, removed_dec)], evidence=evidence)
+    assert not viols
+    # Without ARTIST (CI), the check is skipped.
+    viols = lint.lint_file_diff("src/Foo.cpp", code, set(), removed_lines=[removed],
+                                removed_at=[(3, removed)])
+    assert not viols
+
+
+def test_lint_checks_a_cited_constant_against_the_image():
+    code = "\n".join([
+        "// 0x82001DA0",
+        "float a = 0.25f;",
+        "// 0x82001DA4",
+        "float b = 0.75f;",
+        "// 0x82001DA8 (unreadable)",
+        "float c = 0.125f;",
+    ]) + "\n"
+    evidence = _FakeEvidence(floats={0x82001DA0: 0.25, 0x82001DA4: 0.5, 0x82001DA8: None})
+    viols = lint.lint_file_diff("src/Foo.cpp", code, {2, 4, 6}, evidence=evidence)
+    by_line = {v.line: v.rule for v in viols}
+    assert 2 not in by_line                                  # the cited address holds 0.25
+    assert by_line.get(4) == "float_citation_mismatch"       # it holds 0.5, not 0.75
+    assert 6 not in by_line                                  # unreadable: no verdict
+    # Without ARTIST, a citation is only checked for presence, as before.
+    assert not lint.lint_file_diff("src/Foo.cpp", code, {2, 4, 6})
+
+
+def test_lint_checks_free_functions_and_every_declarator(tmp_path):
+    dump = "\n".join([
+        "static void ClampValues(int32_t  liCount) {",
+        "\t// This is not intended to be complete source code - just some variable hints. Consult a decompiler.",
+        "\tint32_t liIndex;",
+        "}",
+    ]) + "\n"
+    (tmp_path / "GameSource").mkdir()
+    (tmp_path / "GameSource" / "Free.cpp").write_text(dump, encoding="utf-8")
+    code = "\n".join([
+        "static void ClampValues(int liCount)",
+        "{",
+        "    int liIndex = 0, liExtra = 1;",
+        "}",
+    ]) + "\n"
+    viols = lint.lint_file_diff("src/GameSource/Free.cpp", code, {3}, profile="standard", dwarf_root=tmp_path)
+    undeclared = {v.message.split("`")[1] for v in viols if v.rule == "dwarf_undeclared_local"}
+    assert undeclared == {"liExtra"}
+
+
+def test_more_declarators_ignores_commas_inside_initializers():
+    assert lint._more_declarators(" = Foo(a, b), lpNext = 0, laItems[4];") == ["lpNext", "laItems"]
+    assert lint._more_declarators("(a, b);") == []
+
+
+def test_worker_edit_radius_counts_new_untracked_files(tmp_path):
+    repo = _repo(tmp_path)
+    (repo / "a.cpp").write_text("int a;\n", encoding="utf-8")
+    _git(repo, "add", "a.cpp")
+    _git(repo, "commit", "-q", "-m", "base")
+    (repo / "a.cpp").write_text("int a = 1;\n", encoding="utf-8")
+    (repo / "Helper.h").write_text("int helper();\n", encoding="utf-8")
+    assert set(worker._dirty_tracked_files(repo)) == {"a.cpp", "Helper.h"}
+
+
+def test_function_finder_is_linear_on_long_blank_runs():
+    # A call followed by a masked comment block: the old pattern backtracked quadratically there
+    # (8 KB of blanks took 0.4 s, so this text would take minutes). The pre-commit hook lints
+    # every lane commit, so a slow file stalls the whole campaign.
+    import time
+    text = "void f()\n{\n    Call(a)" + (" " * 79 + "\n") * 2500 + "    x;\n}\n"
+    start = time.perf_counter()
+    found = lint._find_enclosing_functions(lint.mask_code(text))
+    assert [name for name, *_ in found] == ["f"]
+    assert time.perf_counter() - start < 5.0
+
+
+def test_dwarf_call_tail_ends_on_unbalanced_operator_names():
+    # `operator<` / `operator<<` leave a `<` that no template pass removes: the strip used to loop
+    # forever on them, hanging the pre-commit hook.
+    assert lint._dwarf_call_tail("CgsDev::StrStreamBase::operator<<") is None
+    assert lint._dwarf_call_tail("rw::math::vpu::operator<") is None
+    assert lint._dwarf_call_tail("CgsContainers::FifoQueue<Foo<int>,32>::Push") == "Push"
+    assert lint._dwarf_call_tail("Foo::Foo") is None

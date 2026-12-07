@@ -217,7 +217,14 @@ models to work safely on bounded `.cpp`-only slices:
 - **Fidelity lint (`work match lint`)**:
   - **What it flags:** inline asm outside the D13 macro, codegen `#pragma`s, IDA placeholder
     identifiers, retired or `__FILE__` assert forms, lone backslashes in path strings, uncited
-    float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20).
+    float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20), in
+    member and free functions alike, every declarator of a statement included.
+    - It flags a removed call to a helper DWARF lists among the function's calls (R1: call it,
+      never hand-expand it).
+    - Where the local ARTIST image is available, it also flags a cited constant address that does
+      not hold the literal (a cited load site counts when its `lfs`/`lfd` reads the value).
+    - With the image available, it flags a removed assert whose line ARTIST's function still
+      asserts at (R6).
   - **Strict profile:** with `--profile strict`, or a `<tree>/.lane-profile` file holding
     `strict`, it also bans all inlining directives, `volatile`, casts/`goto`/`friend`,
     `FAKEMATCH`, header edits, new headers, and paths outside `<tree>/.lane-scope`.

@@ -188,8 +188,11 @@ def _compute_line_diff(old_text: str, new_text: str) -> tuple[set[int], list[str
 
 
 def _dirty_tracked_files(tree: Path) -> list[str]:
+    """Every changed path, new untracked files included: a worker that creates a header or a
+    .cpp leaves its edit radius as surely as one that edits a second file (ignored paths, such
+    as build/, are not listed)."""
     res = subprocess.run(
-        ["git", "-C", str(tree), "status", "--porcelain", "--untracked-files=no", "--ignore-submodules=none"],
+        ["git", "-C", str(tree), "status", "--porcelain", "--untracked-files=all", "--ignore-submodules=none"],
         capture_output=True, text=True, check=True,
     )
     out = []

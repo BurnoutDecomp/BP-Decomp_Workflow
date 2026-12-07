@@ -88,13 +88,18 @@ LONE_BACKSLASH_PATH_RE = re.compile(r'"[^"\n]*(?:[A-Za-z]:\\|\.\.\\)[^"\n]*"')
 DOUBLE_BACKSLASH_CLEAN_RE = re.compile(r"\\\\")
 
 # Function header and local-variable extraction over masked C++03 code
+# Qualifiers are optional: a free or file-static function is checked too (`static void Foo(...) {`).
+# No two adjacent quantifiers may both match whitespace: on a long blank run (a masked comment
+# block after a call) the backtracking between them is quadratic, and a free-function definition
+# makes every call site a candidate. The lookbehind starts a match at a name, not inside one.
 FUNC_DEF_RE = re.compile(
-    r"(?P<name>(?:[A-Za-z_~]\w*(?:<[^(){};]+>)?\s*::\s*)+"
+    r"(?<![\w~])"
+    r"(?P<name>(?:[A-Za-z_~]\w*(?:<[^(){};]+>)?\s*::\s*)*"
     r"(?:operator\s*(?:<<|>>|<=|>=|==|!=|\+=|-=|\*=|/=|%=|&=|\|=|\^=|\+\+|--|->\*|->|\[\]|\(\)|[+\-*/%^&|~!=<>])"
     r"|~?[A-Za-z_]\w*))\s*"
     r"\((?P<params>(?:[^;{}()]|\([^()]*\))*)\)\s*"
     r"(?:const\b\s*)?(?:volatile\b\s*)?(?:override\b\s*)?"
-    r"(?:\s*:\s*[^{};]*)?\{"
+    r"(?::[^{};]*)?\{"
 )
 LOCAL_DECL_RE = re.compile(
     r"^\s*(?:const\s+|volatile\s+|register\s+|static\s+|unsigned\s+|signed\s+|struct\s+|enum\s+|class\s+)*"
@@ -118,6 +123,125 @@ NON_TYPE_WORDS = {
     "CGS_FAIL", "CGS_FAIL_AT", "CGS_FAIL_STREAM", "CGS_FAIL_STREAM_AT",
 }
 REMOVED_CONST_RE = re.compile(r"\b(?:const|static)\b[^;\n]*\b(?P<name>(?:KAC|KAPC|KF|KI|KU|KB|KA)_[A-Z0-9_]+)\b")
+# An assert with an explicit line, and that line (its last argument).
+ASSERT_AT_LINE_RE = re.compile(r"\bCGS_(?:ASSERT|FAIL)\w*_AT\s*\(.*,\s*(\d+)\s*\)\s*;?\s*(?://.*)?$")
+# A name followed by `(`: a call or a construction, over masked code.
+CALL_NAME_RE = re.compile(r"\b([A-Za-z_]\w*)\s*\(")
+NOT_CALLS = NON_TYPE_WORDS | {"sizeof", "static_cast", "reinterpret_cast", "const_cast", "dynamic_cast",
+                              "defined", "__alignof", "operator"}
+
+
+def _call_names(masked: str) -> set[str]:
+    return {m.group(1) for m in CALL_NAME_RE.finditer(masked)} - NOT_CALLS
+
+
+def _dwarf_call_tail(qualified: str) -> str | None:
+    """The plain name DWARF's call entry is called by in source; None for an operator, a
+    constructor or a destructor, which source does not spell as a named call."""
+    # Strip template arguments innermost first. Stop when nothing changes: `operator<` and
+    # `operator<<` leave an unbalanced `<` that no pass removes.
+    plain, previous = qualified, None
+    while plain != previous:
+        previous, plain = plain, re.sub(r"<[^<>]*>", "", plain)
+    parts = [p for p in plain.split("::") if p]
+    if not parts or "operator" in parts[-1] or parts[-1].startswith("~"):
+        return None
+    if len(parts) > 1 and parts[-1] == parts[-2]:
+        return None
+    return parts[-1]
+
+
+class ArtistEvidence:
+    """What the lint asks ARTIST: the value a cited constant address holds, and the source lines
+    of a function's assert sites. Every answer is None when the image cannot tell."""
+
+    def __init__(self, art):
+        self.art = art
+        self._lines: dict[str, set[int] | None] = {}
+
+    @classmethod
+    def load(cls):
+        """ARTIST from the local image, or None where it is not available (CI has no image)."""
+        try:
+            import artist as artist_mod
+            art = artist_mod.Artist()
+            art.bytes(artist_mod.TEXT_START, 4)
+            return cls(art)
+        except Exception:
+            return None
+
+    def _load_target(self, address: int) -> int | None:
+        """A cited code address is a load site: the address its `lfs`/`lfd` reads, from the `lis`
+        that sets the base register within the 16 instructions before it."""
+        import struct as _struct
+        try:
+            word, = _struct.unpack(">I", self.art.bytes(address, 4))
+        except Exception:
+            return None
+        if word >> 26 not in (48, 50):
+            return None
+        base, disp = (word >> 16) & 31, word & 0xFFFF
+        disp -= 0x10000 if disp & 0x8000 else 0
+        for back in range(1, 17):
+            try:
+                prev, = _struct.unpack(">I", self.art.bytes(address - 4 * back, 4))
+            except Exception:
+                return None
+            if prev >> 26 == 15 and (prev >> 16) & 31 == 0 and (prev >> 21) & 31 == base:
+                return (((prev & 0xFFFF) << 16) + disp) & 0xFFFFFFFF
+        return None
+
+    def holds_float(self, address: int, value: float) -> bool | None:
+        """True when `address` (or, for a code address, the constant its load reads) holds `value`
+        as an f32 or f64 of either sign, anywhere in a 16-byte vector slot."""
+        import struct as _struct
+        import artist as artist_mod
+        if artist_mod.TEXT_START <= address < artist_mod.TEXT_END:
+            address = self._load_target(address)
+            if address is None:
+                return None
+        patterns = set()
+        for v in (value, -value):
+            for fmt in (">f", ">d"):
+                try:
+                    patterns.add(_struct.pack(fmt, v))
+                except (OverflowError, _struct.error):
+                    pass
+        window = b""
+        for length in (16, 8, 4):
+            try:
+                window = self.art.bytes(address, length)
+                break
+            except Exception:
+                continue
+        if not window:
+            return None
+        return any(window[k:k + len(p)] == p for p in patterns for k in range(0, len(window) - len(p) + 1, 4))
+
+    def assert_lines(self, func_name: str) -> set[int] | None:
+        """The source lines ARTIST's function asserts at (its `li r5,<line>` before FireAssert)."""
+        if func_name in self._lines:
+            return self._lines[func_name]
+        import artist as artist_mod
+        import coff
+        import dossier
+        want = artist_mod.normal_name(func_name)
+        addresses = list(self.art.by_name.get(want, ()))
+        if not addresses:
+            suffix = "::" + want
+            addresses = [a for name, addrs in self.art.by_name.items() if name.endswith(suffix) for a in addrs]
+        lines: set[int] | None = None
+        for address in addresses[:4]:
+            size, _ = self.art.size(address)
+            if not size:
+                continue
+            try:
+                sites = dossier.extract_artist_asserts(coff.be_words(self.art.bytes(address, size)), address, self.art)
+            except Exception:
+                continue
+            lines = (lines or set()) | {s["line"] for s in sites if s.get("line") is not None}
+        self._lines[func_name] = lines
+        return lines
 
 
 @dataclass(frozen=True)
@@ -237,7 +361,8 @@ def _find_enclosing_functions(masked_text: str) -> list[tuple[str, int, int, str
     for m in FUNC_DEF_RE.finditer(masked_text):
         name = re.sub(r"\s+", "", m.group("name"))
         tail = name.split("::")[-1].lstrip("~")
-        if tail in NON_TYPE_WORDS:
+        # Control statements (`if (...) {`) and block macros (`FOREACH(...) {`) are not definitions.
+        if tail in NON_TYPE_WORDS or (tail.upper() == tail and any(c.isalpha() for c in tail)):
             continue
         open_idx = m.end() - 1
         depth, j = 0, open_idx
@@ -289,7 +414,32 @@ def _extract_added_locals(masked_lines: list[str], added_line_nums: set[int],
             ):
                 continue
         found.append((ln, name))
+        # Further declarators of the same statement: `int a = 0, b = 1;` declares `b` too.
+        found.extend((ln, extra) for extra in _more_declarators(line[lm.end("name"):]))
     return found
+
+
+def _more_declarators(rest: str) -> list[str]:
+    """Names after top-level commas in the rest of a declaration (initializers' commas are nested)."""
+    rest = rest.split(";", 1)[0]
+    names, depth, start = [], 0, None
+    for i, ch in enumerate(rest):
+        if ch in "([{<":
+            depth += 1
+        elif ch in ")]}>":
+            depth -= 1
+        elif ch == "," and depth == 0:
+            if start is not None:
+                names.append(rest[start:i])
+            start = i + 1
+    if start is not None:
+        names.append(rest[start:])
+    out = []
+    for part in names:
+        m = re.match(r"\s*[*&\s]*(?:const\s+)?([A-Za-z_]\w*)\s*(?:\[|=|\(|$)", part)
+        if m and m.group(1) not in NON_TYPE_WORDS:
+            out.append(m.group(1))
+    return out
 
 
 def _count_bare_scopes_added(masked_lines: list[str], added_line_nums: set[int],
@@ -348,12 +498,19 @@ def lint_file_diff(
     allow_build_script: bool = False,
     unity_tu: str | None = None,
     moved_lines: frozenset[str] | set[str] | None = None,
+    removed_at: list[tuple[int, str]] | None = None,
+    evidence=None,
 ) -> list[Violation]:
     """Lint one file's added/removed diff lines under `profile` ('standard' or 'strict').
 
     `moved_lines` holds the normalized text of every line the same change removes, in any file.
     An added line whose text is among them was moved (a body moved into its header, a block
     reordered), not written: the content checks skip it, since it was already in the tree.
+
+    `removed_at` lists this file's removed lines with their position in the new text, so a removal
+    can be tied to the function it came from. `evidence` (an ArtistEvidence) lets the checks that
+    need ARTIST run: a cited constant's value, a removed assert ARTIST still has. Without it they
+    are skipped.
     """
     rel = rel_path.replace("\\", "/")
     if moved_lines:
@@ -514,22 +671,69 @@ def lint_file_diff(
                 continue
             if val in TRIVIAL_FLOATS:
                 continue
-            if not ARTIST_ADDR_RE.search(ctx):
+            cited = [int(a, 16) for a in ARTIST_ADDR_RE.findall(ctx)]
+            if not cited:
                 violations.append(Violation(rel, ln, "uncited_float_constant", "error",
                                             f"non-trivial float constant `{lit}` must cite its ARTIST 0x82...... address (R8)",
                                             snippet))
                 break
+            # The citation must be real: a cited data address holds the value; a cited load site
+            # reads it. One that cannot be read (a function's own address) proves nothing either way.
+            verdicts = [evidence.holds_float(a, val) for a in cited] if evidence is not None else []
+            if verdicts and all(v is False for v in verdicts):
+                violations.append(Violation(rel, ln, "float_citation_mismatch", "error",
+                                            f"`{lit}` cites {', '.join('0x%08X' % a for a in cited)}, but ARTIST's image "
+                                            "holds no such value there (R8: read the constant from the image)",
+                                            snippet))
+                break
 
-    # 3. DWARF-backed D20 (undeclared locals & nested bare scopes) and R5 (removed DWARF constants)
+    # 3. DWARF-backed D20 (undeclared locals & nested bare scopes) and R5 (removed DWARF constants),
+    #    R1 (a call DWARF lists, removed: a hand expansion) and R6 (an assert ARTIST still has, removed)
     droot = dwarf.find_dwarfdump_root(dwarf_root)
+    funcs = _find_enclosing_functions(masked_text) if (droot is not None or removed_at) else []
+    removed_in: dict[int, list[tuple[int, str]]] = {}
+    for pos, rtext in removed_at or ():
+        inside = [k for k, (_, start_ln, end_ln, _) in enumerate(funcs) if start_ln <= pos <= end_ln]
+        if inside:
+            removed_in.setdefault(inside[-1], []).append((pos, rtext))
+
+    if evidence is not None and removed_in:
+        present = {normalize_line(line) for line in raw_lines}
+        for k, removed in removed_in.items():
+            fn_name, start_ln, end_ln, _body = funcs[k]
+            ours = {int(m.group(1)) for line in raw_lines[start_ln - 1:end_ln]
+                    for m in [ASSERT_AT_LINE_RE.search(line)] if m}
+            for pos, rtext in removed:
+                m = ASSERT_AT_LINE_RE.search(rtext)
+                if not m or normalize_line(rtext) in present or int(m.group(1)) in ours:
+                    continue
+                artist_lines = evidence.assert_lines(fn_name)
+                if artist_lines and int(m.group(1)) in artist_lines:
+                    violations.append(Violation(
+                        rel, pos, "assert_removed", "error",
+                        f"removes the assert of line {m.group(1)}, which ARTIST's `{fn_name}` still makes (R6): "
+                        "keep it, or cite why it goes",
+                        rtext.strip()[:140],
+                    ))
+
     if droot is not None:
-        funcs = _find_enclosing_functions(masked_text)
-        for fn_name, start_ln, end_ln, _body in funcs:
+        for k, (fn_name, start_ln, end_ln, body) in enumerate(funcs):
             touched = {ln for ln in added_lines if start_ln <= ln <= end_ln}
-            if not touched:
+            if not touched and k not in removed_in:
                 continue
             d_entries = dwarf.lookup_function(fn_name, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot)
             if not d_entries:
+                continue
+            if k in removed_in:
+                listed = {tail for de in d_entries for call in de.calls if (tail := _dwarf_call_tail(call))}
+                removed_calls = set().union(*(_call_names(mask_code(r)) for _, r in removed_in[k]))
+                for callee in sorted((listed & removed_calls) - _call_names(body)):
+                    violations.append(Violation(
+                        rel, removed_in[k][0][0], "dwarf_call_dropped", "error",
+                        f"`{fn_name}` no longer calls `{callee}`, which DWARF lists among its calls (R1, D12: "
+                        "call the helper, never hand-expand it; ARTIST may inline it)",
+                    ))
+            if not touched:
                 continue
             # Union allowed locals across overloads with the same name when DWARF has multiple
             allowed = set()
@@ -569,8 +773,11 @@ def lint_file_diff(
     return violations
 
 
-def parse_unified_diff(diff_text: str) -> dict[str, tuple[set[int], list[str], bool]]:
-    """Parse `git diff -U0` into `{rel_path: (added_line_numbers_1based, removed_lines, is_new_file)}`."""
+def parse_unified_diff(diff_text: str, removed_positions: dict | None = None) -> dict[str, tuple[set[int], list[str], bool]]:
+    """Parse `git diff -U0` into `{rel_path: (added_line_numbers_1based, removed_lines, is_new_file)}`.
+
+    When `removed_positions` is a dict, it also receives `{rel_path: [(new_line, removed_text)]}`:
+    where each removed line sat in the new text (the hunk's new start), to find its function."""
     result: dict[str, tuple[set[int], list[str], bool]] = {}
     cur_path: str | None = None
     cur_line = 0
@@ -603,6 +810,8 @@ def parse_unified_diff(diff_text: str) -> dict[str, tuple[set[int], list[str], b
             cur_line += 1
         elif line.startswith("-") and not line.startswith("---"):
             result[cur_path][1].append(line[1:])
+            if removed_positions is not None:
+                removed_positions.setdefault(cur_path, []).append((max(cur_line, 1), line[1:]))
         else:
             cur_line += 1
     return result
@@ -625,7 +834,12 @@ def lint_git_diff(
     scope_file: Path | None = None,
     dwarf_root: Path | str | None = None,
     allow_build_script: bool = False,
+    evidence=None,
 ) -> list[Violation]:
+    """Lint a staged or working diff. `evidence` defaults to ARTIST from the local image (the
+    constant and assert checks), when the image is there."""
+    if evidence is None:
+        evidence = ArtistEvidence.load()
     if scope_file is None and (tree / ".lane-scope").is_file():
         scope_file = tree / ".lane-scope"
     patterns = load_scope_patterns(scope_file)
@@ -638,7 +852,8 @@ def lint_git_diff(
             base = res.stdout.strip() if res.returncode == 0 and res.stdout.strip() else "HEAD"
         diff_text = _git(tree, "diff", "-U0", "--no-color", base)
 
-    parsed = parse_unified_diff(diff_text)
+    positions: dict = {}
+    parsed = parse_unified_diff(diff_text, positions)
     # Every non-trivial line the change removes, in any file: an added line with the same text was moved.
     moved = frozenset(
         norm for _, removed, _ in parsed.values() for line in removed
@@ -665,7 +880,7 @@ def lint_git_diff(
             rel, text, added, removed,
             is_new_file=is_new, profile=profile, scope_patterns=patterns,
             dwarf_root=dwarf_root, allow_build_script=allow_build_script, unity_tu=unity,
-            moved_lines=moved,
+            moved_lines=moved, removed_at=positions.get(rel), evidence=evidence,
         ))
     return violations
 
@@ -735,6 +950,7 @@ def main(argv=None) -> int:
         scope_file = args.scope_file or (tree / ".lane-scope" if (tree / ".lane-scope").is_file() else None)
         patterns = load_scope_patterns(scope_file)
         violations: list[Violation] = []
+        evidence = ArtistEvidence.load()
         for f in args.files:
             rel = f.replace("\\", "/")
             fp = Path(f) if Path(f).is_absolute() else tree / rel
@@ -749,6 +965,7 @@ def main(argv=None) -> int:
             violations.extend(lint_file_diff(
                 rel, text, all_lines, profile=profile, scope_patterns=patterns,
                 dwarf_root=args.dwarf_dir, allow_build_script=args.allow_build_script,
+                evidence=evidence,
             ))
     else:
         violations = lint_git_diff(
