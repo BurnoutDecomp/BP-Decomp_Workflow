@@ -25630,6 +25630,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Compiler-generated copy constructor of the struct (DWARF BrnRaceCarEntityModuleOutputInterface.h:226 declares no constructor). Called by HUDEffect::UpdateSlipStreaming 0x82701DD8 to copy the read-locked interface into a 0x28F0-byte stack value. Body: memcpy(this, src, 0x210); memcpy(this+0x210, src+0x210, 0x120); eight RaceCarState::RaceCarState(this+0x330+i*0x460, src+0x330+i*0x460) (0x8220A4C0); 8-element flat copies at +0x2630, +0x2670, +0x26B0, +0x26D0, +0x26F0; memcpy 0x80 at +0x2700 and +0x2790; the handle block at +0x2864; bool pairs at +0x28E0. Exact against this address from the object that emits it."
+    },
+    "CgsNetwork::ServerInterfaceConnection::GetLogi": {
+      "symbol": "CgsNetwork::ServerInterfaceConnection::GetLoginStatus",
+      "file": "GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceConnection.cpp",
+      "x360_address": "0x82876F18",
+      "byte_match": true,
+      "evidence": "TRUNCATED EXPORT (the name ends after `GetLogi`). DWARF CgsServerInterfaceConnection.h:185 declares `ELoginStatus GetLoginStatus()` (_compile/CgsNetworkUnity.cpp:2356). The body (the lobby login ref at server interface +0x7C: ref == 0 -> E_LOGIN_STATUS_NUM 14, LobbyLoginGetContext, LobbyLoginGetStatus != 0 -> E_LOGIN_STATUS_BUSY 13, else the context) is exact against this address (net_cmpaddr.py CgsServerInterfaceConnection.cpp GetLoginStatus 82876F18: exact 100.0, 140 B). Its caller LoginManagerBase::UpdateLoggingIn 0x8254FA10 (576 B) switches on the result (bl 0x82876F18 at 0x8254FA78) and is 91.7 with that call name the only differing line."
     }
   },
   "sdk_entry_groups": {
