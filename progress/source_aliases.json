@@ -1865,6 +1865,13 @@
         "CgsGui::MemcardAllocator::`scalar deleting destructor'"
       ],
       "evidence": "Single holder (vtable 0x820CE2E0 slot 0). The ARTIST map labels the address with the vector form; our compile emits the scalar form, 72 B, exact against this address (see the functions entry)."
+    },
+    "0x825487C0": {
+      "exported_name": "Nicotine::IDynamicMixer::SetCameraState",
+      "aliases": [
+        "BrnNetwork::NetworkNotificationManagerBase::Construct"
+      ],
+      "evidence": "ICF fold of the 8-byte setter `stw r4,4(r3); blr` ARTIST names Nicotine::IDynamicMixer::SetCameraState. BrnNetworkManager::Construct 0x8258C6C0 calls 0x825487C0 at 0x8258D370 with r3 = this+0x3D108 (mNetworkNotificationManager) and r4 = the network module, where our Construct calls NetworkNotificationManagerBase::Construct(BrnNetworkModule*); that body (store mpNetworkModule at +4) is byte-identical to this address (net lane round 23, msgs/net-r23-requests.json)."
     }
   },
   "xdk_functions": {
@@ -25797,6 +25804,20 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "IDA truncated the export name. DWARF BrnSimpleVehiclePhysics.h:235 declares `Matrix44Affine GetGraphicsVehicleTransform() const` on SimpleVehiclePhysics; the 1212-byte body copies the physics transform and removes the centre-of-mass offset from the translation. Our BrnSimpleVehiclePhysics.cpp defines it; measured 83.1 once named."
+    },
+    "CgsGui::GuiResourceModuleIO::OutputBuffer::": {
+      "symbol": "CgsGui::GuiResourceModuleIO::OutputBuffer::GetResourceRequestQueue",
+      "x360_address": "0x8284DF50",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The non-const overload (DWARF CgsGuiResourceModuleIO.h:225 `GuiResourceRequestQueue* GetResourceRequestQueue()`; the const sibling :222 is 0x8284DEA8, already named). The universe holds its name truncated at `OutputBuffer::`. It asserts the buffer is write-locked (`lbz ; extrwi r11,r11,1,28` = status bit 3) with the streamed message 'Not locked for writing' on CgsGuiResourceModuleIO.h line 329 (li r5,0x149) and returns this + 4 (&mRequestQueue). Callers: GuiResourceModule::RequestResource, LoadBundle, UnloadBundle (each adds a request) and HasPendingResourceRequests. Measured exact (164/164 B) with the streamed form (python msgs/gui-r22/diffas2.py 8284DF50 ... --compile). Overloads share one identity key; the address is the pairing. Not a leaf: it has a frame and calls, so no witness is needed."
+    },
+    "BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int>::FindOb": {
+      "symbol": "CgsContainers::ObjectPool<BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int>::FindObject",
+      "x360_address": "0x8222E198",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export name is cut at 60 characters (`...DebugMenuRemoveData,20,int>::FindOb`, the class prefix `CgsContainers::ObjectPool<` is gone). DWARF names the member: the BrnDirectorUnity compile-unit dump (_compile/BrnDirectorUnity.cpp:18620) defines `CgsContainers::ObjectPool<BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int32_t>::FindObject(const DebugMenuRemoveData & lObject)` with the one local `int32_t liIndex` (CgsObjectPool.h:278) and the inlined BitArray<20>::GetFirstNonZeroBit locals (CgsBitArray.h:543..:559). The body walks the allocation bit set (cntlzd of the lowest set bit, `cmpwi 0x14`), compares each allocated element with the argument and returns the index or -1; it is the only FindObject instance of this pool. Callers: ICEMoviePlaylist::DebugMenuRemoveMovie and the unnamed 0x8224F218. Not a leaf: it has a frame and its own asserts, so no witness is needed. The tree's explicit instantiation (ObjectPool_DebugMenuRemoveData.cpp) is a behavioural walk that scores 23.6 against it (384 B against 736 B): the ARTIST body inlines the BitArray accessors with their streamed asserts, which CgsBitArray.h's plain-inline form does not reproduce (D9). The name only pairs it."
     }
   },
   "sdk_entry_groups": {
@@ -42944,6 +42965,249 @@
       "symbol": "AptTarget::AptTarget",
       "size": 272,
       "evidence": "The second AptTarget constructor, taking the AptTargetInitParams block (DWARF Apt.h:989). The default stores 64 / 64 / 64 / 512 / 512 / 256 (0x82B002C0..0x82B002D4) are the block's default constructor (Apt.h:1003), then `memcpy(this, params, 0x18)` at 0x82B002D8 copies the caller's block, then the same allocation sequence as AptTarget::AptTarget 0x82B00160 (the AptInitParmsT constructor). Only caller: AptCreateTargetInstance 0x82B003B0, `mr r4,r31 ; bl 0x82b002a0` at 0x82B00434. The tree defines it in src/SDKs/EATech/include/Apt/AptTarget.cpp (x360 commit in logs/sdk.md round 26); it is byte-identical to ARTIST bar the relocated pool-pointer loads."
+    },
+    "0x82849360": {
+      "exported_name": null,
+      "symbol": "CgsGui::AptCallbackDebug::AssertFail",
+      "size": 272,
+      "evidence": "The Apt host table's assert hook. AptAux::ConstructApt 0x8285EE68 installs it in gAptFuncs slot +0x0C (the value stored at 0x8285EF78 is 0x82850000 - 0x6CA0 = 0x82849360), right before the debug-print slot (0x82849470, AptCallbackDebug::Print) and in the PS3 line table's order (CgsAptAux.cpp:143 pfnAssertFail, :144 pfnDebugPrint). The PS3 symbol _ZN6CgsGui16AptCallbackDebug10AssertFailEPKcS2_j (0xB81290, parameters lpcExpression / lpcFile / lnLine, cpp:759) is the streamed assert `expression << \" in file \" << file << \" on line \" << line` on line 761; the ARTIST body streams the same three strings (0x820E174C ' in file ', 0x820E1740 ' on line ') and the line through operator<<(u32) 0x821F0EC8, then FireAssert with li r5,0x2F9 (761) and the file CgsAptAux.cpp. Our CGS_FAIL_STREAM_AT form compares exact (272/272 B) against this address."
+    },
+    "0x8284F190": {
+      "exported_name": null,
+      "symbol": "CgsGui::CgsGuiModuleIO::InputBuffer::GetGuiEvents",
+      "size": 164,
+      "evidence": "The const overload (DWARF CgsGuiModuleIO.h:78 `const InputBuffer::GuiEventInputQueue* GetGuiEvents() const`, cpp:92); the non-const sibling 0x8284F238 (cpp:108) is already named. It asserts the buffer is read-locked (`lbz ; rlwinm r11,r11,28,31,31` = status bit 4) with the streamed message 'Not locked for reading' (0x820062AC) on line 94 (li r5,0x5E, the file path CgsGuiModuleIO.cpp) and returns this + 4. Callers: GuiDebugComponent::Update 0x8250C998 calls it at 0x8250C9B8 between IOBuffer::LockForRead and VariableEventQueue::GetFirstEvent. Measured exact (164/164 B) once the assert is the streamed form (x360 batch of this round); overloads share one identity key, the address is the pairing."
+    },
+    "0x82362988": {
+      "exported_name": "sub_82362988",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetContactSpyInterface",
+      "size": 164,
+      "evidence": "Const twin: the read-lock bit test (`rlwinm r11,r11,0x1c,0x1f,0x1f` of the lock byte), the streamed 'Not locked for reading' assert on line 204 (`li r5,0xCC`) and `addi r3,r28,0x6E30` (the contact-spy handle). Callers: GameStateModule::ProcessContacts and CacheTakedownManagerPostWorldInputData, which read the handle from the read-locked post-world buffer. DWARF BrnGameStateModuleIO.h:222 declares `const ContactSpyInterface * GetContactSpyInterface() const`."
+    },
+    "0x823B93A8": {
+      "exported_name": "sub_823B93A8",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetContactSpyInterface",
+      "size": 164,
+      "evidence": "Non-const twin of 0x82362988: the write-lock bit test (`rlwinm r11,r11,0x1d,0x1f,0x1f`), the streamed 'Not locked for writing' assert on line 205 (`li r5,0xCD`) and `addi r3,r28,0x6E30`. Caller: BrnGameModule::BridgeWorldToGameState, which fills the handle of the write-locked buffer. DWARF BrnGameStateModuleIO.h:225 declares `ContactSpyInterface * GetContactSpyInterface()`."
+    },
+    "0x82362AD8": {
+      "exported_name": "sub_82362AD8",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetTrafficTypeResponseQueue",
+      "size": 168,
+      "evidence": "Const accessor: read-lock bit test, the streamed 'Not locked for reading' assert on line 219 (`li r5,0xDB`) and `addis r3,r28,1 ; addi r3,r3,-0x4058` (+0xBFA8, the traffic-type response queue). Caller: GameStateModule::PostWorldUpdate. DWARF BrnGameStateModuleIO.h:252 declares `const TrafficTypeResponseQueue * GetTrafficTypeResponseQueue() const`."
+    },
+    "0x823B9258": {
+      "exported_name": "sub_823B9258",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetRaceCarCrashEventQueue",
+      "size": 164,
+      "evidence": "Write-lock accessor: the streamed 'Not locked for writing' assert on line 199 (`li r5,0xC7`) and `addi r3,r28,0x10` (the race-car crash-event queue); its read-lock twin is the named 0x8231D170 (line 198). Caller: BrnGameModule::BridgeWorldToGameState."
+    },
+    "0x82362CD0": {
+      "exported_name": "sub_82362CD0",
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetTriggerQueryInputInterface",
+      "size": 168,
+      "evidence": "Non-const (write-lock) accessor: the streamed 'Not locked for writing' assert on line 287 (`li r5,0x11F`) and `addis r3,r28,3 ; addi r3,r3,-0x6B94` (+0x2946C, the trigger-query input queue, a VariableEventQueue<4096,16>). Caller: TriggerQueryManager::SubmitTriggerQueries. DWARF BrnGameStateModuleIO.h:409 declares `TriggerQueryInputInterface * GetTriggerQueryInputInterface()`."
+    },
+    "0x823B9B88": {
+      "exported_name": "sub_823B9B88",
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetTriggerQueryInputInterface",
+      "size": 168,
+      "evidence": "Const (read-lock) twin of 0x82362CD0: the streamed 'Not locked for reading' assert on line 286 (`li r5,0x11E`) and the same +0x2946C. Caller: BrnGameModule::BridgeGameStateToWorld. DWARF BrnGameStateModuleIO.h:406 declares `const TriggerQueryInputInterface * GetTriggerQueryInputInterface() const`."
+    },
+    "0x823B9C30": {
+      "exported_name": "sub_823B9C30",
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetGameStateToNetworkInterface",
+      "size": 164,
+      "evidence": "Const (read-lock) twin of the named 0x8231D800 (write lock, line 290, relative path): the streamed 'Not locked for reading' assert on line 289 (`li r5,0x121`) with the absolute path and `addi r3,r28,0x4190` (the game-state-to-network interface). Caller: BrnGameModule::BridgeGameStateToNetwork. DWARF BrnGameStateModuleIO.h:412 declares `const GameStateToNetworkInterface * GetGameStateToNetworkInterface() const`."
+    },
+    "0x822A02C8": {
+      "exported_name": "sub_822A02C8",
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyInterface::GetPropContacts",
+      "size": 96,
+      "evidence": "Const accessor (DWARF BrnContactSpyInterface.h:42 `const ContactSpyData::PropContactQueue * GetPropContacts() const`): the streamed assert `mpData != NULL` on the header's line 211 (`li r5,0xD3`, path string `..\\..\\..\\GameSource\\Physics/ContactSpies/BrnContactSpyInterface.h`) then the queue address from the handle's data pointer. Callers: BrnWorld::RaceCarEntityModule::ProcessPropContactQueue and GameStateModule::ProcessContacts (our call at BrnGameStateModule.cpp:2316). The tree's header-inline body compiles byte-exact against the address (cmpaddr, 96 B = ARTIST, no wrong calls); the body-match scan (msgs/state-r24-bodymatch-all.json) pairs it uniquely both ways."
+    },
+    "0x822AAAA0": {
+      "exported_name": "sub_822AAAA0",
+      "symbol": "BrnReplays::BrnReplayArray<unsigned short,128,BrnReplays::DefaultAreDifferentFunctor<unsigned short> >::operator[]",
+      "size": 244,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_822AAAA0 (244 B) is byte-identical outside relocation fields to the native BrnReplays::BrnReplayArray<unsigned short,128,BrnReplays::DefaultAreDifferentFunctor<unsigned short> >::operator[] compiled from src/GameSource/Unity/BrnEntityModuleUnity.cpp, the pair unique on both sides; 8 call targets checked, none wrong."
+    },
+    "0x82310440": {
+      "exported_name": "sub_82310440",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetPlayerLinearVelocity",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82310440 (164 B) is byte-identical outside relocation fields to the native BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetPlayerLinearVelocity compiled from src/GameSource/World/EntityModules/RaceCarEntityModule/SharedIO/BrnRCEntityActiveRaceCarOutputInterface.cpp, the pair unique on both sides; 8 call targets checked, none wrong."
+    },
+    "0x823B4EA8": {
+      "exported_name": "sub_823B4EA8",
+      "symbol": "BrnWorldIO::UpdateInputBuffer::GetAudioCarDataLoadedQueue",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_823B4EA8 (168 B) is byte-identical outside relocation fields to the native BrnWorldIO::UpdateInputBuffer::GetAudioCarDataLoadedQueue compiled from src/GameSource/Unity/BrnWorldUnity.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x823B6938": {
+      "exported_name": "sub_823B6938",
+      "symbol": "BrnWorldIO::UpdateOutputBuffer::GetTriangleCacheInterface",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_823B6938 (168 B) is byte-identical outside relocation fields to the native BrnWorldIO::UpdateOutputBuffer::GetTriangleCacheInterface compiled from src/GameSource/Unity/BrnWorldUnity.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x82710D28": {
+      "exported_name": "sub_82710D28",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PreScene::GetSceneInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82710D28 (164 B) is byte-identical outside relocation fields to the native BrnTraffic::BrnTrafficIO::OutputBuffer_PreScene::GetSceneInputInterface compiled from src/GameSource/Unity/BrnTrafficUnity2.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x8279D650": {
+      "exported_name": "sub_8279D650",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetReplayActiveRaceCarOutputInterface",
+      "size": 168,
+      "tu": "src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO_PreSceneAccessors.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_8279D650 (168 B) is byte-identical outside relocation fields to the native BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetReplayActiveRaceCarOutputInterface compiled from src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModuleIO_PreSceneAccessors.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A0378": {
+      "exported_name": "sub_827A0378",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A0378 (164 B) is byte-identical outside relocation fields to the native BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleInputInterface compiled from src/GameSource/Unity/BrnTrafficUnity2.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A0420": {
+      "exported_name": "sub_827A0420",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleEffectsInterface",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A0420 (168 B) is byte-identical outside relocation fields to the native BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleEffectsInterface compiled from src/GameSource/Unity/BrnTrafficUnity2.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A08D8": {
+      "exported_name": "sub_827A08D8",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetNetworkInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A08D8 (164 B) is byte-identical outside relocation fields to the native BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetNetworkInterface compiled from src/GameSource/Unity/BrnTrafficUnity2.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A0CC8": {
+      "exported_name": "sub_827A0CC8",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetTrafficTypeResponseQueue",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A0CC8 (168 B) is byte-identical outside relocation fields to the native BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetTrafficTypeResponseQueue compiled from src/GameSource/Unity/BrnTrafficUnity2.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A39A8": {
+      "exported_name": "sub_827A39A8",
+      "symbol": "BrnWorldIO::UpdateInputBuffer::GetTriggerQueryInputInterface",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A39A8 (168 B) is byte-identical outside relocation fields to the native BrnWorldIO::UpdateInputBuffer::GetTriggerQueryInputInterface compiled from src/GameSource/Unity/BrnWorldUnity.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827A4040": {
+      "exported_name": "sub_827A4040",
+      "symbol": "BrnWorldIO::UpdateInputBuffer::GetAudioCarDataLoadedQueue",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827A4040 (168 B) is byte-identical outside relocation fields to the native BrnWorldIO::UpdateInputBuffer::GetAudioCarDataLoadedQueue compiled from src/GameSource/Unity/BrnWorldUnity.cpp, the pair unique on both sides; 6 call targets checked, none wrong."
+    },
+    "0x827DC6D8": {
+      "exported_name": "sub_827DC6D8",
+      "symbol": "CgsGraphics::Im3dBase<CgsGraphics::BasicColouredVertex>::SetTransform",
+      "size": 148,
+      "tu": "src/GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_827DC6D8 (148 B) is byte-identical outside relocation fields to the native CgsGraphics::Im3dBase<CgsGraphics::BasicColouredVertex>::SetTransform compiled from src/GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp, the pair unique on both sides; 3 call targets checked, none wrong."
+    },
+    "0x82828128": {
+      "exported_name": "sub_82828128",
+      "symbol": "CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemFunction>::Allocate",
+      "size": 124,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82828128 (124 B) is byte-identical outside relocation fields to the native CgsDev::Internal::DebugStaticPool<CgsDev::DebugUI::MenuItemFunction>::Allocate compiled from src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp, the pair unique on both sides; 1 call targets checked, none wrong."
+    },
+    "0x82828258": {
+      "exported_name": "sub_82828258",
+      "symbol": "CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::Window>::GetPreviousWrap",
+      "size": 88,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82828258 (88 B) is byte-identical outside relocation fields to the native CgsDev::Internal::DebugLinkedList<CgsDev::DebugUI::Window>::GetPreviousWrap compiled from src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp, the pair unique on both sides; 1 call targets checked, none wrong."
+    },
+    "0x82C495A8": {
+      "exported_name": "sub_82C495A8",
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::BehaviourRenderMetrics::saAngles''",
+      "size": 348,
+      "tu": "src/GameSource/Director/Camera/Behaviours/BrnBehaviourRenderMetrics.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C495A8 (348 B) is byte-identical outside relocation fields to the native `dynamic initializer for 'BrnDirector::Camera::BehaviourRenderMetrics::saAngles'' compiled from src/GameSource/Director/Camera/Behaviours/BrnBehaviourRenderMetrics.cpp, the pair unique on both sides; 0 call targets checked, none wrong."
+    },
+    "0x82C4F418": {
+      "exported_name": "sub_82C4F418",
+      "symbol": "`dynamic initializer for 'BrnCoronaTypeParams::mParams''",
+      "size": 1216,
+      "tu": "src/GameSource/Graphics/BrnCoronaManager.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C4F418 (1216 B) is byte-identical outside relocation fields to the native `dynamic initializer for 'BrnCoronaTypeParams::mParams'' compiled from src/GameSource/Graphics/BrnCoronaManager.cpp, the pair unique on both sides; 2 call targets checked, none wrong."
+    },
+    "0x82C50898": {
+      "exported_name": "sub_82C50898",
+      "symbol": "`dynamic initializer for 'BrnGui::CrashNavBorough::maBoroughPositions''",
+      "size": 756,
+      "tu": "src/GameSource/Gui/Flow/Screen/Components/BrnCrashNavBorough.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C50898 (756 B) is byte-identical outside relocation fields to the native `dynamic initializer for 'BrnGui::CrashNavBorough::maBoroughPositions'' compiled from src/GameSource/Gui/Flow/Screen/Components/BrnCrashNavBorough.cpp, the pair unique on both sides; 2 call targets checked, none wrong."
+    },
+    "0x82C5DFD8": {
+      "exported_name": "sub_82C5DFD8",
+      "symbol": "`dynamic initializer for 'BrnPhysics::Deformation::AbsorptionTable::saaAbsorptionSets''",
+      "size": 1768,
+      "tu": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnAbsorptionTable.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C5DFD8 (1768 B) is byte-identical outside relocation fields to the native `dynamic initializer for 'BrnPhysics::Deformation::AbsorptionTable::saaAbsorptionSets'' compiled from src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnAbsorptionTable.cpp, the pair unique on both sides; 0 call targets checked, none wrong."
+    },
+    "0x82C5FFF0": {
+      "exported_name": "sub_82C5FFF0",
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'gAptUpdateRenderMutex''",
+      "size": 60,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C5FFF0 (60 B) is byte-identical outside relocation fields to the native `anonymous namespace'::`dynamic initializer for 'gAptUpdateRenderMutex'' compiled from src/SDKs/EATech/Apt/BB_runtime.Apt.cpp, the pair unique on both sides; 2 call targets checked, none wrong."
+    },
+    "0x82C633E0": {
+      "exported_name": "sub_82C633E0",
+      "symbol": "`dynamic initializer for 'BrnSound::Debug::DebugComponent::mLogCombined''",
+      "size": 84,
+      "tu": "src/GameSource/Sound/BrnDebugComponent.cpp",
+      "evidence": "Body match (state lane round 24 scan, msgs/state-r24-bodymatch-all.json): the unnamed ARTIST function sub_82C633E0 (84 B) is byte-identical outside relocation fields to the native `dynamic initializer for 'BrnSound::Debug::DebugComponent::mLogCombined'' compiled from src/GameSource/Sound/BrnDebugComponent.cpp, the pair unique on both sides; 1 call targets checked, none wrong."
+    },
+    "0x8288E7C0": {
+      "exported_name": "sub_8288E7C0",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 672,
+      "evidence": "DWARF _compile/CgsNetworkUnity.cpp:5591 CgsNetwork::Message::PackOrUnpack(Time *, int32_t liMinSeconds, int32_t liMaxSeconds, float_t lfMaxAcceptableErrorForFraction) (CgsMessage.cpp:1217 liSeconds / :1218 lfFraction, AddQuantisedInt / AddQuantisedFloat on the pack side, GetQuantisedInt / GetQuantisedFloat, SetFraction, SetSeconds and the 'Packed Time' / 'Unpacked Time' log lines through GetFloatVal). The 2-argument overload 0x8288EA60 tail-calls it with seconds [0, 0x7FFFFFFF] (`b 0x8288E7C0`, already re-keyed to the member) and its only other caller is SyncTimeMessage::PackOrUnpack. EXACT against this address (net_cmpaddr: exact 100.0, 672 B, x360 tree trees/net) since the log goes to ServerInterfaceDirtySock::mNetStreamLogChannelOutput (0x82F335C8)."
+    },
+    "0x8288E078": {
+      "exported_name": "sub_8288E078",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 788,
+      "evidence": "DWARF _compile/CgsNetworkUnity.cpp:5316 CgsNetwork::Message::PackOrUnpack(Matrix44Affine *, int32_t liRollBits, liPitchBits, liYawBits, Vector3 lMinPosition, Vector3 lMaxPosition, int32_t liXPositionBits, liYPositionBits, liZPositionBits) (locals CgsMessage.cpp:956..:959 lfRoll / lfPitch / lfYaw / lfCoordinate, :995 lxResult; calls Matrix44Affine::Pos, Vector3::SetX / SetY / SetZ, VecFloatRef<X|Y|Z>::operator float, AddQuantisedFloat x3, GetQuantisedFloat x3). Callers: UpdateMessage::PackOrUnpack and CrashingTrafficMessage::PackOrUnpack. EXACT against this address (net_cmpaddr: exact 100.0, 788 B)."
+    },
+    "0x8288E390": {
+      "exported_name": "sub_8288E390",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
+      "size": 1072,
+      "evidence": "DWARF _compile/CgsNetworkUnity.cpp:5383 CgsNetwork::Message::PackOrUnpack(Vector3 *, int32_t liYawBits, int32_t liPitchBits, float_t lfMaxMagnitude, int32_t liMagnitudeBits) (locals CgsMessage.cpp:1032..:1034 lfYaw / lfPitch / lfMagnitude, :1056 / :1057 and :1076 / :1077 lTestVector / lDifferenceVector, :1078..:1080 lfTestYaw / lfTestPitch / lfTestMagnitude, StrStream :1095). The body asserts 'RwMath::Magnitude( lDifferenceVector ) < 0.05f' (FireAssert line 0x450 = 1104 and 0x46B = 1131), 'RwMath::Abs( lfTestMagnitude - lfMagnitude ) < 0.1f' (0x466 = 1126) and the default-case 'CgsNetwork::Message::PackOrUnpack called without telling it which it is doing' (0x472 = 1138), file CgsMessage.cpp. Callers: UpdateMessage::PackOrUnpack and AggressiveDrivingMessage::PackOrUnpack. 98.9 against this address (net_cmpaddr), 1072 B = ARTIST; the remaining lines differ by the constant block (ARTIST reads rw::math::fpu PI / HALF_PI at +/-8 from TWO_PI's neighbour; the tree's constants.h carries no TWO_PI: see the rwmath request)."
+    },
+    "0x82354250": {
+      "exported_name": "sub_82354250",
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
+      "size": 76,
+      "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: SPrintf(buf, 16, \"%x\", lID) then 0x82354010. EXACT against this address (net23_cmp.py ... 82354250: exact 100.0, 76 B)."
+    },
+    "0x823A6290": {
+      "exported_name": "sub_823A6290",
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
+      "size": 100,
+      "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: (int)(lfParam * 100.0f) through SPrintf \"%i\" then 0x82354010. EXACT against this address (net23_cmp.py ... 823A6290: exact 100.0, 100 B). Its named twin 0x823A6208 (the CgsSystem::Time overload, 132 B) is already exact."
+    },
+    "0x8236A8B8": {
+      "exported_name": "sub_8236A8B8",
+      "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
+      "size": 516,
+      "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: four asserts on the VMX lanes (vspltw / vcmpgtfp.) naming BrnNetworkSharedIO.h lines 721 / 722 / 724 / 725 (tools/assert_kind.py 8236A8B8), then SPrintf \"%i.%i\" of (int)X and (int)Z and a call to 0x82354010. Callers ProcessTakedownEvents 0x8238FC50 and BridgeWorldToNetwork 0x823E50D0. EXACT against this address since the asserts compare the VecFloatRef lanes instead of floats (net23_cmp.py ... 8236A8B8 --size 516: exact 100.0, 516 B), committed in 72a4cb2ba."
     }
   },
   "native_leaf_functions": {
