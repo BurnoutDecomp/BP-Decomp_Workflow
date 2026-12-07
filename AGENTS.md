@@ -123,9 +123,10 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
   already allows subagents, a session that can reach another provider's agents (Codex or
   Antigravity from Claude Code; Claude Code from Codex or Antigravity) may use them as extra
   capacity. Each provider's limits are separate: send long work to the provider with the most
-  headroom (the maintainer says which; currently Claude, by far), give the others bounded jobs
-  (cross-model review, a second diagnosis, a digest of a large read), stop sending work to a
-  provider at its first quota or rate-limit error, and verify what comes back. Details:
+  headroom (the maintainer says which; currently Claude, by far), give the others a smaller
+  share (a lane of their own now and then, in place of a Claude lane, or a bounded job: a
+  second diagnosis, a digest of a large read), stop sending work to a provider at its first quota
+  or rate-limit error, and verify what comes back. Details:
   `campaign-conductor`.
 - **Identity is the normalized qualified name** (`Namespace::Class::method`), not an
   address. Never assume an address means the same thing in two builds.

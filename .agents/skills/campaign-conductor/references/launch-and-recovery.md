@@ -71,9 +71,9 @@ that names a model:
 |---|---|---|
 | Claude (most headroom: all lanes) | a lane: reconstruction, byte matching, a fix round | Sonnet |
 | Claude | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus |
-| Codex (bounded jobs only) | any | `gpt-6.2-sol` |
-| Antigravity (bounded jobs only) | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
-| Antigravity | cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
+| Codex (a smaller share) | a lane now and then, or any bounded job | `gpt-6.2-sol` |
+| Antigravity (a smaller share) | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
+| Antigravity | a lane now and then, cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
 
 Never, unless the maintainer asks for it by name:
 - the providers' top tiers: Claude Fable, Codex `gpt-*-astra` (Astra is the Fable equivalent);
@@ -103,12 +103,22 @@ Claude Code (`claude -p`) when it is installed and signed in.
   `agy-doctor`, `claude --version`. A provider that is not installed or not signed in is not
   capacity; do not install or sign in on the maintainer's behalf.
 - **Each provider has its own usage limits,** separate from the session's. The maintainer says which
-  one has the most headroom; long work (lanes, multi-hour rounds) goes there. As of 2026-12-07 the
-  maintainer has far more Claude usage than Codex or Antigravity: lanes run on Claude models, and
-  Codex and Antigravity get bounded jobs only.
+  one has the most headroom; most of the long work goes there. As of 2026-12-07 the maintainer has
+  far more Claude usage than Codex or Antigravity: most lanes run on Claude models, and Codex and
+  Antigravity take a smaller share.
+- **A lane on another provider** (the maintainer, 2026-12-07: use them sometimes instead of a
+  Claude lane): at most one lane per provider at a time, on its own file area (an area no lane
+  owns, or a lane's next round in place of the Claude agent), with the same brief, rules and gates as
+  a Claude lane. A Codex task's sandbox can write only under its `--cwd` and has no network. Root it
+  at the lane's worktree: rooted at the repository, the XDK build could not write its outputs inside
+  the worktree. A worktree's git metadata lives outside it, so the lane can neither commit nor push.
+  It leaves verified batches uncommitted, each with a commit-message file and its paths; its log and
+  requests stay in the worktree's git-ignored `build/` folder. The conductor reviews each batch's
+  diff, re-verifies it, commits it with the trailers and pushes it. Smoke-test the sandbox first: one
+  `work match diff --compile` must run the XDK compiler. An Antigravity lane needs shell access for
+  the compiler (`--yolo`), in its own worktree.
 - **Bounded jobs** for a provider with less headroom: an independent cross-model review of a batch
-  of diffs, a second diagnosis of a STUCK function, a digest of a large read. Never a multi-hour
-  lane and never a fan-out.
+  of diffs, a second diagnosis of a STUCK function, a digest of a large read. Never a fan-out.
 - **Stop at the first quota or rate-limit error** from a provider: no retry loop, no other account,
   no switch to a costlier model to get round it. Say so in the next report.
 - **Verify what comes back.** Another provider's findings are leads, checked against the source
