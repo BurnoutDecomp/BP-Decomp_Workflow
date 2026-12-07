@@ -26044,11 +26044,14 @@
     },
     "BrnResource::WheelListResou": {
       "symbol": "CgsResource::ResourcePtr<BrnResource::WheelListResource>::operator->",
-      "file": "SharedClasses/DataLists/CgsResourcePtr_DataListResources.cpp",
+      "file": "SharedClasses/DataLists/CgsResourcePtr_WheelListResourceConst.cpp",
       "x360_address": "0x822C9AE8",
-      "byte_match": false,
+      "size": 160,
       "name_evidence": true,
-      "evidence": "GetWheelData(int) const calls 0x822C9AE8 and uses the returned WheelListResource's +0x04 entry pointer. DecFIGS _compile/BrnGameStateUnity.cpp:7485–7498 names both functions. ARTIST loads 563 at 0x822C9B68, the line of ResourcePtr<T>::operator->() const. The 160-byte const XDK body agrees on instructions and calls. Its relative assert path differs from the absolute path ARTIST loads at 0x822C9B70 (0x8201AE48). The mutable copy at 0x826790C0 has line 544 and stays independently exact. In the 240-byte caller the relocation to the const provider is the only comparison difference."
+      "byte_match": true,
+      "caller": "0x822CD3E8",
+      "call_site": "0x822CD4A4",
+      "evidence": "DecFIGS _compile/BrnGameStateUnity.cpp:7485–7498 names the caller and accessor. ARTIST 0x822C9B68 loads assert line 563 and 0x822C9B70 loads the absolute ResourcePtr path at 0x8201AE48. The new const-provider object compares exact for all 160 bytes and both strings. The mutable line-544 accessor at 0x826790C0 still uses the relative path."
     }
   },
   "sdk_entry_groups": {
@@ -43554,13 +43557,6 @@
       "size": 76,
       "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: SPrintf(buf, 16, \"%i\", liParam) then 0x82354010. EXACT against this address (net23_cmp.py BrnNetworkSharedIO.cpp TelemetryData::AddParameter 82354200: exact 100.0, 76 B)."
     },
-    "0x82B64070": {
-      "exported_name": null,
-      "symbol": "renderengine::MeshHelper::GetResourceDescriptor",
-      "size": 152,
-      "evidence": "Called once from PfxHelper::PfxHelper 0x824085E4 as `bl sub_82B64070` with r3 = a 4-word rw::ResourceDescriptor out parameter (sp+0x280) and r4 = the MeshHelper::Parameters block built just before (sp+0x230: a 16-word vertex-buffer pointer list plus one more list, the vertex buffer stored at word 1); its result is the descriptor handed to the allocator's virtual (slot +0x10) before MeshHelper::Initialize 0x82B63EB8. Body: count the non-null entries of the two pointer lists (the first bounded by 16, the second by 1), the size is (count + 2) * 4 with alignment 4, and the descriptor's four base-resource slots are zeroed / 1-initialised (`li 1 ; li 0` x4) before the size / alignment pair is stored as one doubleword: DWARF meshHelper.h:123 declares MeshHelper::Parameters and the static GetResourceDescriptor(const Parameters&) beside Initialize (the PfxHelper constructor's local meshStateResDesc :165 is its result).",
-      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp"
-    },
     "0x822B50C8": {
       "exported_name": "sub_822B50C8",
       "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetGlobalRaceCarOutputInterface",
@@ -45141,6 +45137,14 @@
       "size": 180,
       "fallthrough": true,
       "evidence": "IDA cut the export at 0x8232FE48 (168 B), after an instruction (4C9A0020) that falls through into 3 more word(s) ending with an unconditional transfer (4E800020) at 0x8232FE50; the next word is alignment padding."
+    },
+    "0x82B64070": {
+      "symbol": "renderengine::MeshHelper::GetResourceDescriptor",
+      "size": 152,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp",
+      "caller": "0x82408348",
+      "call_site": "0x824085E4",
+      "evidence": "Export hole (IDA wrote no function here): 0x82B64070..0x82B64104, 152 bytes, frameless, ending in blr at 0x82B64104; the next function (0x82B64108) opens with mflr. DWARF meshHelper.h:123 declares MeshHelper::Parameters and the static GetResourceDescriptor(const Parameters&) beside Initialize. The only caller is PfxHelper::PfxHelper 0x82408348: the `bl 0x82B64070` at 0x824085E4 passes r3 = a 4-word rw::ResourceDescriptor result at sp+0x280 and r4 = the MeshHelper::Parameters block built just before (sp+0x230: a 16-word vertex-buffer pointer list plus one more list); the result is the descriptor handed to the allocator's virtual (slot +0x10) before MeshHelper::Initialize 0x82B63EB8, and DWARF rwgpfxhelper.cpp:165 names that local meshStateResDesc. Body: count the non-null entries of the first pointer list (bounded by 16) and of the second (bounded by 1), the size is (count + 2) * 4 with alignment 4, entry 0..3 are seeded {0, 1} (li 1 ; li 0 x4), and the {size, 4} pair is stored into entry 0 with one ld / std (stw -0x10(r1) ; stw -0xC(r1) ; ld ; std 0(r3)): rw::ResourceDescriptor(size, align), the shape the other GetResourceDescriptor leaves use. Our meshhelper.cpp:30 defines MeshHelper::GetResourceDescriptor(const Parameters&)."
     }
   },
   "sdk_archive_splits": {
