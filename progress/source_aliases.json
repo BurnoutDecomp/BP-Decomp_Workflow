@@ -575,11 +575,13 @@
         "_isatty": "libcMT.lib:obj\\xbox\\isatty.obj",
         "_matherr": "libcMT.lib:obj\\xbox\\matherr.obj",
         "CgsNetwork::Message::PackOrUnpack": "src/GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
-        "CgsNetwork::ServerInterfaceDirtySockX360::Release": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/X360/CgsServerInterfaceDirtySockX360.cpp"
+        "CgsNetwork::ServerInterfaceDirtySockX360::Release": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/X360/CgsServerInterfaceDirtySockX360.cpp",
+        "Attrib::ClassStaticDesc::GetStatic": "src/GameSource/AttribSys/Generated/codegen.cpp"
       },
       "call_evidence": {
         "CgsNetwork::Message::PackOrUnpack": "The fold body is `li r3,0; blr`; both natives are exact at the address. Callers calling 0x827E2F38 where ours calls the base Message::PackOrUnpack: AggressiveDrivingMessage 0x8257A8C0, CameraStatusMessage 0x8257AD58, CrashingTrafficMessage 0x8257A650, FburnSuccessUpdateMessage 0x8257C898, StatsUpdateMessage 0x8257D000, TrafficHashMessage 0x8257A410, UpdateMessage 0x82579DA0 (all ::PackOrUnpack). BrnServerInterfaceBase::Release 0x82589958 calls it twice where ours calls ServerInterfaceDirtySockX360::Release.",
-        "CgsNetwork::ServerInterfaceDirtySockX360::Release": "The fold body is `li r3,0; blr`; both natives are exact at the address. Callers calling 0x827E2F38 where ours calls the base Message::PackOrUnpack: AggressiveDrivingMessage 0x8257A8C0, CameraStatusMessage 0x8257AD58, CrashingTrafficMessage 0x8257A650, FburnSuccessUpdateMessage 0x8257C898, StatsUpdateMessage 0x8257D000, TrafficHashMessage 0x8257A410, UpdateMessage 0x82579DA0 (all ::PackOrUnpack). BrnServerInterfaceBase::Release 0x82589958 calls it twice where ours calls ServerInterfaceDirtySockX360::Release."
+        "CgsNetwork::ServerInterfaceDirtySockX360::Release": "The fold body is `li r3,0; blr`; both natives are exact at the address. Callers calling 0x827E2F38 where ours calls the base Message::PackOrUnpack: AggressiveDrivingMessage 0x8257A8C0, CameraStatusMessage 0x8257AD58, CrashingTrafficMessage 0x8257A650, FburnSuccessUpdateMessage 0x8257C898, StatsUpdateMessage 0x8257D000, TrafficHashMessage 0x8257A410, UpdateMessage 0x82579DA0 (all ::PackOrUnpack). BrnServerInterfaceBase::Release 0x82589958 calls it twice where ours calls ServerInterfaceDirtySockX360::Release.",
+        "Attrib::ClassStaticDesc::GetStatic": "The fold body is `li r3,0 ; blr` (8 B): the shipped generated table of static-class descriptors is empty, so DWARF's ClassStaticDesc::GetStatic (GameSource/AttribSys/Generated/codegen.cpp:120, locals index / count :122, table :123; it walks GetTable :113) reduces to a null return, and the linker folds it with the other `return 0` bodies. Three ARTIST callers land on the shared address where our source calls GetStatic by its own name, each with the class key in r3 as a whole doubleword (`ld r3,0(rX)`, DWARF's Attribute::Key is uint64_t): ClassExportPolicy::PrepareToClean 0x8280B450 at 0x8280B4D8 (key = the Class's first member, `ld r3,0(r27)`; DWARF attribdatabase.cpp:239 `sDesc`), ClassExportPolicy::Initialize 0x8280EE38 at 0x8280EEDC (`ld r3,0(r30)`, the ClassLoadData's class key; :200 `sDesc`), and the live-link function RetrieveAttribDbDataPointer 0x8280D298 at 0x8280D4B0 (`ld r3,0(r27)`; attriblivelink.cpp:345 `sDesc`). Each caller then reads mSize at +0xC and mStruct at +8 of the result and tests it for null first, as ClassStaticDesc's DWARF members (key, struct, size) place them. The folded name is called from every site that names it in our source and from no other (D7 condition met); our codegen.cpp copy compiles to the same two words."
       }
     },
     "0x82815E58": {
@@ -26139,6 +26141,19 @@
       "x360_address": "0x8227DB38",
       "byte_match": true,
       "evidence": "Truncated export 'BrnEffects::EffectsIO::InputBuffer::G'; it is exported (a framed body, not an export hole). DWARF EffectsModuleIO.h:131 declares `const DeformationOutputInterface * GetDeformationInterface() const` (the non-const twin is :130), and the DWARF call lists of the effects unit name InputBuffer::GetDeformationInterface (_compile/BrnEffectsUnity.cpp). ARTIST returns this + 0x7BA0, mDeformationInterface (DWARF EffectsModuleIO.h:46), behind the read-lock assert 'Not locked for reading' streamed at EffectsModuleIO.h line 131 (li r5,0x83 at 0x8227DBBC), the same shape as the neighbouring exported getters GetCameraInput 0x8227D940 (:119), GetTimerStatusInterface 0x8227D9E8 (:123) and GetContactSpyInterface 0x8227DA90 (:127). Compiles 100.0 from our InputBuffer::GetDeformationInterface."
+    },
+    "CgsSceneManager::SceneManagerEntity,10000,int>::GetFirstObjectIndex": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::GetFirstObjectIndex",
+      "x360_address": "0x828C3538",
+      "byte_match": true,
+      "evidence": "IDA truncates the export name to `CgsSceneManager::SceneManagerEntity,10000,int>::GetFirstObjectIndex`. DecFIGS dwarfdump CgsObjectPool.h:63 declares `int32_t GetFirstObjectIndex() const` on ObjectPool<SceneManagerEntity,10000,int> (the _compile list of CgsSceneManagerUnity names the inlined EntityManager::GetFirstEntityIndex that wraps it). The only caller, SceneManagerModule::RemoveAllOwnerVolumeInstances 0x828CDA70, calls it at 0x828CDA94 with r3 = this + 0x1A2480 (&mEntityManager, whose first member is mEntityPool) and treats -1 as the end of the walk. Our ObjectPool<SceneManagerEntity,10000,int>::GetFirstObjectIndex compiles 104 B, word for word identical to the 104 bytes at 0x828C3538."
+    },
+    "CgsSceneManager::SceneManagerEntity,10000,int>::GetNextObjectIndex": {
+      "symbol": "CgsContainers::ObjectPool<CgsSceneManager::SceneManagerEntity,10000,int>::GetNextObjectIndex",
+      "x360_address": "0x828C35A0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsSceneManager::SceneManagerEntity,10000,int>::GetNextObjectIndex`. DecFIGS dwarfdump CgsObjectPool.h:66 declares `int32_t GetNextObjectIndex(int) const` on ObjectPool<SceneManagerEntity,10000,int>. Its only caller is SceneManagerModule::RemoveAllOwnerVolumeInstances 0x828CDA70 (bl at 0x828CDB64, r3 = &mEntityManager, r4 = the previous index, result compared with -1 for the loop end). The body scans the occupancy BitArray<10000> (the +0x27108 field address, 0x2710 = 10000 bound at 0x828C35BC / 0x828C35C4) above the index it is given."
     }
   },
   "sdk_entry_groups": {
