@@ -26041,6 +26041,14 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Truncated export 'short,25>::Append' (the demangled name cut at its space). The out-of-line Append of the GuiRemovedTrafficEvent array (DWARF BrnGuiEventTypeDefs.h:1994 Array<uint16_t,25u>; CgsContainers::Array<uint16_t,25u>::Append is in the call list of WorldModule::BridgeTrafficCarEntityInfoToOutput_PrePhysics). Its one ARTIST caller is that bridge 0x827ADBF8; the body asserts the count word (-1 and >= 25 tests, CgsArray.h:218 streamed message), and the bridge is structurally identical to ours apart from this call's name."
+    },
+    "BrnResource::WheelListResou": {
+      "symbol": "CgsResource::ResourcePtr<BrnResource::WheelListResource>::operator->",
+      "file": "SharedClasses/DataLists/CgsResourcePtr_DataListResources.cpp",
+      "x360_address": "0x822C9AE8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "GetWheelData(int) const calls 0x822C9AE8 and uses the returned WheelListResource's +0x04 entry pointer. DecFIGS _compile/BrnGameStateUnity.cpp:7485–7498 names both functions. ARTIST loads 563 at 0x822C9B68, the line of ResourcePtr<T>::operator->() const. The 160-byte const XDK body agrees on instructions and calls. Its relative assert path differs from the absolute path ARTIST loads at 0x822C9B70 (0x8201AE48). The mutable copy at 0x826790C0 has line 544 and stays independently exact. In the 240-byte caller the relocation to the const provider is the only comparison difference."
     }
   },
   "sdk_entry_groups": {
