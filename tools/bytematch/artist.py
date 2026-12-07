@@ -18,6 +18,7 @@ from itertools import accumulate
 import json
 import os
 from pathlib import Path
+import re
 import struct
 import sys
 
@@ -162,6 +163,15 @@ def load_unidentified(path=UNIDENTIFIED):
 def normal_name(name: str) -> str:
     """The form both demanglers agree on: no spaces."""
     return name.replace(" ", "")
+
+
+_ADJUSTOR = re.compile(r"`adjustor\{\d+\}'$")
+
+
+def adjustor_base(name: str) -> str:
+    """An adjustor thunk's name without IDA's "`adjustor{N}'" suffix, which the XDK's name-only
+    demangling of the thunk's symbol (??_EX@@W3AAPAXI@Z) does not write; other names unchanged."""
+    return _ADJUSTOR.sub("", normal_name(name))
 
 
 _UNDNAME = None
@@ -310,6 +320,8 @@ class Artist:
                 continue
             key = normal_name(name)
             self.by_name.setdefault(key, []).append(address)
+            if adjustor_base(name) != key:
+                self.by_name.setdefault(adjustor_base(name), []).append(address)
             # IDA keeps some template instances under their MSVC decorated name; our symbols pair
             # by demangled name, so index those exports under the demangled form as well. The raw
             # name stays in self.names: the registry keys aliases and proofs by it.
@@ -927,5 +939,6 @@ class Artist:
             return False
         normalized = normal_name(name)
         plain = self.demangled.get(address) if hasattr(self, "demangled") else None
-        return (normalized == normal_name(original) or normalized in self.folded_names.get(address, ())
+        return (normalized == normal_name(original) or normalized == adjustor_base(original)
+                or normalized in self.folded_names.get(address, ())
                 or (plain is not None and normalized == normal_name(plain)))

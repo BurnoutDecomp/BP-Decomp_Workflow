@@ -263,6 +263,21 @@ def test_call_to_a_weak_external_is_checked_against_its_default_symbol():
     assert result.status == "nonmatching" and result.calls_wrong == [{"at": 4, "ours": "ScalarDD", "artist": "OtherDD"}]
 
 
+def test_adjustor_thunk_export_pairs_under_its_method_name():
+    # IDA names some adjustor thunks `Method`adjustor{N}' ' (a trailing space); the XDK's name-only
+    # demangling of our thunk symbol (??_EX@@W3AAPAXI@Z, ?Free@X@@W3AAXPAX@Z) has no suffix, so the
+    # thunk is indexed and its callers checked under the method's own name as well.
+    thunk, body, caller = 0x82100000, 0x82100008, 0x82200000
+    art = FakeArtist([(thunk, "X::Free`adjustor{4}' ", [0x3863FFFC, 0x48000004]),
+                      (body, "X::Free", [0x38600001, BLR]),
+                      (caller, "Caller", [0x7C0802A6, bl_to(caller + 4, thunk), BLR])])
+    assert sorted(art.by_name["X::Free"]) == [thunk, body]
+    assert art.matches_name(thunk, "X::Free")
+    obj = coff.ObjectFile(make_object([("Caller", [0x7C0802A6, BL, BLR], [(4, "X::Free", coff.REL_REL24)])]))
+    result = compare(obj.functions()[0], obj, art, caller, 12)
+    assert result.status == "exact" and result.calls_checked == 1
+
+
 def test_native_alias_requires_opt_in_and_the_exported_name_and_address(tmp_path):
     pack_path = tmp_path / "artist.json.gz"
     aliases_path = tmp_path / "source_aliases.json"
