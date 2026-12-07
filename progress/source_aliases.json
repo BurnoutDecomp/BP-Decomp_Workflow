@@ -25255,10 +25255,10 @@
       "file": "GameShared/GameClasses/Containers/CgsLinkedList.h"
     },
     "BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::Link": {
-      "symbol": "CgsContainers::LinkedListHelper<BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::LinkedListHelper",
+      "symbol": "??0?$LinkedListHelper@VRequestedResource@ResourceRegistrar@Logic@BrnSound@@$0HM@@CgsContainers@@QAA@XZ",
       "x360_address": "0x827E17B0",
       "byte_match": true,
-      "evidence": "IDA truncates the export name to `BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::Link`. The constructor: stores miNumNodes = 124, runs RequestedResource's default constructor on each of the 124 pooled nodes (loop with stride 0x13C: each node's mReferenceList stores its own capacity 16, the two list sentinels 0x7FFFFFFF and the two InternalInit calls), sets the two list sentinels, InternalInit(free, maNodes, miNumNodes, 0x13C), InternalInit(used, 0, 0, 0x13C). Called from ResourceRegistrar::ResourceRegistrar 0x827E2918 (bl at 0x827E29AC). DWARF CgsLinkedList.h:246 and RequestedResource() BrnResourceRegistrar.h:179. Our LinkedListHelper_RequestedResource_124.cpp instantiates it: 200 bytes identical.",
+      "evidence": "IDA truncates the export name to `BrnSound::Logic::ResourceRegistrar::RequestedResource,124>::Link`. The constructor: stores miNumNodes = 124, runs RequestedResource's default constructor on each of the 124 pooled nodes (loop with stride 0x13C: each node's mReferenceList stores its own capacity 16, the two list sentinels 0x7FFFFFFF and the two InternalInit calls), sets the two list sentinels, InternalInit(free, maNodes, miNumNodes, 0x13C), InternalInit(used, 0, 0, 0x13C). Called from ResourceRegistrar::ResourceRegistrar 0x827E2918 (bl at 0x827E29AC). DWARF CgsLinkedList.h:246 and RequestedResource() BrnResourceRegistrar.h:179. Our LinkedListHelper_RequestedResource_124.cpp instantiates it: 200 bytes identical. Symbol re-keyed 2026-12-07 to the decorated name (physnd lane round 19): the XDK decodes the constructor as LinkedListHelper<...>::LinkedListHelper<...>, which the plain spelling never paired.",
       "file": "GameShared/GameClasses/Containers/CgsLinkedList.h"
     },
     "BrnAI::AIModuleIO::RaceCarAIInterface::GetActiveRaceCarMatr": {
@@ -25550,6 +25550,79 @@
       "byte_match": true,
       "evidence": "Single holder: HeapResourceAllocator's vtable at 0x820A09D4 holds this address in slot 0, followed by the class's own DoAllocate 0x82664BF0 (slot 4), DoFree 0x82664FD8 (slot 5) and DoFreeDisposable 0x82661E18 (slot 6). The body (72 B) stores the IResourceAllocator base vtable (0x8200F5B4) and frees `this` when the delete flag is set. Our scalar form (BrnResourceAllocator.cpp and BrnResourceUnity.cpp) is 72 B, exact against this address (cmpaddr.py: exact 100.0, no wrong calls). The export label is the vector form; the registry pairs it through a functions alias like the other deleting destructors.",
       "file": "GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "BrnSound::Logic::Traffic::TrafficEngine::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::Traffic::TrafficEngine::`scalar deleting destructor'",
+      "x360_address": "0x826E18B8",
+      "byte_match": true,
+      "evidence": "ARTIST 826E18B8 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::Traffic::TrafficEngine::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Logic::Streaming::StreamingEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Logic::Streaming::StreamingEffect::`scalar deleting destructor'",
+      "x360_address": "0x826E24B8",
+      "byte_match": true,
+      "evidence": "ARTIST 826E24B8 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Logic::Streaming::StreamingEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::Engines::BoostEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Engines::BoostEffect::`scalar deleting destructor'",
+      "x360_address": "0x826E43A0",
+      "byte_match": true,
+      "evidence": "ARTIST 826E43A0 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::Engines::BoostEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::Deformation::DeformationEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Deformation::DeformationEffect::`scalar deleting destructor'",
+      "x360_address": "0x826E4C00",
+      "byte_match": true,
+      "evidence": "ARTIST 826E4C00 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::Deformation::DeformationEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::Wheels::RoadnoiseEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Wheels::RoadnoiseEffect::`scalar deleting destructor'",
+      "x360_address": "0x826E5AC8",
+      "byte_match": true,
+      "evidence": "ARTIST 826E5AC8 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::Wheels::RoadnoiseEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnSound::Vehicles::Wheels::AISkidEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Wheels::AISkidEffect::`scalar deleting destructor'",
+      "x360_address": "0x826E5E88",
+      "byte_match": true,
+      "evidence": "ARTIST 826E5E88 (132 B, frame) is the deleting destructor ARTIST exports as `BrnSound::Vehicles::Wheels::AISkidEffect::`vector deleting destructor'. The native tree's `scalar deleting destructor' of the same class compiles byte-identical to it in BrnSoundUnity.cpp: every instruction word, call target and literal-pool value (measured exact with this alias applied in memory, msgs/physnd-r17/namecheck.py).",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp"
+    },
+    "BrnPhysics::Deformation::WheelPhysicalStates::oper": {
+      "symbol": "??4WheelPhysicalStates@Deformation@BrnPhysics@@QAAAAU012@ABU012@@Z",
+      "x360_address": "0x825C0A00",
+      "byte_match": true,
+      "evidence": "ARTIST 825C0A00 (304 B, export name truncated to BrnPhysics::Deformation::WheelPhysicalStates::oper) is WheelPhysicalStates::operator=: DeformationOutputInterfaceForEntityModules::operator= 0x827A96D0 calls it at 0x827A9720 and differs from ours only by that callee's name (97.9, wrong call at +0x50). Our object defines operator= with the same size (304 B).",
+      "file": "GameSource/Physics/DeformationManager/SharedIO/BrnDeformationOutputInterface.cpp"
+    },
+    "BrnSound::Vehicles::Environment::AmbienceControl::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Environment::AmbienceControl::`scalar deleting destructor'",
+      "x360_address": "0x826B9558",
+      "byte_match": true,
+      "name_evidence": true,
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "ARTIST 826B9558 is the deleting destructor ARTIST's name pack labels `vector deleting destructor'; its secondary vtable's adjustor thunk branches to it. The XDK defines ??_E as a weak external defaulting to the class's ??_G (bytematch e97764b5c), so the native `scalar deleting destructor' is the body both slots reach; validated exact against this address in BrnSoundUnity.cpp (conductor, 2026-12-07)."
+    },
+    "BrnSound::Vehicles::Engines::DualGinsuExhaustEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Engines::DualGinsuExhaustEffect::`scalar deleting destructor'",
+      "x360_address": "0x826EC000",
+      "byte_match": false,
+      "name_evidence": true,
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "ARTIST 826EC000 is the deleting destructor ARTIST's name pack labels `vector deleting destructor'; its secondary vtable's adjustor thunk branches to it. The XDK defines ??_E as a weak external defaulting to the class's ??_G (bytematch e97764b5c), so the native `scalar deleting destructor' is the body both slots reach; name evidence only: the body still differs (the base-destructor chain), so it reads nonmatching under its scalar name (conductor, 2026-12-07)."
+    },
+    "BrnSound::Vehicles::Wheels::JunkyardInAirEffect::`vector deleting destructor'": {
+      "symbol": "BrnSound::Vehicles::Wheels::JunkyardInAirEffect::`scalar deleting destructor'",
+      "x360_address": "0x826FDBD8",
+      "byte_match": false,
+      "name_evidence": true,
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "ARTIST 826FDBD8 is the deleting destructor ARTIST's name pack labels `vector deleting destructor'; its secondary vtable's adjustor thunk branches to it. The XDK defines ??_E as a weak external defaulting to the class's ??_G (bytematch e97764b5c), so the native `scalar deleting destructor' is the body both slots reach; name evidence only: the body still differs (the base-destructor chain), so it reads nonmatching under its scalar name (conductor, 2026-12-07)."
     }
   },
   "sdk_entry_groups": {
@@ -35581,10 +35654,10 @@
     },
     "0x82881DF8": {
       "exported_name": "sub_82881DF8",
-      "symbol": "CgsNetwork::PackOrUnpackDateAndTime",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
       "size": 772,
       "tu": "src/GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
-      "evidence": "ARTIST LiveRevengeSyncMessage::PackOrUnpack calls at 0x825804DC with Message this and the copied DateAndTime. ARTIST exchanges seconds, minutes, hours, day, month, and year in that order via CgsSystem::DateAndTime methods, verifies the invalid mode at CgsMessage.cpp:1377, and agrees at all 772 native bytes with call and data relocs verified."
+      "evidence": "Re-key of the free-function spelling the ledger holds. DWARF CgsMessage.h:1134 declares the member PackOrUnpack(DateAndTime *) (definition CgsMessage.cpp:1278; _compile/CgsNetworkUnity.cpp:5864). The tree defines it as that member now (this = the message in r3, as ARTIST's body takes it). (net lane round 22 re-key; was CgsNetwork::PackOrUnpackDateAndTime)"
     },
     "0x82580480": {
       "exported_name": "sub_82580480",
@@ -41978,10 +42051,10 @@
     },
     "0x8288EA60": {
       "exported_name": "sub_8288EA60",
-      "symbol": "CgsNetwork::PackOrUnpackTime",
+      "symbol": "CgsNetwork::Message::PackOrUnpack",
       "size": 16,
       "tu": "src/GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp",
-      "evidence": "The f32-resolution overload PackOrUnpackTime(Message*, CgsSystem::Time*, f32 lfResolution) (CgsMessage.h declares both overloads; ours at CgsMessage.cpp:525 returns PackOrUnpackTime(lpMessage, lpTimeField, 0, 0x7FFFFFFF, lfResolution)). ARTIST 0x8288EA60 is `lis r6,0x7FFF; li r5,0; ori r6,r6,0xFFFF; b sub_8288E7C0`, the same tail call with the seconds range [0, INT_MAX]. Its only ARTIST caller is BrnNetwork::PlayerFinishedRoundMessage::PackOrUnpack 0x8257A1E8 (call at 0x8257A24C, f1 = BrnNetwork::KF_NETWORK_TIME_ACCURACY), exactly where our source calls PackOrUnpackTime(this, &mFinishTime, <resolution>). net_r8_bodyeq reports EXACT against 0x8288EA60 for ours (16 B, the call to the unnamed 5-argument overload 0x8288E7C0 counted unverified)."
+      "evidence": "Re-key of the free-function spelling the ledger holds. DWARF CgsMessage.h:1119 declares it as the member PackOrUnpack(Time *, float_t) (definition CgsMessage.cpp:1261; _compile/CgsNetworkUnity.cpp lists CgsNetwork::Message::PackOrUnpack(Time * lpTime, float_t lfMaxAcceptableErrorForFraction)). The tree defines it as that member now: a tail call into the four-argument Time overload with seconds [0, 0x7FFFFFFF] (`li r5,0; lis/ori r6,0x7FFFFFFF; b 0x8288E7C0`). (net lane round 22 re-key; was CgsNetwork::PackOrUnpackTime)"
     },
     "0x8243AB68": {
       "exported_name": "sub_8243AB68",
@@ -42631,6 +42704,30 @@
       "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostPhysics::GetGameEventQueue",
       "size": 168,
       "evidence": "Write accessor of mGameEventQueue (this + 853600), assert line 0x252 = 594 = DWARF :585 + 9. PostPhysicsUpdate calls it at 0x82307690, 0x823076A4, 0x823078A0 and 0x82307910 (UpdateCurrentWorldRegion, UpdateHidingEvents, AirTimeManager::Update, TrafficCheckManager::Update)."
+    },
+    "0x8252DAB8": {
+      "exported_name": "sub_8252DAB8",
+      "symbol": "ICE::ICEAuthor::GetIntervalKey",
+      "size": 80,
+      "evidence": "Same instruction sequence as ICETake::GetIntervalKey 0x8252D730 with the take at author + 0x28 (lhz 0xFE / 0xFC / 0x104 against 0xD6 / 0xD4 / 0xDC): interval below 1 returns 0, an interval at the end returns keys - 2 (extsh), else the stored key index. Only caller: ICEAuthor::InsertTakeSegment 0x8253D418, `mr r3,r31 ; li r4,0xa ; mr r5,<interval> ; bl` at 0x8253D504 and 0x8253D5B4 (the assembly channel, 10)."
+    },
+    "0x8252DB08": {
+      "exported_name": "sub_8252DB08",
+      "symbol": "ICE::ICEAuthor::GetIntervalStart",
+      "size": 108,
+      "evidence": "Interval start parameter of channel r4: interval below 1 returns 0.0f (word 0x82001CC0), an interval at or past the channel's interval count (lhz 0xFE) returns 1.0f (0x82001C98), else the stored u16 parameter times 1/65535 (0x8207AD48). Callers: ICEAuthor::JumpToPreviousKey 0x82538070 (`li r4,0 ; bl` at 0x82538168 / 0x8253818C, the primary channel) and ICEAuthor::InsertTakeSegment 0x8253D418 (`li r4,0xa ; bl` at 0x8253D4B0 / 0x8253D4C8 / 0x8253D560 / 0x8253D578)."
+    },
+    "0x8252DB78": {
+      "exported_name": "sub_8252DB78",
+      "symbol": "ICE::ICEAuthor::GetIntervalEnd",
+      "size": 116,
+      "evidence": "0x8252DB08's body for interval + 1 (`addi r9,r10,1 ; clrlwi r11,r9,16` first). Only caller: ICEAuthor::JumpToNextKey 0x825381C0, `li r4,0 ; bl` at 0x8253825C and 0x82538288 (the primary channel)."
+    },
+    "0x8252DBF0": {
+      "exported_name": "sub_8252DBF0",
+      "symbol": "ICE::ICEAuthor::GetIntervalBracket",
+      "size": 120,
+      "evidence": "ICETake::GetIntervalBracket 0x8252D780's body with the take at author + 0x28: the sentinel 0xFFFF stores 0.0f / 1.0f through the two out pointers, else two calls to ICE::ICEChannel::GetIntervalParameter 0x8252BF10 (interval + 1 stored through r7 first, then the interval through r6). Only caller: ICEAuthor::SetParameterChange 0x82537EA8, `li r4,0 ; mr r3,r31 ; bl` at 0x82537F48 (the primary channel's bracket, the out pointers at sp+0x58 / sp+0x5C)."
     }
   },
   "native_leaf_functions": {
