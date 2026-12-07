@@ -26052,6 +26052,24 @@
       "caller": "0x822CD3E8",
       "call_site": "0x822CD4A4",
       "evidence": "DecFIGS _compile/BrnGameStateUnity.cpp:7485–7498 names the caller and accessor. ARTIST 0x822C9B68 loads assert line 563 and 0x822C9B70 loads the absolute ResourcePtr path at 0x8201AE48. The new const-provider object compares exact for all 160 bytes and both strings. The mutable line-544 accessor at 0x826790C0 still uses the relative path."
+    },
+    "BrnProgression::ProgressionManager::GetOnlin": {
+      "symbol": "BrnProgression::ProgressionManager::GetOnlineEventModeTypeFromRaceEventData",
+      "x360_address": "0x82359960",
+      "byte_match": true,
+      "evidence": "The export name is truncated at 44 characters. DWARF BrnProgressionManager.h:603 declares `EGameModeType GetOnlineEventModeTypeFromRaceEventData(RaceEventData::EOnlineModeType)`, the online twin of GetEventModeTypeFromRaceEventData (ARTIST 0x82359850, the offline map, exported as ...::GetEvent). The body is the three-case map 0 -> 10, 1 -> 11, 2 -> 13 with the streamed default-arm assert 'I dont know what this game type is! Maybe its new mode and needs adding this switch statement?' on BrnProgressionManager.cpp:947, no this pointer in r3. The native body (188 B, static, u32 argument) equals the address word for word outside its relocation fields."
+    },
+    "BrnResource::GameDataIO::Inpu": {
+      "symbol": "BrnResource::GameDataIO::InputBuffer::GetAttribSysRequestInterface",
+      "x360_address": "0x82664038",
+      "byte_match": true,
+      "evidence": "The export name is truncated at 29 characters. It is the read-locked const twin of InputBuffer::GetAttribSysRequestInterface 0x823B1830 (the write-locked accessor, exported under the full name): the same body shape returning the embedded AttribSysRequestInterface at this+32788, the streamed assert 'Not locked for reading' on BrnGameDataModuleIO.h:233 (the write twin's is on :226). The native const overload (168 B) equals the address word for word outside its relocation fields (cmpaddr.py, exact 100.0)."
+    },
+    "BrnGameState::GameStateModuleIO::PostWorldInput": {
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetGameEventQueue",
+      "x360_address": "0x823B91B0",
+      "byte_match": true,
+      "evidence": "The export name is truncated at 47 characters. It is the write-locked non-const twin of PostWorldInputBuffer::GetGameEventQueue const 0x8231D0C8 (read lock, assert line 195): the streamed assert 'Not locked for writing' on BrnGameStateModuleIO.h:196, then the address of the embedded GameEventQueue at this+0xA4B0. The native non-const overload (168 B) equals the address word for word outside its relocation fields (cmpaddr.py, exact 100.0)."
     }
   },
   "sdk_entry_groups": {
