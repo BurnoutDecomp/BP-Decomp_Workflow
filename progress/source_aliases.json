@@ -1872,6 +1872,23 @@
         "BrnNetwork::NetworkNotificationManagerBase::Construct"
       ],
       "evidence": "ICF fold of the 8-byte setter `stw r4,4(r3); blr` ARTIST names Nicotine::IDynamicMixer::SetCameraState. BrnNetworkManager::Construct 0x8258C6C0 calls 0x825487C0 at 0x8258D370 with r3 = this+0x3D108 (mNetworkNotificationManager) and r4 = the network module, where our Construct calls NetworkNotificationManagerBase::Construct(BrnNetworkModule*); that body (store mpNetworkModule at +4) is byte-identical to this address (net lane round 23, msgs/net-r23-requests.json)."
+    },
+    "0x827DE160": {
+      "exported_name": "CgsNetwork::ServerInterfacePlayerInfo::`vector deleting destructor'",
+      "aliases": [
+        "CgsNetwork::ServerInterfacePlayerInfo::`scalar deleting destructor'"
+      ],
+      "evidence": "Same address as the functions entry above (the vector and scalar deleting destructors of one class are identical code and fold; the map labels the address with the vector form, our compile emits the scalar form). Holders: PlayerInfo vtable 0x820CF4F0 slot 0 (slot 1 = ServerInterfacePlayerInfo::OnEvent) and the table 0x821D7630 slot 0."
+    },
+    "0x82676600": {
+      "exported_name": "CgsResource::ResourceIO::FileSystemStatusInterface::Construct",
+      "aliases": [
+        "BrnResource::HudMessageController::Construct"
+      ],
+      "size": 12,
+      "caller": "0x82671B90",
+      "call_site": "0x82671D20",
+      "evidence": "ARTIST GameDataModule::Construct loads this+0x65950 at 0x82671D18 and 0x82671D1C before calling this address. PrepareHudMessages 0x8266C8E0 forms the same offset at 0x8266CB10 and 0x8266CB18 and calls HudMessageController::AddMessages at 0x8266CB1C. DecFIGS BrnHudMessageController.cpp declares Construct. The XDK body exactly reproduces the 12-byte store of false to mbMessagesUsed."
     }
   },
   "xdk_functions": {
@@ -25918,9 +25935,10 @@
       "symbol": "BrnParticle::BrnVFXMeshCollectionResourceType::GetSerialisedResourceDescriptor",
       "file": "SharedClasses/Graphics/BrnVFXMeshCollectionResourceType.cpp",
       "x360_address": "0x8267C3F8",
-      "byte_match": false,
+      "size": 140,
+      "byte_match": true,
       "name_evidence": true,
-      "evidence": "ARTIST GetSerialisedResourceDescriptor vtable slot 0x820A1740 points to 0x8267C3F8 and follows 0x82675908 (BrnVFXMeshCollectionResourceType::GetTypeID). Fresh XDK COFF comparison at the attested address is 71.8, 172 B versus 140 B."
+      "evidence": "Descriptor slot 0x820A1740 follows GetTypeID 0x82675908. DecFIGS _compile/BrnSharedClassesUnity.cpp:6531 names this override. Fresh XDK COFF comparison is exact. The two string relocations match the ARTIST path at 0x820A7938 and message at 0x820A7910. Assert line 211 is loaded at 0x8267C414."
     },
     "BrnParticle::VFXPropCollectionResourceType::GetSerialisedResourceD": {
       "symbol": "BrnParticle::VFXPropCollectionResourceType::GetSerialisedResourceDescriptor",
@@ -25984,6 +26002,20 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST calls the accessor at 0x824FF2DC from ProfileManager::ReadProfileData and at 0x82513F6C from ProfileManager::ReportTaskCompleted. Both paths use the profile upgrade resource slot, declared as ResourcePtr<BrnProgression::ProfileUpgradeTable> in BrnGuiProfile.h. The callee asserts the main memory resource at CgsResourcePtr.h line 581 at 0x824FBE58 and returns the first pointer word at 0x824FBE6C."
+    },
+    "CgsNetwork::ServerInterfacePlayerInfo::`vector deleting destructor'": {
+      "symbol": "CgsNetwork::ServerInterfacePlayerInfo::`scalar deleting destructor'",
+      "file": "GameSource/Network/BrnServerInterface.cpp",
+      "x360_address": "0x827DE160",
+      "byte_match": true,
+      "evidence": "The compiler-generated deleting destructor of ServerInterfacePlayerInfo (DWARF CgsServerInterfacePlayerInfo.h:293 declares the destructor implicit, like the sibling components'). ARTIST's map names the address with the vector form; the 72 B body stores the ServerInterfaceComponent vtable (off_820CDBF8), tests the delete flag (clrlwi r10,r4,31) and calls operator delete, returning this; it is held by the PlayerInfo vtable 0x820CF4F0 slot 0 and the table 0x821D7630 slot 0, and the sibling deleting destructors 0x827DE1A8 / 0x827DE1F0 / 0x827DE238 / 0x827DE280 / 0x827DE310 follow it and are exact under the scalar name. Our compile (BrnServerInterface.cpp, x360 144c05d64) emits CgsNetwork::ServerInterfacePlayerInfo::`scalar deleting destructor' at 72 B, exact against this address (tools/bytematch compare of the cached object: exact 100.0, 72 B). The tree previously defined ~ServerInterfacePlayerInfo out of line in another TU, so the deleting destructor called it (80 B); that definition is gone in 144c05d64."
+    },
+    "CgsNetwork::ServerInterfaceGameSearchParamsX360": {
+      "symbol": "CgsNetwork::ServerInterfaceGameSearchParamsX360::operator=",
+      "file": "GameSource/Unity/BrnNetworkManagerUnity.cpp",
+      "x360_address": "0x825505A8",
+      "byte_match": true,
+      "evidence": "The export name is the class name with its '::operator=' cut off (a truncated name): the 300 B body copies this+4 / +8 / +0xC / +0x10 (four words), the byte at +0x14 and ten 8-byte {lwz,lwz / stw,stw} entries at +0x18..+0x68 plus the count word at +0x68 (the vptr at +0 is not copied), i.e. the compiler-generated copy assignment of CgsNetwork::ServerInterfaceGameSearchParamsX360 (base members miNumGames .. mbReturnPlayers, then the context payload). Its only ARTIST caller is BrnNetwork::GameSearchParamsBase::operator= 0x8255EA80 (`bl 0x825505A8` at 0x8255EA9C, xrefs_to), where ours calls CgsNetwork::ServerInterfaceGameSearchParamsX360::operator=. With the payload typed as ten 8-byte records (x360 push after 144c05d64) our implicit operator= is 300 B and exact against this address (net23_cmp.py on BrnNetworkManagerUnity.cpp / BrnNetworkStateManager.cpp: exact 100.0, calls_wrong=[]); GameSearchParamsBase::operator= then reads 96.4 in the unity with calls_wrong the call name only, so this alias also takes it to exact."
     }
   },
   "sdk_entry_groups": {
@@ -43488,6 +43520,13 @@
       "symbol": "BrnNetwork::BrnNetworkModuleIO::TelemetryData::AddParameter",
       "size": 76,
       "evidence": "DWARF BrnNetworkSharedIO.h (TelemetryData::AddParameter, :553 const char* / :562 / :570 / :575 Vector3 / :688 lacBuffer) and the sibling AddParameter(const char*) at 0x82354010 that this function calls (xrefs_from) ARTIST: SPrintf(buf, 16, \"%i\", liParam) then 0x82354010. EXACT against this address (net23_cmp.py BrnNetworkSharedIO.cpp TelemetryData::AddParameter 82354200: exact 100.0, 76 B)."
+    },
+    "0x82B64070": {
+      "exported_name": null,
+      "symbol": "renderengine::MeshHelper::GetResourceDescriptor",
+      "size": 152,
+      "evidence": "Called once from PfxHelper::PfxHelper 0x824085E4 as `bl sub_82B64070` with r3 = a 4-word rw::ResourceDescriptor out parameter (sp+0x280) and r4 = the MeshHelper::Parameters block built just before (sp+0x230: a 16-word vertex-buffer pointer list plus one more list, the vertex buffer stored at word 1); its result is the descriptor handed to the allocator's virtual (slot +0x10) before MeshHelper::Initialize 0x82B63EB8. Body: count the non-null entries of the two pointer lists (the first bounded by 16, the second by 1), the size is (count + 2) * 4 with alignment 4, and the descriptor's four base-resource slots are zeroed / 1-initialised (`li 1 ; li 0` x4) before the size / alignment pair is stored as one doubleword: DWARF meshHelper.h:123 declares MeshHelper::Parameters and the static GetResourceDescriptor(const Parameters&) beside Initialize (the PfxHelper constructor's local meshStateResDesc :165 is its result).",
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp"
     }
   },
   "native_leaf_functions": {
