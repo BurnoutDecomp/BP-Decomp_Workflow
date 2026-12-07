@@ -43797,6 +43797,22 @@
       "tu": "src/GameSource/Sound/Collision/BrnCollisionStateManager.cpp",
       "caller": "0x826F8F20",
       "call_site": "0x826F937C"
+    },
+    "0x82326878": {
+      "exported_name": "sub_82326878",
+      "symbol": "BrnGameState::ScoringSystem::GetPlayerDisconnected",
+      "size": 136,
+      "evidence": "DWARF BrnScoringSystem.h:907 declares `bool GetPlayerDisconnected(EActiveRaceCarIndex) const` (the by-player-id overload at :911 is the named 0x8231DA00). The body's assert names that header (line 1900, the range check on the active race-car index) and it calls the const GetCarData (0x8231DC18) twice, once for the null test and once for the read of the disconnected byte at +0x69. ARTIST inlines it into ModeManager::HandleOnlineTeamCheckForModeFinished (0x82328910, exact now) and calls this standalone copy from StartModeIntro 0x82343018, SendModeStopMessages 0x8234BEC0 and HandleNewHostEvent 0x8234CC48. The native header-inline member compiles to this address word for word (136 B).",
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp"
+    },
+    "0x82679020": {
+      "exported_name": "CgsContainers:",
+      "symbol": "CgsResource::ResourcePtr<CgsContainers::Dictionary<ICE::ICETakeData>>::GetMemoryResource",
+      "size": 160,
+      "tu": "src/SharedClasses/DataLists/ICEList.cpp",
+      "caller": "0x8267BD18",
+      "call_site": "0x8267BDC8",
+      "evidence": "The mutable (non-const) overload; IDA truncates its export to CgsContainers:. ARTIST 0x8267BDC8 branches to this extent. The callee loads line 581 at 0x826790A0 and calls FireAssert at 0x826790AC. DecFIGS ICEList.h:62 gives a mutable resource reference and PS3 0x8197C0 identifies the mutable call. The distinct const copy at 0x82678F80 asserts at line 599 and has its own registry entry. Pairing: both overloads share one normalized name, and measure_object pairs each emitted body with its best-scoring ARTIST address, so the exact const copy keeps 0x82678F80."
     }
   },
   "native_leaf_functions": {
