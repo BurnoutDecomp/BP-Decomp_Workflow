@@ -78,19 +78,18 @@ Not for:
 
 | Verdict | Meaning |
 |---|---|
-| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from; every pooled string literal (`??_C@...`: an assert's file and message, a format) holds the same bytes, terminator included, at the address ARTIST loads. |
+| `exact` | Same length; every instruction word identical outside the fields our object's relocations fill in at link time; every call relocation names the function ARTIST calls there (when ARTIST names it); every literal-pool constant (`__real@...`, `__xmm@...`) holds the same value at the address ARTIST loads it from; every pooled (`??_C@...`) or unpooled `/GF-` (`$SG<N>`) string literal (an assert's file and message, a format) holds the same bytes, terminator included, at the address ARTIST loads. |
 | `nonmatching` | A body compiles and pairs by name, but differs. `score` is the fuzzy instruction match (0-100), address-shaped fields abstracted on both sides. Only `exact` scores 100. |
 | `missing` | A named game function no object of the native tree defines. |
 | `sdk` | Byte-identical to code the XDK provides: a function of its `lib/xbox` libraries, one of the CRT's register save/restore entry points (`__savegprlr_N`, `__restfpr_N`, ...), or a XEX import stub the linker emits for a kernel, XAM or network import. Linked, never written. |
 | `unnamed` | Not yet named in the ledger: nothing can pair with it until it is. |
 | `unpaired` | (records only) a function our object defines with no ARTIST function of that name: inlined on the console, a helper of ours, or a name that differs. Not progress either way. |
 
-What `exact` does **not** check: data relocations other than literal pools and string literals
-are masked (a store to the wrong global matches if the instruction is the same; so does a string
-outside the XDK's `??_C@` pool, such as DirtySDK's `/GF-` literals, or a reference into the middle of
-a literal), and a call to an ARTIST function
-with no name is counted as unverified, not wrong. Read the `calls_unverified` and
-`data_unchecked` counts in the record before calling a function finished.
+What `exact` does **not** check: data relocations other than literal pools, pooled `??_C@`
+strings and unpooled `/GF-` `$SG<N>` strings are masked (a store to the wrong global matches if
+the instruction is the same, as does a reference into the middle of a `??_C@` literal), and a
+call to an ARTIST function with no name is counted as unverified, not wrong. Read the
+`calls_unverified` and `data_unchecked` counts in the record before calling a function finished.
 
 ## The loop
 
@@ -201,21 +200,75 @@ with no name is counted as unverified, not wrong. Read the `calls_unverified` an
   maintainer asking for it ([`x360-toolchain`](../x360-toolchain/SKILL.md) explains why).
 - Never use the PC build (`build exe`, `tools/build/`) or its compile gate for native code.
 
+## Guardrails and small-model workflow
+
+Mechanical checks enforce source fidelity before code is committed or pushed, allowing smaller
+models to work safely on bounded `.cpp`-only slices:
+
+- **Fidelity lint (`work match lint`)**:
+  - **What it flags:** inline asm outside the D13 macro, codegen `#pragma`s, IDA placeholder
+    identifiers, retired or `__FILE__` assert forms, lone backslashes in path strings, uncited
+    float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20).
+  - **Strict profile:** with `--profile strict`, or a `<tree>/.lane-profile` file holding
+    `strict`, it also bans all inlining directives, `volatile`, casts/`goto`/`friend`,
+    `FAKEMATCH`, header edits, new headers, and paths outside `<tree>/.lane-scope`.
+  - **Evidence comment:** the whole comment block directly above the line counts, not only its
+    nearest lines.
+  - **Moved lines:** a line the same change removes elsewhere was moved (a body moved into its
+    header, a reordered block), so its content is not re-linted.
+  - **From the pre-commit hook** (`tools/githooks/pre-commit`, on staged `x360` commits):
+    - It **blocks** a strict lane.
+    - It only **warns** a standard lane until the maintainer turns enforcement on, either
+      `git -C b5-x360 config bytematch.lintEnforce true` for every checkout of the native
+      repository, or `BP_BYTEMATCH_LINT=enforce` for one shell. Every lane worktree runs the main
+      checkout's hooks, so enforcement starts only between lane rounds, once the lint is quiet on
+      their recent landed work.
+    - A warning is a review item: fix it or cite the evidence; do not ignore it.
+    - Override for one deliberate maintainer commit: `BP_ALLOW_BYTEMATCH_LINT=1`.
+- **Regression and symbol gate (`work match check`)**: compiles changed sources, header
+  dependents and owning unity TUs, blocks any exact regression, any vanished `(no longer defined)`
+  exact address with no surviving holder, and any new `sdk`-category reimplementation; flags
+  unverified/unchecked growth (`--strict-verify` fails on it).
+- **Single-call dossier (`work match dossier NAME [--compile] [--micro-brief]`)**: assembles
+  ARTIST metadata, owning unity TU, current C++ body, DecFIGS DWARF locals/calls/linkage,
+  decoded `.rdata`/`.data` constants, decoded `FireAssert` sites, optional PS3 line order, and
+  automated diff diagnostics (`work match diff --diagnose`).
+- **Bounded small-model loop (`work match next --tier small|assert-only`, `work match try NAME`)**:
+  - **Candidates:** non-VMX, high-score, `.cpp`-only functions.
+  - **Iteration:** inside a single-file edit radius, with strict lint and hard attempt /
+    lint-failure limits.
+  - **Auto-revert on exhaustion:** it restores the file **byte for byte** to the session's revert
+    point, never simply to HEAD:
+    - `try NAME --begin`, run before editing, snapshots the file as it is.
+    - Otherwise a file equal to HEAD is its own revert point.
+    - A file still holding an earlier exact function's uncommitted edit reverts to that accepted
+      snapshot, valid while HEAD has not moved under it.
+    - A file with edits of unknown origin is refused, unchanged.
+  - **Escalation and export:** structured escalation (`--escalate`) and optional patch export
+    (`--save-patch`), so workers never run raw `git push` or `rebase`.
+  - **Before merging a batch:** run `work match review-packet` to hand the diffs and DWARF ground
+    truth to a strong-model fidelity reviewer.
+
 ## Tools
 
 | Tool | Use |
 |---|---|
 | `work match setup` | XDK, worktree, ARTIST image, universe: what is missing |
-| `work match next [-n N] [--missing] [--area A]` | the next functions worth matching |
+| `work match next [-n N] [--missing] [--area A] [--tier small\|assert-only]` | the next functions worth matching (optionally filtered for small models or assert-only fixes) |
 | `work match show NAME` | a function's verdict, record, commit and details (`calls_wrong`, `data_wrong`) |
-| `work match diff NAME [--source S] [--compile]` | our instructions beside ARTIST's, for one function |
+| `work match diff NAME [--source S] [--compile] [--diagnose]` | our instructions beside ARTIST's, optionally with automated pattern diagnostics |
+| `work match dossier NAME [--source S] [--compile] [--micro-brief]` | pre-assembled brief: DWARF locals/calls, decoded constants/asserts, unity TU, annotated diff |
+| `work match lint [--staged \| --diff [BASE] \| --files ...] [--profile standard\|strict]` | mechanical fidelity, DWARF-local (D20), directive, assert and `.lane-scope` linter |
+| `work match check [SRC...] [--header H] [--changed] [--lint] [--strict-verify]` | regression, unity/header dependent, global symbol-survival and SDK-reimplementation gate |
+| `work match try NAME [--begin] [--max-attempts 5] [--escalate REASON] [--save-patch DIR]` | bounded small-model iteration loop with single-file edit radius, strict lint and byte-exact auto-revert (`--begin` before editing sets the revert point) |
+| `work match review-packet [--base REV] [--head REV] [--out FILE]` | pre-merge fidelity review packet pairing diffs with lint results and DWARF locals/calls |
 | `work match compile SRC... / --all` | compile into the local object cache (`b5-x360/build/x360/bytematch/`) |
 | `work match measure SRC... [--compile] [--record]` | every function of those objects against ARTIST |
 | `work match refresh [--record]` | recompile and re-measure whatever changed; with `--record`, write the ledger |
 | `work match record [--pull] [--stage \| --commit \| --push] [--allow-loss]` | the recorder's step: `refresh --record` at the pushed head, the exact-count comparison with HEAD (exit 3 on a lost function), the ledger paths staged, committed with the totals and trailer, pushed |
 | `work match status` | the summary of the committed records, locally |
 | `work match gaps [-n N]` | audit bytes outside catalogued function ranges in the mapped ARTIST text span |
-| `tools/bytematch/` | the implementation: `coff.py`, `artist.py`, `compare.py`, `sdk.py`, `ledger.py`, `bytematch.py` |
+| `tools/bytematch/` | the implementation: `coff.py`, `artist.py`, `compare.py`, `sdk.py`, `ledger.py`, `dwarf.py`, `lint.py`, `check.py`, `dossier.py`, `worker.py`, `bytematch.py` |
 | `tools/bytematch/wine.py` | the server's measurer (in the `tools/bytematch/docker` image); `export-xdk` and `export-image` make its inputs |
 | `tools/bytematch/remote.py` | CI's side: ask the server to measure a commit, check and adopt its records |
 | `python tools/re/ppcdis.py <addr>` | ARTIST disassembly straight from the image |
