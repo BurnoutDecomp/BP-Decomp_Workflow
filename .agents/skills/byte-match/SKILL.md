@@ -101,7 +101,16 @@ call to an ARTIST function with no name is counted as unverified, not wrong. Rea
    `work match next --missing` the smallest functions with no body; `--area` narrows either.
    `work match show NAME` prints a function's ledger row and the record that holds it. Finish an
    object at a time where you can: one record, one landing.
-4. Read the console. The assembly is authoritative: `.ida-exports/BURNOUT_X360_ARTIST.XEX/0x<addr>.json`
+4. **Start every function with `work match dossier NAME --compile`** (the maintainer's rule).
+   - What you get, in one call of a few seconds:
+     - ARTIST's row and the owning unity TU;
+     - DWARF's signature, allowed locals and call list;
+     - decoded constants and asserts with their addresses;
+     - our body and the annotated diff with automated diagnoses.
+   - Why first: it replaces most separate reads, is faster and cheaper, and puts the evidence in
+     front of you before you edit.
+   - Read further only for what it does not answer.
+   Then read the console. The assembly is authoritative: `.ida-exports/BURNOUT_X360_ARTIST.XEX/0x<addr>.json`
    (a local input), or `python tools/re/ppcdis.py <addr>` when the export has a hole. Pseudocode
    is a hint; signatures and calling conventions come from the asm ([`console-evidence`](../console-evidence/SKILL.md)).
 5. Find the source. A measured function's record names its file. A missing one goes where its
