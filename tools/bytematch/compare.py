@@ -21,7 +21,7 @@ import difflib
 import re
 import struct
 
-from coff import (Function, ObjectFile, RELOC_FIELD, NOT_A_FIELD, REL_REL24, REL_REL14,
+from coff import (Function, ObjectFile, resolve_symbol, RELOC_FIELD, NOT_A_FIELD, REL_REL24, REL_REL14,
                   REL_REFHI, REL_REFLO, REL_ADDR32, be_words, function_unwind_records)
 from artist import Artist, demangle, normal_name
 
@@ -95,6 +95,17 @@ def refhi_lo_address(high_word, low_word):
 def symbol_name(obj: ObjectFile, index: int) -> str:
     sym = obj.symbols.get(index)
     return sym.name if sym else "?"
+
+
+def call_names(obj: ObjectFile, index: int) -> list:
+    """The names a call through symbol `index` can be checked under. A weak external with nothing
+    defining it strongly is bound by the linker to its default symbol, so the one body it reaches
+    carries both names (the default first): ARTIST's name pack may label it by either."""
+    names = [symbol_name(obj, index)]
+    bound = resolve_symbol(obj.symbols, index)
+    if bound is not None and bound.name != names[0]:
+        names.insert(0, bound.name)
+    return [normal_name(demangle(name)) for name in names]
 
 
 def ours_tokens(fn: Function, obj: ObjectFile, words, masks):
@@ -221,11 +232,12 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
         if reloc.type in (REL_REL24, REL_REL14):
             mask = 0x03FFFFFC if reloc.type == REL_REL24 else 0x0000FFFC
             target = branch_target(theirs[i], address + 4 * i, mask)
-            ours_name = normal_name(demangle(symbol_name(obj, reloc.symbol)))
+            ours_names = call_names(obj, reloc.symbol)
+            ours_name = ours_names[0]
             name = artist.name_at(target)
             if name is None:
                 result.calls_unverified += 1
-            elif artist.matches_name(target, ours_name):
+            elif any(artist.matches_name(target, candidate) for candidate in ours_names):
                 result.calls_checked += 1
             else:
                 result.calls_wrong.append({"at": reloc.offset, "ours": ours_name, "artist": name})

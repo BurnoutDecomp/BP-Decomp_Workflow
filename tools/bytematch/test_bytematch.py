@@ -102,21 +102,25 @@ def test_image_reader_keeps_segment_precedence_across_slices(tmp_path, monkeypat
         rd(2, 5)
 
 
-def make_object(functions, extra_symbols=()):
+def make_object(functions, extra_symbols=(), weak=None):
     """A minimal PowerPC COFF: one COMDAT .text per function.
 
     functions: [(name, [words], [(offset, symbol_name, type)])]; relocation targets that
-    are not functions become undefined externals.
+    are not functions become undefined externals. weak: {name: default name}, weak externals
+    (storage class 105, one auxiliary record naming the default) placed after every other symbol.
     """
+    weak = dict(weak or {})
     names = [f[0] for f in functions]
     externals = []
     for _, _, relocs in functions:
         for _, target, _ in relocs:
-            if target not in names and target not in externals:
+            if target not in names and target not in externals and target not in weak:
                 externals.append(target)
     externals += [s for s in extra_symbols if s not in externals]
     symbols = names + externals
     index = {name: i for i, name in enumerate(symbols)}
+    for k, name in enumerate(weak):
+        index[name] = len(symbols) + 2 * k
     nsec = len(functions)
     header_size, section_size = 20, 40
     pos = header_size + nsec * section_size
@@ -141,7 +145,18 @@ def make_object(functions, extra_symbols=()):
             symtab += field + struct.pack("<IhHBB", 0, i + 1, 0x20, coff.CLASS_EXTERNAL, 0)
         else:
             symtab += field + struct.pack("<IhHBB", 0, 0, 0x20, coff.CLASS_EXTERNAL, 0)
-    head = struct.pack("<HHIIIHH", coff.MACHINE_PPCBE, nsec, 0, symptr, len(symbols), 0, 0)
+    for name, default in weak.items():
+        raw = name.encode()
+        if len(raw) <= 8:
+            field = raw.ljust(8, b"\0")
+        else:
+            field = struct.pack("<II", 0, 4 + len(strtab))
+            strtab += raw + b"\0"
+        symtab += field + struct.pack("<IhHBB", 0, 0, 0x20, coff.CLASS_WEAK_EXTERNAL, 1)
+        # IMAGE_AUX_SYMBOL_WEAK_EXTERN: TagIndex, Characteristics (3 = SEARCH_ALIAS), padding.
+        symtab += struct.pack("<II10x", index[default], 3)
+    nsym = len(symbols) + 2 * len(weak)
+    head = struct.pack("<HHIIIHH", coff.MACHINE_PPCBE, nsec, 0, symptr, nsym, 0, 0)
     sect = b""
     for (rptr, rsize, relptr, nrel) in sections:
         sect += b".text\0\0\0" + struct.pack("<IIIIIIHHI", 0, 0, rsize, rptr, relptr, 0, nrel, 0,
@@ -219,6 +234,33 @@ def test_wrong_callee_is_not_exact():
     result = compare(obj.functions()[0], obj, art, caller, 12)
     assert result.status == "nonmatching"
     assert result.calls_wrong == [{"at": 4, "ours": "Leaf", "artist": "Other"}]
+
+
+def test_call_to_a_weak_external_is_checked_against_its_default_symbol():
+    # The XDK defines a class's vector deleting destructor (??_E) as a weak external whose default
+    # is its scalar deleting destructor (??_G), and a secondary vtable's adjustor thunk branches to
+    # the weak name: the linker binds that branch to the ??_G body, so the call is checked as ??_G.
+    thunk, body = 0x82100000, 0x82200000
+    art = FakeArtist([(thunk, "Thunk", [0x3863FFFC, 0x48000000 | ((body - thunk - 4) & 0x03FFFFFC)]),
+                      (body, "ScalarDD", [0x38600001, BLR])])
+    obj = coff.ObjectFile(make_object([("Thunk", [0x3863FFFC, 0x48000000], [(4, "VectorDD", coff.REL_REL24)]),
+                                       ("ScalarDD", [0x38600001, BLR], [])],
+                                      weak={"VectorDD": "ScalarDD"}))
+    fn = next(f for f in obj.functions() if f.symbol == "Thunk")
+    assert [f.symbol for f in obj.functions()] == ["Thunk", "ScalarDD"]
+    result = compare(fn, obj, art, thunk, 8)
+    assert result.status == "exact" and result.calls_checked == 1 and not result.calls_wrong
+    # The bound body carries both names: ARTIST may label it by the weak name (an SDK thunk whose
+    # target the name pack calls the vector deleting destructor) and the call still checks.
+    art = FakeArtist([(thunk, "Thunk", [0x3863FFFC, 0x48000000 | ((body - thunk - 4) & 0x03FFFFFC)]),
+                      (body, "VectorDD", [0x38600001, BLR])])
+    result = compare(fn, obj, art, thunk, 8)
+    assert result.status == "exact" and result.calls_checked == 1 and not result.calls_wrong
+    # Any other name at the target is still a wrong callee.
+    art = FakeArtist([(thunk, "Thunk", [0x3863FFFC, 0x48000000 | ((body - thunk - 4) & 0x03FFFFFC)]),
+                      (body, "OtherDD", [0x38600001, BLR])])
+    result = compare(fn, obj, art, thunk, 8)
+    assert result.status == "nonmatching" and result.calls_wrong == [{"at": 4, "ours": "ScalarDD", "artist": "OtherDD"}]
 
 
 def test_native_alias_requires_opt_in_and_the_exported_name_and_address(tmp_path):

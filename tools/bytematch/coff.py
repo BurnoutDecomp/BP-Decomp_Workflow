@@ -36,6 +36,7 @@ SCN_LNK_COMDAT = 0x00001000
 SCN_LNK_NRELOC_OVFL = 0x01000000
 DTYPE_FUNCTION = 0x20
 CLASS_EXTERNAL, CLASS_STATIC = 2, 3
+CLASS_WEAK_EXTERNAL = 105
 
 
 class CoffError(ValueError):
@@ -70,6 +71,7 @@ class Symbol:
     section: int         # 1-based section number; 0 undefined, negative special
     type: int
     storage: int
+    weak_default: int | None = None   # a weak external's default symbol (its auxiliary tag index)
 
 
 @dataclass
@@ -84,6 +86,16 @@ class Function:
 
     def target(self, obj, reloc):
         return obj.symbols[reloc.symbol].name if reloc.symbol in obj.symbols else "?"
+
+
+def resolve_symbol(symbols, index):
+    """The symbol a relocation against `index` binds to: a weak external's default, else itself."""
+    seen = set()
+    symbol = symbols.get(index)
+    while symbol is not None and getattr(symbol, "weak_default", None) is not None and symbol.index not in seen:
+        seen.add(symbol.index)
+        symbol = symbols.get(symbol.weak_default, symbol)
+    return symbol
 
 
 class ObjectFile:
@@ -133,7 +145,13 @@ class ObjectFile:
             o = symptr + i * 18
             raw = data[o:o + 8]
             value, secnum, typ, storage, naux = struct.unpack_from("<IhHBB", data, o + 8)
-            self.symbols[i] = Symbol(i, short_name(raw), value, secnum, typ, storage)
+            symbol = Symbol(i, short_name(raw), value, secnum, typ, storage)
+            if storage == CLASS_WEAK_EXTERNAL and naux:
+                # IMAGE_AUX_SYMBOL_WEAK_EXTERN: the symbol the linker binds the weak name to when
+                # nothing defines it strongly. The XDK emits a class's vector deleting destructor
+                # (??_E) this way, with the scalar deleting destructor (??_G) as its default.
+                symbol.weak_default = struct.unpack_from("<I", data, o + 18)[0]
+            self.symbols[i] = symbol
             i += 1 + naux
 
     def functions(self):
