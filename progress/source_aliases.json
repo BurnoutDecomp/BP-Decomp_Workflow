@@ -25643,6 +25643,13 @@
       "x360_address": "0x8221D078",
       "byte_match": true,
       "evidence": "The export name is truncated at 60 characters. DWARF BrnDirectorWorldMap.h:87 declares `LanePosition GetLanePositionNearestPointWithDisplacement(Vector3, Vector3) const` and the compile-unit dump of BrnDirectorWorldMap.cpp:398 lists its locals (lNearest, lpHull, lProspectivePosition, luSection, lRung, lNearestDistance, lpSection, luRung, lSqDistance) and call list (operator->, GetHullIndexForPoint, GetSection, GetVecFloat_Zero, CalcPositionAtParameter, operator-, MagnitudeSquared, operator<, operator+=, GetNumSegments, Max<int32_t>, Dot, operator>). ARTIST's only caller is BrnDirector::WorldMap::GetSafePositionNearestPointWithDisplacement 0x8223BA78. The native body (552 B, sret LanePosition, v1 / v2 the two Vector3 arguments) equals the address word for word outside its relocation fields."
+    },
+    "CgsResource::Font>::operator->": {
+      "symbol": "CgsResource::SafeResourceHandle<CgsResource::Font>::operator->",
+      "x360_address": "0x823C1C20",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncates the export name to `CgsResource::Font>::operator->`. It is a second out-of-line copy of SafeResourceHandle<Font>::operator-> (the first, 0x827EF870, is named and 168 B as well): Debug2DImmediateRender::DrawText 0x82823DE0 calls it at 0x82823ED0 (the handle at this+4) and at 0x82823F78 (the TextObject's own handle, r3 = &lTextObject), then GetStringWidth 0x82834F20 on the returned Font. DecFIGS dwarfdump CgsDebug2DImmediateRender.cpp:361 lists SafeResourceHandle<CgsResource::Font>::operator-> twice in DrawText's call list. Our instance (CgsFontRenderer.cpp, the same 168 B) is exact against 0x827EF870; DrawText compiles word for word identical to 0x82823DE0 apart from the relocated callee words, and only this truncated name keeps its verdict at 97.4 (msgs/core-r18-verify_leaf.py)."
     }
   },
   "sdk_entry_groups": {
@@ -42754,6 +42761,42 @@
       "symbol": "RealmcIface::IGameInterface::`scalar deleting destructor'",
       "size": 72,
       "evidence": "Single holder: the IGameInterface vtable 0x820CDC58 holds this address in slot 0 (slots 1..16 are the pure-virtual stub 0x82C08F60), and the SaveLoadSystem deleting destructor 0x827DDEE8 (reached by its adjustor{4} thunk 0x827DDED0, which the export names `CgsGui::SaveLoadSystem::`vector deleting destructor'`adjustor{4}') stores the same table (0x820CDC58) at +4 inline, so the IGameInterface destructor is header-inline and this is its deleting form: restore 0x820CDC58, `if (flags & 1) operator delete(this)`, return this. The body is 72 B and compares exact against this address once ~IGameInterface is defined in the class body (x360 ceceef441): `python msgs/gui-r22/diffas2.py 827DB478 'RealmcIface::IGameInterface::`scalar deleting destructor'' src/GameSource/Gui/BrnGuiProfile.cpp --compile` reports exact 100.0, 72/72 B. The object that constructs a SaveLoadSystem (ProfileManager's constructor inlines it) emits the vtable and with it this function, in BrnGuiProfile.cpp and the BrnGuiUnity.cpp object that includes it. Not a leaf (frame, operator delete call), so no witness is needed."
+    },
+    "0x8281BF80": {
+      "exported_name": null,
+      "symbol": "CgsDev::Debug2DImmediateRender::AddQuad",
+      "size": 620,
+      "evidence": "Unnamed in the export (`sub_8281BF80`, an unwind record: frame 0x70, r30 / r31 saved). DecFIGS dwarfdump CgsDebug2DImmediateRender.h:175 declares the private AddQuad(Vector2 lTopLeft, Vector2 lBottomLeft, Vector2 lBottomRight, Vector2 lTopRight, RGBA) between AddTriangle (:174, ARTIST 0x8281BD90, 496 B, ends 0x8281BF80) and DispatchVertices (:176); the image has DrawLine 0x8281C1F0 right after it (0x8281BF80 + 620 = 0x8281C1EC, one pad word). Its only caller is DrawBox 0x8281C2A0 (bl at 0x8281C3B0, after the quad-list mode switch, with the four corners in v1..v4 and the colour in r4). The body is AddTriangle's shape with four vertices: the buffer test `cmpwi 0x3E4` (KI_VERTEX_BUFFER_SIZE - 4) then DispatchVertices, the four corners pushed in argument order with the byte-swapped colour word and the 0.5 / 0.5 UV (0x82001DA0). Our CgsDebug2DImmediateRender.cpp AddQuad compiles it word for word identical (x360 build in CgsDevelopmentUnity.cpp)."
+    },
+    "0x8281C3E0": {
+      "exported_name": "sub_8281C3E0",
+      "symbol": "CgsDev::Debug2DImmediateRender::DrawBox",
+      "size": 96,
+      "evidence": "Unnamed in the export (`sub_8281C3E0`; unwind record: frame 0x80, calls DrawBox 0x8281C2A0). It is the float overload DWARF CgsDebug2DImmediateRender.h:115 declares, DrawBox(float32_t lfX1, lfY1, lfX2, lfY2, RGBA) (cpp:486, locals lPosition :488 and lSize :489 filled through Vector2::Set), placed between DrawBox(Vector2, Vector2, RGBA) (0x8281C2A0, ends 0x8281C3DC) and DrawWirePolygon (0x8281C440). Body: size = (x2 - x1, y2 - y1), position = (x1, y1), then DrawBox(position, size, colour); DrawHorizontalBar 0x8281CAC0 calls it twice (bl at 0x8281CB30 / 0x8281CC54) with the corners in f1..f4 and the colour in r8. Our overload compiles 96 B, word for word identical."
+    },
+    "0x8281C960": {
+      "exported_name": "sub_8281C960",
+      "symbol": "CgsDev::Debug2DImmediateRender::DrawFrame",
+      "size": 348,
+      "evidence": "Unnamed in the export (`sub_8281C960`; unwind record: __savegprlr_29 / __savefpr_25, frame 0xD0). It is the float overload DWARF h:116 declares, DrawFrame(float32_t lfX1, lfY1, lfX2, lfY2, RGBA, float32_t lfBorderSize) (cpp:669, no locals), after DrawCircle 0x8281C688 (ends 0x8281C95C) and before DrawHorizontalBar 0x8281CAC0. Body: four DrawBox(Vector2, Vector2, colour) calls (bl 0x8281C2A0 at 0x8281C9DC / 0x8281CA24 / 0x8281CA68 / 0x8281CAA8) for the border strips: top (x1 - b, y1 - b)..(x2 + b, y1), bottom (x1 - b, y2)..(x2 + b, y2 + b), left (x1 - b, y1)..(x1, y2), right (x2, y1)..(x2 + b, y2), each size a corner difference as DrawBox(x1, y1, x2, y2) inlined computes it. Called by the debug windows (ErrorWindow::Render, the GPU perfmon graph frame). Our overload compiles 348 B, word for word identical."
+    },
+    "0x8252F8F0": {
+      "exported_name": "sub_8252F8F0",
+      "symbol": "ICE::ICETake::GetValueInt",
+      "size": 224,
+      "evidence": "The (s32, u16) overload, DWARF ICEData.hpp:274 `int32_t GetValueInt(int32_t, uint16_t) const` (ICEData.cpp:923). Body: ICETake::GetValue 0x8252F738 (element, index) into an ICEValue, then the same element-type test and float rounding as the one-argument form 0x8252C120 (the two share the rounding words 0x82001C98 / 0x82001DA0). Callers (export xrefs, six): ICEController::ChangeKeyElementValue 0x82532718, ICETakeData::SaveData 0x82532CF8, ICEAuthor::SwitchEyeSpace 0x825384D8, ICEAuthor::SwitchLookSpace 0x825388B0, ICEController::RenderBars 0x82538E18, ICEAuthor::DeleteTakeSegment 0x8253D730. The tree defines it in ICEData.cpp (GetValueInt(s32, u16)); measured 92.9 against ARTIST after the rounding-branch order fix, the remaining difference the scratch slot of the float conversion (0x58 against 0x50)."
+    },
+    "0x82534440": {
+      "exported_name": "sub_82534440",
+      "symbol": "ICE::ICERender::ScrPrintf",
+      "size": 56,
+      "evidence": "The Vector4-colour overload, DWARF ICERender.hpp:62 `void ScrPrintf(int32_t, int32_t, float32_t, const Vector4 *, const char *, ...)` (ICERender.cpp:304). A variadic front end: saves the unnamed argument registers, builds the va_list and tail-calls ICE::ICERender::ScrPrintfArg 0x82533750 with its own colour argument (`bl 0x82533750` at 0x82534464). Only caller: ICE::ICEWidgetTimeBar::Render 0x825352E0. Note for the tree: ARTIST's ICERender members take `this` in r3 (ScrPrintf 0x825343D0 moves its format from r7 to r8 before the same call), so they are non-static in DWARF; the tree still declares them static."
+    },
+    "0x82B002A0": {
+      "exported_name": "sub_82B002A0",
+      "symbol": "AptTarget::AptTarget",
+      "size": 272,
+      "evidence": "The second AptTarget constructor, taking the AptTargetInitParams block (DWARF Apt.h:989). The default stores 64 / 64 / 64 / 512 / 512 / 256 (0x82B002C0..0x82B002D4) are the block's default constructor (Apt.h:1003), then `memcpy(this, params, 0x18)` at 0x82B002D8 copies the caller's block, then the same allocation sequence as AptTarget::AptTarget 0x82B00160 (the AptInitParmsT constructor). Only caller: AptCreateTargetInstance 0x82B003B0, `mr r4,r31 ; bl 0x82b002a0` at 0x82B00434. The tree defines it in src/SDKs/EATech/include/Apt/AptTarget.cpp (x360 commit in logs/sdk.md round 26); it is byte-identical to ARTIST bar the relocated pool-pointer loads."
     }
   },
   "native_leaf_functions": {
