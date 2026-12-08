@@ -229,6 +229,9 @@ models to work safely on bounded `.cpp`-only slices:
     member and free functions alike, every declarator of a statement included. It checks the
     DWARF entry of the overload whose parameters match the definition; an overload DWARF does not
     list is unverifiable, never checked against another overload's names.
+    - It flags an added `#include "member.cpp"` whose member another linked source already
+      compiles (the XEX link would fail on duplicate symbols; sources in
+      `tools/x360/xex_link_exclusions.json` do not count).
     - It flags a removed call to a helper DWARF lists among the function's calls (R1: call it,
       never hand-expand it), unless the body now calls a helper whose own DWARF entry makes it.
     - Where the local ARTIST image is available, it also flags a cited constant address that does

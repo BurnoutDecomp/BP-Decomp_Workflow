@@ -757,3 +757,27 @@ def test_a_call_moved_into_a_helper_is_not_a_dropped_call(tmp_path):
     viols = lint.lint_file_diff("src/GameSource/ParticleModule.cpp", bare, {3}, removed_lines=[removed],
                                 removed_at=[(3, removed)], dwarf_root=tmp_path)
     assert [v.rule for v in viols if v.rule == "dwarf_call_dropped"] == ["dwarf_call_dropped"]
+
+
+def test_lint_flags_a_member_cpp_a_second_unit_already_compiles(tmp_path):
+    # Records 124 and 125: GameTalk, EffectsArbitrator and BaseCollisionGenerator were each
+    # compiled by two units, and the XEX link failed on duplicate symbols.
+    repo = _repo(tmp_path)
+    (repo / "src" / "Gui").mkdir(parents=True)
+    (repo / "src" / "SceneManager" / "Collision" / "ContactGenerator").mkdir(parents=True)
+    (repo / "src" / "SceneManager" / "Collision" / "ContactGenerator" / "Gen.cpp").write_text("int g;\n", encoding="utf-8")
+    (repo / "src" / "Gui" / "GuiUnity.cpp").write_text(
+        '#include "../SceneManager/Collision/ContactGenerator/Gen.cpp"\n', encoding="utf-8")
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-q", "-m", "base")
+    unity = repo / "src" / "SceneManager" / "Collision" / "CollisionUnity.cpp"
+    unity.write_text('#include "ContactGenerator/Gen.cpp"\n', encoding="utf-8")
+    _git(repo, "add", "-A")
+    viols = lint.lint_git_diff(repo, staged=True, dwarf_root=tmp_path / "no-dwarf", evidence=_FakeEvidence())
+    twice = [v for v in viols if v.rule == "unity_member_twice"]
+    assert len(twice) == 1 and "src/Gui/GuiUnity.cpp:1" in twice[0].message
+    # Moving the member instead (dropping the other include in the same change) is fine.
+    (repo / "src" / "Gui" / "GuiUnity.cpp").write_text("\n", encoding="utf-8")
+    _git(repo, "add", "-A")
+    viols = lint.lint_git_diff(repo, staged=True, dwarf_root=tmp_path / "no-dwarf", evidence=_FakeEvidence())
+    assert not [v for v in viols if v.rule == "unity_member_twice"]

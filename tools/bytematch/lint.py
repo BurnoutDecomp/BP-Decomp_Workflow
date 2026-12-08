@@ -941,6 +941,53 @@ def _git(tree: Path, *args: str) -> str:
     return res.stdout
 
 
+CPP_INCLUDE_RE = re.compile(r'^\s*#\s*include\s*"([^"]+\.(?:cpp|c))"')
+
+
+def _resolve_include(tree: Path, including_rel: str, include: str) -> str | None:
+    """The tree path an `#include "x.cpp"` names: relative to the including file, then to src/."""
+    for candidate in (Path(including_rel).parent / include, Path("src") / include, Path(include)):
+        norm = os.path.normpath(str(candidate)).replace("\\", "/")
+        if (tree / norm).is_file():
+            return norm.lower()
+    return None
+
+
+def unity_members_twice(tree: Path, rel: str, added: list[tuple[int, str]]) -> list[Violation]:
+    """An added `#include "member.cpp"` whose member another linked source already compiles: the
+    XEX link then fails on duplicate symbols (record 124 and 125: GameTalk, EffectsArbitrator,
+    BaseCollisionGenerator). Sources the XEX link excludes do not count."""
+    try:
+        exclusions = json.loads((tree / "tools/x360/xex_link_exclusions.json").read_text(encoding="utf-8"))
+        excluded = {path.lower() for path, _reason in exclusions.get("exclusions", ())}
+    except (OSError, ValueError):
+        excluded = set()
+    out: list[Violation] = []
+    for ln, line in added:
+        m = CPP_INCLUDE_RE.match(line)
+        target = _resolve_include(tree, rel, m.group(1)) if m else None
+        if target is None or rel.lower() in excluded:
+            continue
+        pattern = r'#\s*include\s*"[^"]*' + re.escape(Path(m.group(1)).name) + '"'
+        hits = subprocess.run(["git", "-C", str(tree), "grep", "-n", "-E", pattern, "--", "src"],
+                              capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+        for hit in hits.splitlines():
+            path, _, rest = hit.partition(":")
+            hit_line, _, hit_text = rest.partition(":")
+            if path == rel or path.lower() in excluded:
+                continue
+            other = CPP_INCLUDE_RE.match(hit_text)
+            if other and _resolve_include(tree, path, other.group(1)) == target:
+                out.append(Violation(
+                    rel, ln, "unity_member_twice", "error",
+                    f"`{m.group(1)}` is already compiled by {path}:{hit_line}: a member .cpp compiles in "
+                    "exactly one linked object, or the XEX link fails on duplicate symbols. Keep it in "
+                    "the unit UNITY_MAP.md and ARTIST's link range place it in, and drop the other include",
+                    line.strip()[:140],
+                ))
+    return out
+
+
 def lint_git_diff(
     tree: Path,
     *,
@@ -1000,6 +1047,9 @@ def lint_git_diff(
             dwarf_root=dwarf_root, allow_build_script=allow_build_script, unity_tu=unity,
             moved_lines=moved, removed_at=positions.get(rel), evidence=evidence, coverage=coverage,
         ))
+        lines = text.splitlines()
+        violations.extend(unity_members_twice(
+            tree, rel, [(ln, lines[ln - 1]) for ln in sorted(added) if 1 <= ln <= len(lines)]))
     return violations
 
 
