@@ -26521,6 +26521,14 @@
       "x360_address": "0x822AA000",
       "byte_match": true,
       "evidence": "The export is cut after 'BrnWorld::PVSIO::In'. ARTIST 0x822AA000 (88 B) calls CgsModule::ModuleSingleBuffered::LockOutputForWrite 0x8229F880, fires an assert on a null result (line 0x40 == 64, the string at 0x82017D78 is CgsModuleSingleBufferedTemplate.h's relative path) and returns the pointer: the template's SafeLockOutputForWrite. Its one caller in the unity, BrnWorld::PVSModule::Prepare 0x82302E00, calls it at 0x82302EC8, and DWARF's call list for PVSModule::Prepare names ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::SafeLockOutputForWrite (twice: the module-stage path and the request-stage path). Our unity's compiled instance of that member is byte-identical (cmpaddr.py src/GameSource/Unity/BrnEntityModuleUnity.cpp SafeLockOutputForWrite 0x822AA000: exact, 100.0, calls_wrong 0, data_wrong 0). With the name applied, Prepare's call at 0x82302EC8 names the right function: its diff is then the jump-table relocation rows only (95.2 before the pairing)."
+    },
+    "CgsSceneManager::SceneManagerIO::OutSceneQueryResultsQueue<32768>::AddTriangleCollisionLineTestNea": {
+      "symbol": "CgsSceneManager::SceneManagerIO::OutSceneQueryResultsQueue<32768>::AddTriangleCollisionLineTestNearestResult",
+      "file": "GameShared/GameClasses/SceneManager/CgsSceneManagerIO_SceneQueryResultsQueue.h",
+      "x360_address": "0x828D1E90",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF CgsSceneManagerModuleIO.h:449 (and :554, the second queue class) declares `void AddTriangleCollisionLineTestNearestResult(SceneQueryId, EntityId, VolumeInstanceId, const LineTestResult *, bool)` on the results queue. ARTIST's 244-byte body at 0x828D1E90 spills the id arguments into an OutEventLineTestNearestResult image on the stack, stores the has-intersection byte, copies the position, normal, line parameter and the two 16-bit tags from the result when it is set (the streamed assert `Expected intersection result` on line 0x377 otherwise), then calls VariableEventQueue<32768,16>::AddEvent with event type 2 at 0x828D1F78. Callers (all `bl`): ProcessLineTestNearest 0x828D38C0 at 0x828D3C90, and ProcessTriangleCollisionLineTestNearests 0x828D4880 at 0x828D4A4C and 0x828D4BE4. The export is cut at `...AddTriangleCollisionLineTestNea` (the universe row's name) and no other row shares that text."
     }
   },
   "sdk_entry_groups": {
@@ -44832,6 +44840,47 @@
       "caller": "0x82BB31B8",
       "call_site": "0x82BB3204",
       "evidence": "DecFIGS kdtree.h:263 declares static RwBool Fixup(void*, rw::core::arena::ArenaIterator*) on rw::collision::KDTree. ARTIST ClusteredMesh::Fixup rebases its KD tree at +0x30, then passes that tree and the iterator to 0x82BBBBE0 at 0x82BB3204. TriangleKDTreeProcedural::Fixup independently passes its +0x3C tree and the same iterator at 0x82BB11CC. The .pdata-backed callee rebases branchNodes at +0 against iterator +0x90, then passes tree +0x10 to the folded leaf at 0x82BBBC08, consistent with DecFIGS kdtree.h:174-177 and AABBox::Fixup at aabbox.h:74. The current declaration is spelled KdTree. Coordinate the owning declaration and registry identity before adding the body."
+    },
+    "0x82B7ECE8": {
+      "exported_name": null,
+      "symbol": "SFILTER_modifyHPFFIR8",
+      "size": 112,
+      "tu": "src/SDKs/EATech/include/snd/sndfir.cpp",
+      "caller": "MIX_sethighpass 0x82B7F3A8",
+      "call_site": "0x82B7F4A4",
+      "evidence": "MIX_sethighpass 0x82B7F3A8 calls 0x82B7ECE8 (`bl`, 0x82B7F4A4) with r3 = the voice's high-pass state (lwz r3,0x58(r31)) and r4 = a two-integer array it just built on the stack (the frequency << 8 at 0x50(r1), 0xBB8000 at 0x54(r1)). The body divides (p0 >> 7) by (p1 >> 8) as floats into the FIR's low cut-off (stfs at +0x50 = HPFSTATE +0x1C + SNDFIRSTATE::cutLow +0x34) and calls calcFIRCoeffs 0x82B7AB20 with type 3 (the high-pass design). The audio MAP lists ?SFILTER_modifyHPFFIR8@@YAXPAUHPFSTATE@@PAH@Z between SFILTER_createHPFFIR8 and the other FIR8 functions of its object, and no other function of the object takes an HPFSTATE and an int array. Our copy compares exact by address (112 B, 0 wrong calls)."
+    },
+    "0x82B7FA20": {
+      "exported_name": null,
+      "symbol": "SNDPLATFORM_highpass",
+      "size": 96,
+      "tu": "src/SDKs/EATech/include/snd/sndmix_audio.cpp",
+      "caller": "SNDCTRL_highpass 0x82B7FFA0",
+      "call_site": "0x82B7FFD8",
+      "evidence": "SNDCTRL_highpass 0x82B7FFA0 (the audio MAP's ?SNDCTRL_highpass@@YAHHH@Z) calls 0x82B7FA20 (`bl`, 0x82B7FFD8) once per voice of the handle's patch-key group with r3 = the voice index and r4 = the frequency, exactly as SNDCTRL_lowpass 0x82B7E188 calls SNDPLATFORM_lowpass 0x82B7D490. The body walks the channel's legs (numchan at +0x23 of the CHANPUB, voices[] at +4) and calls MIX_sethighpass 0x82B7F3A8 for each, the mirror of SNDPLATFORM_lowpass (which calls MIX_setlowpass). The audio MAP lists ?SNDPLATFORM_highpass@@YAXHH@Z directly after ?SNDPLATFORM_lowpass@@YAXHH@Z. Our copy compares exact by address (96 B, 0 wrong calls)."
+    },
+    "0x82B7FEC0": {
+      "exported_name": null,
+      "symbol": "Snd9::wavePause",
+      "size": 64,
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "evidence": "The word 0x82B7FEC0 sits at 0x82F88030 in the wave player's driver table (the audio MAP's Snd9::wavedriver, a Snd9::PlayerDriver: 0x3C bytes of function pointers, the same table the other wave setters 0x82B7FE50 waveSetPitch, 0x82B7FF00 waveResume, 0x82B7FF38 waveSetLowPass, 0x82B82138 waveSetVolume and 0x82B821A8 sit in, slot Pause = +8; the aiff table holds aiffPause 0x82B7FB88 at its own +8, 0x82F87E74). The body is aiffPause's with the wave state: SNDpitchmult(state->sHandle (+0xA4), 0) then status (+0xC) = STATUS_PAUSED. The audio MAP lists ?wavePause@Snd9@@YA?AW4Result@1@PAX@Z between waveSetWet and waveResume. Our copy compares exact by address (64 B, 0 wrong calls)."
+    },
+    "0x82B821A8": {
+      "exported_name": null,
+      "symbol": "Snd9::waveSetHighPass",
+      "size": 100,
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "evidence": "The word 0x82B821A8 sits at 0x82F88050 in the wave player's driver table (Snd9::wavedriver, slot SetHighPass = +0x28; the neighbouring slot +0x24 holds waveSetLowPass 0x82B7FF38). The body rounds PlayerState::highpass (+0x14) half away from zero and passes it to SNDCTRL_highpass 0x82B7FFA0 with the state's sHandle (+0xA4), the wave twin of aiffSetHighPass 0x82B81A88 and mp3SetHighPass 0x82B81F50. The audio MAP lists ?waveSetHighPass@Snd9@@YA?AW4Result@1@PAUPlayerState@1@PAX@Z after waveSetVolume / waveSetLowPass. Our copy compares 89.8 by address (the same difference every setter of the three families shows)."
+    },
+    "0x82B73DF0": {
+      "exported_name": null,
+      "symbol": "SNDI_cos",
+      "size": 0,
+      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
+      "caller": "calcFIRCoeffs 0x82B7AB20",
+      "call_site": "0x82B7ABE8",
+      "evidence": "calcFIRCoeffs 0x82B7AB20 calls 0x82B73DF0 (`bl`, 0x82B7ABE8, 0x82B7AD18 and 0x82B7AD64) as the cosine of the Hamming window argument and of the band-pass centre frequency, where it calls SNDI_sin 0x82B73E78 for the sine (0x82B7ABD4, 0x82B7AC44, 0x82B7AC9C). The body is the sibling of SNDI_sin: it reduces the angle by 2*pi (0x82001C94) while it is above it, then evaluates the even polynomial 1 - x^2/2 + x^4/24 - ... in x^2 (the lfs of the same coefficient pool 0x82156418..0x82156420). It ends at 0x82B73E78, where SNDI_sin begins, and the audio MAP lists ?SNDI_cos@@YAMM@Z immediately before ?SNDI_sin@@YAMM@Z. Our snd_panning_x360.cpp already defines SNDI_cos (extern C) beside SNDI_sin."
     }
   },
   "native_leaf_functions": {
