@@ -26529,6 +26529,27 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "DWARF CgsSceneManagerModuleIO.h:449 (and :554, the second queue class) declares `void AddTriangleCollisionLineTestNearestResult(SceneQueryId, EntityId, VolumeInstanceId, const LineTestResult *, bool)` on the results queue. ARTIST's 244-byte body at 0x828D1E90 spills the id arguments into an OutEventLineTestNearestResult image on the stack, stores the has-intersection byte, copies the position, normal, line parameter and the two 16-bit tags from the result when it is set (the streamed assert `Expected intersection result` on line 0x377 otherwise), then calls VariableEventQueue<32768,16>::AddEvent with event type 2 at 0x828D1F78. Callers (all `bl`): ProcessLineTestNearest 0x828D38C0 at 0x828D3C90, and ProcessTriangleCollisionLineTestNearests 0x828D4880 at 0x828D4A4C and 0x828D4BE4. The export is cut at `...AddTriangleCollisionLineTestNea` (the universe row's name) and no other row shares that text."
+    },
+    "BrnSound::Vehicles::Wheels::InAirEffect::GetSampl": {
+      "symbol": "BrnSound::Vehicles::Wheels::InAirEffect::GetSampleLandingId",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "x360_address": "0x8269AA68",
+      "byte_match": true,
+      "evidence": "ARTIST 8269AA68 (460 B) is exported under the cut text `BrnSound::Vehicles::Wheels::InAirEffect::GetSampl`; the key is unique (no other export carries it). DWARF _compile/BrnSoundUnity.cpp:38753 declares InAirEffect::GetSampleLandingId(ECollisionSpliceTags leSampleType) with the locals liSampleTag, KU_MAX_SAMPLE_IDS, luNumCollisions, la16Indicies and four function-local gsRoundRobin counters (BrnInAirEffect.cpp:474/:485/:496/:519). The function is called by InAirEffect::PlayLanding 0x826F4268 and its body is the DWARF shape: a KB_DEBUG_SPEW_WHEEL_COMPRESSION-gated print, SampleTag::Construct, a four-arm switch over the sample type, the crash-bin arm through CrashBinUtils<crashbin>::GetSampleIds. The native body compares exact in BrnSoundUnity.cpp with the two GetSampleIds entries below applied."
+    },
+    "Attrib::Gen::crashbin>::GetSampleId": {
+      "symbol": "BrnSound::Logic::Collision::CrashBinUtils<Attrib::Gen::crashbin>::GetSampleIds",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "x360_address": "0x8268DC18",
+      "byte_match": true,
+      "evidence": "ARTIST 8268DC18 (268 B) is exported under the cut text `Attrib::Gen::crashbin>::GetSampleId` (unique). DWARF BrnCollisionStateManager.h:538 declares CrashBinUtils<Attrib::Gen::crashbin>::GetSampleIds(const crashbin*, member-function pointers, u16*, u16). The callers pass the bin in r3 (InAirEffect::GetSampleLandingId 0x8269AB84..0x8269AB94, CollisionStateManager::GetRandomSampleID<crashbin> 0x82703838), so it is a static member; the four asserts name BrnCollisionStateManager.h lines 287/288/289/292. The native static member, defined in the header, compares exact (268/268 B)."
+    },
+    "Attrib::Gen::propscrashbin>::GetSam": {
+      "symbol": "BrnSound::Logic::Collision::CrashBinUtils<Attrib::Gen::propscrashbin>::GetSampleIds",
+      "file": "GameSource/Unity/BrnSoundUnity.cpp",
+      "x360_address": "0x8268FE90",
+      "byte_match": true,
+      "evidence": "ARTIST 8268FE90 (268 B) is exported under the cut text `Attrib::Gen::propscrashbin>::GetSam` (unique). It is the propscrashbin instantiation of the same template as 0x8268DC18 (DWARF BrnCollisionStateManager.h:604), called by CollisionStateManager::GetRandomSampleID<propscrashbin>; the native static member compares exact (268/268 B) in the same measurement."
     }
   },
   "sdk_entry_groups": {
@@ -44904,6 +44925,15 @@
       "symbol": "`dynamic initializer for 'MATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH''",
       "size": 52,
       "evidence": "The ARTIST CRT slot at 0x82CD2B04 contains 0x82C6BE80. The body hashes the 11-byte AnimPrivate literal at 0x820D8754 and stores to 0x83011114, the address Execute loads at 0x827EC368. DecFIGS CgsMaterialAnimation.h:114 names the hash. cmpaddr.py compares ??__EMATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH@@YAXXZ exact for 52 bytes."
+    },
+    "0x82B2FDF8": {
+      "exported_name": null,
+      "symbol": "NetIdleDel",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/dirtylib.cpp",
+      "caller": "0x82B2D150",
+      "call_site": "0x82B2D198",
+      "evidence": "DirtySDK dirtylib.c NetIdleDel(void (*pProc)(void*), void* pRef): DWARF core/source/dirtysock/dirtylib.c:127 declares it with the local iProc (:128), next to NetIdleReset (:70), NetIdleAdd (:94, ARTIST 0x82B2FDB8) and NetIdleDone (:167, ARTIST 0x82B2FE70), all named exports; ARTIST lays the four out back to back (0x82B2FDA8, 0x82B2FDB8, 0x82B2FDF8, 0x82B2FE70). The 116-byte body is a leaf: a null pProc prints through NetPrintfCode (0x82B29970, tail call at 0x82B2FE08, the 'attempt to delete an invalid idle function' string), then it scans the idle list (0x8324EBE0, 8-byte entries, size word at +0x100) for an entry equal to both arguments and zeroes it. Our NetIdleDel in vendor/dirtysdk/src/dirtylib.cpp compiles to the same 116 bytes word for word."
     }
   },
   "native_leaf_functions": {
