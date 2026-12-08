@@ -776,7 +776,7 @@
         "MassiveAdClient3::CRequestObject::DumpByteArray": "xmassiveadclient.lib:obj\\xbox\\requestobject.obj",
         "MassiveDNSCleanUp": "xmassiveadclient.lib:obj\\xbox\\x360massivednssecure.obj",
         "EA::Thread::Mutex::~Mutex": "src/SDKs/EATech/eathread/eathread_mutex.cpp",
-        "MassiveAdClient3::MassiveLog": "src/SDKs/Packages/MassiveAd/MassiveAdClient3ClientCore.cpp",
+        "MassiveAdClient3::MassiveLog": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Objects.cpp",
         "rw::core::filesys::DefaultCompletion": "src/SDKs/EATech/rwcore/filesys/asyncop.cpp",
         "EA::Jobs::EntryPoint::SetCodeRecycle": "src/SDKs/EATech/eajobs/entrypoint.cpp",
         "VP6_VPDeInitLibrary": "src/SDKs/EATech/include/Common/vp6/vp6_api.cpp",
@@ -44396,6 +44396,23 @@
       "caller": "0x827E7D10",
       "call_site": "0x827E7E98",
       "evidence": "ARTIST .pdata bounds this export hole at 92 bytes. XDK 6534.4 d3d9i.lib state.obj compares exact. The blend applier calls it at 0x827E7E98 and 0x827E80FC with state word +0x40. Record 126 already links d3d9i.lib."
+    },
+    "0x828C4A60": {
+      "exported_name": "sub_828C4A60",
+      "symbol": "CgsSceneManager::SceneManagerIO::OutSceneQueryResultsQueue<32768>::AddTriangleCollisionLineTestResult",
+      "size": 172,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "caller": "CgsSceneManager::SceneManagerModule::ProcessTriangleCollisionLineTests",
+      "call_site": "0x828C71F0",
+      "evidence": "ARTIST 0x828C4A60 is an unnamed 172-byte body (.pdata). ProcessTriangleCollisionLineTests calls it at 0x828C71F0 (bl 0x828C4A60), the aligned position where our object calls OutSceneQueryResultsQueue<32768>::AddTriangleCollisionLineTestResult (core r35 diff). DWARF names the member CgsSceneManager::SceneManagerIO::OutSceneQueryResultsQueue<32768>::AddTriangleCollisionLineTestResult, and the tree's header cites the address (CgsSceneManagerIO_SceneQueryResultsQueue.h:252). Name evidence: the body is compared under this name and reads nonmatching until it matches."
+    },
+    "0x82BB78A8": {
+      "exported_name": null,
+      "symbol": "rw::collision::FindEdgeEdgePrism",
+      "size": 1644,
+      "caller": "0x82BB9BD8",
+      "call_site": "0x82BB9C90",
+      "evidence": "ARTIST's FindFeatureIntersectionPrism export names FindEdgeEdgePrism in its two-single-edge branch. The branch at 0x82BB9C90 goes to this .pdata-backed function. Its prologue takes the same six arguments, gets the first edge directions from +0x20 of r6 and r7, computes their cross product and compares its squared length to the value at 0x82180968. The existing FeaturePrism.cpp body has that signature and operation. The native body remains nonmatching (10.7 against this extent)."
     }
   },
   "native_leaf_functions": {
