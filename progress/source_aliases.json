@@ -26379,6 +26379,22 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST's export truncates the name at 'rw::math::vpu::Vector3,8>::operator' (the namespace, the class prefix and '[]' are cut). The one caller is BrnDirector::VehicleTracker::GetLinearVelocityLastFrame 0x82218CC0 (bl 0x82218D34), whose DWARF entry (BrnDirectorUnity _compile) names the DataJournal<Vector3,8> operator[] on the journal member; the other xref is 0x82210C50 '...Vector3,8>::GetPrevi', the same instance's GetPrevious... accessor. Our DataJournal<Vector3,8>::operator[] is 128 B against ARTIST's 144 B (58.8), so this is name evidence only. The cut text is unique in the export set for this instance (the other DataJournal instances cut at a different template argument). With the alias, GetLinearVelocityLastFrame's single differing row (the call name) disappears."
+    },
+    "CgsGraphics::Basic2dColouredTexturedVertex>::Render": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredTexturedVertex>::Render",
+      "x360_address": "0x823C7030",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2dColTex.cpp",
+      "name_evidence": true,
+      "byte_match": false,
+      "evidence": "The 620-byte cut export loads the ImRenderer header assertions at 0x823C7074 and 0x823C70AC, and has an ARTIST xref from Im2dRenderBuffer::Dispatch at 0x827F9BA0. DecFIGS _compile/CgsGraphicsUnity.cpp:2684 and _compile/BrnGraphicsUnity.cpp:6115 give the fully qualified specialization and its Im2dVertex input. The DirectDraw upload at 0x823C7098-0x823C7290 uses that vertex layout."
+    },
+    "CgsGraphics::BasicColouredTexturedVertex>::Render": {
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::BasicColouredTexturedVertex>::Render",
+      "x360_address": "0x824041B8",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm3d.cpp",
+      "name_evidence": true,
+      "byte_match": false,
+      "evidence": "The 332-byte cut export loads the ImRenderer header assertions at 0x824041FC and 0x82404234, and has ARTIST xrefs from BrnBlobbyShadowManager::Render at 0x824071B0 and the matching 3D vertex command handler at 0x827E1878. DecFIGS _compile/BrnGraphicsUnity.cpp:6600 gives the fully qualified specialization and its Im3dVertex input."
     }
   },
   "sdk_entry_groups": {
