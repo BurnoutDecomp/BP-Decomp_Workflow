@@ -44930,7 +44930,7 @@
       "exported_name": null,
       "symbol": "NetIdleDel",
       "size": 0,
-      "tu": "vendor/dirtysdk/src/dirtylib.cpp",
+      "tu": "vendor/dirtysdk/src/dirtylib.c",
       "caller": "0x82B2D150",
       "call_site": "0x82B2D198",
       "evidence": "DirtySDK dirtylib.c NetIdleDel(void (*pProc)(void*), void* pRef): DWARF core/source/dirtysock/dirtylib.c:127 declares it with the local iProc (:128), next to NetIdleReset (:70), NetIdleAdd (:94, ARTIST 0x82B2FDB8) and NetIdleDone (:167, ARTIST 0x82B2FE70), all named exports; ARTIST lays the four out back to back (0x82B2FDA8, 0x82B2FDB8, 0x82B2FDF8, 0x82B2FE70). The 116-byte body is a leaf: a null pProc prints through NetPrintfCode (0x82B29970, tail call at 0x82B2FE08, the 'attempt to delete an invalid idle function' string), then it scans the idle list (0x8324EBE0, 8-byte entries, size word at +0x100) for an entry equal to both arguments and zeroes it. Our NetIdleDel in vendor/dirtysdk/src/dirtylib.cpp compiles to the same 116 bytes word for word."
