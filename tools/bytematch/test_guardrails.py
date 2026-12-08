@@ -781,3 +781,16 @@ def test_lint_flags_a_member_cpp_a_second_unit_already_compiles(tmp_path):
     _git(repo, "add", "-A")
     viols = lint.lint_git_diff(repo, staged=True, dwarf_root=tmp_path / "no-dwarf", evidence=_FakeEvidence())
     assert not [v for v in viols if v.rule == "unity_member_twice"]
+
+
+def test_a_neighbour_lines_citation_is_not_a_literals_own():
+    # world r28 (BrnCoronaManager.cpp:35/36): the second constant borrowed the first line's
+    # trailing citation, which holds 48400.0, and read as a mismatch.
+    code = "\n".join([
+        "static f32 kfCoronaFadeDistance = 48400.0f; // 0x82F242CC, squared distance.",
+        "static const f32 kfNoFadeDistanceSqrd = 62500.0f;",
+    ]) + "\n"
+    evidence = _FakeEvidence(floats={0x82F242CC: 48400.0})
+    rules = {v.line: v.rule for v in lint.lint_file_diff("src/Foo.cpp", code, {1, 2}, evidence=evidence)}
+    assert 1 not in rules
+    assert rules.get(2) == "uncited_float_constant"

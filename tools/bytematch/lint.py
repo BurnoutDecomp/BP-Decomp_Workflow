@@ -763,7 +763,12 @@ def lint_file_diff(
                 continue
             if val in TRIVIAL_FLOATS:
                 continue
-            cited = [int(a, 16) for a in ARTIST_ADDR_RE.findall(ctx)]
+            # A literal's citation is on its own line or in comment lines above it: another code
+            # line's trailing comment cites THAT line's constant (world r28: `62500.0f` under
+            # `48400.0f; // 0x82F242CC` read as a mismatch).
+            ctx_lines = ctx.split("\n")
+            own = "\n".join([l for l in ctx_lines[:-1] if COMMENT_LINE_RE.match(l)] + ctx_lines[-1:])
+            cited = [int(a, 16) for a in ARTIST_ADDR_RE.findall(own)]
             if not cited:
                 violations.append(Violation(rel, ln, "uncited_float_constant", "error",
                                             f"non-trivial float constant `{lit}` must cite its ARTIST 0x82...... address (R8)",
