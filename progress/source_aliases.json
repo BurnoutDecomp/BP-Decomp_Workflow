@@ -45043,6 +45043,24 @@
       "caller": "BrnGui::GuiCache::RefreshMapState 0x82510F40",
       "call_site": "the online-start arm of RefreshMapState (a bl to 0x82507070 with r4 = &lpOnlineGameModeOptions[miOnlineRoundIndex])",
       "evidence": "DecFIGS dwarfdump GameSource/Gui/BrnGuiCache.h:1912 declares the overload `void UpdateTrackerInfo(const BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::Event *)` beside :1908's `UpdateTrackerInfo(const LandmarkIndex *, uint32_t)` (ARTIST 0x82506F28), and BrnGuiCache.cpp:3845 defines it with the locals luNumLandmarks, lSetTrackerEvent, lSatNavInfo and luIndex. ARTIST 0x82507070 is the unnamed export (`sub_82507070`): it asserts lpEvent (line 3947, 0x82507088), reads the landmark count from the event (`lwz +0x24`), fills a GuiEventSetTracker record one tracked item per landmark via GetLandmarkInfoFromIndex, asserts the tracker pointer with the streamed message `Invalid tracker pointer` (line 3967, 0x82507130) and publishes it with GuiTracker::RecEvent (`li r5,0xE8 ; li r6,0xC10`), the same record and publish as 0x82506F28. Our member compiles to 340 B and compares exact by address (scratch/BYTEMATCH_1123/c33/cmpaddr.py, BrnGuiCache.cpp, first_diff None, 0 wrong calls, 0 wrong data) under the symbol ?UpdateTrackerInfo@GuiCache@BrnGui@@QAAXPBVEvent@SpecificGameModeEventInterface@GameStateModuleIO@BrnGameState@@@Z."
+    },
+    "0x8267A588": {
+      "exported_name": "sub_8267A588",
+      "symbol": "BrnAI::AISectionsData::FindNearestAISection",
+      "size": 256,
+      "tu": "src/SharedClasses/AI/AISectionsData.cpp",
+      "caller": "BrnGameState::GameStateModule::SendRouteRequestAction 0x82381DC8",
+      "call_site": "0x82381F7C",
+      "evidence": "The Vector3 overload without a point map, DWARF AISectionsData.cpp:582 (declared AISectionsData.h:447, locals luAISectionIndex / luNearestAISectionIndex / lfMinDistance / lpAISection / lfNewDistance; calls GetAISection, AISection::IsShortcut, operator-, MagnitudeSquared). The body seeds 0x7FFF and FLT_MAX (0x820A366C), walks muNumSections (+0x30) with GetAISection's inlined assert (line 1201 at 0x8267A5E4), skips flag bits 0x01 / 0x40 and keeps the strictly nearer middle (vsubfp128 + vmsum3fp128). Its only caller is SendRouteRequestAction (0x82381F7C and 0x82381F98, this = the operator-> result, the position in v1). x360 AISectionsData.cpp now defines it; cmpaddr.py: 256 B, exact, 100.0, calls_wrong=0, data_wrong=0 (with this unit's AISectionsData.h path spelling, 0x820A7670)."
+    },
+    "0x82367718": {
+      "exported_name": "sub_82367718",
+      "symbol": "CgsResource::ResourcePtr<BrnAI::AISectionsData>::operator->",
+      "size": 160,
+      "tu": "src/GameShared/GameClasses/System/Resource/CgsResourcePtr.h",
+      "caller": "BrnGameState::GameStateModule::SendRouteRequestAction 0x82381DC8",
+      "call_site": "0x82381F74",
+      "evidence": "The const operator-> of the AI-sections resource pointer: r3 = GameStateModule + 0x2C434 (ProgressionManager::mpAISectionData, DWARF BrnProgressionManager.h:116), the 'Can not instance resource pointer - it has no main memory resource' streamed assert (CgsResourcePtr.h; the PS3 body of ProgressionManager::FindAISectionIndexForPosition, DecFIGS 0x259D58, inlines the same operator-> with that message at CgsResourcePtr.h:562), returning the data pointer that SendRouteRequestAction hands to AISectionsData::FindNearestAISection. Our const operator-> copy (BrnGameStateUnity.cpp) scores 97.5 against it (cmpaddr.py: first_diff 136, data_wrong 1: the header path spelling in that unit), so name_evidence only."
     }
   },
   "native_leaf_functions": {
