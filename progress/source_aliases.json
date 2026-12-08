@@ -44977,15 +44977,6 @@
       "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
       "evidence": "ARTIST 82C62790 (104 B) builds the Slope object at 0x8300868C from K_RAMP_LAUNCH_PARAMS (0x82F2F720: 30, 180, 500, 150): it copies the four words, widens a degenerate input span by 1e-6 (0x820AD47C) and registers the destructor with atexit. DWARF BrnInAirEffect.cpp:66 `extern Slope K_RAMP_LAUNCH_DURATION` (:65 `extern SlopeParams K_RAMP_LAUNCH_PARAMS`). The native `Slope K_RAMP_LAUNCH_DURATION(K_RAMP_LAUNCH_PARAMS)` compares exact across the 104 bytes in BrnSoundUnity.cpp."
     },
-    "0x82507070": {
-      "exported_name": "sub_82507070",
-      "symbol": "BrnGui::GuiCache::UpdateTrackerInfo",
-      "size": 340,
-      "tu": "src/GameSource/Gui/BrnGuiCache.cpp",
-      "caller": "BrnGui::GuiCache::RefreshMapState 0x82510F40",
-      "call_site": "the online-start arm of RefreshMapState (a bl to 0x82507070 with r4 = &lpOnlineGameModeOptions[miOnlineRoundIndex])",
-      "evidence": "DecFIGS dwarfdump GameSource/Gui/BrnGuiCache.h:1912 declares the overload `void UpdateTrackerInfo(const BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::Event *)` beside :1908's `UpdateTrackerInfo(const LandmarkIndex *, uint32_t)` (ARTIST 0x82506F28), and BrnGuiCache.cpp:3845 defines it with the locals luNumLandmarks, lSetTrackerEvent, lSatNavInfo and luIndex. ARTIST 0x82507070 is the unnamed export (`sub_82507070`): it asserts lpEvent (line 3947, 0x82507088), reads the landmark count from the event (`lwz +0x24`), fills a GuiEventSetTracker record one tracked item per landmark via GetLandmarkInfoFromIndex, asserts the tracker pointer with the streamed message `Invalid tracker pointer` (line 3967, 0x82507130) and publishes it with GuiTracker::RecEvent (`li r5,0xE8 ; li r6,0xC10`), the same record and publish as 0x82506F28. Our member compiles to 340 B and compares exact by address (scratch/BYTEMATCH_1123/c33/cmpaddr.py, BrnGuiCache.cpp, first_diff None, 0 wrong calls, 0 wrong data) under the symbol ?UpdateTrackerInfo@GuiCache@BrnGui@@QAAXPBVEvent@SpecificGameModeEventInterface@GameStateModuleIO@BrnGameState@@@Z."
-    },
     "0x827F0290": {
       "exported_name": null,
       "symbol": "SteppedLoopAnimation::OnCalculateOffset",
