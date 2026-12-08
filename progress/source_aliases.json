@@ -44934,6 +44934,48 @@
       "caller": "0x82B2D150",
       "call_site": "0x82B2D198",
       "evidence": "DirtySDK dirtylib.c NetIdleDel(void (*pProc)(void*), void* pRef): DWARF core/source/dirtysock/dirtylib.c:127 declares it with the local iProc (:128), next to NetIdleReset (:70), NetIdleAdd (:94, ARTIST 0x82B2FDB8) and NetIdleDone (:167, ARTIST 0x82B2FE70), all named exports; ARTIST lays the four out back to back (0x82B2FDA8, 0x82B2FDB8, 0x82B2FDF8, 0x82B2FE70). The 116-byte body is a leaf: a null pProc prints through NetPrintfCode (0x82B29970, tail call at 0x82B2FE08, the 'attempt to delete an invalid idle function' string), then it scans the idle list (0x8324EBE0, 8-byte entries, size word at +0x100) for an entry equal to both arguments and zeroes it. Our NetIdleDel in vendor/dirtysdk/src/dirtylib.cpp compiles to the same 116 bytes word for word."
+    },
+    "0x82C627F8": {
+      "exported_name": "sub_82C627F8",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_SLOT''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 0x82C627F8 (48 B) stores MakeHash of the literal \"AEMS_Slot\" (0x820B6EA4) into the Name object at 0x82FFBDD0, DWARF BrnInAirEffect.cpp:68 `const Name K_SLOT` (internal linkage). The native file-scope static const Name in BrnInAirEffect.cpp compares exact across the full 48-byte extent in BrnSoundUnity.cpp."
+    },
+    "0x82C62828": {
+      "exported_name": "sub_82C62828",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_TAKE_OFF''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 0x82C62828 (48 B) stores MakeHash of the literal \"AEMS_PlayTakeOff\" (0x820B909C) into the Name object at 0x82FFBDCC, DWARF BrnInAirEffect.cpp:69 `const Name K_TAKE_OFF` (internal linkage). The native file-scope static const Name in BrnInAirEffect.cpp compares exact across the full 48-byte extent in BrnSoundUnity.cpp."
+    },
+    "0x82C62858": {
+      "exported_name": "sub_82C62858",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_SPLICE_VOICE_SPEC''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 0x82C62858 (48 B) stores MakeHash of the literal \"SplicerVoiceSpec\" (0x820B6280) into the Name object at 0x82FFBDC8, DWARF BrnInAirEffect.cpp:70 `const Name K_SPLICE_VOICE_SPEC` (internal linkage). The native file-scope static const Name in BrnInAirEffect.cpp compares exact across the full 48-byte extent in BrnSoundUnity.cpp."
+    },
+    "0x82C62888": {
+      "exported_name": "sub_82C62888",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_SPLICE_VOICE_SLOT''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 0x82C62888 (48 B) stores MakeHash of the literal \"~SplicerPlayerVoice::Slot~\" (0x820B680C) into the Name object at 0x8300840C, DWARF BrnInAirEffect.cpp:71 `const Name K_SPLICE_VOICE_SLOT` (internal linkage). The native file-scope static const Name in BrnInAirEffect.cpp compares exact across the full 48-byte extent in BrnSoundUnity.cpp."
+    },
+    "0x82C628B8": {
+      "exported_name": "sub_82C628B8",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_AEMS_IN_AIR''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 0x82C628B8 (48 B) stores MakeHash of the literal \"AEMS_PlayInAir\" (0x820B90B0) into the Name object at 0x8300A6A8, DWARF BrnInAirEffect.cpp:72 `const Name K_AEMS_IN_AIR` (internal linkage). The native file-scope static const Name in BrnInAirEffect.cpp compares exact across the full 48-byte extent in BrnSoundUnity.cpp."
+    },
+    "0x82C62790": {
+      "exported_name": "sub_82C62790",
+      "symbol": "BrnSound::Vehicles::Wheels::`dynamic initializer for 'K_RAMP_LAUNCH_DURATION''",
+      "size": 104,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnInAirEffect.cpp",
+      "evidence": "ARTIST 82C62790 (104 B) builds the Slope object at 0x8300868C from K_RAMP_LAUNCH_PARAMS (0x82F2F720: 30, 180, 500, 150): it copies the four words, widens a degenerate input span by 1e-6 (0x820AD47C) and registers the destructor with atexit. DWARF BrnInAirEffect.cpp:66 `extern Slope K_RAMP_LAUNCH_DURATION` (:65 `extern SlopeParams K_RAMP_LAUNCH_PARAMS`). The native `Slope K_RAMP_LAUNCH_DURATION(K_RAMP_LAUNCH_PARAMS)` compares exact across the 104 bytes in BrnSoundUnity.cpp."
     }
   },
   "native_leaf_functions": {
