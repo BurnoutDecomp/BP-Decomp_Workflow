@@ -44785,6 +44785,23 @@
       "size": 1096,
       "tu": "src/GameSource/Sound/Vehicles/Traffic/BrnTrafficHorn.cpp",
       "evidence": "ARTIST 826F04A0 (1,096 B, frame; an export hole: no export JSON, a row only from the unwind table) is slot 7 of the TrafficHorn vtable 0x820B3A9C, the one TrafficHorn::TrafficHorn 0x826CAEC0 installs; slots 5, 6 and 8 of the same table hold TrafficHorn::Attach 0x826F08E8, UpdateParams 0x826989A8 and Detach 0x826F0AA0, which the ledger already names. It sits between TrafficEngine::Detach 0x826F0440 and TrafficHorn::Attach in the source order of BrnTrafficHorn.cpp. The body updates the voice, reads the mixer outputs (slots 1, 0, 5, 2, 3, 4), writes five AEMS parameters and two sends on the AEMS_class_horns arrays (0x83008390 / 0x83005FD8) and then runs the two Horn-page debug draws (DWARF BrnTrafficHorn.cpp :252..:278). The native member (1,216 B, 67.1 measured with this entry applied in memory) is the same function; its debug-draw half is not yet on DWARF's locals."
+    },
+    "0x82B7A898": {
+      "exported_name": null,
+      "symbol": "rsfcc",
+      "size": 280,
+      "tu": "src/SDKs/EATech/include/snd/sndresample.cpp",
+      "caller": "SFILTER_rsfinit 0x82B7B2E8",
+      "evidence": "The unnamed 280-byte function at 0x82B7A898 is the cubic resampling kernel: SFILTER_rsfinit 0x82B7B2E8 loads its address with lis (0x82B7B320) / addi (0x82B7B324) and stores it as the filter's kernel pointer (`stw r10,0x24(r3)` 0x82B7B32C) on the cubic branch (`li r9,1 ; sth r9,0x2a(r3)` 0x82B7B31C / 0x82B7B328), where the linear branch stores rsflc 0x82B7A9B0 (the audio MAP's plain-named `rsflc`). The audio MAP lists the plain name `rsfcc` immediately before `rsflc` in the SND object (address order rsfcc < rsflc, as 0x82B7A898 < 0x82B7A9B0), and no other plain `rsf*` kernel exists. Our copy (extern C rsfcc) compares 10.8 against it by address: the same loop shape, the caller's pointers read and written in every iteration in ARTIST."
+    },
+    "0x82B73000": {
+      "exported_name": null,
+      "symbol": "SNDI_aztospkrvol",
+      "size": 0,
+      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
+      "caller": "Snd9::Hal::SetPan 0x82B7F910",
+      "call_site": "0x82B7F99C",
+      "evidence": "The 128-byte function at 0x82B73000 (frameless, no unwind extent: ARTIST names it sub_82B73000 in SetPan's call) is the azimuth-to-speaker-balance distributor: Hal::SetPan calls it (`bl 0x82b73000`, 0x82B7F99C) with r3 = the channel's azimuth (`lhz r3,0x1c(r11)`, 0x82B7F998) and r4 = the channel's SNDDRVVOICE (`add r4,r9,r10`, 0x82B7F940) on the non-LFE arm, and it fills that voice's balances from the byte table sndaztospkr (0x83277700) times 1/255 (0x82010C1C) and sets balances[5] to zero. The audio MAP lists ?SNDI_aztospkrvol@@YAXHQAM@Z (void (int, float[])) between SNDI_precalcaztospkrvol (ARTIST 0x82B7CBD8, MAP order) and SNDI_freespkrtable, and no other function of the object takes an azimuth and a float array. Our copy is SNDI_aztospkrvol."
     }
   },
   "native_leaf_functions": {
