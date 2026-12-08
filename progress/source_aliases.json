@@ -1984,14 +1984,14 @@
       }
     },
     "0x82B7F560": {
-      "exported_name": "Snd9::Mix::RestoreXa<Snd9::Mix::LoopXaFilter>",
+      "exported_name": "SFILTER_unpackxalfrestore",
       "aliases": {
-        "Snd9::Mix::RestoreXa<Snd9::Mix::XaFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::LoopMicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp"
+        "SFILTER_unpackxafrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpackmtlfrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp"
       },
       "call_evidence": {
-        "Snd9::Mix::RestoreXa<Snd9::Mix::XaFilter>": "ARTIST 0x82B7F560 (32 B: `lwz r3,0x1c(r3) ; cmplwi ; beqlr ; ... bctr` through the sound allocator's free hook 0x83277834) is stored as the restore callback (filter header +4) by three init functions: SFILTER_unpackxafinit 0x82B81200 at 0x82B8121C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B813A4 and SFILTER_unpackmtlfinit 0x82B85688 at 0x82B856A4. The audio MAP lists three separate functions for them (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. Our sources are three template instances with the same 32 bytes: RestoreXa<XaFilter> (stored by xafinit), RestoreXa<LoopXaFilter> (xalfinit; the registry's existing functions alias SFILTER_unpackxalfrestore names it) and RestoreMicroTalk<LoopMicroTalkFilter> (mtlfinit), each stored at exactly the site that names it (D7 condition met).",
-        "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::LoopMicroTalkFilter>": ""
+        "SFILTER_unpackxafrestore": "ARTIST 0x82B7F560 (32 B: `lwz r3,0x1c(r3) ; cmplwi ; beqlr ; ... bctr` through the sound allocator's free hook 0x83277834) is stored as the restore callback (filter header +4) by three init functions: SFILTER_unpackxafinit 0x82B81200 at 0x82B8121C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B813A4 and SFILTER_unpackmtlfinit 0x82B85688 at 0x82B856A4. The audio MAP lists three separate functions for them (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. The source defines the three under the MAP's names, each stored at exactly the site that names it: SFILTER_unpackxafrestore by xafinit, SFILTER_unpackxalfrestore by xalfinit, SFILTER_unpackmtlfrestore by mtlfinit.",
+        "SFILTER_unpackmtlfrestore": ""
       }
     },
     "0x824EF880": {
@@ -23131,25 +23131,25 @@
       "evidence": "ARTIST the ICE Take Dictionary resource vtable FixUp wrapper at 0x8266AA28 tail-branches here, as does the typed native wrapper. This exact body calls DictionaryBase::FixUp at 0x8266600C, then calls ICETakeData::FixUp through the existing folded leaf at 0x8266606C. All seven branches and both diagnostic references resolve to the original targets."
     },
     "SFILTER_unpackmtfrestore": {
-      "symbol": "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::MicroTalkFilter>",
+      "symbol": "SFILTER_unpackmtfrestore",
       "x360_address": "0x82B7F540",
       "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
       "byte_match": true,
-      "evidence": "ARTIST SFILTER_unpackmtfinit installs this MicroTalk restore callback at filter header +4. The native callback loads the decoder at +0x28 and releases it through Snd::gpfnSndFree at 0x83277834. Its full 32-byte body and allocator operand agree."
+      "evidence": "ARTIST SFILTER_unpackmtfinit 0x82B85500 installs this MicroTalk restore callback at filter header +4. It loads the decoder pointer at +0x28 (UNPACKMTFSTATE::pDecoder, the X360 audio PDB) and releases it through Snd::CODADelete (0x83277834): 32 bytes, the audio MAP's ?SFILTER_unpackmtfrestore@@YAXPAX@Z. The source defines it under the MAP's name."
     },
     "SFILTER_unpackxalfrestore": {
-      "symbol": "Snd9::Mix::RestoreXa<Snd9::Mix::LoopXaFilter>",
+      "symbol": "SFILTER_unpackxalfrestore",
       "x360_address": "0x82B7F560",
       "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
       "byte_match": true,
-      "evidence": "ARTIST SFILTER_unpackxafinit, SFILTER_unpackxalfinit, and SFILTER_unpackmtlfinit share this restore callback at filter header +4. Each native +0x1C decoder release emits the same 32 bytes and resolves Snd::gpfnSndFree at 0x83277834."
+      "evidence": "ARTIST SFILTER_unpackxafinit 0x82B81200 (0x82B8121C), SFILTER_unpackxalfinit 0x82B81388 (0x82B813A4) and SFILTER_unpackmtlfinit 0x82B85688 (0x82B856A4) store this restore callback at filter header +4: it loads the decoder pointer at +0x1C and releases it through Snd::CODADelete (0x83277834), 32 bytes. The audio MAP lists three separate functions for the three init functions (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. The source defines the three under the MAP's names."
     },
     "SFILTER_unpackgetframexaf": {
-      "symbol": "Snd9::Mix::ReadCursor<Snd9::Mix::XaFilter>",
+      "symbol": "SFILTER_unpackgetframexaf",
       "x360_address": "0x82AD5F20",
       "file": "src/SDKs/EATech/include/snd/sndfilter.cpp",
       "byte_match": true,
-      "evidence": "ARTIST SFILTER_unpackxafinit installs this cursor callback in VoiceStartParams at +0x24. The typed XaFilter callback reads its cursor at +0x28 and emits the same eight bytes."
+      "evidence": "ARTIST SFILTER_unpackxafinit 0x82B81200 installs this cursor callback in VoiceStartParams at +0x24. It reads the plain XA filter's cursor at +0x28 (UNPACKXAFSTATE::curframe, the X360 audio PDB) and returns it: 8 bytes, the audio MAP's ?SFILTER_unpackgetframexaf@@YAHPAX@Z. The function is the MAP's own name for the body, so the source defines it under that name."
     },
     "BrnResource::ChallengeL": {
       "symbol": "CgsResource::ResourcePtr<BrnResource::ChallengeListResource>::operator->",
