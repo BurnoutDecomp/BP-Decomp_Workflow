@@ -1994,6 +1994,15 @@
         "Snd9::Mix::RestoreXa<Snd9::Mix::XaFilter>": "ARTIST 0x82B7F560 (32 B: `lwz r3,0x1c(r3) ; cmplwi ; beqlr ; ... bctr` through the sound allocator's free hook 0x83277834) is stored as the restore callback (filter header +4) by three init functions: SFILTER_unpackxafinit 0x82B81200 at 0x82B8121C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B813A4 and SFILTER_unpackmtlfinit 0x82B85688 at 0x82B856A4. The audio MAP lists three separate functions for them (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. Our sources are three template instances with the same 32 bytes: RestoreXa<XaFilter> (stored by xafinit), RestoreXa<LoopXaFilter> (xalfinit; the registry's existing functions alias SFILTER_unpackxalfrestore names it) and RestoreMicroTalk<LoopMicroTalkFilter> (mtlfinit), each stored at exactly the site that names it (D7 condition met).",
         "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::LoopMicroTalkFilter>": ""
       }
+    },
+    "0x824EF880": {
+      "exported_name": "BrnGui::ProfileManager::CheckDiskSpaceResult",
+      "aliases": {
+        "BrnGui::ProfileManager::HandleWarningOption": "src/GameSource/Gui/BrnGuiProfile.cpp"
+      },
+      "call_evidence": {
+        "BrnGui::ProfileManager::HandleWarningOption": "ARTIST 0x824EF880 is one 4-byte tail branch to ProfileManager::ReportTaskCompleted (0x82513EC0). DWARF (_compile/BrnGuiUnity.cpp:12797 and :12826) declares two distinct members with empty variable hints: HandleWarningOption(uint32_t) (BrnGuiProfile.cpp:1079, the mpOptionFunc callback) and CheckDiskSpaceResult(ESaveLoadTaskResult) (BrnGuiProfile.cpp:261, the mpTaskResultFunc callback). Both reduce to `ReportTaskCompleted();` and compile to the same 4-byte branch, so the linker folded them. ARTIST loads the one address for both roles: ProfileManager::CheckDiskSpace 0x82523CA0 (lis/addi at 0x82523D10/0x82523D1C) stores it as the task-result callback, and ShowAutosaveEnabledMessage 0x824F8D70 (0x824F8D80/0x824F8D88) and ShowAutosaveDisabledMessage 0x824F8E00 (0x824F8E10/0x824F8E18) store the same address as the option callback, where our source (and DWARF's member list) names HandleWarningOption. D7 condition met: ARTIST loads the shared address where our source names the folded member."
+      }
     }
   },
   "xdk_functions": {
@@ -4325,7 +4334,8 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateFillTriangleCacheStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x828109F8",
-      "evidence": "Sole caller TriangleCacheManager::StartUpdateTriangleCaches, which stores the producer it returns as mpUpdateTriangleCacheStream and runs it with RunFillTriangleCacheStream: CreateFillTriangleCacheStream(int32_t) (h:60)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:101 declares `SimpleDataStreamProducer * CreateFillTriangleCacheStream(int32_t)` and CgsCollisionGenerator.cpp:473 defines it with the locals liOrigAlignment, lpStreamProducer, liCommandBufferSize, liResultBufferSize, lpCommandBuffer and lpResultBuffer. The export is cut after `Crea`; the only other BaseCollisionGenerator member starting with those letters, CreateNewBatch 0x82810960, is exported in full. ARTIST's 416-byte body saves the allocator's alignment, sets 128, mallocs the 0x180-byte producer, sizes the buffers with GetRequiredBufferSizes 0x8280FFF0 (command size 0x20, result size 0x10), mallocs both, asserts with the two streamed messages of CgsCollisionGenerator.cpp lines 482 / 496 (0x82810AB4 / 0x82810B58), calls SimpleDataStreamProducer::Construct 0x8286A3B0 and restores the alignment. Its one caller is TriangleCacheManager::StartUpdateTriangleCaches. Our native body (CgsCollisionGenerator.cpp, measured in CgsCollisionUnity.cpp) compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::PrepareNewPrimitiveTestResultsLi": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::PrepareNewPrimitiveTestResultsList",
@@ -4338,31 +4348,36 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideLineAgainstPolySoupStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_LineStream.cpp",
       "x360_address": "0x82811198",
-      "evidence": "Six arguments (map, producer, s32, bool, bool) stored into a type-4 descriptor wired to PolygonSoupTesterEntry; caller ProcessTriangleCollisionLineTestNearests: RunCollideLineAgainstPolySoupStream (h:78)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:134 declares `Job * RunCollideLineAgainstPolySoupStream(const PolygonSoupListSpatialMap *, SimpleDataStreamProducer *, int32_t, bool, bool)` (cpp:743; locals liNumJobs, lpNULLJob, liJobIndex, lu16BatchIndex, lpNewJob, _lbWakeThreads); the export is its 81-character prefix and no other member shares it. ARTIST's 420-byte body returns null for an empty stream, clamps the job count to 3, allocates the root job, seats each batch's descriptor (type 4, spatial map at +0x3D0, stream at +0x3D4, max results per line, the two flags) and wires it with the polygon-soup tester entry 0x829157B8, then StartMonitor / AddTree / StopMonitor, the wake-threads test on the flag at 0x83011F10 and the root job's WaitOn. Our native body compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollidePrimitiveListWit": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollidePrimitiveListWithTriangleListStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x82811F58",
-      "evidence": "Dispatcher writing descriptor type 12; callers PropManager::BeginPropWorldContactGeneration / VehicleManager::StartPartContactGeneration: RunCollidePrimitiveListWithTriangleListStream (h:138)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:275 declares `Job * RunCollidePrimitiveListWithTriangleListStream(SimpleDataStreamProducer *)` (cpp:2076); the export is its 81-character prefix. ARTIST's 320-byte body is the dispatcher over descriptor type 12 (`li r23,0xC` at 0x82811FC0), with StartMonitor / StopMonitor around each batch's wiring. Its callers are PropManager::BeginPropWorldContactGeneration 0x82628CB0 and VehicleManager::StartPartContactGeneration 0x8262C220. Our native body compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSphereListWithSp": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSphereListWithSphereListStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x82811C00",
-      "evidence": "Dispatcher writing descriptor type 8 (sphere-sphere stream); caller VehicleManager::StartVehicleContactGeneration: RunCollideSphereListWithSphereListStream (h:123)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:239 declares `Job * RunCollideSphereListWithSphereListStream(SimpleDataStreamProducer *)` (cpp:1838); the export is its 81-character prefix. ARTIST's 320-byte body is the dispatcher over descriptor type 8, with StartMonitor / StopMonitor around each batch's wiring and no debug reader. Our native body compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSphereListWithTr": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSphereListWithTriangleListStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x82811550",
-      "evidence": "Dispatcher writing descriptor type 6 (sphere-triangle stream); caller StartVehicleContactGeneration: RunCollideSphereListWithTriangleListStream (h:99)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:184 declares `Job * RunCollideSphereListWithTriangleListStream(SimpleDataStreamProducer *, DebugRenderStreamReader *)` (cpp:1424). The export is its 81-character prefix; the swept sibling RunCollideSweptSphereListWithTriangleListStream has its own cut export at 0x828118A8 (`...RunCollideSweptSphereListW`). ARTIST's 324-byte body is the dispatcher over descriptor type 6 (`li r24,6` at 0x828115B4), the producer at +0x3D0 and the debug reader at +0xF8, with StartMonitor / AddTree / StopMonitor around the tree alone (0x82811664..0x82811680). Our native body compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSweptSphereListW": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideSweptSphereListWithTriangleListStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x828118A8",
-      "evidence": "Dispatcher writing descriptor type 14 (swept-sphere stream); caller StartVehicleContactGeneration: RunCollideSweptSphereListWithTriangleListStream (h:111)."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:212 declares `Job * RunCollideSweptSphereListWithTriangleListStream(SimpleDataStreamProducer *, DebugRenderStreamReader *)` (cpp:1607); the export is its 81-character prefix. ARTIST's 324-byte body is the dispatcher over descriptor type 14 (`li r23,0xE`), with StartMonitor / StopMonitor around each batch's wiring. Our native body compares word for word with ARTIST's."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::TestLineAgainstPolySoupListDouble": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::TestLineAgainstPolySoupListDoubleSided",
@@ -4378,10 +4393,11 @@
       "evidence": "Four instructions, `lwz r3, 0xF0(this)`: returns the CollisionJobDescription's results-list pointer at +0xF0; its callers are PolygonSoupTesterJob::ExecuteFillTriangleCache."
     },
     "CgsSceneManager::CgsCollision::CollisionResu": {
-      "symbol": "CgsSceneManager::CgsCollision::CollisionResultList::GetResult",
+      "symbol": "CgsSceneManager::CgsCollision::CollisionResultList::GetLineTestResult",
       "file": "GameShared/GameClasses/SceneManager/Collision/Primitives/CgsCollisionResult.cpp",
       "x360_address": "0x828A9EF8",
-      "evidence": "Asserts 'lu16Index < mu16NumResults' (halfword +0xC) and returns mpResults + 0x70 * index: CollisionResultList::GetResult."
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionResultList.h:142 declares `const LineTestResult & GetLineTestResult(uint16_t) const` beside GetPrimitiveTestResult (:147); LineTestResult is `typedef IntersectLinePolygonSoupResult` (CgsCollisionResult.h:35), a 112-byte record, and ARTIST's body indexes with `mulli r11,r30,0x70` over the list's results pointer (+0). The export is cut after `CollisionResu` and no other row has that text (unique in the universe). The 108-byte body asserts `lu16Index < mu16NumResults` on the header's own path (CgsCollisionResultList.h, string 0x8208FC70) with line 143 (li r5,0x8F at 0x828A9F28), then returns &results[index]. Callers: SceneManagerModule::ProcessLineTestNearest 0x828D38C0 (bl at 0x828D3BF0 and 0x828D3C68) and ProcessLineTestFine 0x828CDCD0 (bl at 0x828CE018). Our native body (CgsCollisionResult.cpp) compares word for word with ARTIST's (checked by address: exact, no wrong call or datum)."
     },
     "CgsSceneManager::CgsCollision::FillTriangleCacheS": {
       "symbol": "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetSpatialMapPointer",
@@ -26462,6 +26478,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The export is cut to 'BrnRepla' (unique, one row, 0x82651058). First call of PropSerialiserFrame::Read 0x82653120 (bl 0x82653134, this = the frame, offset 0) and of KeyFrameRead 0x826586B0; the same Read shape as the u32/4 instance with the 168-byte record at +8 (record 176 B). The native instance measures 92.2 (588 B)."
+    },
+    "CgsGui::EventInterpreter": {
+      "symbol": "CgsContainers::LinkedList<CgsContainers::HashTableElementData<int,CgsGui::EventInterpreterModule::sMapEntry>>::LinkedList<CgsContainers::HashTableElementData<int,CgsGui::EventInterpreterModule::sMapEntry>>",
+      "file": "GameShared/GameClasses/Containers/CgsLinkedList.h",
+      "x360_address": "0x827DBC88",
+      "byte_match": true,
+      "evidence": "IDA kept only `CgsGui::EventInterpreter` of this export's name (the only export with that text; it has no exported caller). ARTIST 0x827DBC88 is the 16-byte body `lis r11,0x7FFF; ori r11,r11,0xFFFF; stw r11,8(r3); blr` (the LinkedList sentinel count 0x7FFFFFFF stored at +8, which our LinkedList<T> constructor compiles to word for word). The ARTIST EventInterpreterModule constructor 0x827E43E8 (an export hole) loads it (`lis r11,-0x7d82` at 0x827E4440, `addi r6,r11,-0x4378` at 0x827E4448) and passes it as the element constructor of `vector constructor iterator` (count 7, element size 0xC) for each of the three sets of bins, and the same loop builds the 0x60-byte HashTableElementData<int,sMapEntry> elements with the next constructor (0x827E1790, count 10): so the 12-byte element is LinkedList<HashTableElementData<int,sMapEntry>>, and the cut text `CgsGui::EventInterpreter` is the start of its template argument's namespace and class. Other LinkedList<T> constructors share this 16-byte body (ICF); a later user of this address adds its type as a folded alias of this symbol."
     }
   },
   "sdk_entry_groups": {
@@ -44273,6 +44296,106 @@
       "size": 700,
       "tu": "src/GameShared/GameClasses/Graphics/Dispatch/shadowingdevice.cpp",
       "evidence": "Address-scoped pairing to the existing native provider name. The ARTIST rasterizer shadow binder calls this body at 0x82276B80 with the rasterizer state and prior-unset flag. The callee uses the rasterizer words at 0x830107D4 through 0x830107FC and calls the XDK rasterizer setters, gating the primitive-reset index on reset enable. The ARTIST pdata extent is 700 bytes. The paired native body still lacks the low-level cache."
+    },
+    "0x82810B98": {
+      "exported_name": "sub_82810B98",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateLineWithTriangleListStream",
+      "size": 416,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_LineStream.cpp",
+      "caller": "0x825B5098",
+      "call_site": "0x825B5134",
+      "evidence": "DWARF CgsCollisionGenerator.h:110 declares `SimpleDataStreamProducer * CreateLineWithTriangleListStream(int32_t)` (cpp:524; the same locals as CreateFillTriangleCacheStream 0x828109F8). The caller VehicleManager::DoVehicleTractionLineAllocations 0x825B5098 calls it at 0x825B5134 and keeps the producer as its traction-line stream; its sibling RunTractionLineTestJobs 0x825B5168 calls RunLineWithTriangleListStream 0x82810E80 on that stream. The 416-byte body has the shape of CreateFillTriangleCacheStream with command size 0xB0 and result size 0xC0, and the streamed asserts of lines 533 / 550 (0x82810C54 / 0x82810CF8). Our native body compares word for word with ARTIST's."
+    },
+    "0x82810E80": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunLineWithTriangleListStream",
+      "size": 356,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_LineStream.cpp",
+      "caller": "0x825B5168",
+      "call_site": "0x825B5248",
+      "evidence": "DWARF CgsCollisionGenerator.h:114 declares `Job * RunLineWithTriangleListStream(SimpleDataStreamProducer *)` (cpp:631; locals liNumJobs, lpNULLJob, liJobIndex, lu16BatchIndex, lpNewJob). The caller VehicleManager::RunTractionLineTestJobs 0x825B5168 calls it at 0x825B5248 with the stream CreateLineWithTriangleListStream 0x82810B98 made. The 356-byte body asserts `lpStream != NULL` on line 633 (0x279, 0x82810EA8), returns null for an empty stream, clamps the job count to 3, seats each batch's descriptor (type 16, producer at +0x3D0) and wires it with ContactGeneratorEntry 0x82920F10, marks the batch used and adds the job tree. Our native body compares word for word with ARTIST's."
+    },
+    "0x82810FE8": {
+      "exported_name": "sub_82810FE8",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateCollideLineAgainstPolySoupStream",
+      "size": 428,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_LineStream.cpp",
+      "caller": "0x828D4880",
+      "call_site": "0x828D4A70",
+      "evidence": "DWARF CgsCollisionGenerator.h:126 declares `SimpleDataStreamProducer * CreateCollideLineAgainstPolySoupStream(int32_t, int32_t)` (cpp:686; locals liOrigAlignment, lpStreamProducer, liCommandBufferSize, liResultBufferSize, liResultSize, lpCommandBuffer, lpResultBuffer). The caller SceneManagerModule::ProcessTriangleCollisionLineTestNearests 0x828D4880 calls it at 0x828D4A70 and later runs RunCollideLineAgainstPolySoupStream 0x82811198. The 428-byte body computes liResultSize = 0x70 * liMaxResultsPerLine + 0x10 after the first streamed assert (line 695), sizes the buffers with one 0x20-byte command per line, and asserts again on line 715. Our native body compares word for word with ARTIST's."
+    },
+    "0x828113C8": {
+      "exported_name": "sub_828113C8",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateCollideSphereListWithTriangleListStream",
+      "size": 392,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
+      "caller": "0x8262AEE8",
+      "call_site": "0x8262BB18",
+      "evidence": "DWARF CgsCollisionGenerator.h:179 declares `SimpleDataStreamProducer * CreateCollideSphereListWithTriangleListStream(int32_t)` (cpp:1375; the streamed asserts on lines 1384 / 1396 are ARTIST's li r5 values at 0x82811484 / 0x82811510). VehicleManager::StartVehicleContactGeneration 0x8262AEE8 calls it at 0x8262BB18 and stores the result in the member DWARF names mpSphereTriangleStreamProducer; the swept twin (0x82811720, call at 0x8262BB34) and the sphere-sphere twin (0x82811A78, call at 0x8262B07C) fill the other two seats. The 392-byte body is the producer factory with 32-byte commands and no result lane. Our native body compares word for word with ARTIST's."
+    },
+    "0x82811720": {
+      "exported_name": "sub_82811720",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateCollideSweptSphereListWithTriangleListStream",
+      "size": 392,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
+      "caller": "0x8262AEE8",
+      "call_site": "0x8262BB34",
+      "evidence": "DWARF CgsCollisionGenerator.h:207 declares `SimpleDataStreamProducer * CreateCollideSweptSphereListWithTriangleListStream(int32_t)` (cpp:1558; streamed asserts on lines 1567 / 1579). VehicleManager::StartVehicleContactGeneration 0x8262AEE8 calls it at 0x8262BB34 right after the sphere-triangle factory 0x828113C8 and stores the result in mpSweptSphereTriangleStreamProducer. Same 392-byte factory shape (32-byte commands, no result lane). Our native body compares word for word with ARTIST's."
+    },
+    "0x82811A78": {
+      "exported_name": "sub_82811A78",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateCollideSphereListWithSphereListStream",
+      "size": 392,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
+      "caller": "0x8262AEE8",
+      "call_site": "0x8262B07C",
+      "evidence": "DWARF CgsCollisionGenerator.h:235 declares `SimpleDataStreamProducer * CreateCollideSphereListWithSphereListStream(int32_t)` (cpp:1790; streamed asserts on lines 1799 / 1811). VehicleManager::StartVehicleContactGeneration 0x8262AEE8 calls it at 0x8262B07C and stores the result in mpSphereSphereStreamProducer. Same 392-byte factory shape. Our native body compares word for word with ARTIST's."
+    },
+    "0x82811DD0": {
+      "exported_name": "sub_82811DD0",
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateCollidePrimitiveListWithTriangleListStream",
+      "size": 392,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
+      "caller": "0x82628CB0",
+      "call_site": "0x82628D00",
+      "evidence": "DWARF CgsCollisionGenerator.h:271 declares `SimpleDataStreamProducer * CreateCollidePrimitiveListWithTriangleListStream(int32_t)` (cpp:2028; streamed asserts on lines 2037 / 2049). PropManager::BeginPropWorldContactGeneration 0x82628CB0 calls it at 0x82628D00 with 100 commands (`li r4,0x64`) and VehicleManager::StartPartContactGeneration 0x8262C220 calls it at 0x8262C344; both then run RunCollidePrimitiveListWithTriangleListStream 0x82811F58. Same 392-byte factory shape. Our native body compares word for word with ARTIST's."
+    },
+    "0x82939908": {
+      "exported_name": null,
+      "symbol": "D3DDevice_SetRenderState_StencilEnable",
+      "size": 112,
+      "caller": "0x827E8150",
+      "call_site": "0x827E8290",
+      "evidence": "ARTIST .pdata bounds this export hole at 112 bytes. The XDK 6534.4 d3d9i.lib state.obj function compares exact. The depth/stencil applier's full-bind and incremental calls at 0x827E8290 and 0x827E8404 bind D3DDevice_SetRenderState_StencilEnable. Record 126 already links d3d9i.lib."
+    },
+    "0x82939C98": {
+      "exported_name": null,
+      "symbol": "D3DDevice_SetRenderState_CCWStencilFunc",
+      "size": 84,
+      "caller": "0x827E8150",
+      "call_site": "0x827E82D8",
+      "evidence": "ARTIST .pdata bounds this export hole at 84 bytes. The XDK 6534.4 d3d9i.lib state.obj function compares exact. The depth/stencil applier's full-bind and incremental calls at 0x827E82D8 and 0x827E84BC bind D3DDevice_SetRenderState_CCWStencilFunc. Record 126 already links d3d9i.lib."
+    },
+    "0x82939FF8": {
+      "exported_name": null,
+      "symbol": "D3DDevice_SetRenderState_StencilWriteMask",
+      "size": 76,
+      "caller": "0x827E8150",
+      "call_site": "0x827E8320",
+      "evidence": "ARTIST .pdata bounds this export hole at 76 bytes. The XDK 6534.4 d3d9i.lib state.obj function compares exact. The depth/stencil applier's full-bind and incremental calls at 0x827E8320 and 0x827E8584 bind D3DDevice_SetRenderState_StencilWriteMask. Record 126 already links d3d9i.lib."
+    },
+    "0x82938A98": {
+      "exported_name": null,
+      "symbol": "D3DDevice_SetRenderState_AlphaTestEnable",
+      "size": 92,
+      "sdk_provider": {
+        "lib": "d3d9i.lib",
+        "member": "obj\\xbox\\state.obj",
+        "archive_symbol": "D3DDevice_SetRenderState_AlphaTestEnable"
+      },
+      "caller": "0x827E7D10",
+      "call_site": "0x827E7E98",
+      "evidence": "ARTIST .pdata bounds this export hole at 92 bytes. XDK 6534.4 d3d9i.lib state.obj compares exact. The blend applier calls it at 0x827E7E98 and 0x827E80FC with state word +0x40. Record 126 already links d3d9i.lib."
     }
   },
   "native_leaf_functions": {
