@@ -45001,6 +45001,13 @@
       "caller": "0x82B356A0",
       "call_site": "0x82B35748",
       "evidence": "DirtySDK cryptarc4.c CryptArc4Apply(CryptArc4T* pState, unsigned char* pBuffer, int32_t iLength): DWARF core/source/crypt/cryptarc4.c:147 lists the locals uTemp0 / uTemp1 / uWalk / uSwap (:148..:151) and sits between CryptArc4Init (:85, ARTIST 0x82B3B200, named) and CryptArc4Advance (:192, ARTIST 0x82B3B300, named); ARTIST lays the three out back to back. The 100-byte body is a leaf: it loads the walk and swap bytes from +0x100 / +0x101 of the state, and for each of iLength bytes advances walk, swaps the two table entries and XORs the buffer byte with the table entry at (a + b) & 0xFF, then stores walk and swap back. Our CryptArc4Apply in vendor/dirtysdk/src/x360/cryptarc4.c compiles to the same 100 bytes word for word (measured at an explicit size: exact). Callers (leaf witness): the unnamed function 0x82B356A0 (bl at 0x82B35748); more at 0x82B2DA60, 0x82B2E038, 0x82B2E0C8, 0x82B2E814, 0x82B2E890."
+    },
+    "0x826B5CA0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Wheels::SkidEffect::UpdateParams",
+      "size": 2004,
+      "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnSkidEffect.cpp",
+      "evidence": "ARTIST 0x826B5CA0 (2,004 B, unwind extent) is the sixth word of the SkidEffect secondary vtable 0x820B3714 (the table SkidEffect::SkidEffect 0x826C8C78 stores at +4 of the object, `addi r9,r9,0x3714`): the words in order are 0x826C8D48,0x82685AD0, AttachController 0x826859E0, two shared base slots (0x8268CEC8, 0x826805E0), Attach 0x826F3D48, UpdateParams 0x826B5CA0, ProcessUpdate 0x826E5010 and Detach 0x826F3F10, which is the DWARF virtual order of SkidEffect (BrnSkidEffect.h Attach / UpdateParams / ProcessUpdate / Detach). The body asserts the PhysicsControl raw-data pointer (BrnPhysicsControl.h:475) and the WheelControl pointer (BrnWheelControl.h:414), sets AEMS_Skids parameters 17/18/19/16/5, writes DMix inputs 0..7 and prints '[Brk: ' / '[Pel: ' / '[Lat: ' behind KI_SKID_PRINT (0x82FFB8B0): the PS3 UpdateParams (BrnSkidEffect.cpp:144..:254) line sequence. Native: SkidEffect::UpdateParams(f32) in BrnSkidEffect.cpp pairs with it at 29.1 when named (cmpaddr.py)."
     }
   },
   "native_leaf_functions": {
