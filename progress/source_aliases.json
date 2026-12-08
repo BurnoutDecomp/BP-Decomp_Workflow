@@ -4313,7 +4313,9 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollideLineAgainstPolySoupListNearest",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x828131C0",
-      "evidence": "The 'Invalid line' assert at :1023, PrepareNewPrimitiveTestResultsList(1, ...) and the nearest-hit copy; callers ProcessLineTestNearest / ProcessTriangleCollisionLineTestNearests: CollideLineAgainstPolySoupListNearest (h:81)."
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF CgsCollisionGenerator.cpp:1021 defines `uint16_t CollideLineAgainstPolySoupListNearest(const Line *, const PolygonSoupListSpatialMap *, uint32_t, uint16_t)` with the locals lu16ResultListIndex, lLineStart, lLineEnd, lpResults and lTempResult (IntersectLinePolygonSoupResult), and the PS3 symbol ._ZN15CgsSceneManager12CgsCollision22BaseCollisionGenerator37CollideLineAgainstPolySoupListNearestEPKN12CgsGeometric4LineEPKNS2_25PolygonSoupListSpatialMapEjt (0xB0C63C) names the same member. The export is its 81-character prefix and no other row shares it (the all-hits twin CollideLineAgainstPolySoupList 0x82812AE0 is exported in full). ARTIST's 1,976-byte body asserts the streamed `Invalid line` on CgsCollisionGenerator.cpp line 1023 (0x828131E4..0x82813244), claims a one-result list through PrepareNewPrimitiveTestResultsList 0x82810798 (0x8281324C), seeds the line parameter with {2,2,2,2} and keeps the nearest IntersectLinePolygonSoupNearestSingleSided 0x8283BC98 answer. Callers: ProcessLineTestNearest 0x828D38C0 and ProcessTriangleCollisionLineTestNearests 0x828D4880 (bl at 0x828D3BB0 and 0x828D4968)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollidePrimitiveListAgainstTriang": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollidePrimitiveListAgainstTriangleList",
