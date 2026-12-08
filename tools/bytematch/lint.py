@@ -345,6 +345,25 @@ def mask_code(text: str) -> str:
     return "".join(out)
 
 
+GUARD_CITATION_RE = re.compile(r"\bARTIST\b.*\bguard", re.I)
+STATIC_DECL_RE = re.compile(r"^\s*static\b")
+
+
+def _is_cited_guarded_static(raw_lines: list[str], ln: int) -> bool:
+    """A function-local static whose comment block cites ARTIST's init guard (an address and the word
+    guard). The X360 build can hold a guarded static the older PS3 DWARF lacks; ARTIST decides what
+    exists (gui r33, CalculateBoostShardAlpha's lfFadeScale), so this is not a D20 invention."""
+    if not STATIC_DECL_RE.match(raw_lines[ln - 1]):
+        return False
+    i = ln - 2
+    block = []
+    while i >= 0 and COMMENT_LINE_RE.match(raw_lines[i]) and len(block) < EVIDENCE_BLOCK_MAX:
+        block.append(raw_lines[i])
+        i -= 1
+    text = " ".join(block)
+    return bool(GUARD_CITATION_RE.search(text)) and bool(re.search(r"0x8[0-9A-Fa-f]{7}", text))
+
+
 def _has_lone_backslash_path(raw_line: str) -> bool:
     # Read each C string literal with its escapes (an escaped quote does not end it), keep the ones
     # that start a path (a drive or `..` followed by a backslash that is not an escaped quote), and
@@ -870,7 +889,7 @@ def lint_file_diff(
                 allowed |= de.allowed_local_names
                 max_blocks = max(max_blocks, de.nested_blocks)
             for ln, var_name in _extract_added_locals(masked_lines, touched, start_ln, end_ln):
-                if var_name not in allowed:
+                if var_name not in allowed and not _is_cited_guarded_static(raw_lines, ln):
                     violations.append(Violation(
                         rel, ln, "dwarf_undeclared_local", "error",
                         f"local `{var_name}` in `{fn_name}` is absent from DecFIGS DWARF ({sorted(allowed)[:12]}) (D20)",

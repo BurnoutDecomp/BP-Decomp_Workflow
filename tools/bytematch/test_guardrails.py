@@ -188,6 +188,29 @@ def test_lint_enforces_dwarf_d20_locals_extra_scopes_and_removed_constants(tmp_p
     assert (1, "dwarf_removed_constant") in rules       # KAC_APT_STATE_FORMAT removed
 
 
+def test_lint_allows_function_static_that_cites_artists_init_guard(tmp_path):
+    # gui r33: the X360 build guards a function-local static the older PS3 DWARF does not list;
+    # ARTIST decides what exists, so a static whose comment cites ARTIST's guard is not a D20 invention.
+    (tmp_path / "GameSource" / "Gui").mkdir(parents=True)
+    (tmp_path / "GameSource" / "Gui" / "BrnOnlineNews.cpp").write_text(SAMPLE_DWARF, encoding="utf-8")
+    code = "\n".join([
+        "void BrnGui::OnlineNews::ShowText() {",
+        "    // ARTIST guards it (flag 0x82FB373C tested at 0x8244B3E8, value 0x82FB3738).",
+        "    static const f32 lfScale = 1.0f / (1.0f - 0.75f);",
+        "    static const f32 lfOther = 2.0f;",
+        "    // ARTIST 0x8244B3E8 uses it",
+        "    int32_t liPlain = 0;",
+        "    GuiAutosaveRequestEvent lAutoSaveEvent;",
+        "}",
+    ])
+    viols = lint.lint_file_diff("src/GameSource/Gui/BrnOnlineNews.cpp", code, added_lines={2, 3, 4, 5, 6},
+                                profile="strict", dwarf_root=tmp_path)
+    undeclared = {v.line for v in viols if v.rule == "dwarf_undeclared_local"}
+    assert 3 not in undeclared   # a guarded static cited to ARTIST's guard
+    assert 4 in undeclared       # a static with no guard citation is still an invention
+    assert 6 in undeclared       # a cited plain local is not a guarded static
+
+
 def test_lint_enforces_strict_header_and_scope_locks():
     viols_hdr = lint.lint_file_diff("src/GameSource/Gui/Foo.h", "int x;\n", {1}, profile="strict")
     assert {v.rule for v in viols_hdr} == {"header_edit_forbidden"}
