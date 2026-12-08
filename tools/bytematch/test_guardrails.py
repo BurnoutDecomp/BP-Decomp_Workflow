@@ -188,6 +188,24 @@ def test_lint_enforces_dwarf_d20_locals_extra_scopes_and_removed_constants(tmp_p
     assert (1, "dwarf_removed_constant") in rules       # KAC_APT_STATE_FORMAT removed
 
 
+def test_artist_evidence_answers_none_when_the_image_raises_systemexit():
+    # CI has no ARTIST image file: x360rd raises SystemExit on import, which `except Exception`
+    # missed, and every byte-match CI run failed from 2026-12-07 21:19 until this fix.
+    class NoImage:
+        by_name = {"BrnGui::Foo::Bar": [0x82300000]}
+
+        def bytes(self, address, length):
+            raise SystemExit("x360rd: no image")
+
+        def size(self, address):
+            return 64, None
+
+    ev = lint.ArtistEvidence(NoImage())
+    assert ev.holds_float(0x82001CC0, 0.5) is None          # a data address
+    assert ev.holds_float(0x82300010, 0.5) is None          # a code address (load site)
+    assert ev.assert_lines("BrnGui::Foo::Bar") is None
+
+
 def test_lint_allows_function_static_that_cites_artists_init_guard(tmp_path):
     # gui r33: the X360 build guards a function-local static the older PS3 DWARF does not list;
     # ARTIST decides what exists, so a static whose comment cites ARTIST's guard is not a D20 invention.

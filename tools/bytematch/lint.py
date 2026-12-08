@@ -161,6 +161,15 @@ class ArtistEvidence:
         self.art = art
         self._lines: dict[str, set[int] | None] = {}
 
+    def _bytes(self, address: int, length: int) -> bytes | None:
+        """The image's bytes, or None when the image cannot answer. x360rd raises SystemExit when no
+        image file exists (CI), which `except Exception` does not catch: that took every byte-match
+        CI run down from 2026-12-07 21:19 to 2026-12-08 13:40."""
+        try:
+            return self.art.bytes(address, length)
+        except (Exception, SystemExit):
+            return None
+
     @classmethod
     def load(cls):
         """ARTIST from the local image, or None where it is not available (CI has no image)."""
@@ -169,26 +178,26 @@ class ArtistEvidence:
             art = artist_mod.Artist()
             art.bytes(artist_mod.TEXT_START, 4)
             return cls(art)
-        except Exception:
+        except (Exception, SystemExit):
             return None
 
     def _load_target(self, address: int) -> int | None:
         """A cited code address is a load site: the address its `lfs`/`lfd` reads, from the `lis`
         that sets the base register within the 16 instructions before it."""
         import struct as _struct
-        try:
-            word, = _struct.unpack(">I", self.art.bytes(address, 4))
-        except Exception:
+        raw = self._bytes(address, 4)
+        if raw is None:
             return None
+        word, = _struct.unpack(">I", raw)
         if word >> 26 not in (48, 50):
             return None
         base, disp = (word >> 16) & 31, word & 0xFFFF
         disp -= 0x10000 if disp & 0x8000 else 0
         for back in range(1, 17):
-            try:
-                prev, = _struct.unpack(">I", self.art.bytes(address - 4 * back, 4))
-            except Exception:
+            raw = self._bytes(address - 4 * back, 4)
+            if raw is None:
                 return None
+            prev, = _struct.unpack(">I", raw)
             if prev >> 26 == 15 and (prev >> 16) & 31 == 0 and (prev >> 21) & 31 == base:
                 return (((prev & 0xFFFF) << 16) + disp) & 0xFFFFFFFF
         return None
@@ -211,11 +220,9 @@ class ArtistEvidence:
                     pass
         window = b""
         for length in (16, 8, 4):
-            try:
-                window = self.art.bytes(address, length)
+            window = self._bytes(address, length) or b""
+            if window:
                 break
-            except Exception:
-                continue
         if not window:
             return None
         return any(window[k:k + len(p)] == p for p in patterns for k in range(0, len(window) - len(p) + 1, 4))
@@ -239,7 +246,7 @@ class ArtistEvidence:
                 continue
             try:
                 sites = dossier.extract_artist_asserts(coff.be_words(self.art.bytes(address, size)), address, self.art)
-            except Exception:
+            except (Exception, SystemExit):
                 continue
             lines = (lines or set()) | {s["line"] for s in sites if s.get("line") is not None}
         self._lines[func_name] = lines
