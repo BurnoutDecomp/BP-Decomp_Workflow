@@ -44802,6 +44802,14 @@
       "caller": "Snd9::Hal::SetPan 0x82B7F910",
       "call_site": "0x82B7F99C",
       "evidence": "The 128-byte function at 0x82B73000 (frameless, no unwind extent: ARTIST names it sub_82B73000 in SetPan's call) is the azimuth-to-speaker-balance distributor: Hal::SetPan calls it (`bl 0x82b73000`, 0x82B7F99C) with r3 = the channel's azimuth (`lhz r3,0x1c(r11)`, 0x82B7F998) and r4 = the channel's SNDDRVVOICE (`add r4,r9,r10`, 0x82B7F940) on the non-LFE arm, and it fills that voice's balances from the byte table sndaztospkr (0x83277700) times 1/255 (0x82010C1C) and sets balances[5] to zero. The audio MAP lists ?SNDI_aztospkrvol@@YAXHQAM@Z (void (int, float[])) between SNDI_precalcaztospkrvol (ARTIST 0x82B7CBD8, MAP order) and SNDI_freespkrtable, and no other function of the object takes an azimuth and a float array. Our copy is SNDI_aztospkrvol."
+    },
+    "0x82BBBBE0": {
+      "exported_name": null,
+      "symbol": "rw::collision::KDTree::Fixup",
+      "size": 64,
+      "caller": "0x82BB31B8",
+      "call_site": "0x82BB3204",
+      "evidence": "DecFIGS kdtree.h:263 declares static RwBool Fixup(void*, rw::core::arena::ArenaIterator*) on rw::collision::KDTree. ARTIST ClusteredMesh::Fixup rebases its KD tree at +0x30, then passes that tree and the iterator to 0x82BBBBE0 at 0x82BB3204. TriangleKDTreeProcedural::Fixup independently passes its +0x3C tree and the same iterator at 0x82BB11CC. The .pdata-backed callee rebases branchNodes at +0 against iterator +0x90, then passes tree +0x10 to the folded leaf at 0x82BBBC08, consistent with DecFIGS kdtree.h:174-177 and AABBox::Fixup at aabbox.h:74. The current declaration is spelled KdTree. Coordinate the owning declaration and registry identity before adding the body."
     }
   },
   "native_leaf_functions": {
