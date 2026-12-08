@@ -26499,6 +26499,22 @@
       "x360_address": "0x826DF9B8",
       "byte_match": true,
       "evidence": "ARTIST 826DF9B8 (196 B, frame) is exported under the raw decorated text ??$AddEvent@V?$Message@VDrawSphere@Brn3DEffectControl@Logic@BrnSound@@@Io@CgsSound@@@?$VariableEventQueue@$0CAAA@$0BA@@ (a cut name: the export carries the mangled string, not the demangled one). It is the AddEvent instantiation that posts a Message<DrawSphere> (record size 0x20), called by TrafficEngine::ProcessUpdate 0x826EFDA0 (at 0x826F0100), CollisionControl::UpdateParams 0x826F83E8, PassbyEffect::ProcessUpdate 0x826F99C0 and DualGinsuEffect::ProcessUpdate 0x826FC7C8; its sibling AddEvent<Message<bool>> 0x826DDF28 is named in the form used here. The native instantiation compiles byte-identical to it in BrnSoundUnity.cpp (measured with this entry applied in memory), and with it applied TrafficEngine::ProcessUpdate (1,332 B) compares exact."
+    },
+    "CgsGraphics::BasicColouredVertex>::SetTransform": {
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredVertex>::SetTransform",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp",
+      "x360_address": "0x82459CA8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST BrnGui::ProgressBarRenderer::RenderQuadUntex 0x8245C828 builds a four-vertex BasicColouredVertex quad, stores a 4x4 matrix on its stack (lvx128/stvx128 pairs ending at r1+0x100, 0x8245CA30..0x8245CA50) and calls 0x82459CA8 at 0x8245CA54 right before the Render call below: the single-matrix Im3dRenderBufferBase<V>::SetTransform(Matrix44::InParam) of CgsIm3dRenderBuffer.cpp. The export name is the tail of the instantiation, everything before the template argument is cut. Our RenderQuadUntex (BrnProgressBarRenderer.cpp) measures 97.3 against ARTIST and compares word for word apart from this call and the next one: the comparator's wrong-call list is exactly [0x8245CA54 ours Im3dRenderBufferBase<BasicColouredVertex>::SetTransform, 0x8245CA68 ours ImRenderBuffer<BasicColouredVertex>::Render]."
+    },
+    "CgsGraphics::BasicColouredVertex>::Render": {
+      "symbol": "CgsGraphics::ImRenderBuffer<CgsGraphics::BasicColouredVertex>::Render",
+      "file": "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsImRenderBufferNative.cpp",
+      "x360_address": "0x82459828",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST RenderQuadUntex calls 0x82459828 at 0x8245CA68 with r3 = this+4 (the render buffer member), r4 = 6 (the primitive type), r5 = the four-vertex array at r1+0x110 and r6 = 4 (the count) (0x8245CA58..0x8245CA64): the ImRenderBuffer<V>::Render(PrimitiveType, const V*, u32) of CgsImRenderBufferNative.cpp. The export is the cut tail of the BasicColouredVertex instantiation. Same measurement as the SetTransform entry: the only difference left in RenderQuadUntex is the pairing of these two call names."
     }
   },
   "sdk_entry_groups": {
