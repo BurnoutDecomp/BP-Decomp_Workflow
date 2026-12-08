@@ -45061,6 +45061,155 @@
       "caller": "BrnGameState::GameStateModule::SendRouteRequestAction 0x82381DC8",
       "call_site": "0x82381F74",
       "evidence": "The const operator-> of the AI-sections resource pointer: r3 = GameStateModule + 0x2C434 (ProgressionManager::mpAISectionData, DWARF BrnProgressionManager.h:116), the 'Can not instance resource pointer - it has no main memory resource' streamed assert (CgsResourcePtr.h; the PS3 body of ProgressionManager::FindAISectionIndexForPosition, DecFIGS 0x259D58, inlines the same operator-> with that message at CgsResourcePtr.h:562), returning the data pointer that SendRouteRequestAction hands to AISectionsData::FindNearestAISection. Our const operator-> copy (BrnGameStateUnity.cpp) scores 97.5 against it (cmpaddr.py: first_diff 136, data_wrong 1: the header path spelling in that unit), so name_evidence only."
+    },
+    "0x82B32D58": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_ses",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "DWARF core/source/lobby/lobbyapiasync.c:68 _LobbyApi_AsyncTable[21] of {fourcc, handler}; ARTIST .data 0x82F83260 holds the pairs (kind word at +0, handler at +4), '+ses' (0x2B736573) first, handler word 0x82B32D58. LobbyApiAsyncProcess 0x82B33668 walks the table and calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word tail call LobbyApiGlobalCallback(api, 0, 4, 'play', iCode, pData); ours compiles to the same 28 bytes."
+    },
+    "0x82B32850": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_mgm",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 1 ('+mgm' 0x2B6D676D) of the ARTIST _LobbyApi_AsyncTable at 0x82F83260; the same tail-call body with kind 'game' (0x67616D65). Exact against ARTIST's 28 bytes."
+    },
+    "0x82B32890": {
+      "exported_name": "sub_82B32890",
+      "symbol": "_LobbyApiAsyncProcess_msg",
+      "size": 124,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 2 ('+msg' 0x2B6D7367). Reads TagFieldGetFlags(\"F\") once, picks 'chat'/'cast'/'priv' from flag bits 2 and 16 and calls LobbyApiGlobalCallback(api, 0, 1, kind, flags, pData); DWARF lists iKind only. Exact against the 124-byte extent."
+    },
+    "0x82B334B8": {
+      "exported_name": "sub_82B334B8",
+      "symbol": "_LobbyApiAsyncProcess_who",
+      "size": 428,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 3 ('+who' 0x2B77686F). DWARF lobbyapiasync.c:1109 locals iRoom, iRoomFlags, iPopul, iInGame, iGameCount, strRoomName[36]; the static _LobbyApiAsyncProcessRoomChange (:123) is inlined. Exact against the 428-byte extent."
+    },
+    "0x82B32B00": {
+      "exported_name": "sub_82B32B00",
+      "symbol": "_LobbyApiAsyncProcess_rom",
+      "size": 600,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 4 ('+rom' 0x2B726F6D); DWARF :589 locals pDispList, pDispElem, pHash, pRoom, iListOp, pRoom2, iRoomIndex. Exact (600 B)."
+    },
+    "0x82B32910": {
+      "exported_name": "sub_82B32910",
+      "symbol": "_LobbyApiAsyncProcess_pop",
+      "size": 492,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 5 ('+pop' 0x2B706F70); DWARF :506 locals strList[768], strList2[384], strList3[384], pStr, pStr2, pStr3, iIdx, iPopul, iInGame, iGameCount. Ours scores 93.9 (the three empty-string literals anchor on the last instead of the first), so a name on evidence, not a byte match."
+    },
+    "0x82B33120": {
+      "exported_name": "sub_82B33120",
+      "symbol": "_LobbyApiAsyncProcess_usr",
+      "size": 504,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 6 ('+usr' 0x2B757372); DWARF :902 locals pDispList, pDispElem, pHash, iUserIndex, pUser, iListOp, pExist. Exact (504 B)."
+    },
+    "0x82B33318": {
+      "exported_name": "sub_82B33318",
+      "symbol": "_LobbyApiAsyncProcess_uss",
+      "size": 236,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 7 ('+uss' 0x2B757373); DWARF :994 locals pDispList, pDispElem, pHash, pSet, iListOp, pExist. Exact against the 236-byte extent (the word after it is alignment padding)."
+    },
+    "0x82B33408": {
+      "exported_name": "sub_82B33408",
+      "symbol": "_LobbyApiAsyncProcess_ust",
+      "size": 172,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 8 ('+ust' 0x2B757374); DWARF :1057. Exact (172 B)."
+    },
+    "0x82B32F88": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_usm",
+      "size": 408,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 9 ('+usm' 0x2B75736D); DWARF :819. Compares exact once 0x82B342D0 is identified as LobbyApiExtractUserSetMember and 0x82AD5228 carries the HasherCount fold (both in this request); today its only differences are those two call names."
+    },
+    "0x82B32D78": {
+      "exported_name": "sub_82B32D78",
+      "symbol": "_LobbyApiAsyncProcess_snp",
+      "size": 256,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 10 ('+snp' 0x2B736E70); DWARF :716 locals pDispList, pDispElem, pRank, pHash, iListOp, pExist; ARTIST reloads pLobbyApi->snapchan (+0x1AD8) at each use. Exact (256 B)."
+    },
+    "0x82B32490": {
+      "exported_name": "sub_82B32490",
+      "symbol": "_LobbyApiAsyncProcess_agm",
+      "size": 380,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 11 ('+agm' 0x2B61676D); DWARF :163 locals pDispList, pDispElem, pHash, iIdx, pPlay, iListOp, pExist. Exact (380 B)."
+    },
+    "0x82B32650": {
+      "exported_name": "sub_82B32650",
+      "symbol": "_LobbyApiAsyncProcess_gam",
+      "size": 412,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 12 ('+gam' 0x2B67616D); DWARF :286. Exact (412 B)."
+    },
+    "0x82B32E78": {
+      "exported_name": "sub_82B32E78",
+      "symbol": "_LobbyApiAsyncProcess_sst",
+      "size": 268,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 13 ('+sst' 0x2B737374); DWARF :787 local pStats. Exact (268 B)."
+    },
+    "0x82B32610": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_bud",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 14 ('+bud' 0x2B627564); tail call LobbyApiGlobalCallback(api, 0, 4, 'budd', iCode, pData). Exact (28 B)."
+    },
+    "0x82B32870": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_mlg",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 15 ('+mlg' 0x2B6D6C67); kind 'mlog'. Exact (28 B)."
+    },
+    "0x82B32810": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_koh",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 16 ('+koh' 0x2B6B6F68); kind 'koth'. Exact (28 B)."
+    },
+    "0x82B32830": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_kik",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 17 ('+kik' 0x2B6B696B); kind 'kick'. Exact (28 B)."
+    },
+    "0x82B32630": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_ctl",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 18 ('+ctl' 0x2B63746C); kind 'ctrl'. Exact (28 B)."
+    },
+    "0x82B327F0": {
+      "exported_name": null,
+      "symbol": "_LobbyApiAsyncProcess_ils",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "evidence": "Table slot 19 ('+ils' 0x2B696C73); kind 'ilsg'. Exact (28 B)."
+    },
+    "0x82B342D0": {
+      "exported_name": null,
+      "symbol": "LobbyApiExtractUserSetMember",
+      "size": 300,
+      "tu": "vendor/dirtysdk/src/lobbyapiutil.c",
+      "caller": "0x82B32F88",
+      "call_site": "0x82B33008",
+      "evidence": "DWARF core/source/lobby/lobbyapiutil.c:411 extern void LobbyApiExtractUserSetMember(LobbyApiUserSetMemberT*, const char*), between LobbyApiExtractUserSet (:380, ARTIST 0x82B34170, named) and LobbyApiColor (:443, 0x82B34400, named). ARTIST's +usm handler 0x82B32F88 calls it at 0x82B33008 with the freshly allocated member. Ours compares exact against the 300-byte extent."
     }
   },
   "native_leaf_functions": {
