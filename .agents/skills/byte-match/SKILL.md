@@ -226,9 +226,11 @@ models to work safely on bounded `.cpp`-only slices:
   - **What it flags:** inline asm outside the D13 macro, codegen `#pragma`s, IDA placeholder
     identifiers, retired or `__FILE__` assert forms, lone backslashes in path strings, uncited
     float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20), in
-    member and free functions alike, every declarator of a statement included.
+    member and free functions alike, every declarator of a statement included. It checks the
+    DWARF entry of the overload whose parameters match the definition; an overload DWARF does not
+    list is unverifiable, never checked against another overload's names.
     - It flags a removed call to a helper DWARF lists among the function's calls (R1: call it,
-      never hand-expand it).
+      never hand-expand it), unless the body now calls a helper whose own DWARF entry makes it.
     - Where the local ARTIST image is available, it also flags a cited constant address that does
       not hold the literal (a cited load site counts when its `lfs`/`lfd` reads the value).
     - With the image available, it flags a removed assert whose line ARTIST's function still

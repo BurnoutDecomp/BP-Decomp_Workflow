@@ -661,3 +661,99 @@ def test_try_counts_a_unity_that_fails_or_never_compiled():
     assert chk.compile_failures == [{"source": "src/Unity.cpp", "errors": ["not compiled"]}]
     assert worker._check_compiled({"src/A.cpp": target}, ["src/A.cpp"], {}, None, False,
                                   measure=measure, categories={}).passed
+
+
+OVERLOAD_DWARF = """
+uint32_t BrnParticle::ParticleModule::StartLionEffect(const uint32_t  luHashedName, const char *const  lpNameForDebug, const uint32_t  luWorldIndex) {
+\t// This is not intended to be complete source code - just some variable hints. Consult a decompiler.
+\tint32_t liCount;
+}
+
+uint32_t BrnParticle::ParticleModule::StartLionEffect(const char *const  lpName, const uint32_t  luWorldIndex) {
+\t// This is not intended to be complete source code - just some variable hints. Consult a decompiler.
+\tuint32_t uHashedName;
+}
+
+void BrnParticle::ParticleEffectHelper::StartEffect(int32_t  liId) {
+\t// This is not intended to be complete source code - just some variable hints. Consult a decompiler.
+\tBrnParticle::ParticleModule::StartLionEffect(/* parameters */);
+}
+
+void BrnParticle::Jump::OnChangeState(int32_t  liState) {
+\t// This is not intended to be complete source code - just some variable hints. Consult a decompiler.
+\tBrnParticle::ParticleModule::StartLionEffect(/* parameters */);
+}
+"""
+
+
+def _overload_dump(tmp_path):
+    (tmp_path / "GameSource").mkdir(exist_ok=True)
+    (tmp_path / "GameSource" / "ParticleModule.cpp").write_text(OVERLOAD_DWARF, encoding="utf-8")
+
+
+def test_lint_checks_locals_against_the_matching_overload_only(tmp_path):
+    # world r26: the 2-argument overload's DWARF local is uHashedName. Naming ours after the
+    # 3-argument overload's parameter (luHashedName) used to pass, because every overload's names
+    # were unioned.
+    _overload_dump(tmp_path)
+
+    def undeclared(local):
+        code = "\n".join([
+            "u32 ParticleModule::StartLionEffect(const char* lpcEffectName, u32 luWorldIndex)",
+            "{",
+            f"    const u32 {local} = HashString(lpcEffectName);",
+            f"    return StartLionEffect({local}, lpcEffectName, luWorldIndex);",
+            "}",
+        ]) + "\n"
+        viols = lint.lint_file_diff("src/GameSource/ParticleModule.cpp", code, {3}, dwarf_root=tmp_path)
+        return {v.message.split("`")[1] for v in viols if v.rule == "dwarf_undeclared_local"}
+
+    assert undeclared("luHashedName") == {"luHashedName"}
+    assert undeclared("uHashedName") == set()
+
+
+def test_an_overload_dwarf_does_not_list_is_unverifiable_not_checked(tmp_path):
+    _overload_dump(tmp_path)
+    code = "\n".join([
+        "u32 ParticleModule::StartLionEffect(u32 a, u32 b, u32 c, u32 d)",
+        "{",
+        "    u32 liInvented = a;",
+        "}",
+    ]) + "\n"
+    coverage = lint.Coverage()
+    viols = lint.lint_file_diff("src/GameSource/ParticleModule.cpp", code, {3}, dwarf_root=tmp_path,
+                                coverage=coverage)
+    assert not [v for v in viols if v.rule == "dwarf_undeclared_local"]
+    assert coverage.to_dict() == {"dwarf_function": {"unverifiable": 1}}
+
+
+def test_select_overloads_prefers_matching_parameter_types():
+    entries = [
+        dwarf.DwarfFunction("F", "F(float)", "x", params=[("float", "lfA")]),
+        dwarf.DwarfFunction("F", "F(int32_t)", "x", params=[("const int32_t", "liA")]),
+        dwarf.DwarfFunction("F", "F()", "x", params=[]),
+    ]
+    assert [e.signature for e in lint.select_overloads(entries, "s32 liValue")] == ["F(int32_t)"]
+    assert [e.signature for e in lint.select_overloads(entries, "void")] == ["F()"]
+    assert lint.select_overloads(entries, "u32 a, u32 b") == []
+
+
+def test_a_call_moved_into_a_helper_is_not_a_dropped_call(tmp_path):
+    # world r27: the hand expansion became a call to ParticleEffectHelper::StartEffect, whose own
+    # DWARF entry calls StartLionEffect. That is R1's fix, not a dropped call.
+    _overload_dump(tmp_path)
+    code = "\n".join([
+        "void Jump::OnChangeState(s32 liState)",
+        "{",
+        "    mEffect.StartEffect(liState);",
+        "}",
+    ]) + "\n"
+    removed = "    mpModule->StartLionEffect(\"jump\", 0);"
+    viols = lint.lint_file_diff("src/GameSource/ParticleModule.cpp", code, {3}, removed_lines=[removed],
+                                removed_at=[(3, removed)], dwarf_root=tmp_path)
+    assert not [v for v in viols if v.rule == "dwarf_call_dropped"]
+    # Without the helper call, the same removal is still a dropped call.
+    bare = code.replace("    mEffect.StartEffect(liState);", "    miState = liState;")
+    viols = lint.lint_file_diff("src/GameSource/ParticleModule.cpp", bare, {3}, removed_lines=[removed],
+                                removed_at=[(3, removed)], dwarf_root=tmp_path)
+    assert [v.rule for v in viols if v.rule == "dwarf_call_dropped"] == ["dwarf_call_dropped"]

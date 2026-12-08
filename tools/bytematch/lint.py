@@ -385,6 +385,11 @@ def normalize_line(line: str) -> str:
 
 def _find_enclosing_functions(masked_text: str) -> list[tuple[str, int, int, str]]:
     """Return [(qualified_name, start_line_1, end_line_1, body_masked)] for definitions in masked_text."""
+    return [d[:4] for d in _find_function_definitions(masked_text)]
+
+
+def _find_function_definitions(masked_text: str) -> list[tuple[str, int, int, str, str]]:
+    """Like _find_enclosing_functions, plus each definition's parameter list text."""
     n = len(masked_text)
     line_starts = [0] + [m.end() for m in re.finditer(r"\n", masked_text)]
 
@@ -416,8 +421,53 @@ def _find_enclosing_functions(masked_text: str) -> list[tuple[str, int, int, str
                 if depth == 0:
                     break
             j += 1
-        out.append((name, lineno(m.start()), lineno(j), masked_text[open_idx + 1:j]))
+        out.append((name, lineno(m.start()), lineno(j), masked_text[open_idx + 1:j], m.group("params")))
     return out
+
+
+# The tree's width typedefs, as DWARF spells the types.
+_TYPE_ALIASES = {"u8": "uint8_t", "s8": "int8_t", "u16": "uint16_t", "s16": "int16_t", "u32": "uint32_t",
+                 "s32": "int32_t", "u64": "uint64_t", "s64": "int64_t", "f32": "float", "f64": "double"}
+
+
+def _param_type_key(type_text: str) -> tuple[str, int]:
+    """A parameter type reduced to its unqualified base name and its pointer/reference depth."""
+    text = re.sub(r"\b(?:const|volatile|struct|class|enum|typename)\b", " ", type_text)
+    depth = text.count("*") + text.count("&")
+    text = re.sub(r"[*&]", " ", text)
+    while re.search(r"<[^<>]*>", text):
+        text = re.sub(r"<[^<>]*>", "", text)
+    words = text.split()
+    base = words[-1].split("::")[-1] if words else ""
+    return _TYPE_ALIASES.get(base, base), depth
+
+
+def select_overloads(entries: list, params_text: str | None) -> list:
+    """The DWARF entries for the overload our definition is: same parameter count, and among
+    several of that count, the ones whose parameter types agree best. An overload DWARF does not
+    list matches nothing (its checks are unverifiable), never another overload's names."""
+    if params_text is None:
+        return list(entries)
+    ours = dwarf._split_params(params_text)
+    same = [e for e in entries if len(e.params) == len(ours)]
+    if len(same) <= 1:
+        return same
+    keys = [_param_type_key(t) for t, _ in ours]
+
+    def agreement(entry) -> int:
+        return sum(_param_type_key(t) == key for (t, _), key in zip(entry.params, keys))
+
+    best = max(agreement(e) for e in same)
+    return [e for e in same if agreement(e) == best]
+
+
+def _calls_of_helpers(helpers: set[str], rel: str, unity_tu: str | None, droot) -> set[str]:
+    """The plain names every DWARF entry of each helper calls."""
+    held: set[str] = set()
+    for helper in sorted(helpers)[:8]:
+        for entry in dwarf.lookup_function(helper, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot):
+            held |= {tail for call in entry.calls if (tail := _dwarf_call_tail(call))}
+    return held
 
 
 def _extract_added_locals(masked_lines: list[str], added_line_nums: set[int],
@@ -737,7 +787,9 @@ def lint_file_diff(
     # 3. DWARF-backed D20 (undeclared locals & nested bare scopes) and R5 (removed DWARF constants),
     #    R1 (a call DWARF lists, removed: a hand expansion) and R6 (an assert ARTIST still has, removed)
     droot = dwarf.find_dwarfdump_root(dwarf_root)
-    funcs = _find_enclosing_functions(masked_text) if (added_lines or removed_at) else []
+    definitions = _find_function_definitions(masked_text) if (added_lines or removed_at) else []
+    funcs = [d[:4] for d in definitions]
+    params_of = [d[4] for d in definitions]
     removed_in: dict[int, list[tuple[int, str]]] = {}
     for pos, rtext in removed_at or ():
         inside = [k for k, (_, start_ln, end_ln, _) in enumerate(funcs) if start_ln <= pos <= end_ln]
@@ -776,14 +828,22 @@ def lint_file_diff(
             touched = {ln for ln in added_lines if start_ln <= ln <= end_ln}
             if not touched and k not in removed_in:
                 continue
-            d_entries = dwarf.lookup_function(fn_name, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot)
+            # Only the overload our definition is: another overload's locals and calls prove nothing.
+            d_entries = select_overloads(
+                dwarf.lookup_function(fn_name, source_rel=rel, unity_tu=unity_tu, dwarf_root=droot), params_of[k])
             _count(coverage, "dwarf_function", "checked" if d_entries else "unverifiable")
             if not d_entries:
                 continue
             if k in removed_in:
                 listed = {tail for de in d_entries for call in de.calls if (tail := _dwarf_call_tail(call))}
                 removed_calls = set().union(*(_call_names(mask_code(r)) for _, r in removed_in[k]))
-                for callee in sorted((listed & removed_calls) - _call_names(body)):
+                dropped = (listed & removed_calls) - _call_names(body)
+                if dropped:
+                    # A call moved into a helper the body now calls is not dropped: the helper's own
+                    # DWARF entry lists it (the hand expansion became the call, R1's very fix).
+                    new_calls = set().union(*(_call_names(masked_lines[ln - 1]) for ln in touched)) - dropped
+                    dropped -= _calls_of_helpers(new_calls, rel, unity_tu, droot)
+                for callee in sorted(dropped):
                     violations.append(Violation(
                         rel, removed_in[k][0][0], "dwarf_call_dropped", "error",
                         f"`{fn_name}` no longer calls `{callee}`, which DWARF lists among its calls (R1, D12: "
@@ -791,7 +851,7 @@ def lint_file_diff(
                     ))
             if not touched:
                 continue
-            # Union allowed locals across overloads with the same name when DWARF has multiple
+            # Union allowed locals across the entries of this overload (one per unit that compiled it)
             allowed = set()
             max_blocks = 0
             for de in d_entries:
