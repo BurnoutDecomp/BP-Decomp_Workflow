@@ -44985,6 +44985,13 @@
       "caller": "BrnGui::GuiCache::RefreshMapState 0x82510F40",
       "call_site": "the online-start arm of RefreshMapState (a bl to 0x82507070 with r4 = &lpOnlineGameModeOptions[miOnlineRoundIndex])",
       "evidence": "DecFIGS dwarfdump GameSource/Gui/BrnGuiCache.h:1912 declares the overload `void UpdateTrackerInfo(const BrnGameState::GameStateModuleIO::SpecificGameModeEventInterface::Event *)` beside :1908's `UpdateTrackerInfo(const LandmarkIndex *, uint32_t)` (ARTIST 0x82506F28), and BrnGuiCache.cpp:3845 defines it with the locals luNumLandmarks, lSetTrackerEvent, lSatNavInfo and luIndex. ARTIST 0x82507070 is the unnamed export (`sub_82507070`): it asserts lpEvent (line 3947, 0x82507088), reads the landmark count from the event (`lwz +0x24`), fills a GuiEventSetTracker record one tracked item per landmark via GetLandmarkInfoFromIndex, asserts the tracker pointer with the streamed message `Invalid tracker pointer` (line 3967, 0x82507130) and publishes it with GuiTracker::RecEvent (`li r5,0xE8 ; li r6,0xC10`), the same record and publish as 0x82506F28. Our member compiles to 340 B and compares exact by address (scratch/BYTEMATCH_1123/c33/cmpaddr.py, BrnGuiCache.cpp, first_diff None, 0 wrong calls, 0 wrong data) under the symbol ?UpdateTrackerInfo@GuiCache@BrnGui@@QAAXPBVEvent@SpecificGameModeEventInterface@GameStateModuleIO@BrnGameState@@@Z."
+    },
+    "0x827F0290": {
+      "exported_name": null,
+      "symbol": "SteppedLoopAnimation::OnCalculateOffset",
+      "size": 172,
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsMaterialAnimation.cpp",
+      "evidence": "X360 image words at 0x820D6B78 are 0x82C296C8, 0x827EC330, 0x8284CB38 and 0x827F0290. These bind the shared count, Execute and attach slots, then the stepped animation override. DecFIGS _compile/CgsGraphicsUnity.cpp:2468 names SteppedLoopAnimation::OnCalculateOffset. ARTIST 0x827F02B0 anchors the duration and U-frame name pointers, and the body calculates one stepped axis. Identity only. The current native body still differs."
     }
   },
   "native_leaf_functions": {
