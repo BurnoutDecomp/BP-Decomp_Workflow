@@ -45016,6 +45016,24 @@
       "caller": "0x82825BC8",
       "call_site": "0x82825C50",
       "evidence": "XDK 6534.4 xapilibi.lib obj\\xbox\\queryperformancefrequency.obj QueryPerformanceFrequency compares exact over the 60-byte ARTIST extent (first_diff None); the xapilib.lib variant is 56 bytes and differs at byte 20. PerfMonGpu::Construct 0x82825BC8 calls it at 0x82825C50 and its diagnostic at 0x82825C7C names the API. The body already reads sdk; this names it so the caller's call pairs (Codex shared r33)."
+    },
+    "0x82B41720": {
+      "exported_name": "sub_82B41720",
+      "symbol": "_CryptSha1ProcessBlock",
+      "size": 608,
+      "tu": "vendor/dirtysdk/src/x360/cryptsha1.c",
+      "caller": "0x82B419D0",
+      "call_site": "0x82B41A34",
+      "evidence": "DirtySDK cryptsha1.c static _CryptSha1ProcessBlock(CryptSha1T* pSha1, const unsigned char* M): DWARF core/source/crypt/cryptsha1.c:124 lists the locals i, t, A..E, W[80] and four TEMP blocks (:151, :157, :163, :169), and sits between _CryptSha1CopyHash (:72) and CryptSha1Init (:200, ARTIST 0x82B41980, named); ARTIST lays it out directly before CryptSha1Init and calls it from CryptSha1Update (0x82B419D0: bl at 0x82B41A34 and 0x82B41A70) and CryptSha1Final (0x82B41AC8: bl at 0x82B41B44 and 0x82B41BD0). Our _CryptSha1ProcessBlock in vendor/dirtysdk/src/x360/cryptsha1.c compiles to the same 608 bytes (compared by address: exact)."
+    },
+    "0x82B408B8": {
+      "exported_name": "sub_82B408B8",
+      "symbol": "_CryptMD5Transform",
+      "size": 3072,
+      "tu": "vendor/dirtysdk/src/x360/cryptmd5.c",
+      "caller": "0x82B414F8",
+      "call_site": "0x82B41574",
+      "evidence": "DirtySDK cryptmd5.c static _CryptMD5Transform(CryptMD5T* pContext, const unsigned char* pBlock): DWARF core/source/crypt/cryptmd5.c:135 lists a, b, c, d, uData[16] and the volatile pointer pVector (:143), and sits before CryptMD5Init (:272, ARTIST 0x82B414B8, named). ARTIST calls it from CryptMD5Update (0x82B414F8: bl at 0x82B41574 and 0x82B41594) and CryptMD5Final (0x82B415C8: bl at 0x82B41628 and 0x82B41694). The body is the 64 unrolled RFC 1321 steps over four 32-bit state words. Our _CryptMD5Transform compiles to the same size and scores 72.7 (operand order only), so this is a name on evidence, not a byte match."
     }
   },
   "native_leaf_functions": {
