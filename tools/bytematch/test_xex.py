@@ -112,3 +112,27 @@ def test_work_match_xex_routes_to_the_builder(monkeypatch):
     calls = _hook(monkeypatch)
     match.main(["xex", "--head", "abc", "--force"])
     assert calls == {"bytematch": [], "xex": [["--head", "abc", "--force"]]}
+
+
+def test_promote_latest_uses_matching_stem_and_cleans_old_files(tmp_path):
+    folder = _build(tmp_path, f"2026-12-06_{HEAD[:12]}", linked=True)
+    (folder / "native-game.map").write_text(
+        " Preferred load address is 82000000\n"
+        "  Address         Publics by Value              Rva+Base       Lib:Object\n"
+        " 0003:00000000       ?Foo@@YAXXZ                821b0000 f   foo.obj\n",
+        encoding="utf-8",
+    )
+    latest = tmp_path / "latest"
+    latest.mkdir()
+    (latest / "default.xex").write_bytes(b"OLD")
+    (latest / "native-game.map").write_text("OLD", encoding="utf-8")
+    (latest / "default.cgsmap").write_bytes(b"OLD")
+
+    stem = xex.promote_latest(folder, latest, HEAD, pct=45.27)
+    assert stem == f"Burnout_X360_45.27pct_{HEAD[:8]}"
+    assert (latest / f"{stem}.xex").read_bytes() == b"XEX2"
+    assert (latest / f"{stem}.map").is_file()
+    assert (latest / f"{stem}.cgsmap").is_file()
+    assert not (latest / "default.xex").exists()
+    assert not (latest / "native-game.map").exists()
+    assert not (latest / "default.cgsmap").exists()

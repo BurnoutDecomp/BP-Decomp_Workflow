@@ -5,20 +5,23 @@ This is the PC equivalent of the X360 build toolchain's map-generation step: the
 TEXT .map (/MAP), but CgsDev::MapFile::MinimalMemoryReader reads a BINARY map (a 16-byte header + an
 array of 128-byte records). This converts one to the other.
 
-Record layout (matches CgsDev::MapFile::Record, little-endian for the PC):
+Record layout (matches CgsDev::MapFile::Record, little-endian for the PC; big-endian with --x360):
     char     macName[120]   function name (from the linker map, truncated to 119 + NUL)
-    uint32   mAddress       function RVA   (address - preferred image base; ASLR-independent)
+    uint32   mAddress       function RVA (PC) or virtual address (X360)
     uint32   muSize         function size  (next function's RVA - this one's)
 
 Header layout (matches CgsDev::MapFile::MapFileHeader on disk, 16 bytes):
     uint32   muRecordCount
     uint32   recordArrayOffset   (= 16; records follow the header)
-    uint32   mBaseAddress        (= 0; records are RVAs, so the reader's rebase target base is 0)
+    uint32   mBaseAddress        (= 0 on PC; preferred load address on X360)
     uint32   meVersion           (= 1, E_VERSION_CURRENT)
 
-Usage: py tools/build/make_cgsmap.py <in.map> <out.cgsmap>
+Usage:
+    py tools/build/make_cgsmap.py <in.map> <out.cgsmap>
+    py tools/build/make_cgsmap.py --x360 <in.map> <out.cgsmap>
 """
 
+import argparse
 import ctypes
 import re
 import struct
@@ -52,7 +55,7 @@ def demangle(name):
     return name
 
 
-def parse_map(path):
+def parse_map_with_base(path):
     preferred_base = 0
     records = []          # (rva, name)
     in_publics = False
@@ -87,6 +90,11 @@ def parse_map(path):
             if 0 <= rva < (1 << 32):
                 records.append((rva, parts[1]))
 
+    return preferred_base, records
+
+
+def parse_map(path):
+    _, records = parse_map_with_base(path)
     return records
 
 
@@ -109,27 +117,37 @@ def build_records(records):
     return out
 
 
-def write_cgsmap(path, records):
+def write_cgsmap(path, records, big_endian=False, base_address=0):
+    endian = ">" if big_endian else "<"
     with open(path, "wb") as f:
-        f.write(struct.pack("<IIII", len(records), 16, 0, E_VERSION_CURRENT))
+        f.write(struct.pack(f"{endian}IIII", len(records), 16, base_address & 0xFFFFFFFF, E_VERSION_CURRENT))
         for rva, size, name in records:
             name_bytes = name.encode("ascii", "replace")[: KI_NAME_LENGTH - 1]
             f.write(name_bytes.ljust(KI_NAME_LENGTH, b"\x00"))
-            f.write(struct.pack("<II", rva & 0xFFFFFFFF, size & 0xFFFFFFFF))
+            addr = (base_address + rva) & 0xFFFFFFFF
+            f.write(struct.pack(f"{endian}II", addr, size & 0xFFFFFFFF))
 
 
 def main():
-    if len(sys.argv) != 3:
-        print("usage: tools/build/make_cgsmap.py <in.map> <out.cgsmap>")
-        return 1
-    in_path, out_path = sys.argv[1], sys.argv[2]
+    ap = argparse.ArgumentParser(description="Generate a binary CgsMapFile from a linker .map.")
+    ap.add_argument("--x360", action="store_true",
+                    help="Write big-endian X360 format using the map's preferred load address as mBaseAddress")
+    ap.add_argument("in_map", help="Input linker .map file")
+    ap.add_argument("out_cgsmap", help="Output .cgsmap file")
+    args = ap.parse_args()
     try:
-        records = build_records(parse_map(in_path))
+        preferred_base, raw = parse_map_with_base(args.in_map)
+        records = build_records(raw)
     except OSError as e:
-        print("cgsmap: cannot read %s (%s) - writing empty map" % (in_path, e))
-        records = []
-    write_cgsmap(out_path, records)
-    print("cgsmap: wrote %d records -> %s" % (len(records), out_path))
+        print("cgsmap: cannot read %s (%s) - writing empty map" % (args.in_map, e))
+        preferred_base, records = 0, []
+    write_cgsmap(
+        args.out_cgsmap,
+        records,
+        big_endian=args.x360,
+        base_address=preferred_base if args.x360 else 0,
+    )
+    print("cgsmap: wrote %d records -> %s" % (len(records), args.out_cgsmap))
     return 0
 
 

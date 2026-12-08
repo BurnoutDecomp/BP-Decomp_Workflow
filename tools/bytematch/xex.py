@@ -159,6 +159,70 @@ def acquire_lock(wait_seconds: int = LOCK_WAIT_SECONDS, poll: int = 15):
         waited += poll
 
 
+def _match_percentage() -> float | None:
+    """Game-code exact byte-match percentage from the local ledger (or published summary)."""
+    try:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import ledger
+
+        if ledger.UNIVERSE.is_file() and ledger.RECORDS.is_dir():
+            summary = ledger.build_summary(ledger.load_universe(), ledger.load_records())
+            game = summary["totals"]["game"]
+        elif ledger.SUMMARY.is_file():
+            game = json.loads(ledger.SUMMARY.read_text(encoding="utf-8"))["totals"]["game"]
+        else:
+            return None
+        total = game.get("bytes") or 0
+        return (game.get("exact_bytes", 0) * 100.0 / total) if total else None
+    except (OSError, ValueError, KeyError, ImportError):
+        return None
+
+
+def latest_stem(head: str, pct: float | None = None) -> str:
+    """Collision-free stem for latest/ artifacts: Burnout_X360_<pct>pct_<head8>."""
+    if pct is None:
+        pct = _match_percentage()
+    pct_tag = f"{pct:.2f}pct" if pct is not None else "unknownpct"
+    return f"Burnout_X360_{pct_tag}_{head[:8]}"
+
+
+def promote_latest(folder: Path, latest: Path, head: str, pct: float | None = None) -> str | None:
+    """Refresh latest/ with matching-stem <stem>.xex, .map, and big-endian .cgsmap."""
+    xex_src = folder / "default.xex"
+    if not xex_src.is_file():
+        return None
+    stem = latest_stem(head, pct=pct)
+    latest.mkdir(parents=True, exist_ok=True)
+    for pattern in ("*.xex", "*.map", "*.cgsmap", "MAP_ARTIST.BIN"):
+        for old in latest.glob(pattern):
+            old.unlink(missing_ok=True)
+    shutil.copyfile(xex_src, latest / f"{stem}.xex")
+
+    map_path = folder / "native-game.map"
+    if map_path.is_file():
+        sys.path.insert(0, str(REPO / "tools" / "build"))
+        import make_cgsmap
+
+        preferred_base, raw = make_cgsmap.parse_map_with_base(str(map_path))
+        records = make_cgsmap.build_records(raw)
+        cgsmap_path = folder / f"{stem}.cgsmap"
+        make_cgsmap.write_cgsmap(str(cgsmap_path), records, big_endian=True, base_address=preferred_base)
+        shutil.copyfile(map_path, latest / f"{stem}.map")
+        shutil.copyfile(cgsmap_path, latest / f"{stem}.cgsmap")
+
+    for name in ("result.json", "mapped-image-verification.json"):
+        src = folder / name
+        if src.is_file():
+            shutil.copyfile(src, latest / name)
+
+    build_txt = latest / "BUILD.txt"
+    if build_txt.is_file():
+        lines = [line.replace("default.xex", f"{stem}.xex")
+                 for line in build_txt.read_text(encoding="utf-8").splitlines()]
+        build_txt.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    return stem
+
+
 def build(head: str, jobs: int = 6, force: bool = False) -> int:
     import bytematch
 
@@ -193,6 +257,8 @@ def build(head: str, jobs: int = 6, force: bool = False) -> int:
             print(f"XEX build at {head[:12]} wrote no build folder (exit {run.returncode}):\n  " + "\n  ".join(tail))
             return 1
         linked, report = summarize(folder)
+        if linked and run.returncode == 0:
+            promote_latest(folder, OUT / "latest", head)
         print(report)
         return 0 if linked and run.returncode == 0 else 1
     finally:
