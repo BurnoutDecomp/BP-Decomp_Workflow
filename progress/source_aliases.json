@@ -44983,6 +44983,24 @@
       "size": 172,
       "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsMaterialAnimation.cpp",
       "evidence": "X360 image words at 0x820D6B78 are 0x82C296C8, 0x827EC330, 0x8284CB38 and 0x827F0290. These bind the shared count, Execute and attach slots, then the stepped animation override. DecFIGS _compile/CgsGraphicsUnity.cpp:2468 names SteppedLoopAnimation::OnCalculateOffset. ARTIST 0x827F02B0 anchors the duration and U-frame name pointers, and the body calculates one stepped axis. Identity only. The current native body still differs."
+    },
+    "0x82C44850": {
+      "exported_name": null,
+      "symbol": "RealmcCore::Crc32",
+      "size": 0,
+      "tu": "src/SDKs/Realmc/RealmcCrc32.cpp",
+      "caller": "0x82B53F60",
+      "call_site": "0x82B53F98",
+      "evidence": "The 136-byte body at 0x82C44850 is a leaf: it returns 0 below four bytes, seeds from the complemented big-endian first word of the buffer, then folds one byte per step through the 256-word table at 0x82FA7C88 (the 0x04C11DB7 polynomial table, non-reflected) and returns the complemented state. It is called five times, all from RealmcIface::XenonUtil: VerifyFileHeader 0x82B53F60 (bl at 0x82B53F98, r4 = 0x18), ReadFileLayer2 0x82B540F0 (bl at 0x82B541B8), SaveDataRegular 0x82B53FF0 (bl at 0x82B5405C, 0x82B5406C, 0x82B540AC). Our RealmcCore::Crc32 in src/SDKs/Realmc/RealmcCrc32.cpp compiles to the same 136 bytes word for word (measured with an explicit size: exact)."
+    },
+    "0x82B3B298": {
+      "exported_name": null,
+      "symbol": "CryptArc4Apply",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/x360/cryptarc4.c",
+      "caller": "0x82B356A0",
+      "call_site": "0x82B35748",
+      "evidence": "DirtySDK cryptarc4.c CryptArc4Apply(CryptArc4T* pState, unsigned char* pBuffer, int32_t iLength): DWARF core/source/crypt/cryptarc4.c:147 lists the locals uTemp0 / uTemp1 / uWalk / uSwap (:148..:151) and sits between CryptArc4Init (:85, ARTIST 0x82B3B200, named) and CryptArc4Advance (:192, ARTIST 0x82B3B300, named); ARTIST lays the three out back to back. The 100-byte body is a leaf: it loads the walk and swap bytes from +0x100 / +0x101 of the state, and for each of iLength bytes advances walk, swaps the two table entries and XORs the buffer byte with the table entry at (a + b) & 0xFF, then stores walk and swap back. Our CryptArc4Apply in vendor/dirtysdk/src/x360/cryptarc4.c compiles to the same 100 bytes word for word (measured at an explicit size: exact). Callers (leaf witness): the unnamed function 0x82B356A0 (bl at 0x82B35748); more at 0x82B2DA60, 0x82B2E038, 0x82B2E0C8, 0x82B2E814, 0x82B2E890."
     }
   },
   "native_leaf_functions": {
