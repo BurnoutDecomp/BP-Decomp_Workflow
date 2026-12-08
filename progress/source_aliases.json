@@ -44881,6 +44881,15 @@
       "caller": "calcFIRCoeffs 0x82B7AB20",
       "call_site": "0x82B7ABE8",
       "evidence": "calcFIRCoeffs 0x82B7AB20 calls 0x82B73DF0 (`bl`, 0x82B7ABE8, 0x82B7AD18 and 0x82B7AD64) as the cosine of the Hamming window argument and of the band-pass centre frequency, where it calls SNDI_sin 0x82B73E78 for the sine (0x82B7ABD4, 0x82B7AC44, 0x82B7AC9C). The body is the sibling of SNDI_sin: it reduces the angle by 2*pi (0x82001C94) while it is above it, then evaluates the even polynomial 1 - x^2/2 + x^4/24 - ... in x^2 (the lfs of the same coefficient pool 0x82156418..0x82156420). It ends at 0x82B73E78, where SNDI_sin begins, and the audio MAP lists ?SNDI_cos@@YAMM@Z immediately before ?SNDI_sin@@YAMM@Z. Our snd_panning_x360.cpp already defines SNDI_cos (extern C) beside SNDI_sin."
+    },
+    "0x82363450": {
+      "exported_name": "sub_82363450",
+      "symbol": "BrnGameState::ScoringSystem::GetPlayerScoringIndex",
+      "size": 124,
+      "tu": "src/GameSource/GameState/ModeManager/Scoring/BrnScoringSystem.h",
+      "caller": "BrnGameState::GameStateModule::SendSetupPlayerCarEvent 0x8239A918",
+      "call_site": "0x8239AA14",
+      "evidence": "Supersedes msgs/state-r35-names.json (which called the scoring-unity export 0x8231DE38 the same-name copy: that one is the NetworkPlayerID overload, its assert names lNetworkPlayerID at BrnScoringSystem.h:2906). 0x82363450 is the EActiveRaceCarIndex overload, DWARF BrnScoringSystem.h:1081, header-inline: the scan over the eight player scoring records (each step the enum's postfix operator++, BrnGameStateSharedEnums.h:155, li r5,0x9b at 0x82363498) returning the slot whose stored race-car index matches, slot 0 on a miss (li r3,0 at 0x823634B4). SendSetupPlayerCarEvent calls it at 0x8239AA14 with r3 = this+0x1DD0, r4 = GetPlayerActiveRaceCarIndex(). With the member defined in its header, the GameState unity (BrnGameStateUnity.cpp) emits an out-of-line copy that compares exact against 0x82363450 (cmpaddr.py: 124 B, exact, 100.0, calls_wrong=0, data_wrong=0), and SendSetupPlayerCarEvent now calls it at the same site."
     }
   },
   "native_leaf_functions": {
