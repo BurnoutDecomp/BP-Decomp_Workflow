@@ -783,14 +783,16 @@
         "rw::audio::core::TimerHandle::~TimerHandle": "vendor/renderware/src/rw/audio/core/TimerHandle.cpp",
         "renderengine::MeshHelper::Release": "src/SDKs/RenderEngineClub/MAIN/components/src/meshhelper.cpp",
         "renderengine::TextureState::GetParameters": "src/SDKs/RenderEngineClub/MAIN/components/src/states/samplerstate.cpp",
-        "HLBBudGetPresence": "vendor/dirtysdk/src/x360/hlbudapi.c"
+        "HLBBudGetPresence": "vendor/dirtysdk/src/x360/hlbudapi.c",
+        "RealmcIface::SaveReq::~SaveReq": "src/SDKs/Realmc/RealmcSaveReq.cpp"
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
         "rw::audio::core::TimerHandle::~TimerHandle": "ARTIST AiffWriter, SndPlayer1_CgsStreamMod and ReverbModel1 destruct the embedded TimerHandle at this shared 4-byte return body. The separate Xbox 360 audio map declares an out-of-line TimerHandle destructor.",
         "renderengine::MeshHelper::Release": "ARTIST PfxHelper::Release branches from 0x82402F20 after loading its MeshHelper pointer at offset 4. The typed MeshHelper::Release provider matches the shared 4-byte blr at 0x82AD5078 with no relocations.",
         "renderengine::TextureState::GetParameters": "ARTIST MaterialAssembly::UsesTexture at 0x827E6854 passes the const TextureState and its default-constructed Parameters by reference. DecFIGS states.h declares that const getter. The typed compiled provider matches the shared four-byte return.",
-        "HLBBudGetPresence": "ARTIST CgsNetwork::BuddyManagerBase::GetBuddyPresence 0x8287DAE0 calls the single relocation-free blr 0x82AD5078 at 0x8287DB60 with r3 = the HLBListGetBuddyByName result and r4 = its out buffer (the second parameter), after the lpBuddy assert: HLBBudGetPresence(HLBBudT*, char* strPresence) (DWARF hlbudapips3.c:579; the PS3 body calls it at the same point). The console's body is empty, so our hlbudapi.c definition is the same four bytes."
+        "HLBBudGetPresence": "ARTIST CgsNetwork::BuddyManagerBase::GetBuddyPresence 0x8287DAE0 calls the single relocation-free blr 0x82AD5078 at 0x8287DB60 with r3 = the HLBListGetBuddyByName result and r4 = its out buffer (the second parameter), after the lpBuddy assert: HLBBudGetPresence(HLBBudT*, char* strPresence) (DWARF hlbudapips3.c:579; the PS3 body calls it at the same point). The console's body is empty, so our hlbudapi.c definition is the same four bytes.",
+        "RealmcIface::SaveReq::~SaveReq": "ARTIST CgsGui::SaveLoadSystem::CreateRealmcSaveCheckParams 0x8284C898 (116 B) builds a RealmcIface::SaveReq local at r1+0x60 (SaveReq::SaveReq 0x82B51D60 at 0x8284C8DC), passes its address to SaveCheckParams::SaveCheckParams (0x82B51E38 at 0x8284C8F4) and ends with `addi r3,r1,0x60 ; bl 0x82AD5078` (0x8284C8F8..0x8284C8FC): the destructor of that local. SaveReq's destructor is empty in the x360 source (src/SDKs/Realmc/RealmcSaveReq.cpp, `SaveReq::~SaveReq() {}`), so it compiles to the same single relocation-free blr as 0x82AD5078, the shared body of this fold. D7 condition met: an ARTIST caller lands on the shared address where our source calls the folded destructor by its own name."
       }
     },
     "0x82579CC8": {
@@ -1953,6 +1955,16 @@
       },
       "call_evidence": {
         "HLBApiSetSortFunction": "ICF fold of `stw r4,0x30(r3) ; blr` (8 B). Our HLBApiSetSortFunction (`pApi->pSortCallback = ...`, the +0x30 sort field of the HLB handle; hlbudapi.c) compiles to the same two words and pairs by name with no ARTIST function of that name. The ONLY caller of 0x82AD5F40 in the export set is CgsNetwork::BuddyManagerBase::Update 0x8288B588, at 0x8288B65C with r3 = mpBuddies and r4 = &_SortBuddyFunction (the buddy-list comparator, installed after the three callback registrations exactly where DWARF/PS3 Update calls SetSortFunction); the Apt member of the export name is never called from the code around it. D7 condition met: the ARTIST caller lands on the shared address where our counterpart names the folded function."
+      }
+    },
+    "0x82817350": {
+      "exported_name": "CgsDev::DebugComponentPerfMonCpu::DebugCallbackResetCounters",
+      "aliases": {
+        "BrnGameState::ChallengeManagerDebugComponent::StartChallenge": "src/GameSource/GameState/ModeManager/ChallengeManager/BrnChallengeManagerDebugComponent.cpp"
+      },
+      "evidence": "The standalone and BrnGameStateScoringAndModesUnity XDK StartChallenge bodies match all 12 ARTIST bytes at 0x82817350, with no relocations: li r11,1 / stb r11,0x14(r3) / blr. DecFIGS BrnChallengeManagerDebugComponent.h:92 declares mbDebugBeginChallengePending and names the callback at cpp:114.",
+      "call_evidence": {
+        "BrnGameState::ChallengeManagerDebugComponent::StartChallenge": "OnActivate 0x8233EA18 materializes 0x82817350 in r4 at 0x8233EAA0/0x8233EAA8, passes this in r5 and loads the Start Challenge label from 0x82027C3C. It calls RegisterFunction at 0x8233EAAC. The native object has the StartChallenge relocation in the same position. An in-memory registry replay makes both 204-byte callers exact and verifies both of their code references."
       }
     }
   },
@@ -4731,12 +4743,12 @@
       "evidence": "The complete ARTIST export name is identical to the XDK COFF symbol. The emitted instantiation in the listed source object compares exact over 92 bytes."
     },
     "BrnNetwork::StatsRequestEvent,32>::Push": {
-      "symbol": "BrnNetwork::EventQueue<BrnNetwork::StatsRequestEvent,32>::Push",
-      "file": "GameSource/Network/Managers/BrnNetworkStatsRequestEventQueue.cpp",
+      "symbol": "CgsContainers::FifoQueue<BrnNetwork::StatsRequestEvent,32>::Push",
+      "file": "GameSource/Network/Managers/BrnNetworkPlayerStatsManager.cpp",
       "const": false,
       "x360_address": "0x8254DDA0",
       "byte_match": true,
-      "evidence": "The compiled StatsRequestEvent queue instantiation matches all 120 bytes. The aligned call at 0x825526BC branches to this address, confirming the clipped name."
+      "evidence": "The export truncates the specialization name CgsContainers::FifoQueue<BrnNetwork::StatsRequestEvent,32>::Push. DWARF declares the manager's mEventQueue as FifoQueue<BrnNetwork::StatsRequestEvent,32> (BrnNetworkPlayerStatsManager.h) and lists FifoQueue<...>::Push in AddEvent and ValidateQueueAndPostGettingStatsEvents; the header-inline template body (CgsFifoQueue.h:75) compiled in BrnNetworkPlayerStatsManager.cpp equals the 120-byte ARTIST function outside its relocation fields, and the aligned call at 0x825526BC (AddEvent) branches to this address."
     },
     "??$Serialise@VParameters@BehaviourRotateAboutVehicle@Camera@BrnDirector@@@DebugMenuSerialiser@Camera@BrnDirector@@QAAXP": {
       "symbol": "BrnDirector::Camera::DebugMenuSerialiser::Serialise<BrnDirector::Camera::BehaviourRotateAboutVehicle::Parameters>",
@@ -5663,11 +5675,12 @@
       "evidence": "The aligned native caller at 0x82552420 reaches this clipped symbol at 0x8255244C. The COFF target agrees with the exported type and method fragment."
     },
     "BrnNetwork::StatsRequestEvent,32>::Pop": {
-      "symbol": "BrnNetwork::EventQueue<BrnNetwork::StatsRequestEvent,32>::Pop",
-      "file": "GameSource/Network/Managers/BrnNetworkStatsRequestEventQueue.cpp",
+      "symbol": "CgsContainers::FifoQueue<BrnNetwork::StatsRequestEvent,32>::Pop",
+      "file": "GameSource/Network/Managers/BrnNetworkPlayerStatsManager.cpp",
+      "const": false,
       "x360_address": "0x8254DE18",
       "byte_match": true,
-      "evidence": "The export's type and method fragment agrees with the complete symbol and the compiled body compares exact."
+      "evidence": "The export truncates the specialization name CgsContainers::FifoQueue<BrnNetwork::StatsRequestEvent,32>::Pop. DWARF lists FifoQueue<BrnNetwork::StatsRequestEvent,32>::Pop in CopyNextValidEventOutOfQueue and ValidateQueueAndPostGettingStatsEvents; the header-inline template body (CgsFifoQueue.h:96) compiled in BrnNetworkPlayerStatsManager.cpp equals the ARTIST function outside its relocation fields."
     },
     "??$Append@$0DGLA@$0BA@@?$VariableEventQueue@$0DGLA@$0BA@@CgsModule@@QAA_NABV01@@Z": {
       "symbol": "CgsModule::VariableEventQueue<14000,16>::Append<14000,16>",
@@ -26358,6 +26371,14 @@
       "x360_address": "0x82BDEB50",
       "evidence": "The export is the exact prefix of CMassiveAdObjectModelDynamic::ReportImpressions (same family as the TextureDynamic entry 0x82BDDBF0).",
       "name_evidence": true
+    },
+    "rw::math::vpu::Vector3,8>::operator": {
+      "symbol": "BrnDirector::DataJournal<rw::math::vpu::Vector3,8>::operator[]",
+      "file": "GameSource/Director/Utils/BrnDataJournal.h",
+      "x360_address": "0x821FBC40",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST's export truncates the name at 'rw::math::vpu::Vector3,8>::operator' (the namespace, the class prefix and '[]' are cut). The one caller is BrnDirector::VehicleTracker::GetLinearVelocityLastFrame 0x82218CC0 (bl 0x82218D34), whose DWARF entry (BrnDirectorUnity _compile) names the DataJournal<Vector3,8> operator[] on the journal member; the other xref is 0x82210C50 '...Vector3,8>::GetPrevi', the same instance's GetPrevious... accessor. Our DataJournal<Vector3,8>::operator[] is 128 B against ARTIST's 144 B (58.8), so this is name evidence only. The cut text is unique in the export set for this instance (the other DataJournal instances cut at a different template argument). With the alias, GetLinearVelocityLastFrame's single differing row (the call name) disappears."
     }
   },
   "sdk_entry_groups": {
