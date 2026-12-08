@@ -33,6 +33,7 @@ detailed rules — commands, flags, traps, the reasons behind them — live ther
 | set up the XDK or the `x360` worktree, compile or link the native tree | `x360-toolchain` |
 | work as one lane of a multi-agent campaign | `campaign-lane` |
 | plan and run a multi-agent campaign | `campaign-conductor` |
+| *(only when the user asks)* stop the session: `/stop hard` now, `/stop` once everything lands | `stop` |
 | *(only when the user asks)* the one-time Apt path consolidation | `apt-completion` |
 | *(only when the user asks)* reconcile the ledger, re-baseline a ratchet, server operations | `ledger-maintenance` |
 | *(only when the user asks)* the debug-menu parity campaign | `debug-menu-campaign` |

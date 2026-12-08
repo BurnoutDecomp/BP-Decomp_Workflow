@@ -46,6 +46,7 @@ user-invoked ones below.
 | [`x360-toolchain`](x360-toolchain/SKILL.md) | setting up the XDK and the `x360` worktree; compiling or linking the native tree | agent |
 | [`campaign-lane`](campaign-lane/SKILL.md) | working as one lane of a multi-agent campaign | agent |
 | [`campaign-conductor`](campaign-conductor/SKILL.md) | planning and running a multi-agent campaign | agent |
+| [`stop`](stop/SKILL.md) | `/stop hard` (stop now, note where things are) or `/stop` (let everything finish and land, then note) | user only |
 | [`apt-completion`](apt-completion/SKILL.md) | the one-time Apt path consolidation, once ActionScript works end to end | user only |
 | [`ledger-maintenance`](ledger-maintenance/SKILL.md) | reconciling the ledger, re-baselining a ratchet, coordination-server operations | user only |
 | [`debug-menu-campaign`](debug-menu-campaign/SKILL.md) | the debug-menu parity campaign | user only |
