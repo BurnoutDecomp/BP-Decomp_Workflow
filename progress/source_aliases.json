@@ -45008,6 +45008,14 @@
       "size": 2004,
       "tu": "src/GameSource/Sound/Vehicles/Wheels/BrnSkidEffect.cpp",
       "evidence": "ARTIST 0x826B5CA0 (2,004 B, unwind extent) is the sixth word of the SkidEffect secondary vtable 0x820B3714 (the table SkidEffect::SkidEffect 0x826C8C78 stores at +4 of the object, `addi r9,r9,0x3714`): the words in order are 0x826C8D48,0x82685AD0, AttachController 0x826859E0, two shared base slots (0x8268CEC8, 0x826805E0), Attach 0x826F3D48, UpdateParams 0x826B5CA0, ProcessUpdate 0x826E5010 and Detach 0x826F3F10, which is the DWARF virtual order of SkidEffect (BrnSkidEffect.h Attach / UpdateParams / ProcessUpdate / Detach). The body asserts the PhysicsControl raw-data pointer (BrnPhysicsControl.h:475) and the WheelControl pointer (BrnWheelControl.h:414), sets AEMS_Skids parameters 17/18/19/16/5, writes DMix inputs 0..7 and prints '[Brk: ' / '[Pel: ' / '[Lat: ' behind KI_SKID_PRINT (0x82FFB8B0): the PS3 UpdateParams (BrnSkidEffect.cpp:144..:254) line sequence. Native: SkidEffect::UpdateParams(f32) in BrnSkidEffect.cpp pairs with it at 29.1 when named (cmpaddr.py)."
+    },
+    "0x829283A8": {
+      "exported_name": null,
+      "symbol": "QueryPerformanceFrequency",
+      "size": 60,
+      "caller": "0x82825BC8",
+      "call_site": "0x82825C50",
+      "evidence": "XDK 6534.4 xapilibi.lib obj\\xbox\\queryperformancefrequency.obj QueryPerformanceFrequency compares exact over the 60-byte ARTIST extent (first_diff None); the xapilib.lib variant is 56 bytes and differs at byte 20. PerfMonGpu::Construct 0x82825BC8 calls it at 0x82825C50 and its diagnostic at 0x82825C7C names the API. The body already reads sdk; this names it so the caller's call pairs (Codex shared r33)."
     }
   },
   "native_leaf_functions": {
