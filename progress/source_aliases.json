@@ -26487,6 +26487,18 @@
       "x360_address": "0x827DBC88",
       "byte_match": true,
       "evidence": "IDA kept only `CgsGui::EventInterpreter` of this export's name (the only export with that text; it has no exported caller). ARTIST 0x827DBC88 is the 16-byte body `lis r11,0x7FFF; ori r11,r11,0xFFFF; stw r11,8(r3); blr` (the LinkedList sentinel count 0x7FFFFFFF stored at +8, which our LinkedList<T> constructor compiles to word for word). The ARTIST EventInterpreterModule constructor 0x827E43E8 (an export hole) loads it (`lis r11,-0x7d82` at 0x827E4440, `addi r6,r11,-0x4378` at 0x827E4448) and passes it as the element constructor of `vector constructor iterator` (count 7, element size 0xC) for each of the three sets of bins, and the same loop builds the 0x60-byte HashTableElementData<int,sMapEntry> elements with the next constructor (0x827E1790, count 10): so the 12-byte element is LinkedList<HashTableElementData<int,sMapEntry>>, and the cut text `CgsGui::EventInterpreter` is the start of its template argument's namespace and class. Other LinkedList<T> constructors share this 16-byte body (ICF); a later user of this address adds its type as a folded alias of this symbol."
+    },
+    "static initializer for BrnSound::ParameterIndexes::AEMS_Class::gaAEMS_ClassParameterNames": {
+      "symbol": "BrnSound::ParameterIndexes::AEMS_Class::`dynamic initializer for 'gaAEMS_ClassParameterNames''",
+      "x360_address": "0x82C643D0",
+      "byte_match": true,
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2150. It stores MakeHash of 12 string literal(s) into the array object at 0x83005F80, DWARF's BrnSound::ParameterIndexes::AEMS_Class::gaAEMS_ClassParameterNames (12 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 280-byte ARTIST extent."
+    },
+    "??$AddEvent@V?$Message@VDrawSphere@Brn3DEffectControl@Logic@BrnSound@@@Io@CgsSound@@@?$VariableEventQueue@$0CAAA@$0BA@@": {
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnSound::Logic::Brn3DEffectControl::DrawSphere>>",
+      "x360_address": "0x826DF9B8",
+      "byte_match": true,
+      "evidence": "ARTIST 826DF9B8 (196 B, frame) is exported under the raw decorated text ??$AddEvent@V?$Message@VDrawSphere@Brn3DEffectControl@Logic@BrnSound@@@Io@CgsSound@@@?$VariableEventQueue@$0CAAA@$0BA@@ (a cut name: the export carries the mangled string, not the demangled one). It is the AddEvent instantiation that posts a Message<DrawSphere> (record size 0x20), called by TrafficEngine::ProcessUpdate 0x826EFDA0 (at 0x826F0100), CollisionControl::UpdateParams 0x826F83E8, PassbyEffect::ProcessUpdate 0x826F99C0 and DualGinsuEffect::ProcessUpdate 0x826FC7C8; its sibling AddEvent<Message<bool>> 0x826DDF28 is named in the form used here. The native instantiation compiles byte-identical to it in BrnSoundUnity.cpp (measured with this entry applied in memory), and with it applied TrafficEngine::ProcessUpdate (1,332 B) compares exact."
     }
   },
   "sdk_entry_groups": {
@@ -33743,17 +33755,17 @@
     },
     "0x82C644E8": {
       "exported_name": "sub_82C644E8",
-      "symbol": "BrnSound::Logic::Traffic::`anonymous namespace'::`dynamic initializer for 'KAU_TRAFFIC_ENGINE_PARAMETERS''",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_TrafficEngineClass::`dynamic initializer for 'gaAEMS_TrafficEngineClassParameterNames''",
       "size": 180,
-      "file": "GameSource/Sound/Vehicles/Traffic/BrnTrafficEngine.cpp",
-      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2154. The 7 relocated string references agree byte for byte. The existing native body compares exact across the full 180-byte ARTIST extent."
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2154. It stores MakeHash of 7 string literal(s) into the array object at 0x830083B4, DWARF's BrnSound::ParameterIndexes::AEMS_TrafficEngineClass::gaAEMS_TrafficEngineClassParameterNames (7 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 180-byte ARTIST extent."
     },
     "0x82C64860": {
       "exported_name": "sub_82C64860",
-      "symbol": "BrnSound::Logic::Traffic::`anonymous namespace'::`dynamic initializer for 'KAU_TRAFFIC_HORN_PARAMETERS''",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_class_horns::`dynamic initializer for 'gaAEMS_class_hornsParameterNames''",
       "size": 180,
-      "file": "GameSource/Sound/Vehicles/Traffic/BrnTrafficHorn.cpp",
-      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2160. The 7 relocated string references agree byte for byte. The existing native body compares exact across the full 180-byte ARTIST extent."
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2160. It stores MakeHash of 7 string literal(s) into the array object at 0x83008390, DWARF's BrnSound::ParameterIndexes::AEMS_class_horns::gaAEMS_class_hornsParameterNames (7 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 180-byte ARTIST extent."
     },
     "0x82C64B38": {
       "exported_name": "sub_82C64B38",
@@ -33764,10 +33776,10 @@
     },
     "0x82C645A0": {
       "exported_name": "sub_82C645A0",
-      "symbol": "BrnSound::Vehicles::Wheels::`anonymous namespace'::`dynamic initializer for 'KAU_SKID_PARAMETERS''",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_Skids::`dynamic initializer for 'gaAEMS_SkidsParameterNames''",
       "size": 556,
-      "file": "GameSource/Sound/Vehicles/Wheels/BrnSkidEffect.cpp",
-      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2158. The 26 relocated string references agree byte for byte. The existing native body compares exact across the full 556-byte ARTIST extent."
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2158. It stores MakeHash of 26 string literal(s) into the array object at 0x83008458, DWARF's BrnSound::ParameterIndexes::AEMS_Skids::gaAEMS_SkidsParameterNames (26 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 556-byte ARTIST extent."
     },
     "0x828E6F20": {
       "exported_name": "sub_828E6F20",
@@ -44415,6 +44427,364 @@
       "caller": "0x82BB9BD8",
       "call_site": "0x82BB9C90",
       "evidence": "ARTIST's FindFeatureIntersectionPrism export names FindEdgeEdgePrism in its two-single-edge branch. The branch at 0x82BB9C90 goes to this .pdata-backed function. Its prologue takes the same six arguments, gets the first edge directions from +0x20 of r6 and r7, computes their cross product and compares its squared length to the value at 0x82180968. The existing FeaturePrism.cpp body has that signature and operation. The native body remains nonmatching (10.7 against this extent)."
+    },
+    "0x82C63438": {
+      "exported_name": "sub_82C63438",
+      "symbol": "BrnSound::SendIndexes::LoopVoiceSpec::`dynamic initializer for 'gaLoopVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20AC. It stores MakeHash of 1 string literal(s) into the array object at 0x830086AC, DWARF's BrnSound::SendIndexes::LoopVoiceSpec::gaLoopVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63468": {
+      "exported_name": "sub_82C63468",
+      "symbol": "BrnSound::SendIndexes::StereoWavVoiceSpec::`dynamic initializer for 'gaStereoWavVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20B0. It stores MakeHash of 1 string literal(s) into the array object at 0x830083EC, DWARF's BrnSound::SendIndexes::StereoWavVoiceSpec::gaStereoWavVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63498": {
+      "exported_name": null,
+      "symbol": "BrnSound::SendIndexes::GinsuVoiceSpec::`dynamic initializer for 'gaGinsuVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20B4. It stores MakeHash of 1 string literal(s) into the array object at 0x83008100, DWARF's BrnSound::SendIndexes::GinsuVoiceSpec::gaGinsuVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C634C8": {
+      "exported_name": "sub_82C634C8",
+      "symbol": "BrnSound::SendIndexes::MusicVoiceSpec::`dynamic initializer for 'gaMusicVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20B8. It stores MakeHash of 2 string literal(s) into the array object at 0x83006064, DWARF's BrnSound::SendIndexes::MusicVoiceSpec::gaMusicVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C63518": {
+      "exported_name": "sub_82C63518",
+      "symbol": "BrnSound::SendIndexes::MusicFiltVoiceSpec::`dynamic initializer for 'gaMusicFiltVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20BC. It stores MakeHash of 1 string literal(s) into the array object at 0x82FFDF1C, DWARF's BrnSound::SendIndexes::MusicFiltVoiceSpec::gaMusicFiltVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63548": {
+      "exported_name": "sub_82C63548",
+      "symbol": "BrnSound::SendIndexes::CrashStreamVoiceSpec::`dynamic initializer for 'gaCrashStreamVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20C0. It stores MakeHash of 1 string literal(s) into the array object at 0x830080BC, DWARF's BrnSound::SendIndexes::CrashStreamVoiceSpec::gaCrashStreamVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63578": {
+      "exported_name": "sub_82C63578",
+      "symbol": "BrnSound::SendIndexes::PlayerCarSubmixVoiceSpec::`dynamic initializer for 'gaPlayerCarSubmixVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20C4. It stores MakeHash of 2 string literal(s) into the array object at 0x830085E0, DWARF's BrnSound::SendIndexes::PlayerCarSubmixVoiceSpec::gaPlayerCarSubmixVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C635C8": {
+      "exported_name": "sub_82C635C8",
+      "symbol": "BrnSound::SendIndexes::AICarSubmixVoiceSpec::`dynamic initializer for 'gaAICarSubmixVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20C8. It stores MakeHash of 1 string literal(s) into the array object at 0x82FFBD9C, DWARF's BrnSound::SendIndexes::AICarSubmixVoiceSpec::gaAICarSubmixVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C635F8": {
+      "exported_name": "sub_82C635F8",
+      "symbol": "BrnSound::SendIndexes::CollisionSubmixVoiceSpec::`dynamic initializer for 'gaCollisionSubmixVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20CC. It stores MakeHash of 2 string literal(s) into the array object at 0x8300817C, DWARF's BrnSound::SendIndexes::CollisionSubmixVoiceSpec::gaCollisionSubmixVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C63648": {
+      "exported_name": "sub_82C63648",
+      "symbol": "BrnSound::SendIndexes::AIReverbSubmixvoiceSpec::`dynamic initializer for 'gaAIReverbSubmixvoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20D0. It stores MakeHash of 2 string literal(s) into the array object at 0x830083AC, DWARF's BrnSound::SendIndexes::AIReverbSubmixvoiceSpec::gaAIReverbSubmixvoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C63698": {
+      "exported_name": "sub_82C63698",
+      "symbol": "BrnSound::SendIndexes::SubmixVoiceSpec::`dynamic initializer for 'gaSubmixVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20D4. It stores MakeHash of 2 string literal(s) into the array object at 0x83006000, DWARF's BrnSound::SendIndexes::SubmixVoiceSpec::gaSubmixVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C636E8": {
+      "exported_name": "sub_82C636E8",
+      "symbol": "BrnSound::SendIndexes::GlobalReverbVoiceSpec::`dynamic initializer for 'gaGlobalReverbVoiceSpecSendNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20D8. It stores MakeHash of 1 string literal(s) into the array object at 0x83008450, DWARF's BrnSound::SendIndexes::GlobalReverbVoiceSpec::gaGlobalReverbVoiceSpecSendNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63718": {
+      "exported_name": "sub_82C63718",
+      "symbol": "BrnSound::SendIndexes::PositionalVoiceSpec::`dynamic initializer for 'gaPositionalVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20DC. It stores MakeHash of 2 string literal(s) into the array object at 0x82FFBDA8, DWARF's BrnSound::SendIndexes::PositionalVoiceSpec::gaPositionalVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C63768": {
+      "exported_name": "sub_82C63768",
+      "symbol": "BrnSound::SendIndexes::SplicerVoiceSpec::`dynamic initializer for 'gaSplicerVoiceSpecSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20E0. It stores MakeHash of 2 string literal(s) into the array object at 0x8300866C, DWARF's BrnSound::SendIndexes::SplicerVoiceSpec::gaSplicerVoiceSpecSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C637B8": {
+      "exported_name": null,
+      "symbol": "BrnSound::ParameterIndexes::LoopVoiceSpec::`dynamic initializer for 'gaLoopVoiceSpecParameterNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20E4. It stores MakeHash of 1 string literal(s) into the array object at 0x8300A690, DWARF's BrnSound::ParameterIndexes::LoopVoiceSpec::gaLoopVoiceSpecParameterNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C637E8": {
+      "exported_name": "sub_82C637E8",
+      "symbol": "BrnSound::ParameterIndexes::StereoWavVoiceSpec::`dynamic initializer for 'gaStereoWavVoiceSpecParameterNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20E8. It stores MakeHash of 1 string literal(s) into the array object at 0x830082D4, DWARF's BrnSound::ParameterIndexes::StereoWavVoiceSpec::gaStereoWavVoiceSpecParameterNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63818": {
+      "exported_name": "sub_82C63818",
+      "symbol": "BrnSound::ParameterIndexes::GinsuVoiceSpec::`dynamic initializer for 'gaGinsuVoiceSpecParameterNames''",
+      "size": 120,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20EC. It stores MakeHash of 4 string literal(s) into the array object at 0x83008300, DWARF's BrnSound::ParameterIndexes::GinsuVoiceSpec::gaGinsuVoiceSpecParameterNames (4 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 120-byte ARTIST extent."
+    },
+    "0x82C63890": {
+      "exported_name": "sub_82C63890",
+      "symbol": "BrnSound::ParameterIndexes::MusicVoiceSpec::`dynamic initializer for 'gaMusicVoiceSpecParameterNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20F0. It stores MakeHash of 2 string literal(s) into the array object at 0x83008430, DWARF's BrnSound::ParameterIndexes::MusicVoiceSpec::gaMusicVoiceSpecParameterNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C638E0": {
+      "exported_name": "sub_82C638E0",
+      "symbol": "BrnSound::ParameterIndexes::MusicFiltVoiceSpec::`dynamic initializer for 'gaMusicFiltVoiceSpecParameterNames''",
+      "size": 200,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20F4. It stores MakeHash of 8 string literal(s) into the array object at 0x82FFBEE0, DWARF's BrnSound::ParameterIndexes::MusicFiltVoiceSpec::gaMusicFiltVoiceSpecParameterNames (8 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 200-byte ARTIST extent."
+    },
+    "0x82C639A8": {
+      "exported_name": "sub_82C639A8",
+      "symbol": "BrnSound::ParameterIndexes::CrashStreamVoiceSpec::`dynamic initializer for 'gaCrashStreamVoiceSpecParameterNames''",
+      "size": 200,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20F8. It stores MakeHash of 8 string literal(s) into the array object at 0x82FFBEA0, DWARF's BrnSound::ParameterIndexes::CrashStreamVoiceSpec::gaCrashStreamVoiceSpecParameterNames (8 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 200-byte ARTIST extent."
+    },
+    "0x82C63A70": {
+      "exported_name": "sub_82C63A70",
+      "symbol": "BrnSound::ParameterIndexes::PlayerCarSubmixVoiceSpec::`dynamic initializer for 'gaPlayerCarSubmixVoiceSpecParameterNames''",
+      "size": 340,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD20FC. It stores MakeHash of 15 string literal(s) into the array object at 0x8300811C, DWARF's BrnSound::ParameterIndexes::PlayerCarSubmixVoiceSpec::gaPlayerCarSubmixVoiceSpecParameterNames (15 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 340-byte ARTIST extent."
+    },
+    "0x82C63BC8": {
+      "exported_name": "sub_82C63BC8",
+      "symbol": "BrnSound::ParameterIndexes::AICarSubmixVoiceSpec::`dynamic initializer for 'gaAICarSubmixVoiceSpecParameterNames''",
+      "size": 240,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2100. It stores MakeHash of 10 string literal(s) into the array object at 0x82FFBE78, DWARF's BrnSound::ParameterIndexes::AICarSubmixVoiceSpec::gaAICarSubmixVoiceSpecParameterNames (10 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 240-byte ARTIST extent."
+    },
+    "0x82C63CB8": {
+      "exported_name": "sub_82C63CB8",
+      "symbol": "BrnSound::ParameterIndexes::CollisionSubmixVoiceSpec::`dynamic initializer for 'gaCollisionSubmixVoiceSpecParameterNames''",
+      "size": 48,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2104. It stores MakeHash of 1 string literal(s) into the array object at 0x83008158, DWARF's BrnSound::ParameterIndexes::CollisionSubmixVoiceSpec::gaCollisionSubmixVoiceSpecParameterNames (1 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 48-byte ARTIST extent."
+    },
+    "0x82C63E00": {
+      "exported_name": "sub_82C63E00",
+      "symbol": "BrnSound::ParameterIndexes::GlobalReverbVoiceSpec::`dynamic initializer for 'gaGlobalReverbVoiceSpecParameterNames''",
+      "size": 100,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD210C. It stores MakeHash of 3 string literal(s) into the array object at 0x82FFBEC0, DWARF's BrnSound::ParameterIndexes::GlobalReverbVoiceSpec::gaGlobalReverbVoiceSpecParameterNames (3 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 100-byte ARTIST extent."
+    },
+    "0x82C63E68": {
+      "exported_name": "sub_82C63E68",
+      "symbol": "BrnSound::ParameterIndexes::PositionalVoiceSpec::`dynamic initializer for 'gaPositionalVoiceSpecParameterNames''",
+      "size": 160,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2110. It stores MakeHash of 6 string literal(s) into the array object at 0x83008314, DWARF's BrnSound::ParameterIndexes::PositionalVoiceSpec::gaPositionalVoiceSpecParameterNames (6 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 160-byte ARTIST extent."
+    },
+    "0x82C63F08": {
+      "exported_name": null,
+      "symbol": "BrnSound::ParameterIndexes::SplicerVoiceSpec::`dynamic initializer for 'gaSplicerVoiceSpecParameterNames''",
+      "size": 100,
+      "tu": "src/GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2114. It stores MakeHash of 3 string literal(s) into the array object at 0x8300832C, DWARF's BrnSound::ParameterIndexes::SplicerVoiceSpec::gaSplicerVoiceSpecParameterNames (3 element(s)). The native body in GameSource/Sound/BrnAutoGenDefaultEntitesParameterIndexes.cpp compares exact across the full 100-byte ARTIST extent."
+    },
+    "0x82C63F70": {
+      "exported_name": "sub_82C63F70",
+      "symbol": "BrnSound::SendIndexes::AEMS_Class::`dynamic initializer for 'gaAEMS_ClassSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2118. It stores MakeHash of 2 string literal(s) into the array object at 0x8300809C, DWARF's BrnSound::SendIndexes::AEMS_Class::gaAEMS_ClassSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C63FC0": {
+      "exported_name": "sub_82C63FC0",
+      "symbol": "BrnSound::SendIndexes::AEMS_TrafficEngineClass::`dynamic initializer for 'gaAEMS_TrafficEngineClassSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD211C. It stores MakeHash of 2 string literal(s) into the array object at 0x83008604, DWARF's BrnSound::SendIndexes::AEMS_TrafficEngineClass::gaAEMS_TrafficEngineClassSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64010": {
+      "exported_name": "sub_82C64010",
+      "symbol": "BrnSound::SendIndexes::AEMS_Skids::`dynamic initializer for 'gaAEMS_SkidsSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2120. It stores MakeHash of 2 string literal(s) into the array object at 0x83008388, DWARF's BrnSound::SendIndexes::AEMS_Skids::gaAEMS_SkidsSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64060": {
+      "exported_name": "sub_82C64060",
+      "symbol": "BrnSound::SendIndexes::AEMS_Skids_Traffic::`dynamic initializer for 'gaAEMS_Skids_TrafficSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2124. It stores MakeHash of 2 string literal(s) into the array object at 0x8300865C, DWARF's BrnSound::SendIndexes::AEMS_Skids_Traffic::gaAEMS_Skids_TrafficSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C640B0": {
+      "exported_name": "sub_82C640B0",
+      "symbol": "BrnSound::SendIndexes::AEMS_class_horns::`dynamic initializer for 'gaAEMS_class_hornsSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2128. It stores MakeHash of 2 string literal(s) into the array object at 0x83005FD8, DWARF's BrnSound::SendIndexes::AEMS_class_horns::gaAEMS_class_hornsSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64100": {
+      "exported_name": "sub_82C64100",
+      "symbol": "BrnSound::SendIndexes::AEMS_ScrapeGranulator::`dynamic initializer for 'gaAEMS_ScrapeGranulatorSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD212C. It stores MakeHash of 2 string literal(s) into the array object at 0x830084D0, DWARF's BrnSound::SendIndexes::AEMS_ScrapeGranulator::gaAEMS_ScrapeGranulatorSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64150": {
+      "exported_name": "sub_82C64150",
+      "symbol": "BrnSound::SendIndexes::AEMS_PlayInAir::`dynamic initializer for 'gaAEMS_PlayInAirSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2130. It stores MakeHash of 2 string literal(s) into the array object at 0x82FFBDB0, DWARF's BrnSound::SendIndexes::AEMS_PlayInAir::gaAEMS_PlayInAirSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C641A0": {
+      "exported_name": "sub_82C641A0",
+      "symbol": "BrnSound::SendIndexes::AEMS_PlayTakeOff::`dynamic initializer for 'gaAEMS_PlayTakeOffSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2134. It stores MakeHash of 2 string literal(s) into the array object at 0x82FFBDB8, DWARF's BrnSound::SendIndexes::AEMS_PlayTakeOff::gaAEMS_PlayTakeOffSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C641F0": {
+      "exported_name": "sub_82C641F0",
+      "symbol": "BrnSound::SendIndexes::AEMS_surface_class::`dynamic initializer for 'gaAEMS_surface_classSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2138. It stores MakeHash of 2 string literal(s) into the array object at 0x830083F4, DWARF's BrnSound::SendIndexes::AEMS_surface_class::gaAEMS_surface_classSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64240": {
+      "exported_name": "sub_82C64240",
+      "symbol": "BrnSound::SendIndexes::AEMS_TurboClass::`dynamic initializer for 'gaAEMS_TurboClassSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD213C. It stores MakeHash of 2 string literal(s) into the array object at 0x830060A4, DWARF's BrnSound::SendIndexes::AEMS_TurboClass::gaAEMS_TurboClassSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64290": {
+      "exported_name": "sub_82C64290",
+      "symbol": "BrnSound::SendIndexes::AEMS_GearWhineClass::`dynamic initializer for 'gaAEMS_GearWhineClassSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2140. It stores MakeHash of 2 string literal(s) into the array object at 0x8300835C, DWARF's BrnSound::SendIndexes::AEMS_GearWhineClass::gaAEMS_GearWhineClassSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C642E0": {
+      "exported_name": null,
+      "symbol": "BrnSound::SendIndexes::AEMS_detonation::`dynamic initializer for 'gaAEMS_detonationSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2144. It stores MakeHash of 2 string literal(s) into the array object at 0x830086A0, DWARF's BrnSound::SendIndexes::AEMS_detonation::gaAEMS_detonationSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64330": {
+      "exported_name": "sub_82C64330",
+      "symbol": "BrnSound::SendIndexes::AEMS_tendril::`dynamic initializer for 'gaAEMS_tendrilSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2148. It stores MakeHash of 2 string literal(s) into the array object at 0x82FFBDC0, DWARF's BrnSound::SendIndexes::AEMS_tendril::gaAEMS_tendrilSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C64380": {
+      "exported_name": "sub_82C64380",
+      "symbol": "BrnSound::SendIndexes::AEMS_crumple::`dynamic initializer for 'gaAEMS_crumpleSendNames''",
+      "size": 80,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD214C. It stores MakeHash of 2 string literal(s) into the array object at 0x83008070, DWARF's BrnSound::SendIndexes::AEMS_crumple::gaAEMS_crumpleSendNames (2 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsSendIndexes.cpp compares exact across the full 80-byte ARTIST extent."
+    },
+    "0x82C647D0": {
+      "exported_name": "sub_82C647D0",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_Skids_Traffic::`dynamic initializer for 'gaAEMS_Skids_TrafficParameterNames''",
+      "size": 140,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD215C. It stores MakeHash of 5 string literal(s) into the array object at 0x8300A694, DWARF's BrnSound::ParameterIndexes::AEMS_Skids_Traffic::gaAEMS_Skids_TrafficParameterNames (5 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 140-byte ARTIST extent."
+    },
+    "0x82C649F8": {
+      "exported_name": "sub_82C649F8",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_PlayInAir::`dynamic initializer for 'gaAEMS_PlayInAirParameterNames''",
+      "size": 160,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2168. It stores MakeHash of 6 string literal(s) into the array object at 0x8300836C, DWARF's BrnSound::ParameterIndexes::AEMS_PlayInAir::gaAEMS_PlayInAirParameterNames (6 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 160-byte ARTIST extent."
+    },
+    "0x82C64A98": {
+      "exported_name": "sub_82C64A98",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_PlayTakeOff::`dynamic initializer for 'gaAEMS_PlayTakeOffParameterNames''",
+      "size": 160,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD216C. It stores MakeHash of 6 string literal(s) into the array object at 0x83008438, DWARF's BrnSound::ParameterIndexes::AEMS_PlayTakeOff::gaAEMS_PlayTakeOffParameterNames (6 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 160-byte ARTIST extent."
+    },
+    "0x82C64C18": {
+      "exported_name": null,
+      "symbol": "BrnSound::ParameterIndexes::AEMS_TurboClass::`dynamic initializer for 'gaAEMS_TurboClassParameterNames''",
+      "size": 220,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2174. It stores MakeHash of 9 string literal(s) into the array object at 0x82FFBF00, DWARF's BrnSound::ParameterIndexes::AEMS_TurboClass::gaAEMS_TurboClassParameterNames (9 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 220-byte ARTIST extent."
+    },
+    "0x82C64CF8": {
+      "exported_name": "sub_82C64CF8",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_GearWhineClass::`dynamic initializer for 'gaAEMS_GearWhineClassParameterNames''",
+      "size": 140,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2178. It stores MakeHash of 5 string literal(s) into the array object at 0x83008108, DWARF's BrnSound::ParameterIndexes::AEMS_GearWhineClass::gaAEMS_GearWhineClassParameterNames (5 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 140-byte ARTIST extent."
+    },
+    "0x82C64D88": {
+      "exported_name": "sub_82C64D88",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_detonation::`dynamic initializer for 'gaAEMS_detonationParameterNames''",
+      "size": 140,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD217C. It stores MakeHash of 5 string literal(s) into the array object at 0x83006050, DWARF's BrnSound::ParameterIndexes::AEMS_detonation::gaAEMS_detonationParameterNames (5 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 140-byte ARTIST extent."
+    },
+    "0x82C64E18": {
+      "exported_name": "sub_82C64E18",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_tendril::`dynamic initializer for 'gaAEMS_tendrilParameterNames''",
+      "size": 140,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2180. It stores MakeHash of 5 string literal(s) into the array object at 0x82FFBECC, DWARF's BrnSound::ParameterIndexes::AEMS_tendril::gaAEMS_tendrilParameterNames (5 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 140-byte ARTIST extent."
+    },
+    "0x82C64EA8": {
+      "exported_name": "sub_82C64EA8",
+      "symbol": "BrnSound::ParameterIndexes::AEMS_crumple::`dynamic initializer for 'gaAEMS_crumpleParameterNames''",
+      "size": 120,
+      "tu": "src/GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2184. It stores MakeHash of 4 string literal(s) into the array object at 0x8300867C, DWARF's BrnSound::ParameterIndexes::AEMS_crumple::gaAEMS_crumpleParameterNames (4 element(s)). The native body in GameSource/Sound/BrnAutoGenAemsParameterIndexes.cpp compares exact across the full 120-byte ARTIST extent."
+    },
+    "0x82696FE0": {
+      "exported_name": "sub_82696FE0",
+      "symbol": "Attrib::Gen::vehicleengine::vehicleengine",
+      "size": 124,
+      "evidence": "ARTIST 82696FE0 (124 B, frame) is the collection-key constructor of the generated attribute class vehicleengine: it builds the 64-bit collection hash (0x482CB3BF / 0x7F161D94), calls Attrib::FindCollection and Attrib::Instance::Instance, and falls back to Attrib::DefaultDataArea(0x230) when the instance has no layout, the shape of the RefSpec constructor 0x82696F38 (168 B) that the ledger already names Attrib::Gen::vehicleengine::vehicleengine. DWARF lists the constructor among SweetenersEffect::Attach's calls; the caller is Attach 0x826FD7A0 at 0x826FD93C (the key comes from PhysicsControl::GetEngineComponentKey). The native constructor compiles byte-identical to it (measured with this entry applied in memory)."
+    },
+    "0x826BA788": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Environment::ReverbEffect::GetActiveReverb",
+      "size": 0,
+      "tu": "src/GameSource/Sound/Vehicles/Environment/BrnReverbEffect.cpp",
+      "caller": "0x826D1498",
+      "call_site": "0x826D14B8",
+      "evidence": "ARTIST 826BA788 (160 B, frameless leaf, ppcdis) sits between ReverbEffect::ProcessUpdate 0x826BA590 and CarStereoEffect::ProcessUpdate 0x826BA828, the source order of DWARF BrnReverbEffect.cpp (ProcessUpdate :298, then the private const member GetActiveReverb :333, `using namespace BrnTrigger`). Its one caller is ReverbEffect::UpdateParams 0x826D1498, which calls it at 0x826D14B8 with the adjusted this (r3 = r31 - 4) and feeds the result to mReverbType.Update (the exact UpdateParams in x360 calls it). The native member (160 B, 80.0 measured with this entry applied as a native leaf) reads the logic module's impact time (this+0x2C, +0x13568: 4 -> 10 ReverbTypeSuperSloMo, anything but 1 -> 9 ReverbTypeImpactTime) and otherwise the enclosure control's (this+0x70) trigger bit mask at +0x38, bits 0..5 -> types 1..6, the highest set bit winning, 0 (ReverbTypeNone) when none is set."
+    },
+    "0x826F04A0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Traffic::TrafficHorn::ProcessUpdate",
+      "size": 1096,
+      "tu": "src/GameSource/Sound/Vehicles/Traffic/BrnTrafficHorn.cpp",
+      "evidence": "ARTIST 826F04A0 (1,096 B, frame; an export hole: no export JSON, a row only from the unwind table) is slot 7 of the TrafficHorn vtable 0x820B3A9C, the one TrafficHorn::TrafficHorn 0x826CAEC0 installs; slots 5, 6 and 8 of the same table hold TrafficHorn::Attach 0x826F08E8, UpdateParams 0x826989A8 and Detach 0x826F0AA0, which the ledger already names. It sits between TrafficEngine::Detach 0x826F0440 and TrafficHorn::Attach in the source order of BrnTrafficHorn.cpp. The body updates the voice, reads the mixer outputs (slots 1, 0, 5, 2, 3, 4), writes five AEMS parameters and two sends on the AEMS_class_horns arrays (0x83008390 / 0x83005FD8) and then runs the two Horn-page debug draws (DWARF BrnTrafficHorn.cpp :252..:278). The native member (1,216 B, 67.1 measured with this entry applied in memory) is the same function; its debug-draw half is not yet on DWARF's locals."
     }
   },
   "native_leaf_functions": {
