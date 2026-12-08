@@ -84,7 +84,9 @@ FAKEMATCH_RE = re.compile(r"\bFAKEMATCH\b")
 ARTIST_ADDR_RE = re.compile(r"\b0[xX]8[0-9A-Fa-f]{7}\b")
 EVIDENCE_RE = re.compile(r"\b(?:0[xX]8[0-9A-Fa-f]{7}|DWARF|DecFIGS|SDK|XDK|LegacySrc|D1[0-9]|D20|no\s+DWARF)\b", re.I)
 # Single unescaped backslash in a Windows path string literal: e.g. "d:\p4\b5_main" or "..\..\..\Game"
-LONE_BACKSLASH_PATH_RE = re.compile(r'"[^"\n]*(?:[A-Za-z]:\\|\.\.\\)[^"\n]*"')
+STRING_LITERAL_RE = re.compile(r'"((?:[^"\\\n]|\\.)*)"')
+PATH_START_RE = re.compile(r'(?:[A-Za-z]:|\.\.)\\(?!["\'])')
+ESCAPED_QUOTE_RE = re.compile(r"\\[\"']")
 DOUBLE_BACKSLASH_CLEAN_RE = re.compile(r"\\\\")
 
 # Function header and local-variable extraction over masked C++03 code
@@ -344,9 +346,14 @@ def mask_code(text: str) -> str:
 
 
 def _has_lone_backslash_path(raw_line: str) -> bool:
-    for m in LONE_BACKSLASH_PATH_RE.finditer(raw_line):
-        lit = m.group(0)[1:-1]
-        cleaned = DOUBLE_BACKSLASH_CLEAN_RE.sub("", lit)
+    # Read each C string literal with its escapes (an escaped quote does not end it), keep the ones
+    # that start a path (a drive or `..` followed by a backslash that is not an escaped quote), and
+    # flag any backslash left once the doubled ones and the escaped quotes are removed.
+    for m in STRING_LITERAL_RE.finditer(raw_line):
+        lit = m.group(1)
+        if not PATH_START_RE.search(lit):
+            continue
+        cleaned = ESCAPED_QUOTE_RE.sub("", DOUBLE_BACKSLASH_CLEAN_RE.sub("", lit))
         if "\\" in cleaned:
             return True
     return False

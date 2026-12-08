@@ -143,6 +143,19 @@ def test_lint_blocks_broken_asserts_lone_backslashes_and_uncited_floats():
     assert 9 not in by_line   # 0.5f is trivial
 
 
+def test_lone_backslash_path_ignores_escaped_quotes_and_catches_inner_backslashes():
+    # net r36: an escaped quote right after "%d:" is a format string, not a drive path.
+    assert not lint._has_lone_backslash_path(r'Log(5, name, "%d:\"%hs\" located at %d.%d", i, s);')
+    assert not lint._has_lone_backslash_path(r'const char* p = "..\\..\\Game";')
+    assert not lint._has_lone_backslash_path(r'const char* p = "d:\\p4\\b5_main\\Foo.cpp";')
+    # a single backslash anywhere in a path literal is still a broken path
+    assert lint._has_lone_backslash_path(r'const char* p = "d:\p4\b5_main";')
+    assert lint._has_lone_backslash_path(r'const char* p = "d:\\p4\b5_main";')
+    assert lint._has_lone_backslash_path(r'const char* p = "..\Game";')
+    # a literal after an escaped quote is still read as its own literal
+    assert lint._has_lone_backslash_path(r'f("say \"hi\"", "c:\temp");')
+
+
 def test_lint_enforces_dwarf_d20_locals_extra_scopes_and_removed_constants(tmp_path):
     (tmp_path / "GameSource" / "Gui").mkdir(parents=True)
     (tmp_path / "GameSource" / "Gui" / "BrnOnlineNews.cpp").write_text(SAMPLE_DWARF, encoding="utf-8")
