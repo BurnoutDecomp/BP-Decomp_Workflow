@@ -26515,6 +26515,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST RenderQuadUntex calls 0x82459828 at 0x8245CA68 with r3 = this+4 (the render buffer member), r4 = 6 (the primitive type), r5 = the four-vertex array at r1+0x110 and r6 = 4 (the count) (0x8245CA58..0x8245CA64): the ImRenderBuffer<V>::Render(PrimitiveType, const V*, u32) of CgsImRenderBufferNative.cpp. The export is the cut tail of the BasicColouredVertex instantiation. Same measurement as the SetTransform entry: the only difference left in RenderQuadUntex is the pairing of these two call names."
+    },
+    "BrnWorld::PVSIO::In": {
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::SafeLockOutputForWrite",
+      "file": "GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "x360_address": "0x822AA000",
+      "byte_match": true,
+      "evidence": "The export is cut after 'BrnWorld::PVSIO::In'. ARTIST 0x822AA000 (88 B) calls CgsModule::ModuleSingleBuffered::LockOutputForWrite 0x8229F880, fires an assert on a null result (line 0x40 == 64, the string at 0x82017D78 is CgsModuleSingleBufferedTemplate.h's relative path) and returns the pointer: the template's SafeLockOutputForWrite. Its one caller in the unity, BrnWorld::PVSModule::Prepare 0x82302E00, calls it at 0x82302EC8, and DWARF's call list for PVSModule::Prepare names ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::SafeLockOutputForWrite (twice: the module-stage path and the request-stage path). Our unity's compiled instance of that member is byte-identical (cmpaddr.py src/GameSource/Unity/BrnEntityModuleUnity.cpp SafeLockOutputForWrite 0x822AA000: exact, 100.0, calls_wrong 0, data_wrong 0). With the name applied, Prepare's call at 0x82302EC8 names the right function: its diff is then the jump-table relocation rows only (95.2 before the pairing)."
     }
   },
   "sdk_entry_groups": {
