@@ -1966,6 +1966,34 @@
       "call_evidence": {
         "BrnGameState::ChallengeManagerDebugComponent::StartChallenge": "OnActivate 0x8233EA18 materializes 0x82817350 in r4 at 0x8233EAA0/0x8233EAA8, passes this in r5 and loads the Start Challenge label from 0x82027C3C. It calls RegisterFunction at 0x8233EAAC. The native object has the StartChallenge relocation in the same position. An in-memory registry replay makes both 204-byte callers exact and verifies both of their code references."
       }
+    },
+    "0x82B7B358": {
+      "exported_name": "AptCIH::GetAnimationInst",
+      "aliases": {
+        "Snd9::Mix::ReadCursor<Snd9::Mix::PcmFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopPcmFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::MicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopMicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopXaFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp"
+      },
+      "call_evidence": {
+        "Snd9::Mix::ReadCursor<Snd9::Mix::PcmFilter>": "The fold body is `lwz r3,0x20(r3) ; blr` (8 B) at 0x82B7B358, the cursor word of the PCM, looped PCM, MicroTalk, looped MicroTalk and looped XA filters (+0x20 in each; the plain XA filter's cursor is at +0x28 and has its own body, 0x82AD5F20 SFILTER_unpackgetframexaf). The audio MAP lists them as separate functions (SFILTER_unpackfgetframe, SFILTER_unpacklfgetframe, SFILTER_unpackgetframemtf, SFILTER_unpackgetframemtlf, SFILTER_unpackgetframexalf); the linker folded the identical bodies into the first, the name the ledger shows. Function-pointer references (VoiceStartParams offset 0x24, `stw r11,0x24(r4)` after the lis / addi pair): SFILTER_unpackfinit 0x82B7C8B8 at 0x82B7C8C8, SFILTER_unpacklfinit 0x82B7C998 at 0x82B7C9A8, SFILTER_unpackmtfinit 0x82B85500 at 0x82B8552C, SFILTER_unpackmtlfinit 0x82B85688 at 0x82B8574C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B81428; our sndfilter.cpp stores ReadCursor<PcmFilter> / <LoopPcmFilter> / <MicroTalkFilter> / <LoopMicroTalkFilter> / <LoopXaFilter> at exactly those five sites and nowhere else (D7 condition met).",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopPcmFilter>": "",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::MicroTalkFilter>": "",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopMicroTalkFilter>": "",
+        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopXaFilter>": ""
+      }
+    },
+    "0x82B7F560": {
+      "exported_name": "Snd9::Mix::RestoreXa<Snd9::Mix::LoopXaFilter>",
+      "aliases": {
+        "Snd9::Mix::RestoreXa<Snd9::Mix::XaFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::LoopMicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp"
+      },
+      "call_evidence": {
+        "Snd9::Mix::RestoreXa<Snd9::Mix::XaFilter>": "ARTIST 0x82B7F560 (32 B: `lwz r3,0x1c(r3) ; cmplwi ; beqlr ; ... bctr` through the sound allocator's free hook 0x83277834) is stored as the restore callback (filter header +4) by three init functions: SFILTER_unpackxafinit 0x82B81200 at 0x82B8121C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B813A4 and SFILTER_unpackmtlfinit 0x82B85688 at 0x82B856A4. The audio MAP lists three separate functions for them (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. Our sources are three template instances with the same 32 bytes: RestoreXa<XaFilter> (stored by xafinit), RestoreXa<LoopXaFilter> (xalfinit; the registry's existing functions alias SFILTER_unpackxalfrestore names it) and RestoreMicroTalk<LoopMicroTalkFilter> (mtlfinit), each stored at exactly the site that names it (D7 condition met).",
+        "Snd9::Mix::RestoreMicroTalk<Snd9::Mix::LoopMicroTalkFilter>": ""
+      }
     }
   },
   "xdk_functions": {
@@ -4252,19 +4280,25 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSphereListWithSphereListToStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x828119F0",
-      "evidence": "Calls PrepareNewPrimitiveTestResultsList then posts a stream command; sole caller VehicleManager::DoCarCarContactGeneration (the sphere-sphere family), the truncated name's only completion in the class declaration."
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:117 declares `uint16_t AddSphereListWithSphereListToStream(const SphereList *, const SphereList *, uint16_t, float32_t, uint32_t, uint16_t, SimpleDataStreamProducer *)`; the export is its 88-character prefix. The 132-byte body is the command poster: PrepareNewPrimitiveTestResultsList (0x82810798) with the list index kept in a register, the two list pairs copied as one 8-byte ld / std each, the padding float, the result-list pointer mapCollisionResultLists[index] at +0x14, DataStreamCommandPoster::AddCommand 0x82867D28 on the producer's poster (+0x80) and the poster result stored at +0x104, then the index returned. Our native body compares word for word with ARTIST's; the only comparison difference is the truncated PrepareNewPrimitiveTestResultsLi callee name (resolved by the first alias of this request)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSphereListWithTriangleListToSt": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSphereListWithTriangleListToStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x82811340",
-      "evidence": "Posts into the sphere-triangle stream from DoRaceCarWorldContactGeneration / DoTrafficCarWorldContactGeneration; the truncated name's only completion in the class declaration (h:93)."
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:93 declares `uint16_t AddSphereListWithTriangleListToStream(const SphereList *, const TriangleList *, uint16_t, float32_t, uint32_t, uint16_t, SimpleDataStreamProducer *)`; the export is its 88-character prefix. The 132-byte body is the command poster: PrepareNewPrimitiveTestResultsList (0x82810798) with the list index kept in a register, the two list pairs copied as one 8-byte ld / std each, the padding float, the result-list pointer mapCollisionResultLists[index] at +0x14, DataStreamCommandPoster::AddCommand 0x82867D28 on the producer's poster (+0x80) and the poster result stored at +0x104, then the index returned. Our native body compares word for word with ARTIST's; the only comparison difference is the truncated PrepareNewPrimitiveTestResultsLi callee name (resolved by the first alias of this request)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSweptSphereListWithTriangleLis": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddSweptSphereListWithTriangleListToStream",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x82811698",
-      "evidence": "Posts into the swept-sphere stream from DoRaceCarWorldContactGeneration; the truncated name's only completion in the class declaration (h:105)."
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:105 declares `uint16_t AddSweptSphereListWithTriangleListToStream(const SweptSphereList *, const TriangleList *, uint16_t, float32_t, uint32_t, uint16_t, SimpleDataStreamProducer *)`; the export is its 88-character prefix. The 132-byte body is the command poster: PrepareNewPrimitiveTestResultsList (0x82810798) with the list index kept in a register, the two list pairs copied as one 8-byte ld / std each, the padding float, the result-list pointer mapCollisionResultLists[index] at +0x14, DataStreamCommandPoster::AddCommand 0x82867D28 on the producer's poster (+0x80) and the poster result stored at +0x104, then the index returned. Our native body compares word for word with ARTIST's; the only comparison difference is the truncated PrepareNewPrimitiveTestResultsLi callee name (resolved by the first alias of this request)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollideLineAgainstPolySoupListNea": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollideLineAgainstPolySoupListNearest",
@@ -4276,13 +4310,16 @@
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollidePrimitiveListAgainstTriangleList",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x828141D8",
-      "evidence": "Asserts 'lpPrimitiveList != NULL' / 'lpTriangleList != NULL' and prepares the type-11 descriptor; callers are the deformation/prop/traffic world-contact generators: CollidePrimitiveListAgainstTriangleList (h:129)."
+      "name_evidence": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:129 declares `uint16_t CollidePrimitiveListAgainstTriangleList(const PrimitivePairList *, const TriangleList *, uint16_t, uint32_t, uint16_t, bool)`; the 88-character export is its prefix. The three asserts at 0x82814210 / 0x82814234 / 0x8281425C carry CgsCollisionGenerator.cpp lines 0x794..0x796 and the messages lpPrimitiveList != NULL, lpTriangleList != NULL, lpPrimitiveList->GetNumTests() > 0; the body then runs the type-11 job (PrimitiveListWithTriangleListJobDesc::Prepare 0x82810278 with sbOptimisedBoxTestsEnabled && the flag). Our body is not byte-exact yet (72.1: saved-register numbering), so the alias carries the name only."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollideSweptSphereListWithTriangl": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CollideSweptSphereListWithTriangleList",
       "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
       "x360_address": "0x82814080",
-      "evidence": "Prepares the type-13 swept-sphere descriptor for VehicleManager::DoTrafficCarWorldContactGeneration: CollideSweptSphereListWithTriangleList (SweptSphereList overload, the only one in the tree)."
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:102 declares `uint16_t CollideSweptSphereListWithTriangleList(const SweptSphereList *, const TriangleList *, uint16_t, float32_t, uint32_t, uint16_t)` (the PS3 export names the sibling CreateCollideSweptSphereListWithTriangleListStream, so the 88-character prefix is unique). The 184-byte body is the same shape as CollidePrimitivePairList 0x82814138: PrepareNewPrimitiveTestResultsList, CreateNewBatch, SweptSphereListWithTriangleListJobDesc::Prepare 0x828103E0 (descriptor at batch + 0x3D0), StartMonitor, CollisionBatch::SetupJob 0x82810508 and AddJobs over the batch's job, StopMonitor, return the list index. Our native body compares word for word with ARTIST's once the callee's name resolves (the only comparison difference is the truncated PrepareNewPrimitiveTestResultsLi call at 0x82814088+)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Crea": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::CreateFillTriangleCacheStream",
@@ -4292,9 +4329,10 @@
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::PrepareNewPrimitiveTestResultsLi": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::PrepareNewPrimitiveTestResultsList",
-      "file": "GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator_CollideStreams.cpp",
       "x360_address": "0x82810798",
-      "evidence": "Called by every Collide*/Add*/Test* driver; asserts 'Ran out of result lists' and seats the list header: PrepareNewPrimitiveTestResultsList (h:163)."
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "DWARF CgsCollisionGenerator.h:163 declares `uint16_t PrepareNewPrimitiveTestResultsList(uint16_t, uint32_t, uint16_t)`; the export is its 87-character prefix and no other BaseCollisionGenerator member starts with it. Callers that pass (max results, user tag A, user tag B) in r4..r6 and use the returned index to address mapCollisionResultLists: CollidePrimitivePairList 0x82814138 (bl at 0x82814158), CollideSweptSphereListWithTriangleList 0x82814080 and CollidePrimitiveListAgainstTriangleList 0x828141D8 (bl at 0x82814288). Our native body (CgsCollisionGenerator_CollideStreams.cpp, measured in CgsCollisionUnity.cpp) compares exact against ARTIST's 456 bytes: the three asserts carry the CgsCollisionGenerator.cpp path 0x820DAE68 with lines 251 / 254 / 257 and the messages at 0x820DAF64 / 0x820DAF2C / 0x820DAEF0 + 0x820DAEE4 (the streamed count); the only remaining line of the diff is the StrStream reset call's name at 0x82810854 / 0x828108D0 (the known fold 0x82815E58)."
     },
     "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideLineAgainstPolyS": {
       "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::RunCollideLineAgainstPolySoupStream",
@@ -26395,6 +26433,35 @@
       "name_evidence": true,
       "byte_match": false,
       "evidence": "The 332-byte cut export loads the ImRenderer header assertions at 0x824041FC and 0x82404234, and has ARTIST xrefs from BrnBlobbyShadowManager::Render at 0x824071B0 and the matching 3D vertex command handler at 0x827E1878. DecFIGS _compile/BrnGraphicsUnity.cpp:6600 gives the fully qualified specialization and its Im3dVertex input."
+    },
+    "BrnPh": {
+      "symbol": "BrnPhysics::PhysicsModuleIO::InputBuffer::GetPotentialContactQueue",
+      "x360_address": "0x8259FB40",
+      "byte_match": true,
+      "evidence": "ARTIST 8259FB40 (168 B, frame) is exported under IDA's cut name `BrnPh` (unique in the universe, 'classes without a home file'). It is InputBuffer's const GetPotentialContactQueue (DWARF BrnPhysicsModuleIO.h:289 declares the const / non-const pair, :290): read-lock tripwire (\"Not locked for reading\\n\", header line 0x121), returns this+0x271D0, the offset of mPotentialContactQueue; its non-const twin 0x8279EFD8 carries the same body behind the write-lock tripwire and the ledger already names it GetPotentialContactQueue. The native member compiles byte-identical to it."
+    },
+    "BrnReplays::DefaultAreDifferentFunctor>::Writ": {
+      "symbol": "BrnReplays::BrnReplayArray<unsigned int,4,BrnReplays::DefaultAreDifferentFunctor<unsigned int>>::Write",
+      "file": "GameSource/Replays/BrnReplayArray.h",
+      "x360_address": "0x82654118",
+      "byte_match": true,
+      "evidence": "The export truncates the name; the cut text is unique in the export set (one row, 0x82654118). Called by PropSerialiserFrame::Write 0x82657FE0 (the last Write call, bl 0x82658244 with this = frame + 0x5F0) and KeyFrameWrite 0x82658250. The native BrnReplayArray<u32,4>::Write compiles EXACT against it (1,428 B = 1,428 B, `work match diff` by address, exact 100.0): the asserts name BrnReplayArray.h lines 152 / 163, the changed set is BitArray<4>::Construct then UnSetAll (the doubled `std` at 0x8265429C / 0x826542A4), byte counters and byte loop indices."
+    },
+    "BrnReplays::DefaultAreDifferentFunctor>::Read": {
+      "symbol": "BrnReplays::BrnReplayArray<unsigned int,4,BrnReplays::DefaultAreDifferentFunctor<unsigned int>>::Read",
+      "file": "GameSource/Replays/BrnReplayArray.h",
+      "x360_address": "0x826512A8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export truncates the name; the cut text is unique (one row, 0x826512A8). Called by PropSerialiserFrame::Read 0x82653120 at 0x82653194 (frame +0x5F0, u32/4) and KeyFrameRead 0x826586B0. The native Read<u32,4> measures 92.1 (584 B against 580): the asserts name BrnReplayArray.h lines 233 / 247 / 256; the remaining difference is the count byte's register copy (ARTIST loads it once into the register stored to muLength and copies it for the compare, the streamed value and the key-frame length)."
+    },
+    "BrnRepla": {
+      "symbol": "BrnReplays::BrnReplayArray<BrnReplays::PropLoadedZoneRecord,9,BrnReplays::DefaultAreDifferentFunctor<BrnReplays::PropLoadedZoneRecord>>::Read",
+      "file": "GameSource/Replays/BrnReplayArray.h",
+      "x360_address": "0x82651058",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export is cut to 'BrnRepla' (unique, one row, 0x82651058). First call of PropSerialiserFrame::Read 0x82653120 (bl 0x82653134, this = the frame, offset 0) and of KeyFrameRead 0x826586B0; the same Read shape as the u32/4 instance with the 168-byte record at +8 (record 176 B). The native instance measures 92.2 (588 B)."
     }
   },
   "sdk_entry_groups": {
@@ -44040,6 +44107,172 @@
       "caller": "0x82216020",
       "call_site": "0x82216044",
       "evidence": "DWARF Serialisation.h:768 declares `void Serialise(const char*, Vector3&)` on TextFileWriteSerialiser (the _compile hint entry lists the locals `lacBuffer` :770 and `lStrStream` :771). ARTIST's body writes the three components as three unrolled blocks: it constructs a 64-byte label StrStream on its frame, then per component resets it, streams the name (operator<<(const char*) substitutes <NULLSTRING> for a null) and the suffix literal (': x' 0x8200653C, ': y' 0x82006538, ': z' 0x82006534), and when the file is open calls the private FormatName 0x821F6128 and fprintf('%s : %f\\n') with the lane's float. Callers: CameraRig::Params::Serialise<TextFileWriteSerialiser> 0x82216020 (call sites 0x82216044 and 0x82216058), and the other Parameters::Serialise<TextFileWriteSerialiser> instances with a Vector3 field. The native member compiles to this address word for word (488 B); the Read counterpart (0x82219AE0, named) is exact the same way."
+    },
+    "0x82811D40": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::AddPrimitiveListWithTriangleListToStream",
+      "size": 140,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/CgsCollisionGenerator.cpp",
+      "caller": "0x82611B70",
+      "call_site": "0x826120C0",
+      "evidence": "DWARF CgsCollisionGenerator.h:132 declares `uint16_t AddPrimitiveListWithTriangleListToStream(const PrimitivePairList *, const TriangleList *, uint16_t, bool, uint32_t, uint16_t, SimpleDataStreamProducer *)` beside the three posters whose exports are cut copies of the same shape (0x82811340 / 0x82811698 / 0x828119F0). The 140-byte body calls PrepareNewPrimitiveTestResultsList 0x82810798, copies the primitive list and the triangle list pairs, stores the flag and the result-list pointer mapCollisionResultLists[index], posts the command through DataStreamCommandPoster::AddCommand 0x82867D28 and returns the index. Callers: PropManager::DoPartWorldContactGeneration 0x82611B70 (bl at 0x826120C0), PropManager::DoPropInstanceWorldContactGeneration 0x826120E8 (0x8261261C) and DeformableObject::DoBodyPartWorldContactGeneration 0x82609278 (0x82609720, 0x82609840, 0x82609AA4). Our native body compares word for word with ARTIST's once the callee name resolves."
+    },
+    "0x82B85760": {
+      "exported_name": null,
+      "symbol": "SFILTER_unpackmtpf",
+      "size": 352,
+      "tu": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+      "caller": "SFILTER_unpackmtpfinit 0x82B858C0",
+      "evidence": "The unnamed 352-byte function at 0x82B85760 is the packet MicroTalk filter's process callback: SFILTER_unpackmtpfinit 0x82B858C0 loads its address with lis (0x82B858D4) / addi (0x82B858DC) and stores it at filter offset 0 (`stw r11,0(r31)` 0x82B858E8), where its siblings SFILTER_unpackxapfinit / SFILTER_unpackpfinit store SFILTER_unpackxapf 0x82B814A0 / SFILTER_unpackpf 0x82B7C9F8. The audio MAP lists ?SFILTER_unpackmtpf@@YAHPAXH00H@Z between SFILTER_unpackmtlfinit (ARTIST 0x82B85688) and SFILTER_unpackmtpfrestore / SFILTER_unpackmtpfinit (ARTIST 0x82B7C9D8 / 0x82B858C0), which is the address order of the unnamed row between them. Our copy (now SFILTER_unpackmtpf, written from this address) compares 42.9 against it through a pairing diff: the same SNDPKTPLAYI_get / Decode / SNDPKTPLAYI_freeframes calls in the same order."
+    },
+    "0x8259FBE8": {
+      "exported_name": "sub_8259FBE8",
+      "symbol": "BrnPhysics::PhysicsModuleIO::InputBuffer::GetOverlapPairsQueue",
+      "size": 168,
+      "evidence": "ARTIST 8259FBE8 (168 B, frame) is InputBuffer's const GetOverlapPairsQueue (DWARF BrnPhysicsModuleIO.h:292, non-const :293): read-lock tripwire (header line 0x124), returns this+0x4F1E0, mOverlapPairsQueue; the non-const twin 0x8279F080 is already named GetOverlapPairsQueue in the ledger. The native member compiles byte-identical to it. Callers: BrnPhysicsModuleUpdateFunctions.cpp's overlap-pair bridges call the const copy."
+    },
+    "0x825A06A0": {
+      "exported_name": "sub_825A06A0",
+      "symbol": "BrnPhysics::PhysicsModuleIO::PotentialContactInterface::GetEvent",
+      "size": 180,
+      "evidence": "ARTIST 825A06A0 (180 B, frame) is PotentialContactInterface::GetEvent(ContactId) const (DWARF BrnPhysicsModuleIO.h:159, the overload beside GetEvent(int32_t) :154, 0x825A0578): it asserts luQueueId < the queue count (BrnContactId.h line 0xAB), sends queue id 0 to GetEvent(int32_t) 0x825A0578 (a `bl` at 0x825A06F4, the tail call) and indexes maCustomEventQueues[luQueueId] (this+0x10, stride 0x28010) otherwise, with the fire-and-continue lu16EventIndex length assert on header line 0x2A2. The sole caller PhysicsModule::ProcessContactSpy 0x825AB4D8 calls it at 0x825AB5A4. The native member compiles byte-identical to it."
+    },
+    "0x8259FFD8": {
+      "exported_name": "sub_8259FFD8",
+      "symbol": "BrnPhysics::PhysicsModuleIO::OutputBuffer::GetVehicleManagerOutputInterface",
+      "size": 168,
+      "evidence": "ARTIST 8259FFD8 (168 B, frame) is OutputBuffer's non-const GetVehicleManagerOutputInterface (DWARF BrnPhysicsModuleIO.h:352): write-lock tripwire (\"Not locked for writing\\n\", header line 0x160), returns this+0xA3E0 (41952), mVehicleManagerOutputInterface; the const twin 0x8279F4F0 is already named GetVehicleManagerOutputInterface in the ledger. The native member compiles byte-identical to it."
+    },
+    "0x82653AE8": {
+      "exported_name": "sub_82653AE8",
+      "symbol": "BrnReplays::BrnReplayArray<BrnReplays::PropLoadedZoneRecord,9,BrnReplays::DefaultAreDifferentFunctor<BrnReplays::PropLoadedZoneRecord>>::Write",
+      "size": 1580,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x826581A4",
+      "evidence": "First of the eight Write calls of PropSerialiserFrame::Write (this = the frame, offset 0, r6 = the muLength byte at +0x5E8); also KeyFrameWrite 0x82658250. The native BrnReplayArray<PropLoadedZoneRecord,9>::Write compiles EXACT against the address (1,580 B = 1,580 B, exact 100.0): the changed-element test is the inlined record compare (the zone id word, then BitArray<600>::operator== twice, DWARF CgsBitArray.h:754: the two 0x50-byte byte loops at 0x82653CD4..0x82653D30), negated by the generic DefaultAreDifferentFunctor."
+    },
+    "0x826546B0": {
+      "exported_name": "sub_826546B0",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::Write",
+      "size": 1552,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x826581B8",
+      "evidence": "Second Write call of PropSerialiserFrame::Write (this = frame + 0x610, r6 = the muLength byte at +0x15F0: a 254 x 16-byte array, the positions); its element compare neutralises the w lane (vrlimi128) as a Vector3 compare does. The native instance measures 72%: the VMX tolerance compare (vsubfp / abs / vcmpgtfp. against the splatted 0x82F2A590 word) is not reproduced."
+    },
+    "0x82654CC0": {
+      "exported_name": "sub_82654CC0",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::Write",
+      "size": 1544,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x826581CC",
+      "evidence": "Third Write call of PropSerialiserFrame::Write (this = frame + 0x1600, r6 = the muLength byte at +0x25E0, 254 x 16 B, the orientations). Same remark as 0x826546B0: the four-lane VMX compare is not reproduced (72%)."
+    },
+    "0x826552C8": {
+      "exported_name": "sub_826552C8",
+      "symbol": "BrnReplays::BrnReplayArray<unsigned short,254,BrnReplays::DefaultAreDifferentFunctor<unsigned short>>::Write",
+      "size": 1452,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x826581E0",
+      "evidence": "Fourth Write call (this = frame + 0x25F0, muLength +0x27EC: 254 x 2 B, the types); also KeyFrameWrite 0x82658250. The native instance is 1,452 B = 1,452 B at 98.3: only the scheduling of one register copy and compare between the changed set's eight clears differs."
+    },
+    "0x82655878": {
+      "exported_name": "sub_82655878",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::Write",
+      "size": 1780,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x826581F4",
+      "evidence": "Fifth Write call (this = frame + 0x27F0, muLength +0x2FF0: 128 x 16 B, the part positions, w-lane neutralised compare). Native 76%: the VMX compare."
+    },
+    "0x82655F70": {
+      "exported_name": "sub_82655F70",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::Write",
+      "size": 1772,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x82658208",
+      "evidence": "Sixth Write call (this = frame + 0x3000, muLength +0x3800: 128 x 16 B, the part orientations). Native 76%: the four-lane VMX compare."
+    },
+    "0x82656660": {
+      "exported_name": "sub_82656660",
+      "symbol": "BrnReplays::BrnReplayArray<unsigned short,128,BrnReplays::DefaultAreDifferentFunctor<unsigned short>>::Write",
+      "size": 1680,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82657FE0",
+      "call_site": "0x8265821C",
+      "evidence": "Seventh and eighth Write calls (this = frame + 0x3810 and +0x3912, muLength +0x3910 and +0x3A12: 128 x 2 B, the part types and ids share one instance); also KeyFrameWrite 0x82658250. Native 1,680 B = 1,680 B at 96.9."
+    },
+    "0x826514F0": {
+      "exported_name": "sub_826514F0",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::Read",
+      "size": 584,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x82653140",
+      "evidence": "Second Read call of PropSerialiserFrame::Read (this = frame + 0x610, 254 x 16 B). Read has no element compare, so the Vector3 and Quaternion instances are byte-identical in shape; the split is the frame offset. Native 92.2."
+    },
+    "0x82651738": {
+      "exported_name": "sub_82651738",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::Read",
+      "size": 584,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x8265314C",
+      "evidence": "Third Read call (this = frame + 0x1600, 254 x 16 B, the orientations). Native 92.2."
+    },
+    "0x82651980": {
+      "exported_name": "sub_82651980",
+      "symbol": "BrnReplays::BrnReplayArray<unsigned short,254,BrnReplays::DefaultAreDifferentFunctor<unsigned short>>::Read",
+      "size": 580,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x82653158",
+      "evidence": "Fourth Read call (this = frame + 0x25F0, 254 x 2 B); also KeyFrameRead 0x826586B0. Native 92.1."
+    },
+    "0x82651BC8": {
+      "exported_name": "sub_82651BC8",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::Read",
+      "size": 584,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x82653164",
+      "evidence": "Fifth Read call (this = frame + 0x27F0, 128 x 16 B). Native 92.2."
+    },
+    "0x82651E10": {
+      "exported_name": "sub_82651E10",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::Read",
+      "size": 584,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x82653170",
+      "evidence": "Sixth Read call (this = frame + 0x3000, 128 x 16 B). Native 92.2."
+    },
+    "0x82652058": {
+      "exported_name": "sub_82652058",
+      "symbol": "BrnReplays::BrnReplayArray<unsigned short,128,BrnReplays::DefaultAreDifferentFunctor<unsigned short>>::Read",
+      "size": 580,
+      "tu": "src/GameSource/Replays/BrnReplayArray.cpp",
+      "caller": "0x82653120",
+      "call_site": "0x8265317C",
+      "evidence": "Seventh and eighth Read calls (this = frame + 0x3810 and +0x3912, 128 x 2 B: part types and ids); also KeyFrameRead 0x826586B0. Native 92.1."
+    },
+    "0x827E8150": {
+      "exported_name": "sub_827E8150",
+      "symbol": "shadow::Device::Xbox2SetDepthStencilStateLowLevelShadowed",
+      "size": 1340,
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/shadowingdevice.cpp",
+      "evidence": "Address-scoped pairing to the existing native provider name. The ARTIST depth/stencil shadow binder calls this body at 0x82276B18 with the depth/stencil state and prior-unset flag. The callee writes the depth/stencil cache at 0x83010778 through 0x830107D0 and calls the XDK depth/stencil setters, including the forced-stencil branch at 0x827E8194. The ARTIST pdata extent is 1340 bytes. The paired native body still lacks the low-level cache."
+    },
+    "0x827E8690": {
+      "exported_name": "sub_827E8690",
+      "symbol": "shadow::Device::Xbox2SetRasterizerStateLowLevelShadowed",
+      "size": 700,
+      "tu": "src/GameShared/GameClasses/Graphics/Dispatch/shadowingdevice.cpp",
+      "evidence": "Address-scoped pairing to the existing native provider name. The ARTIST rasterizer shadow binder calls this body at 0x82276B80 with the rasterizer state and prior-unset flag. The callee uses the rasterizer words at 0x830107D4 through 0x830107FC and calls the XDK rasterizer setters, gating the primitive-reset index on reset enable. The ARTIST pdata extent is 700 bytes. The paired native body still lacks the low-level cache."
     }
   },
   "native_leaf_functions": {
