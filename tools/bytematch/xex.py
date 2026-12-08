@@ -11,7 +11,7 @@ submodules and the generated includes from `b5-x360/`, and runs that tree's own
 refreshes `build/x360/xex/latest/` when the image links and verifies. A head that already has a
 build folder is skipped (`--force` deletes the folder and builds again). Exit codes: 0 linked and
 verified (or already built), 1 the link or the check failed (read diagnostics.json), 2 another
-build holds the lock.
+build still held the lock after 45 minutes (it waits for a live holder and clears a dead one's lock).
 
   work match xex [--head REV] [--jobs N] [--force]
 """
@@ -23,6 +23,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -114,6 +115,50 @@ def _prepare_tree(native: Path, head: str) -> None:
                 shutil.copy2(item, target / item.name)
 
 
+LOCK_WAIT_SECONDS = 45 * 60
+
+
+def _pid_alive(pid: int) -> bool:
+    """Whether a process with this id still runs (the lock holds the builder's pid)."""
+    if pid <= 0:
+        return False
+    if os.name == "nt":
+        out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True, text=True)
+        return str(pid) in out.stdout
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
+
+
+def acquire_lock(wait_seconds: int = LOCK_WAIT_SECONDS, poll: int = 15):
+    """Take the build lock, waiting while a live build holds it and clearing a dead holder's lock.
+
+    A lane's own `work match xex` can hold the lock when a record links; giving up at once left the
+    recorded head unlinked (record 132). Returns the lock's file descriptor, or None after the wait."""
+    waited = 0
+    while True:
+        try:
+            return os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+        except FileExistsError:
+            pass
+        try:
+            holder = int(LOCK.read_text().strip() or 0)
+        except (OSError, ValueError):
+            holder = 0
+        if holder and not _pid_alive(holder):
+            print(f"clearing a stale XEX lock left by process {holder}")
+            LOCK.unlink(missing_ok=True)
+            continue
+        if waited >= wait_seconds:
+            return None
+        if waited == 0:
+            print(f"waiting for the XEX build of process {holder or '?'} to release {LOCK}")
+        time.sleep(poll)
+        waited += poll
+
+
 def build(head: str, jobs: int = 6, force: bool = False) -> int:
     import bytematch
 
@@ -124,10 +169,9 @@ def build(head: str, jobs: int = 6, force: bool = False) -> int:
         linked, report = summarize(existing)
         print(f"already built at {head[:12]}\n{report}")
         return 0 if linked else 1
-    try:
-        fd = os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
-    except FileExistsError:
-        print(f"another XEX build holds {LOCK} (delete it if no build runs)")
+    fd = acquire_lock()
+    if fd is None:
+        print(f"another XEX build still holds {LOCK} after {LOCK_WAIT_SECONDS // 60} minutes")
         return 2
     try:
         os.write(fd, str(os.getpid()).encode())

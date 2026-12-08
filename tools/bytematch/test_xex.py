@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -26,6 +27,38 @@ def _build(out: Path, name: str, *, linked: bool, diagnostics=None) -> Path:
     if diagnostics is not None:
         (folder / "diagnostics.json").write_text(json.dumps(diagnostics), encoding="utf-8")
     return folder
+
+
+def test_acquire_lock_waits_for_a_live_holder_and_clears_a_dead_one(tmp_path, monkeypatch):
+    # record 132: a lane's own `work match xex` held the lock and the record's link gave up at once.
+    lock = tmp_path / "xex-tree.lock"
+    monkeypatch.setattr(xex, "LOCK", lock)
+    monkeypatch.setattr(xex.time, "sleep", lambda s: None)
+
+    lock.write_text("999999")                                 # a holder that no longer runs
+    monkeypatch.setattr(xex, "_pid_alive", lambda pid: False)
+    fd = xex.acquire_lock(wait_seconds=60)
+    assert fd is not None
+    os.close(fd)
+    lock.unlink()
+
+    lock.write_text("1234")                                   # a live holder that finishes after two polls
+    polls = {"n": 0}
+
+    def alive(pid):
+        polls["n"] += 1
+        if polls["n"] >= 2:
+            lock.unlink(missing_ok=True)
+        return True
+    monkeypatch.setattr(xex, "_pid_alive", alive)
+    fd = xex.acquire_lock(wait_seconds=60, poll=1)
+    assert fd is not None and polls["n"] >= 2
+    os.close(fd)
+    lock.unlink()
+
+    lock.write_text("1234")                                   # a live holder that outlasts the wait
+    monkeypatch.setattr(xex, "_pid_alive", lambda pid: True)
+    assert xex.acquire_lock(wait_seconds=3, poll=1) is None
 
 
 def test_build_folder_finds_a_head_clean_or_dirty(tmp_path):
