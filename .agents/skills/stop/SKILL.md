@@ -2,7 +2,7 @@
 name: stop
 description: >-
   User-invoked only: the maintainer's `/stop` command for ending a work session. `/stop hard`: stop
-  now; stop every agent, Codex job and background shell this session started, write a short RESUME
+  now; stop every agent, other-platform job and background shell this session started, write a short RESUME
   note of where things are, and reply in a few lines; no landing, no checks, no waiting. `/stop` (no
   argument): launch nothing new and stop nothing; let the running agents and jobs finish, land,
   record and push their work so everything ends committed and stable, then write the RESUME note.
@@ -27,9 +27,12 @@ Both: kill only processes this session started, never another session's or the m
 
 Do these, in this order, and nothing else:
 
-1. **Stop what this session started.** Subagents at the launcher (TaskStop on each running agent),
-   Codex jobs (`codex-companion.mjs cancel <job>`, run from the job's cwd), and background shells this
-   session launched (records, bmchecks, XEX builds, waiters): stop them by task id or by command line.
+1. **Stop what this session started.** Your own tool's subagents at the launcher (Claude Code:
+   TaskStop on each running agent; Codex and Antigravity: their own stop or cancel command for the
+   sub-agents and tasks they started), jobs on other platforms (a Codex task:
+   `codex-companion.mjs cancel <job>`, run from the job's cwd; an Antigravity job:
+   `antigravity:cancel`), and background shells this session launched (records, bmchecks, XEX
+   builds, waiters): stop them by task id or by command line.
    Re-list until nothing of yours runs. A banner in a brief stops nothing
    ([campaign-conductor](../campaign-conductor/references/launch-and-recovery.md#stopping-agents)).
 2. **Do not** commit, rebase, push, record, re-check, or wait for anything to finish. Uncommitted
@@ -46,7 +49,7 @@ Do these, in this order, and nothing else:
 
 ## `/stop`: let everything finish, end committed and stable
 
-1. **Launch nothing new**: no agents, no Codex rounds, no new lanes or relaunches, from now on.
+1. **Launch nothing new**: no agents, no jobs on any platform, no new lanes or relaunches, from now on.
    Stop nothing that runs.
 2. **As each agent or job finishes, land its work** as the session normally does: review it, push
    what is verified, apply its name requests before the record that needs them, and record.

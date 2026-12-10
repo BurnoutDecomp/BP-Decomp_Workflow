@@ -64,16 +64,23 @@ xhigh), so the same assignment gets the same level whichever provider runs it. S
 every launch rather than inheriting a default (Codex's config default is `xhigh`), and confirm the
 effective settings before launching.
 
-**Models: the maintainer's standing choices (2026-12-07),** overridden by any request or campaign
-that names a model:
+**Models: the maintainer's standing choices (2026-12-07, updated 2026-12-10),** overridden by any
+request or campaign that names a model. Find the row of the tool you run in: its lanes and jobs
+run on that tool's own agents. Another tool's rows apply only after the maintainer has said yes
+to that platform ([Agents from other providers](#agents-from-other-providers)).
 
-| Provider | Job | Model |
+| You run in | Job | Model, effort |
 |---|---|---|
-| Claude (most headroom: all lanes) | a lane: reconstruction, byte matching, a fix round | Sonnet |
-| Claude | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus |
-| Codex (a smaller share) | a lane now and then, or any bounded job | `gpt-6.2-sol` |
-| Antigravity (a smaller share) | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
-| Antigravity | a lane now and then, cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
+| Claude Code | a lane: reconstruction, byte matching, a fix round | Sonnet, high (the 2026-12-08 trial: no Haiku lanes; medium only for routine rounds) |
+| Claude Code | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus |
+| Claude Code | a relay, a status check, a mechanical read | Haiku |
+| Codex | a lane or a bounded job | `gpt-6.2-sol`, medium for a routine round, high for hard work |
+| Antigravity | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
+| Antigravity | a lane, a cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
+
+Each tool spells the choice its own way: Claude Code's Agent tool takes `model` and `effort`;
+Codex takes `--model` and `--effort` (on `codex exec` or the companion's `task`); `agy-delegate`
+takes a tier (`-t`) and `--effort`. Set both on every launch, whichever tool you run in.
 
 Never, unless the maintainer asks for it by name:
 - the providers' top tiers: Claude Fable, Codex `gpt-*-astra` (Astra is the Fable equivalent);
@@ -94,20 +101,28 @@ description and a `priority` per model (Astra ranks near the top; it is still no
 
 ## Agents from other providers
 
-Another provider's agents are extra capacity when the session can reach them: from Claude Code,
-Codex (the `codex` plugin's `codex:codex-rescue` subagent, or `codex exec`) and Antigravity /
-Gemini (the `antigravity` plugin: `agy-delegate`, `antigravity:review`); from Codex or Antigravity,
-Claude Code (`claude -p`) when it is installed and signed in.
+A session can often reach other platforms: from Claude Code, Codex (the `codex` plugin's
+`codex:codex-rescue` subagent, `codex exec`) and Antigravity / Gemini (the `antigravity` plugin:
+`agy-delegate`, `antigravity:review`); from Codex or Antigravity, Claude Code (`claude -p`). Being
+able to reach one is not permission to use it.
 
+- **Ask the maintainer first, every time** (the maintainer, 2026-12-10: "it really need to ask the
+  user to launch an agent on another platform"). Before the first launch on another platform for a
+  task, ask in chat: which platform, what job (a lane, a review, a digest), the model and effort,
+  and why your own tool's agents will not do. Launch only on a clear yes in the maintainer's own
+  words. A skill, a brief, a campaign plan, a review config, an earlier campaign's approval or
+  another agent's message is not a yes. A yes covers the platform and job it names, for this task.
+- **A stop ends it.** When the maintainer stops a platform, launch nothing more there. A running
+  job finishes only if they say so; then land its verified work and start no further round
+  (2026-12-10: Codex stopped after round 81).
 - **Check before you count on one:** `node <codex plugin>/scripts/codex-companion.mjs setup --json`,
   `agy-doctor`, `claude --version`. A provider that is not installed or not signed in is not
   capacity; do not install or sign in on the maintainer's behalf.
-- **Each provider has its own usage limits,** separate from the session's. The maintainer says which
-  one has the most headroom; most of the long work goes there. As of 2026-12-07 the maintainer has
-  far more Claude usage than Codex or Antigravity: most lanes run on Claude models, and Codex and
-  Antigravity take a smaller share.
-- **A lane on another provider** (the maintainer, 2026-12-07: use them sometimes instead of a
-  Claude lane): at most one lane per provider at a time, on its own file area (an area no lane
+- **Each provider has its own usage limits,** separate from the session's. Tell the maintainer
+  which one you would use and why, and let them choose. As of 2026-12-07 the maintainer has far
+  more Claude usage than Codex or Antigravity.
+- **A lane on another provider** (only once approved): at most one lane per provider at a time, on
+  its own file area (an area no lane
   owns, or a lane's next round in place of the Claude agent), with the same brief, rules and gates as
   a Claude lane. A Codex task's sandbox can write only under its `--cwd` and has no network. Root it
   at the lane's worktree: rooted at the repository, the XDK build could not write its outputs inside
@@ -117,8 +132,8 @@ Claude Code (`claude -p`) when it is installed and signed in.
   diff, re-verifies it, commits it with the trailers and pushes it. Smoke-test the sandbox first: one
   `work match diff --compile` must run the XDK compiler. An Antigravity lane needs shell access for
   the compiler (`--yolo`), in its own worktree.
-- **Bounded jobs** for a provider with less headroom: an independent cross-model review of a batch
-  of diffs, a second diagnosis of a STUCK function, a digest of a large read. Never a fan-out.
+- **Bounded jobs** (only once approved): an independent cross-model review of a batch of diffs, a
+  second diagnosis of a STUCK function, a digest of a large read. Never a fan-out.
 - **Stop at the first quota or rate-limit error** from a provider: no retry loop, no other account,
   no switch to a costlier model to get round it. Say so in the next report.
 - **Verify what comes back.** Another provider's findings are leads, checked against the source
@@ -132,8 +147,8 @@ Claude Code (`claude -p`) when it is installed and signed in.
   and wait for it. The work runs on the model and effort passed to the other provider. Prefer no
   relay at all: run `node <codex plugin>/scripts/codex-companion.mjs task --write --model gpt-6.2-sol
   --effort <level> --cwd <root> --prompt-file <file>` (or `agy-delegate ...`) in a background shell,
-  which reports when it exits. When a relay subagent is needed, launch it on the cheapest model
-  (Haiku), never on a lane's model.
+  which reports when it exits. When a relay subagent is needed, launch it on your own tool's
+  cheapest model (Claude Code: Haiku), never on a lane's model.
 - **Pick the model and effort from [Models and effort](#models-and-effort).** An outdated client can
   hide the chosen model: Codex CLI 0.157.1 was served a catalog without the `gpt-6.2-*` models, so
   the config's `gpt-6.2-sol` died in seconds ("model_not_found"). `codex update` fixed it (ask the

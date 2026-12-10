@@ -132,11 +132,14 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
   settings match the maintainer's choice for each distinct launch configuration (the standing
   table: [Models and effort](references/launch-and-recovery.md#models-and-effort)). If an
   assignment calls for different settings, explain why to the maintainer.
-- **Other providers' agents are extra capacity, within their own limits:** Codex or Antigravity
-  from Claude Code, Claude Code from Codex or Antigravity, when installed and signed in. Long lanes
-  go to the provider with the most headroom (the maintainer says which), bounded jobs (cross-model
-  review, second diagnosis, large-read digests) to the others, and nothing more after a provider's
-  first quota error ([details](references/launch-and-recovery.md#agents-from-other-providers)).
+- **Agents on another platform need the maintainer's yes, each time.** Lanes run on your own
+  tool's agents. Launch nothing on another platform (Codex or Antigravity from Claude Code, Claude
+  Code or Antigravity from Codex, and so on) until the maintainer asks for it in chat, naming the
+  platform. A plan, a brief, an earlier campaign or a config file is not that yes. When the
+  maintainer stops a platform, its running job finishes only if they say so, and nothing more
+  starts there. Once approved: one lane or bounded job per platform, nothing more after its first
+  quota error, and every result verified
+  ([details](references/launch-and-recovery.md#agents-from-other-providers)).
 - **Each lane gets its own scratch subfolder** and lane-unique file names.
 - **Read-only lanes** (audit, chain check, review) may run beside writing lanes; they never
   edit, build or commit.

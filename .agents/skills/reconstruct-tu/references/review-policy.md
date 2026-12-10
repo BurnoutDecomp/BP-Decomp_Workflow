@@ -42,7 +42,9 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
      excessively large or expensive for the tier, or if the model you need is only reachable
      through a host CLI (`claude`, `codex`, `agy`, ...): run the chosen provider's `command`
      template through your shell, substituting `{model}`, `{thinking_flag}` and
-     `{packet_path}`.
+     `{packet_path}`. A provider other than the tool you run in is another platform: ask the
+     user in chat and wait for a clear yes before the first such review in a task (AGENTS.md).
+     Its entry in `providers` is not that yes.
      - `{thinking_flag}`: an empty string when the model has `"thinking": false`; otherwise
        the provider's `thinking_flag` template with `{thinking}` replaced by the chosen level
        (map it onto that provider's `thinking_ladder`).
@@ -57,8 +59,9 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
    `work review <tu> --verdict pass|fail [--notes "..."]`. A pass marks the TU `done` (its
    functions `reviewed`); a fail returns it to `in_progress` with the reviewer's notes. Fix,
    re-submit, review again.
-6. **No config?** Review every non-trivial TU with the cheapest Claude or Gemini model you
-   can spawn.
+6. **No config?** Review every non-trivial TU with the cheapest capable model of the tool you
+   run in (Claude Code: Haiku or Sonnet; Codex: `gpt-6.2-sol` at low or medium effort;
+   Antigravity: Gemini 4 Hydrogen).
 
 `--notes` replaces the TU's note in the ledger. If the TU carries a `corrected path <path>`
 note (a misattributed TU, see quality-rules.md), repeat it in the verdict notes.
