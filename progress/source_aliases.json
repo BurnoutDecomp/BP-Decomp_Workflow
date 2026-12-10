@@ -45895,6 +45895,96 @@
       "caller": "0x82777730",
       "call_site": "0x82777810",
       "evidence": "The 724-byte ARTIST extent subtracts the three VPU Vector2 arguments at 0x8276DDC8 and 0x8276DDD4 and returns the signed distance in f1 at 0x8276E07C. Its assert at 0x8276E074 attests BrnAIUtils.cpp:117. BrnAIUtils.h DecFIGS :7 and _compile/BrnWorldAIUnity.cpp:5181 identify the three-argument float overload. The caller at 0x82777810 sends only v1/v2/v3 and stores f1 at 0x82777818. The existing native definition is in BrnAIUtils.cpp."
+    },
+    "0x82B79098": {
+      "exported_name": "sub_82B79098",
+      "symbol": "Snd::OverlapAddX4",
+      "size": 492,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "caller": "Snd::CMpegLayer3Base::Hybrid 0x82B79288",
+      "call_site": "0x82B79370",
+      "evidence": "Snd::CMpegLayer3Base::Hybrid 0x82B79288 calls 0x82B79098 at 0x82B79370, 0x82B793E8 and 0x82B79450 with r3 = the sub-band's output (f32 [18][4]), r4 = the IMDCT output (f32 [36][4], on the stack at 0x50) and r5 = the previous-block buffer of the channel (this->mpPrevBlockX4 + band). The body adds the first 18 rows of the IMDCT output to the previous block into the output and replaces the previous block with the last 18 rows, one counted loop over the four lanes with both 18-row runs unrolled; the source in CMpegLayer3Base.cpp compiles exact against these 492 bytes (cmpaddr.py: exact 100.0, symbol ?OverlapAddX4@Snd@@YAXPAY03M00@Z). The X360 audio PDB's local procedure Snd::OverlapAddX4 (parameters outputBand, imdctOutput, prevBand) is this function."
+    },
+    "0x82B8DDC0": {
+      "exported_name": "sub_82B8DDC0",
+      "symbol": "rw::audio::core::OverlapAddX4Implementation",
+      "size": 492,
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "caller": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0",
+      "call_site": "0x82B8E040",
+      "evidence": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0 calls 0x82B8DDC0 at 0x82B8E040, 0x82B8E0A4 and 0x82B8E108 with the same three arguments as its Snd twin (output band, IMDCT output on the stack at 0x50, previous block). The body is the same 492 bytes as Snd::OverlapAddX4 0x82B79098 and the source in EaLayer3Dec.cpp compiles exact against them (cmpaddr.py: exact 100.0, symbol ?OverlapAddX4Implementation@core@audio@rw@@YAXPAY03M00@Z). The X360 audio PDB's global procedure rw::audio::core::OverlapAddX4Implementation (parameters outputBand, imdctOutput, prevBand) is this function."
+    },
+    "0x82B774B0": {
+      "exported_name": "sub_82B774B0",
+      "symbol": "Snd::ScaleSamples",
+      "size": 340,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "caller": "Snd::CMpegLayer3Base::Dequantize 0x82B77608",
+      "call_site": "0x82B77708",
+      "evidence": "Snd::CMpegLayer3Base::Dequantize 0x82B77608 calls 0x82B774B0 at 0x82B77708, 0x82B777A4, 0x82B777E4 and 0x82B77824 with r3 = the band's first sample, f1 = the gain (compared against 1.0 just before) and r5 = the band width. The body multiplies r5 floats in place: one leading pair when r3 is not 16-byte aligned (clrlwi. r11,r3,0x1c), then strides of 16 (unrolled, f29..f31 saved in the red zone), then strides of 2. The X360 audio PDB's local procedure Snd::ScaleSamples(float *pSamples, float scale, int numSamples) is this function. The source compiles to the same 340 bytes at 84.7 (the fourth to sixteenth product of the 16-block read `fmuls fN,f1,fN` where ARTIST has `fmuls fN,fN,f1`)."
+    },
+    "0x82B78748": {
+      "exported_name": "sub_82B78748",
+      "symbol": "Snd::Imdct12X1",
+      "size": 972,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "caller": "Snd::CMpegLayer3Base::Hybrid 0x82B79288",
+      "call_site": "0x82B79354",
+      "evidence": "Snd::CMpegLayer3Base::Hybrid 0x82B79288 calls 0x82B78748 at 0x82B79354 and 0x82B79360 (the two short-transform lanes of a mixed block) and in the block-type-2 loop (0x82B793B4..0x82B793D8) with r3 = the lane's input (stride 4 floats) and r4 = the lane's output in the IMDCT output block (36 rows, stride 4 floats, cleared first by the body: nine iterations of four stores of one zero at 0x82B78748+0x1C). Three 12-point IMDCTs per call, each added into rows 6, 12 and 18 of the output. The X360 audio PDB's local procedure Snd::Imdct12X1(input, output) has 960 bytes of code."
+    },
+    "0x82B78B18": {
+      "exported_name": "sub_82B78B18",
+      "symbol": "Snd::Imdct36X1",
+      "size": 1408,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "caller": "Snd::CMpegLayer3Base::Hybrid 0x82B79288",
+      "call_site": "0x82B7933C",
+      "evidence": "Snd::CMpegLayer3Base::Hybrid 0x82B79288 calls 0x82B78B18 at 0x82B7933C and 0x82B79348 (the two long-transform lanes of a mixed block, window = the block-type-0 table) and at 0x82B79430 in the long-block loop with r3 = the lane's input (stride 4 floats), r4 = the lane's output (36 rows, stride 4 floats) and r5 = the window row of the granule's block type (0x90 bytes per row). 36-point windowed IMDCT. The X360 audio PDB's local procedure Snd::Imdct36X1(input, output, const float *window) has 1388 bytes of code."
+    },
+    "0x82B8D470": {
+      "exported_name": "sub_82B8D470",
+      "symbol": "rw::audio::core::Imdct12X1",
+      "size": 972,
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "caller": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0",
+      "call_site": "0x82B8E024",
+      "evidence": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0 calls 0x82B8D470 at 0x82B8E024 and 0x82B8E030 (the two short-transform lanes of a mixed block) and at 0x82B8E084 in the block-type-2 loop with r3 = the lane's input (stride 4 floats) and r4 = the lane's output in the IMDCT output block on the stack at 0x50. The body is the same 972 bytes as Snd::Imdct12X1 0x82B78748 (three 12-point IMDCTs, each added into rows 6, 12 and 18 of the cleared 36-row output). The X360 audio PDB's local procedure rw::audio::core::Imdct12X1(input, output) is this function."
+    },
+    "0x82B8D840": {
+      "exported_name": "sub_82B8D840",
+      "symbol": "rw::audio::core::Imdct36X1",
+      "size": 1408,
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "caller": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0",
+      "call_site": "0x82B8E00C",
+      "evidence": "rw::audio::core::CMpegLayer3Base::Hybrid 0x82B8DFB0 calls 0x82B8D840 at 0x82B8E00C and 0x82B8E018 (the two long-transform lanes of a mixed block, window = the table base 0x82159B30) and at 0x82B8E0E8 in the long-block loop with r3 = the lane's input (stride 4 floats), r4 = the lane's output (36 rows, stride 4 floats) and r5 = the window row of the granule's block type (0x90 bytes per row). 36-point windowed IMDCT, the same 1408 bytes as Snd::Imdct36X1 0x82B78B18. The X360 audio PDB's local procedure rw::audio::core::Imdct36X1(input, output, window) is this function."
+    },
+    "0x82415FB0": {
+      "exported_name": "sub_82415FB0",
+      "symbol": "BrnGui::OnlineInviteMessageComponent::ShowMessage",
+      "size": 308,
+      "tu": "src/GameSource/Gui/Flow/Permanent/Components/BrnOnlineInviteMessageComponent.cpp",
+      "caller": "BrnGui::OnlineInviteMessageComponent::AllowMessages",
+      "call_site": "0x82416210",
+      "evidence": "The 308-byte body at 0x82415FB0 is the count overload DWARF declares at BrnOnlineInviteMessageComponent.cpp:339 `void ShowMessage(int32_t liNumberOnline, EOnlineNotificationChyronType leNotificationType)` (local leParameter :379): it asserts mpGuiCache (li r5,0x155 = line 341) and, while messaging is available, stamps mfTimeToRemoveCurrentMessage from GuiCache::GetTime 0x8240F0B0 plus the display duration, plays the small or large transition label on the apt ref (0x8246F3E8, 'smallTransin' / 'largeTransin' by the type-size table), sets the headline text field and then the count text field with the count and the integer format (li r7,0xb), and records the showing type and state; otherwise it queues a higher-priority type and its count. Its caller AllowMessages 0x824161A8 reaches it at 0x82416210 (`mr r3,r31; lwz r4,0x64(r31)` = the queued count, r5 = the queued type) from the NUM_BUDDIES_ONLINE arm, where our body calls the same-named int overload. The const char* overload keeps its own entry (0x82415E20, exact). Our OnlineInviteMessageComponent::ShowMessage(s32, EOnlineNotificationChyronType) in src/GameSource/Gui/Flow/Permanent/Components/BrnOnlineInviteMessageComponent.cpp is byte-identical (x360 tree compile paired by address in BrnGuiComponentUnity.cpp: exact 100.0)."
+    },
+    "0x82891A70": {
+      "exported_name": "sub_82891A70",
+      "symbol": "CgsNetwork::ServerInterfaceUsersets::KickPlayer",
+      "size": 208,
+      "tu": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceUsersets.cpp",
+      "caller": "0x82566860",
+      "call_site": "0x825669A8",
+      "evidence": "The const char* overload of ServerInterfaceUsersets::KickPlayer (DWARF CgsServerInterfaceUsersets.h:241, CgsServerInterfaceUsersets.cpp:775): it asserts the user list ('Trying to kick a player without a user list', cpp line 780, ARTIST 0x82891AB0), walks the list comparing each member name with LobbyNameCmp, calls the named KickPlayer(int32_t, EKickReason) (ARTIST 0x828897D0, DWARF :807) for the first match, and otherwise fires 'Failed to find player to kick' (line 793, ARTIST 0x82891B18). Our overload compiles to the same 208 bytes (compared by address: exact). ARTIST's BrnNetwork::ConnectionManager::KickUnNATablePlayer (0x82566860) calls it at 0x825669A8. The function has an unwind extent (it calls the assert machinery), so no leaf witness applies."
+    },
+    "0x82896A18": {
+      "exported_name": "sub_82896A18",
+      "symbol": "CgsNetwork::ReliableMessageManager::RemoveBufferedReliableMessage",
+      "size": 1964,
+      "tu": "src/GameShared/GameClasses/Network/Players/CgsReliableMessageManager.cpp",
+      "caller": "0x8289B670",
+      "call_site": "0x8289B854",
+      "evidence": "The SignalMessage* overload of ReliableMessageManager::RemoveBufferedReliableMessage (DWARF CgsReliableMessageManager.h:120, .cpp:370 lists the iterator lIt only): it asserts 'lpAckOrNackMsg' (cpp line 372, ARTIST 0x82896A58), walks the valid-send FastBitArray<140> with the iterator, asserts 'maReliableMessageSendData[lIt.GetIndex()].mpMsg' (line 376), matches frame, type and receiving player id of the ack or nack against the buffered message and calls the named RemoveBufferedReliableMessage(int32_t) (ARTIST 0x82885718, DWARF :185) on the first hit; every GetIndex() carries its CgsFastBitArray.h assert (lines 235, 250, 251, 282, 284, 314, 316). Our overload compiles to the same 1,964 bytes (compared by address: exact). ARTIST's NetworkPlayer::ReceiveMessage (0x8289B670) calls it at 0x8289B854 for an ack."
     }
   },
   "native_leaf_functions": {
