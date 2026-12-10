@@ -26880,6 +26880,32 @@
       "x360_address": "0x827DF880",
       "byte_match": true,
       "evidence": "IDA keeps only `CgsResource` of this export's name. The body is the constructor of a 128-element FifoQueue of 172-byte CreatePoolRequest records: its loop runs 0x7f..0 times over 0xAC-byte elements from this+0x38, each element a `vector constructor iterator` of three rw::BaseResourceDescriptor (the 8-byte {0, 1} pair at 0x821F05C8) plus one 64-bit copy of the first pair. Its only caller, CgsResource::PoolModule::PoolModule 0x827E07B8, calls it at 0x827E0864 for the pool module's mPendingCreateRequests queue (DWARF PoolModule member of type FifoQueue<CreatePoolRequest,128>, Push 0x828DFB28 / Pop 0x828DFBB8 are the same instance). Our constructor of that instance compiles 100 B and compares exact against the 100 bytes at 0x827DF880 (cmpaddr.py on CgsResourceModule.cpp: exact 100.0, calls_wrong 0, data_wrong 0)."
+    },
+    "Attrib::Ty": {
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::DoFreeNode",
+      "x360_address": "0x82805570",
+      "byte_match": true,
+      "evidence": "The export is cut at `Attrib::Ty`. Called by DoNukeSubtree 0x828074E0 (bl at 0x8280751C, r3 = the tree, r4 = the node) and nowhere else: asserts the EASTL package allocator is prepared (CgsAttribSysMemoryManager.h:173, line 0xAD) and that the allocator is live (CgsAttribSysPackageAllocator.h:324), frees the node through the allocator with the node size and accounts 0x28 bytes (a TypeDesc node: 16-byte node base + the 24-byte TypeDesc). DWARF red_black_tree.h:1547 `DoFreeNode`. Our DoFreeNode compares exact against these bytes."
+    },
+    "Attri": {
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::DoCreateNode",
+      "x360_address": "0x82809108",
+      "byte_match": true,
+      "evidence": "The export is cut at `Attri`. Called once by 0x8280AB98 (r3 = the tree, r4 = the value): allocates a 0x28-byte node from the EASTL package allocator (Malloc(0x28, 0), after the sbHasLinearAllocator assert of CgsAttribSysMemoryManager.h line 0xAD) and copy-constructs the 24-byte TypeDesc at node+0x10 member by member (ld/std of mType, then four word copies, 0x8280916C..0x82809190). DWARF red_black_tree.h:1591 `DoCreateNode(const TypeDesc&)`; the member-wise copy is DWARF attribsys.h:708 `TypeDesc(const TypeDesc&)`. Our DoCreateNode compares exact against these bytes."
+    },
+    "c": {
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::DoInsertValueImpl",
+      "x360_address": "0x8280AB98",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export is cut at `c`. Called by 0x8280BCB8 (bl at 0x8280BD84 and 0x8280BDB0) with r3 = the result slot, r4 = the tree, r5 = the parent node, r6 = the value, r7 = bForceToLeft: it picks the side (force, parent == anchor, or value < parent.mType), calls 0x82809108 (the node create), eastl::RBTreeInsert 0x82B44730 with the side, bumps the size at tree+0x14 and stores the node as the result iterator. DWARF red_black_tree.h:1165 `DoInsertValueImpl`."
+    },
+    "*,class": {
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::DoInsertValue",
+      "x360_address": "0x8280BCB8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export is cut at `*,class` (the tail of the parameter list `pair<rbtree_iterator<...>,bool>`, hidden return in r3). Called by the DatabasePrivate constructor 0x8280C598 for the NULL type (bl at 0x8280C76C) and for each schema type (0x8280C814) with r3 = the result pair slot, r4 = &mTypes, r5 = the TypeDesc. It is the unique-key insert: descend comparing u64 mType, remember the last node, step back with eastl::RBTreeDecrement 0x82B445E8 when the key went left of a non-leftmost node, test node < key, then DoInsertValueImpl 0x8280AB98, returning (iterator, true) or (the equal node, false). DWARF red_black_tree.h:856 `DoInsertValue(const TypeDesc&, integral_constant<bool,true>)`."
     }
   },
   "sdk_entry_groups": {
@@ -46030,6 +46056,42 @@
       "caller": "0x82B522D0",
       "call_site": "0x82B5230C",
       "evidence": "The second constructor of RealmcIface::GameInfo, next to the named GameInfo(const void*) at 0x82B51940 (same 0x50-byte record: 66-byte head, a u16 re-zeroed at +0x40, the thumbnail pair at +0x44, a content-area word at +0x4C). It copies the thumbnail pair from the pointer in r5 to +0x44/+0x48, stores r6 at +0x4C, memcpy's 0x42 bytes from r4 to this, zeroes the u16 at +0x40 and returns this. Its only caller is RealmcIface::MemcardInterfaceImpl::MemcardInterfaceImpl (0x82B522D0), which passes the source GameInfo's head, its +0x44 address and its +0x4C word at 0x82B5230C. Our overload compiles to the same 84 bytes except the order of the two thumbnail stores (95.2); the caller compares exact against it. It has an unwind extent (it calls memcpy), so no leaf witness applies."
+    },
+    "0x82807140": {
+      "exported_name": "sub_82807140",
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::find",
+      "size": 140,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "caller": "Attrib::Database::GetTypeDesc 0x82808118",
+      "call_site": "0x8280815C",
+      "evidence": "Attrib::Database::GetTypeDesc 0x82808118 builds a TypeDesc key on the stack (0x60..0x74), then calls 0x82807140 with r3 = the result iterator slot (0x50), r4 = &DatabasePrivate::mTypes (+0x3c, the set, anchor at +0x40) and r5 = &key, and tests the returned node against the anchor (r31+0x40). The body is the tree search: walk from the root (anchor.mpNodeParent at +0xc), going right while node.mType < key.mType (the ld/cmpld of the u64 at node+0x10), left otherwise with the candidate in r9, then return the candidate unless it is the anchor or key < candidate. DWARF red_black_tree.h:1300 `find(const TypeDesc&)` on the rbtree instance DWARF names rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,false,true>."
+    },
+    "0x828074E0": {
+      "exported_name": "sub_828074E0",
+      "symbol": "eastl::rbtree<Attrib::TypeDesc,Attrib::TypeDesc,eastl::less<Attrib::TypeDesc>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_self<Attrib::TypeDesc>,0,1>::DoNukeSubtree",
+      "size": 96,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "caller": "Attrib::DatabasePrivate::~DatabasePrivate 0x8280C948",
+      "call_site": "0x8280C99C",
+      "evidence": "Recursive (bl 0x828074E0 on the node's first word, the right child) and loops on the second word (the left child), calling 0x82805570 (the node free) on each node: DWARF red_black_tree.h:1680 `DoNukeSubtree(rbtree_node<TypeDesc>*)`. ~DatabasePrivate 0x8280C948 calls it on mTypes (r3 = +0x3c, r4 = the root at +0xc) twice, once for the set's clear and once for the member destructor."
+    },
+    "0x82B44730": {
+      "exported_name": null,
+      "symbol": "eastl::RBTreeInsert",
+      "size": 380,
+      "tu": "src/SDKs/EATech/include/EASTL/red_black_tree.cpp",
+      "caller": "eastl::rbtree<Attrib::TypeDesc,...>::DoInsertValueImpl 0x8280AB98",
+      "call_site": "0x8280AC10",
+      "evidence": "Called by 0x8280AB98 (DoInsertValueImpl) with r3 = the new node, r4 = the parent, r5 = &anchor (set +4) and r6 = the side (the bool the caller computes: 0 left, 1 right). The body links the node (parent / right / left / colour at +8 / +0 / +4 / +0xc), keeps the anchor's leftmost (+4) and rightmost (+0) pointers, then rebalances through eastl::RBTreeRotateLeft 0x82B44660 and eastl::RBTreeRotateRight 0x82B446C8 (both already named in the export). PS3 symbol ._ZN5eastl12RBTreeInsertEPNS_16rbtree_node_baseES1_S1_NS_10RBTreeSideE (DecFIGS 0xDED6E8, the function after RBTreeRotateRight 0xDED670 as here)."
+    },
+    "0x8297DDF8": {
+      "exported_name": null,
+      "symbol": "XInviteGetAcceptedInfo",
+      "size": 304,
+      "tu": "src/GameSource/Network/Managers/X360/BrnNetworkBuddyManagerX360.cpp",
+      "caller": "0x82573A40",
+      "call_site": "0x82573B6C",
+      "evidence": "The XDK's xonline.h declares XInviteGetAcceptedInfo(DWORD dwUserIndex, XINVITE_INFO* pInfo). ARTIST's BuddyManagerX360::Update calls 0x8297DDF8 at 0x82573B6C with r3 = the notification parameter word XNotifyGetNext just returned (0xC0(r1)) and r4 = a local (0x180(r1)), then reads the local's title id at +0x10 (0x190(r1)) and compares it with 0x45410806 and the inviter XUID at +0x08 (0x188(r1)) against XUserGetXUID results. The body (304 B, a lib function that calls XLookupSchemaIndexFromOrdinal, XOnlinepGetContextSize, XamAlloc, XMsgInProcessCall, XamFree) is in the XDK's own library range (already category sdk in the universe)."
     }
   },
   "native_leaf_functions": {
@@ -47690,6 +47752,27 @@
         }
       ],
       "evidence": "IDA merged an export hole into the 356-byte row of CgsGraphics::TextRenderer::Construct. The real function is 28 bytes (li r11,0 ; stw r11,0(r3) / 4(r3) / 8(r3) / 0xC(r3) ; stb r11,0x10(r3) ; blr, DWARF CgsFontRenderer.h:281 `void Construct()` zeroing the five members at CgsFontRenderer.h:331..:344), the word at 0x827E9DB4 is zero alignment padding, and 0x827E9DB8..0x827E9EFC (324 bytes, ending at the row end) is CgsGraphics::Interpolate, the frameless file-local helper that DWARF CgsFontRenderer.cpp lists in namespace CgsGraphics as `RGBA Interpolate(RGBA, RGBA, float32_t)` (cpp:421, printed without `extern`, so internal linkage; the same dump prints `extern` for external functions such as CgsDebugManager.cpp's _InterpolateColour) and shows called from RenderStringFadingY's gradient scope (lTopColour / lBottomColour, cpp:1334..:1335). The hole takes two packed colours in r4 / r5 and the interpolation factor in f1, lerps each channel on a 1/255 scale and truncates to a byte, and returns the colour through the hidden pointer in r3 (stw r11,0(r3) ; blr at 0x827E9EF8). RenderStringInternal 0x827FF670 (4,388 bytes) calls it with the `bl` at 0x8280036C and again at 0x828003AC (the top and bottom colours of a gradient glyph quad, `mr r5,r23 ; mr r4,r15 ; addi r3,r1,0x170` before the first); RenderStringFadingY 0x82800798 (4,608 bytes) calls it with the `bl` at 0x8280150C and 0x8280154C. No .pdata record lies inside 0x827E9D98..0x827E9F00 and the last word of the hole, at 0x827E9EF8, is blr. Our CgsFontRenderer.cpp compiles the 324-byte body byte-identical to the ARTIST bytes (only the two literal-pool address pairs differ, at offsets 0 / 16 and 68 / 188); it stays a file-local `static` and is emitted once the gradient branches of RenderStringInternal and RenderStringFadingY call it."
+    },
+    "0x82BBA6E0": {
+      "exported_name": "rw::collision::GPTriangle::GetIntervals",
+      "previous_size": 796,
+      "parts": [
+        {
+          "offset": 0,
+          "size": 104,
+          "symbol": "rw::collision::GPTriangle::GetIntervals",
+          "tu": "src/vendor/renderware/collision/GPTriangle.cpp"
+        },
+        {
+          "offset": 104,
+          "size": 692,
+          "symbol": "rw::collision::TriangleNearestPointRegion",
+          "tu": "src/vendor/renderware/collision/GPTriangle.cpp",
+          "caller": "0x82BBAD98",
+          "call_site": "0x82BBB10C"
+        }
+      ],
+      "evidence": "GetIntervals loops back from 0x82BBA740 to 0x82BBA6FC and returns at 0x82BBA744. The current XDK GPTriangle.cpp body compares exact over those 104 bytes. FatTriangleLineSegIntersect independently calls 0x82BBA748 at 0x82BBB10C, setting output point and barycentrics in r3-r5 and four input vectors in v1-v4. The leaf rebuilds the closest point at 0x82BBA9EC-0x82BBA9F4, returns the feature region in r3 and ends at 0x82BBA9F8. This is the existing TriangleNearestPointRegion in GPTriangle.cpp and GPInstance.hpp. Its name is corroborated by the existing source and the call contract, with no DecFIGS name recovered. The zero at 0x82BBA9FC is outside the 796-byte ledger extent."
     }
   }
 }
