@@ -26906,6 +26906,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The export is cut at `*,class` (the tail of the parameter list `pair<rbtree_iterator<...>,bool>`, hidden return in r3). Called by the DatabasePrivate constructor 0x8280C598 for the NULL type (bl at 0x8280C76C) and for each schema type (0x8280C814) with r3 = the result pair slot, r4 = &mTypes, r5 = the TypeDesc. It is the unique-key insert: descend comparing u64 mType, remember the last node, step back with eastl::RBTreeDecrement 0x82B445E8 when the key went left of a non-leftmost node, test node < key, then DoInsertValueImpl 0x8280AB98, returning (iterator, true) or (the equal node, false). DWARF red_black_tree.h:856 `DoInsertValue(const TypeDesc&, integral_constant<bool,true>)`."
+    },
+    "CgsAttribSys::AttribSysPackageAllocator>::reser": {
+      "symbol": "eastl::vector<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::reserve",
+      "x360_address": "0x8280C258",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export is cut at `CgsAttribSys::AttribSysPackageAllocator>::reser` (unique in the universe). Called by the DatabasePrivate constructor (bl at 0x8280C72C) with r3 = &mCompiledTypes and r4 = numTypes + 1: when the request exceeds the capacity it allocates the new block (DoAllocate 0x82809048), copies the old elements, frees the old block (DoFree 0x82805348) and stores begin / end / capacity. DWARF vector.h:595 `reserve(size_type)` (locals pNewData :604, nPrevSize :608; its call list names DoRealloc, uninitialized_copy_ptr, DoDestroyValues and DoFree)."
     }
   },
   "sdk_entry_groups": {
@@ -46092,6 +46099,42 @@
       "caller": "0x82573A40",
       "call_site": "0x82573B6C",
       "evidence": "The XDK's xonline.h declares XInviteGetAcceptedInfo(DWORD dwUserIndex, XINVITE_INFO* pInfo). ARTIST's BuddyManagerX360::Update calls 0x8297DDF8 at 0x82573B6C with r3 = the notification parameter word XNotifyGetNext just returned (0xC0(r1)) and r4 = a local (0x180(r1)), then reads the local's title id at +0x10 (0x190(r1)) and compares it with 0x45410806 and the inviter XUID at +0x08 (0x188(r1)) against XUserGetXUID results. The body (304 B, a lib function that calls XLookupSchemaIndexFromOrdinal, XOnlinepGetContextSize, XamAlloc, XMsgInProcessCall, XamFree) is in the XDK's own library range (already category sdk in the universe)."
+    },
+    "0x8280C048": {
+      "exported_name": null,
+      "symbol": "eastl::vector<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::DoInsertValue",
+      "size": 376,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "caller": "Attrib::DatabasePrivate::DatabasePrivate 0x8280C598",
+      "call_site": "0x8280C7AC",
+      "evidence": "Called by the DatabasePrivate constructor (bl at 0x8280C7AC and 0x8280C854) when vector::push_back finds mpEnd == mpCapacity: r3 = &mCompiledTypes, r4 = the end pointer, r5 = the address of the value. It asserts the position lies in [begin, end] (vector.h line 0x4CB = 1227, message `!\"vector::insert -- invalid position\"`), then either moves [position, end - 1) up one slot (memmove) when capacity remains, or allocates twice the old capacity (one for an empty vector), memcpy's the two halves around the new element, frees the old block and stores begin / end / capacity. DWARF vector.h:1223 `DoInsertValue(pointer, const value_type&)` on the instance DWARF names vector<const Attrib::TypeDesc*,CgsAttribSys::AttribSysPackageAllocator> (locals pValue :1234, nPrevSize :1244, nNewSize :1245, pNewData :1246, pNewEnd :1263)."
+    },
+    "0x8280C8A8": {
+      "exported_name": "sub_8280C8A8",
+      "symbol": "eastl::vector<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::erase",
+      "size": 160,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "caller": "Attrib::DatabasePrivate::~DatabasePrivate 0x8280C948",
+      "call_site": "0x8280C9CC",
+      "evidence": "Called by the DatabasePrivate destructor (bl at 0x8280C9CC) as the expansion of mCompiledTypes.clear(): r3 = &mCompiledTypes, r4 = *mpBegin, r5 = mpEnd. It asserts first and last lie in [begin, end] with first <= last (vector.h line 0x358 = 856, message `!\"vector::erase -- invalid position\"`), memcpy's [last, end) down to first, and subtracts (last - first) elements from mpEnd. DWARF vector.h:852 `erase(iterator first, iterator last)` (local position :859) and vector.h:867 `clear()`, whose call list in _compile/CgsAttribSysUnity.cpp:4878 names erase, copy and DoDestroyValues."
+    },
+    "0x82805290": {
+      "exported_name": null,
+      "symbol": "eastl::VectorBase<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>::~VectorBase<Attrib::TypeDesc const *,CgsAttribSys::AttribSysPackageAllocator>",
+      "size": 180,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "caller": "Attrib::DatabasePrivate::~DatabasePrivate 0x8280C948",
+      "call_site": "0x8280C9F0",
+      "evidence": "Called by the DatabasePrivate destructor (bl at 0x8280C9F0, r3 = &mCompiledTypes) after the lists and the type set are torn down: if the begin pointer is non-NULL it asserts the EASTL package allocator is prepared (CgsAttribSysMemoryManager.h line 0xAD) and live (CgsAttribSysPackageAllocator.h line 0x144) and frees (capacity - begin) * 4 bytes through the allocator's accounting free. DWARF vector.h:322 `~VectorBase()` (_compile/CgsAttribSysUnity.cpp:4473; DWARF's destructor call list for the DatabasePrivate destructor names ~vector and ~VectorBase)."
+    },
+    "0x82890718": {
+      "exported_name": "sub_82890718",
+      "symbol": "CgsNetwork::PlayersConnectionManager::AddPlayer",
+      "size": 460,
+      "tu": "src/GameShared/GameClasses/Network/Players/CgsPlayersConnectionManager.cpp",
+      "caller": "0x82895C58",
+      "call_site": "0x82895DEC",
+      "evidence": "DWARF (CgsPlayersConnectionManager.cpp:275) declares PlayersConnectionManager::AddPlayer(const TimerStatus*, const char* lpacName, NetworkPlayerID lPlayerID, int32_t liPlayerIndex, bool lbLocalPlayer). ARTIST's 0x82890718 takes this in r3, the timer status in r4, the name in r5, the id in r6, the index in r7 and the local flag in r8, scans the seven connection entries (0x204 bytes each, from this+0x14) for a free player id, asserts the entry (line 1048, li r5,0x418 at 0x82890794), resets it (the memset of 0x40 bytes at +0xA8), calls PlayerManager::AddPlayer and registers the message types. UpdatePlayerList calls it with exactly those arguments: r4 = the timer status, r5 = the client's name at Clients[i] + 0x58, r6 = the new or self player id, r7 = the client index, r8 = the lbLocal flag (bl at 0x82895DEC for the local player and 0x82895EFC for a new remote player). Our PlayersConnectionManager::AddPlayer compiles to the same 460 bytes and compares exact against 0x82890718 (cmpaddr.py, CgsNetworkUnity.cpp, 100.0, calls_wrong 0, data_wrong 0) once its assert carries ARTIST's line 1048."
     }
   },
   "native_leaf_functions": {
