@@ -26604,6 +26604,22 @@
       "x360_address": "0x8268FE90",
       "byte_match": true,
       "evidence": "ARTIST 8268FE90 (268 B) is exported under the cut text `Attrib::Gen::propscrashbin>::GetSam` (unique). It is the propscrashbin instantiation of the same template as 0x8268DC18 (DWARF BrnCollisionStateManager.h:604), called by CollisionStateManager::GetRandomSampleID<propscrashbin>; the native static member compares exact (268/268 B) in the same measurement."
+    },
+    "CgsResource::ShaderTechniqueResourceType::GetConstantHashTableSerialisedResourceDescriptor": {
+      "symbol": "CgsResource::ShaderTechniqueResourceType::GetConstantHashTableSerialisedResourceDescriptorSize",
+      "file": "GameShared/GameClasses/Graphics/Resources/CgsShaderTechniqueResourceType.cpp",
+      "x360_address": "0x827E9D38",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS CgsShaderTechniqueResourceType.h:22 and _compile/CgsGraphicsUnity.cpp:1658 give the full method name and typed const hash-table argument. ARTIST 0x827F7B6C calls it with the hash table in r4. ARTIST reads its count at +8 and names at +4, then returns the count overhead and aligned string lengths. The existing Graphics unity body is 96 B and compares at 47.8 by address."
+    },
+    "CgsResource::ShaderTechniqueResourceType::GetSerialisedResourceDes": {
+      "symbol": "CgsResource::ShaderTechniqueResourceType::GetSerialisedResourceDescriptor",
+      "file": "GameShared/GameClasses/Graphics/Resources/CgsShaderTechniqueResourceType.cpp",
+      "x360_address": "0x827F7A68",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS CgsShaderTechniqueResourceType.h:13 and _compile/CgsGraphicsUnity.cpp:3320 declare the full virtual name and ResourceDescriptor return. ARTIST calls the external constant, constant hash-table and sampler descriptor size helpers from 0x827F7A68. The existing Graphics unity body compares at 56.5 by address."
     }
   },
   "sdk_entry_groups": {
