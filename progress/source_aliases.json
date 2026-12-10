@@ -45994,6 +45994,33 @@
       "caller": "0x8289B670",
       "call_site": "0x8289B854",
       "evidence": "The SignalMessage* overload of ReliableMessageManager::RemoveBufferedReliableMessage (DWARF CgsReliableMessageManager.h:120, .cpp:370 lists the iterator lIt only): it asserts 'lpAckOrNackMsg' (cpp line 372, ARTIST 0x82896A58), walks the valid-send FastBitArray<140> with the iterator, asserts 'maReliableMessageSendData[lIt.GetIndex()].mpMsg' (line 376), matches frame, type and receiving player id of the ack or nack against the buffered message and calls the named RemoveBufferedReliableMessage(int32_t) (ARTIST 0x82885718, DWARF :185) on the first hit; every GetIndex() carries its CgsFastBitArray.h assert (lines 235, 250, 251, 282, 284, 314, 316). Our overload compiles to the same 1,964 bytes (compared by address: exact). ARTIST's NetworkPlayer::ReceiveMessage (0x8289B670) calls it at 0x8289B854 for an ack."
+    },
+    "0x827A35B8": {
+      "exported_name": null,
+      "symbol": "BrnWorldIO::UpdateInputBuffer::GetVehicleInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "caller": "0x827AB830",
+      "call_site": "0x827AB868",
+      "evidence": "WorldModule::BridgeInputToPhysicsModule passes this result to VehicleInputInterface::Append at 0x827AB87C. DecFIGS names the const getter in the caller and at BrnWorldModuleIO.h:259. ARTIST FireAssert at 0x827A3648 loads that line and the header string at 0x82035F0C, then the getter returns this + 0x60. The native body compares exact by address in BrnWorldUnity and BrnWorldModuleIO.cpp."
+    },
+    "0x827A4590": {
+      "exported_name": null,
+      "symbol": "BrnWorldIO::UpdateOutputBuffer::GetVehicleManagerOutputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "caller": "0x827AEB18",
+      "call_site": "0x827AEBB0",
+      "evidence": "BridgePhysicsToOutput calls the mutable World accessor and passes its result as the destination of VehicleManagerOutputInterface::Append at 0x827AEBB8. DecFIGS BrnWorldModuleIO.h:532 identifies the mutable overload. ARTIST FireAssert at 0x827A4620 loads that line, the historical header at 0x82035F0C and the streamed write-lock diagnostic at 0x82006294. The getter returns this + 0x6C20 at 0x827A4628. The mutable native symbol compares exact by address in BrnWorldUnity and BrnWorldModuleIO_UpdateOutputBuffer.cpp. The existing const overload is 0x823B5978."
+    },
+    "0x82B51990": {
+      "exported_name": null,
+      "symbol": "RealmcIface::GameInfo::GameInfo",
+      "size": 84,
+      "tu": "src/SDKs/Realmc/RealmcGameInfo.cpp",
+      "caller": "0x82B522D0",
+      "call_site": "0x82B5230C",
+      "evidence": "The second constructor of RealmcIface::GameInfo, next to the named GameInfo(const void*) at 0x82B51940 (same 0x50-byte record: 66-byte head, a u16 re-zeroed at +0x40, the thumbnail pair at +0x44, a content-area word at +0x4C). It copies the thumbnail pair from the pointer in r5 to +0x44/+0x48, stores r6 at +0x4C, memcpy's 0x42 bytes from r4 to this, zeroes the u16 at +0x40 and returns this. Its only caller is RealmcIface::MemcardInterfaceImpl::MemcardInterfaceImpl (0x82B522D0), which passes the source GameInfo's head, its +0x44 address and its +0x4C word at 0x82B5230C. Our overload compiles to the same 84 bytes except the order of the two thumbnail stores (95.2); the caller compares exact against it. It has an unwind extent (it calls memcpy), so no leaf witness applies."
     }
   },
   "native_leaf_functions": {
