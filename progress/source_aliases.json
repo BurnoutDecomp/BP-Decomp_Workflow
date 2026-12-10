@@ -26856,6 +26856,12 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Not in the conductor's list of seven: the same cut family, filed under class:<global>. 8 bytes: addi r3,r3,-4 ; b 0x826AF200, which ARTIST names BrnSound::Vehicles::Engines::ShiftControl::`scalar deleting destructor'. Slot 0 of the vtable at 0x820B11B0, followed by ShiftControl::GetController / AttachController / Attach / UpdateParams."
+    },
+    "CgsResource": {
+      "symbol": "CgsContainers::FifoQueue<CgsResource::Events::CreatePoolRequest,128>::FifoQueue<CgsResource::Events::CreatePoolRequest,128>",
+      "x360_address": "0x827DF880",
+      "byte_match": true,
+      "evidence": "IDA keeps only `CgsResource` of this export's name. The body is the constructor of a 128-element FifoQueue of 172-byte CreatePoolRequest records: its loop runs 0x7f..0 times over 0xAC-byte elements from this+0x38, each element a `vector constructor iterator` of three rw::BaseResourceDescriptor (the 8-byte {0, 1} pair at 0x821F05C8) plus one 64-bit copy of the first pair. Its only caller, CgsResource::PoolModule::PoolModule 0x827E07B8, calls it at 0x827E0864 for the pool module's mPendingCreateRequests queue (DWARF PoolModule member of type FifoQueue<CreatePoolRequest,128>, Push 0x828DFB28 / Pop 0x828DFBB8 are the same instance). Our constructor of that instance compiles 100 B and compares exact against the 100 bytes at 0x827DF880 (cmpaddr.py on CgsResourceModule.cpp: exact 100.0, calls_wrong 0, data_wrong 0)."
     }
   },
   "sdk_entry_groups": {
@@ -45847,6 +45853,39 @@
       "size": 132,
       "tu": "class:BrnSound::Vehicles::Wheels::SkidEffect",
       "evidence": "132 bytes, an export hole: mflr; stwu 0x80; calls BrnSound::Vehicles::Wheels::SkidEffect::~SkidEffect 0x826CF940; `clrlwi r11,r30,31 ; beq` skips the free when the delete flag is clear; same 132-byte frame as the exact PassbyEffect and AISkidEffect scalar deleting destructors (0x826C9200, 0x826E5E88). The thunk at 0x826C8D48 (slot 0 of the SkidEffect vtable 0x820B3714) branches here with this-4."
+    },
+    "0x82581658": {
+      "exported_name": "sub_82581658",
+      "symbol": "BrnNetwork::BrnNetworkModule::GetActiveRaceCarInterface",
+      "size": 164,
+      "tu": "src/GameSource/Network/BrnNetworkPlayer.cpp",
+      "caller": "0x8258E9F0",
+      "call_site": "0x8258EA3C",
+      "evidence": "DWARF GameSource/Network/BrnNetworkModule.h:358 declares BrnNetworkModule::GetActiveRaceCarInterface() const between the accessors at :350 and :366, with GetPlayerVehicleControls (ARTIST 0x825817A8, named, exact) at :429. The body is the same shape as that neighbour: it tests the module's mbIsUpdating byte (+0x228), fires the streamed assert 'Can not use this function unless module is updating' with the header path and line 360 (assert at 0x825816E4: the declaration line plus two, as GetPlayerVehicleControls :429 -> :431), and returns this + 0xC0D50. ARTIST's BrnNetworkPlayer::HandleSendingUpdateMessage (0x8258E9F0) calls it at 0x8258EA3C and asserts the result next. Our member compiles to the same 164 bytes (compared by address: exact)."
+    },
+    "0x82875AC8": {
+      "exported_name": null,
+      "symbol": "CgsNetwork::ServerInterfaceDirtySock::ConnApiCallback",
+      "size": 308,
+      "tu": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/CgsServerInterfaceDirtySock.cpp",
+      "caller": "0x82885BE0",
+      "evidence": "The ConnApi status callback of CgsServerInterfaceDirtySock: ARTIST's ServerInterfaceDirtySock::CreateConnApi (0x82885BE0, named, exact) passes this address (lis/addi at 0x82885BF4 / 0x82885BFC) as the callback of ConnApiCreate with the interface as user data. Its body fans the status change out to every registered component through the header-inline GetConnApiComponentCallback (assert line 838 fired at 0x82875B80, DWARF CgsServerInterfaceDirtySock.h:836) and then calls the interface's connection-status callback. Our member compiles to the same 308 bytes (compared by address: exact)."
+    },
+    "0x82882D28": {
+      "exported_name": "sub_82882D28",
+      "symbol": "CgsNetwork::FloatQuantiser::UnPack",
+      "size": 428,
+      "tu": "src/GameShared/GameClasses/Network/Packeting/BitStream/CgsFloatQuantiser.cpp",
+      "caller": "0x8288CE38",
+      "call_site": "0x8288CED4",
+      "evidence": "The resolution-form overload FloatQuantiser::UnPack(float* lpfValue, float lfMinValue, float lfMaxValue, float lfMaxAcceptableError, uint32_t luPackedValue): DWARF CgsFloatQuantiser.cpp:147 lists lfIncrement (:149), lfValue (:150), the Clamp<float> call and the streamed assert's StrStream (:156). The named UnPack(int form) is ARTIST 0x82882B40 (DWARF :111); this body sits right after it, doubles the error into the step (fmuls by 2.0), rebuilds the value with one fused multiply-add, streams 'Value <v> is outside the range <min>:<max>' with line 156 (li r5 0x9C at 0x82882E58) and clamps. Our overload compiles to the same 428 bytes (compared by address: exact). ARTIST's CompressionAndEncryptionUtils sub 0x8288CE38 calls it at 0x8288CED4."
+    },
+    "0x8287DC68": {
+      "exported_name": null,
+      "symbol": "CgsNetwork::BuddyManagerBase::_SortBuddyFunction",
+      "size": 136,
+      "tu": "src/GameShared/GameClasses/Network/Buddies/DirtySock/CgsBuddyManagerDirtySock.cpp",
+      "evidence": "BuddyManagerBase's buddy-list comparator, the static _SortBuddyFunction(void* lpUserData, int liSortContext, void* lpHLBBuddy1, void* lpHLBBuddy2): it asserts the two buddy pointers (plain asserts 'lpHLBBuddy1' / 'lpHLBBuddy2' at CgsBuddyManagerDirtySock.cpp lines 1306 / 1307, ARTIST 0x8287DCA0 / 0x8287DCC4), reads both names and returns LobbyNameCmp of them. It sits between the named BuddyManagerBase::RevokeAllInvites (0x8287DC00, ends 0x8287DC64) and GetAllBuddyNames (0x8287DD68), in the member order of the .cpp. Our member compiles to the same 136 bytes (compared by address: exact). The function has an unwind extent (it calls the assert machinery), so no leaf witness applies."
     }
   },
   "native_leaf_functions": {
