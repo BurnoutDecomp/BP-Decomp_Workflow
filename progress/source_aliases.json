@@ -45796,6 +45796,15 @@
       "size": 88,
       "tu": "src/GameSource/Effects/Particles/ParticleModule_InternalAllocator.cpp",
       "evidence": "The IInternalAllocator vtable slot at 0x82011E18 points to 0x82289820. DecFIGS _compile/BrnEffectsUnity.cpp:250 declares Alloc(size_t, const char*, unsigned int, unsigned int, unsigned int). The alignment-offset check carries ParticleModule.cpp:124 at ARTIST 0x82289840. This overload compares exact by address with zero wrong calls or data after batch 138."
+    },
+    "0x82B8C5A0": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values",
+      "size": 0,
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "caller": "rw::audio::core::CMpegLayer3Base::Stereo 0x82B8C628",
+      "call_site": "0x82B8C7F4",
+      "evidence": "CMpegLayer3Base::Stereo 0x82B8C628 calls 0x82B8C5A0 at 0x82B8C7F4 (and again at 0x82B8C9EC, 0x82B8CB1C, 0x82B8CD28) with r3 = this, r4 = the intensity position read from mIs_pos (the value is tested against 7 just before), r5 = the granule's scalefac_compress bit 0 (the LSF table row), r6 = the line index and r7 = this->0x2D0 (the scale-pair buffer, two rows of 576 floats), only when the header's LSF flag (this+0x3B) is set. The body stores 1.0 / 1.0 for position 0, an odd position's row[(pos + 1) >> 1] to the left row and 1.0 to the right, and 1.0 and row[pos >> 1] for an even one, from the 2 x 32 float table at 0x821599F0. The X360 audio PDB's procedure rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values has the parameters is_pos, io_type, i and k and 132 bytes of code, which is this function's extent (0x82B8C5A0..0x82B8C623)."
     }
   },
   "native_leaf_functions": {
