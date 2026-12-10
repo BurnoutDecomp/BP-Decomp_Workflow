@@ -1041,7 +1041,10 @@
       "aliases": {
         "DispListCount": "vendor/dirtysdk/src/lobbydisplist.cpp"
       },
-      "evidence": "DispListCount compares exact across 8 bytes and the aligned caller at 0x82889320 targets this address."
+      "evidence": "DispListCount compares exact across 8 bytes and the aligned caller at 0x82889320 targets this address.",
+      "call_evidence": {
+        "DispListCount": "ARTIST's 0x82AD4F48 is 8 bytes: `lwz r3,0x1c(r3); blr` (words 0x8063001C 0x4E800020, no relocations). Our DispListCount (vendor/dirtysdk/src/lobbydisplist.cpp:244, `return ref->count;`) is the same two words: DispListRef::count sits at +0x1C (struct at lobbydisplist.cpp, shown = +0x18, count = +0x1C). The call site: LobbyApiRequestCB 0x82B1B8B8 `mr r3,r31 ; bl LobbyApiListGetDisp (0x82B22C88) ; mr r28,r3 ; bl 0x82AD4F48 (0x82B1B8C4) ; mr r26,r3`: r3 is the display list LobbyApiListGetDisp just returned (it is also kept in r28 as pDispList), and the result is used as iNumUsers = DispListCount(pDispList) (our lobbyapi.cpp:1186, DWARF lobbyapi.c block local iNumUsers). The same address has 21 `bl`/`b` callers in the image (blusers.py: 0x82B1AB88, 0x82B1ABB4, 0x82B25D70, 0x82B27330, 0x82B27F84, 0x82B28124, 0x82B282B4 and others in the DirtySDK lobby range 0x82B1.. - 0x82B2..), the shape of a shared out-of-line list-size accessor; no out-of-line DispListCount exists in the image under that name, so the two names are one ICF-folded body. D7 condition met: an ARTIST caller (0x82B1B8C4) lands on the shared address where our counterpart names DispListCount. Expected after the fold: LobbyApiRequestCB's call line reads verified."
+      }
     },
     "0x82AD4920": {
       "exported_name": "AptString::GetInternalString",
@@ -26620,6 +26623,62 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "DecFIGS CgsShaderTechniqueResourceType.h:13 and _compile/CgsGraphicsUnity.cpp:3320 declare the full virtual name and ResourceDescriptor return. ARTIST calls the external constant, constant hash-table and sampler descriptor size helpers from 0x827F7A68. The existing Graphics unity body compares at 56.5 by address."
+    },
+    "CgsGui::CgsGuiModuleIO::Outpu": {
+      "symbol": "CgsGui::CgsGuiModuleIO::OutputBuffer::GetGameActionQueue",
+      "file": "GameShared/GameClasses/Gui/CgsGuiModuleIO_OutputBuffer_Getters.cpp",
+      "x360_address": "0x823B41D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The export text is cut at 29 characters and is unique among the ARTIST exports (one row, 0x823B41D8, 164 B). BridgeGuiToWorld 0x823CBE90 calls it at 0x823CBF4C with the const OutputBuffer in r3 and passes the result as the source of the game-action queue Append; DWARF lists CgsGuiModuleIO::OutputBuffer::GetGameActionQueue among BridgeGuiToWorld's calls (after GetOutEventQueue and UpdateInputBuffer::GetGameActionQueue). The body takes the read lock (bit 4 test of the first byte, the 'locked' streamed assert) and returns this + 0x5024. The tree's const GetGameActionQueue scores 25.0 against it by address (cmpaddr.py), so this is name evidence only; its owner is the gui lane."
+    },
+    "BrnResource::VehicleListResourceType::GetSerialisedResourceDescrip": {
+      "symbol": "BrnResource::VehicleListResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/DataLists/VehicleListResourceType.cpp",
+      "x360_address": "0x8267B540",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS VehicleListResourceType.h:26 and _compile/BrnSharedClassesUnity.cpp:6407-6418 give the full virtual name and ResourceDescriptor return. ARTIST reads the resource count in r5, multiplies by the 0xF0 entry stride at 0x8267B54C and emits the size and alignment pair at 0x8267B58C. The existing BrnSharedClassesUnity COFF symbol compared 24.0 by address. The parked descriptor API trial compared 41.9."
+    },
+    "BrnWorld::EnvironmentSettings::DictionaryResourceType::GetSerialis": {
+      "symbol": "BrnWorld::EnvironmentSettings::DictionaryResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/World/BrnEnvironmentDictionaryResourceType.cpp",
+      "x360_address": "0x8267D310",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS _compile/BrnSharedClassesUnity.cpp:6613 supplies the full name. ARTIST 0x8267D310 and 0x8267D318 load the Dictionary season and location counts, shift them by 8 and 6, round to 16-byte boundaries, and write the populated descriptor lane at 0x8267D374. The typed native definition has the same sizing inputs and descriptor result."
+    },
+    "BrnPhysics::Props::PropInstanceDataResourceType::GetSerialisedReso": {
+      "symbol": "BrnPhysics::Props::PropInstanceDataResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Physics/Props/BrnPropInstanceDataResourceType.cpp",
+      "x360_address": "0x8267B0C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS BrnPropInstanceDataResourceType.h:13 names the const virtual returning ResourceDescriptor. ARTIST reads the payload size at r5+0xC (0x8267B0CC), adds 0x1C (0x8267B0E8) and returns the size and 16-byte alignment in the first descriptor lane (0x8267B108). The existing BrnSharedClassesUnity member defines the full name."
+    },
+    "BrnWheel::GraphicsSpecResourceType::GetSerialisedResourceDescripto": {
+      "symbol": "BrnWheel::GraphicsSpecResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/World/BrnWheelGraphicsSpecResourceType.cpp",
+      "x360_address": "0x8267D478",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS BrnWheelGraphicsSpecResourceType.h:24 names the const ResourceDescriptor virtual. ARTIST loads size 12 and alignment 16 at 0x8267D478/0x8267D488 and writes the pair at 0x8267D4BC. The typed BrnSharedClassesUnity member defines that virtual."
+    },
+    "BrnSound::World::StaticSoundMapResourceType::GetSerialisedResource": {
+      "symbol": "BrnSound::World::StaticSoundMapResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/Sound/World/BrnStaticSoundMapResourceType.cpp",
+      "x360_address": "0x8267AFC0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS BrnStaticSoundMapResourceType.h places the const ResourceDescriptor virtual at original cpp:74. ARTIST reads the three sizing inputs at +0x34/+0x28/+0x2C, multiplies dimensions at 0x8267B000 and writes the populated descriptor lane at 0x8267B018. The existing BrnSharedClassesUnity member defines the full name."
+    },
+    "BrnVehicle::GraphicsSpecResourceType::GetSerialisedResourceDescrip": {
+      "symbol": "BrnVehicle::GraphicsSpecResourceType::GetSerialisedResourceDescriptor",
+      "file": "SharedClasses/World/BrnVehicleGraphicsSpecResourceType.cpp",
+      "x360_address": "0x8267D380",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DecFIGS _compile/BrnSharedClassesUnity.cpp:6628 names the full descriptor method and its lpData, luSize and lBodypartIndex locals. ARTIST reads the part and glass counts at 0x8267D384/0x8267D38C and adds a 64-byte stride per rigid body from the +0x1C byte table at 0x8267D3F8-0x8267D414. The existing typed method in the SharedClasses unity uses those same sizing inputs and formats the descriptor."
     }
   },
   "sdk_entry_groups": {
@@ -45374,6 +45433,112 @@
       "size": 0,
       "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
       "evidence": "ARTIST _cinit registers this initializer at 0x82CD2F9C (the table word holds 0x82C6F7B8, between 0x82C6F790 and 0x82C6F870). It builds four Vector3 rows on the stack from -0.25f (0x8200D56C), 0.0f (0x82001CC0) and 0.25f (0x82003F40) with zero w words and stores them with four stvx128 at 0x83085A70..0x83085AA0, the array DWARF declares as `Vector3 KA_LOOSE_OCTREE_CHILD_OFFSETS[4]` at CgsLooseOctree.cpp:62 (no `extern`: internal linkage, non-const). Its readers are LooseOctree::PrepareRecursive (0x828BB424) and SplitAndPropogateRecursive (0x828BBD90), which load 0x83085A70. The native initializer of the array in GameShared/GameClasses/SceneManager/SpatialPartitionModule/SpatialPartitions/CgsLooseOctree.cpp (compiled in CgsSceneManagerUnity.cpp) compares exact across the full 180-byte ARTIST extent."
+    },
+    "0x82B1B410": {
+      "exported_name": "sub_82B1B410",
+      "symbol": "_LobbyApiPingServerCb",
+      "size": 120,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.c",
+      "caller": "0x82B1C388",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiPingServerCb(DirtyAddrT* pAddr, uint32_t uPing, void* pUserData): DWARF core/source/lobby/lobbyapi.c:146 (no locals). The ping-manager callback of the server ping: a reply stores the latency and the next ping time (tick + 30000) and clears the failure count, a timeout prints 'server ICMP timeout' and resets the count at the third failure. ARTIST loads its address at 0x82B1C54C / 0x82B1C554 (inside _LobbyApiUpdateRdir) and 0x82B1D148 / 0x82B1D154 (inside LobbyApiUpdate) as the callback argument of PingManagerPingServer. Our _LobbyApiPingServerCb in vendor/dirtysdk/src/x360/lobbyapi.c compiles to the same 120 bytes (compared by address: exact)."
+    },
+    "0x82B1B488": {
+      "exported_name": "sub_82B1B488",
+      "symbol": "_LobbyApiUpdateInit",
+      "size": 232,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.c",
+      "caller": "0x82B1C8B8",
+      "call_site": "0x82B1C8E8",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiUpdateInit(LobbyApiRefT* pLobbyApi): DWARF core/source/lobby/lobbyapi.c:924 lists pServer (:925) and bUseSSL (:926); it sits between _LobbyApiConfigCallback (:884) and _LobbyApiCheckTimeout (:976). ARTIST's LobbyApiUpdate (0x82B1C8B8) calls it at 0x82B1C8E8 when the state is 'init'. Our _LobbyApiUpdateInit in vendor/dirtysdk/src/x360/lobbyapi.c compiles to the same 232 bytes (compared by address: exact)."
+    },
+    "0x82B1C2A0": {
+      "exported_name": "sub_82B1C2A0",
+      "symbol": "_LobbyApiCheckTimeout",
+      "size": 232,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.c",
+      "caller": "0x82B1C8B8",
+      "call_site": "0x82B1C938",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiCheckTimeout(LobbyApiRefT* pLobbyApi, uint32_t uTick): DWARF core/source/lobby/lobbyapi.c:976 lists pQueueRef (:999), the 'timing out due to %d ms' transaction check. ARTIST's LobbyApiUpdate calls it at 0x82B1C938 with the tick it just read. Our _LobbyApiCheckTimeout in vendor/dirtysdk/src/x360/lobbyapi.c compiles to the same 232 bytes (compared by address: exact)."
+    },
+    "0x82B1BD38": {
+      "exported_name": "sub_82B1BD38",
+      "symbol": "_LobbyApiConfigCallback",
+      "size": 192,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.c",
+      "caller": "0x82B1C8B8",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiConfigCallback(LobbyApiRefT* pLobbyApi, LobbyApiMsgT* pMsg, void* pUserData): DWARF core/source/lobby/lobbyapi.c:884. The 'news' (client.cfg) request callback: it copies the config text into strConfig, warns when it exceeds 4100 bytes, and raises the 'conn' global callback. ARTIST's LobbyApiUpdate loads its address at 0x82B1CCB4 / 0x82B1CCC0 as the callback of the inlined LobbyApiRequestCB. Our _LobbyApiConfigCallback in vendor/dirtysdk/src/x360/lobbyapi.c compiles to the same 192 bytes (compared by address: exact)."
+    },
+    "0x82B1C388": {
+      "exported_name": "sub_82B1C388",
+      "symbol": "_LobbyApiUpdateRdir",
+      "size": 636,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.c",
+      "caller": "0x82B1C8B8",
+      "call_site": "0x82B1CB90",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiUpdateRdir(LobbyApiRefT* pLobbyApi, int32_t iLen, int32_t iKind, int32_t iCode, char* pData): DWARF core/source/lobby/lobbyapi.c:1094 lists strBuf[256] (:1095), between _LobbyApiDisconnect (:1036) and LobbyApiCreate (:1193). It handles the redirector's '@tic' / '@dir' responses (RC4+MD5-V2 key, DIRECT / ADDR / PORT / SESS / MASK / DOWN fields). ARTIST's LobbyApiUpdate calls it at 0x82B1CB90 when the state is 'rdir' and returns on a negative result. Our body has the same instructions; 72.3 only by register numbering of the parameters, so the name is on evidence, not a byte match."
+    },
+    "0x823B94F8": {
+      "exported_name": "sub_823B94F8",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetActiveRaceCarOutputInterface",
+      "size": 164,
+      "tu": "src/GameSource/GameState/BrnGameStateModuleIO.cpp",
+      "caller": "BrnGame::BrnGameModule::BridgeWorldToGameState 0x823E5368",
+      "call_site": "0x823E5400",
+      "evidence": "The write-lock (non-const) accessor of PostWorldInputBuffer's active-race-car output interface: it tests the buffer's write-lock bit (rlwinm 0x1d), fires the streamed 'Not locked for writing' assert on BrnGameStateModuleIO.h line 211 (li r5,0xd3, file string 0x8202D918) and returns this + 0x7250. BridgeWorldToGameState calls it at 0x823E5400 with the game-state input buffer in r3 and passes the result as the destination of the XMemCpy of the world's 0x28F0-byte active-race-car interface (DWARF lists PostWorldInputBuffer::GetActiveRaceCarOutputInterface among its calls). x360's non-const GetActiveRaceCarOutputInterface (BrnGameStateModuleIO.cpp, now CGS_ASSERT_STREAM_AT line 211) compares exact against it: cmpaddr.py 100.0, calls_wrong=0, data_wrong=0."
+    },
+    "0x823B95A0": {
+      "exported_name": "sub_823B95A0",
+      "symbol": "BrnGameState::GameStateModuleIO::PostWorldInputBuffer::GetGlobalRaceCarOutputInterface",
+      "size": 168,
+      "tu": "src/GameSource/GameState/BrnGameStateModuleIO.cpp",
+      "caller": "BrnGame::BrnGameModule::BridgeWorldToGameState 0x823E5368",
+      "call_site": "0x823E5420",
+      "evidence": "The write-lock (non-const) accessor of PostWorldInputBuffer's global-race-car output interface: write-lock bit test, streamed 'Not locked for writing' assert on BrnGameStateModuleIO.h line 214 (li r5,0xd6, file string 0x8202D918), returns this + 0x9B40. BridgeWorldToGameState calls it at 0x823E5420 as the destination of the XMemCpy of the world's 0x970-byte race-car global output interface (DWARF lists PostWorldInputBuffer::GetGlobalRaceCarOutputInterface among its calls). x360's non-const GetGlobalRaceCarOutputInterface (now CGS_ASSERT_STREAM_AT line 214) compares exact against it: cmpaddr.py 100.0, calls_wrong=0, data_wrong=0."
+    },
+    "0x82BAA600": {
+      "exported_name": "sub_82BAA600",
+      "symbol": "rw::collision::FixUpTriangleResult",
+      "size": 1748,
+      "tu": "src/vendor/renderware/collision/PrimitiveIntersect.cpp",
+      "caller": "0x82BABDA8",
+      "call_site": "0x82BAC03C",
+      "evidence": "DecFIGS 0xDCE7D4 is FixUpTriangleResult(const rw::collision::GPTriangle&, rw::math::vpu::Vector3). The four callers match by name and pass the triangle pointer and the contact normal, negating the normal on the other operand. ARTIST/DecFIGS call pairs are 0x82BAC03C/0xDCFDB0 and 0x82BAC060/0xDCFEC0 (ComputeContactPoints), 0x82BAC778/0xDD0B80 and 0x82BAC7A0/0xDD07E8 (PrimitivePairIntersect), 0x82BAB3E0/0xDD17FC and 0x82BAB410/0xDD1828 (Nx1), 0x82BABBB0/0xDD24CC and 0x82BABBE0/0xDD24F8 (1xN). Both callees read triangle normal from +0x10 and flags from +0x94, test abs(dot(normal, direction)) against a tolerance and return the contact acceptance result."
+    },
+    "0x82B7BF98": {
+      "exported_name": "sub_82B7BF98",
+      "symbol": "crossfade",
+      "size": 264,
+      "tu": "src/SDKs/EATech/include/snd/sndstretch.cpp",
+      "caller": "applyaction 0x82B7C1B0",
+      "call_site": "0x82B7C24C",
+      "evidence": "applyaction 0x82B7C1B0 calls 0x82B7BF98 at 0x82B7C24C and 0x82B7C284 with (src1, src2, dest, windowsize, delta) in r3..r7 (r6 = the window size read from the filter state +0x2C, r7 = the delta). The X360 audio PDB's local procedure crossfade has exactly these parameters (src1, src2, dest, windowsize, delta). The body blends two float windows with a weight that moves by one over windowsize frames in steps of 1/windowsize, a fmadds per frame."
+    },
+    "0x82B7C0A0": {
+      "exported_name": "sub_82B7C0A0",
+      "symbol": "determineaction",
+      "size": 272,
+      "tu": "src/SDKs/EATech/include/snd/sndstretch.cpp",
+      "caller": "stretchframesneeded 0x82B7C2E8",
+      "call_site": "0x82B7C358",
+      "evidence": "stretchframesneeded 0x82B7C2E8 (at 0x82B7C358) and stretch 0x82B7C3E0 (at 0x82B7C498) call 0x82B7C0A0 with r3 = the window size, f1 = the stretch ratio (state +0x24), r5 = the address of the side-band cursor (state +0x1C) and r6 = the address of the running sample error (state +0x28). The X360 audio PDB's local procedure determineaction has exactly these parameters (windowsize, stretchratio, ppsideband, sampleerror) and returns the action (a shift in frames)."
+    },
+    "0x82B7C1B0": {
+      "exported_name": "sub_82B7C1B0",
+      "symbol": "applyaction",
+      "size": 312,
+      "tu": "src/SDKs/EATech/include/snd/sndstretch.cpp",
+      "caller": "stretch 0x82B7C3E0",
+      "call_site": "0x82B7C4AC",
+      "evidence": "stretch 0x82B7C3E0 calls 0x82B7C1B0 at 0x82B7C4AC with r3 = the filter state, r4 = the address of the sample cursor (stack 0xB4) and r5 = the action determineaction returned. The X360 audio PDB's local procedure applyaction has exactly these parameters (ts, ppsampledata, delta). Our copy compares exact by address (312 B, 0 wrong calls) in the SND unity BB_runtime.rwaudiocore_9.cpp."
+    },
+    "0x827ED8D0": {
+      "exported_name": "sub_827ED8D0",
+      "symbol": "ShaderConstantsExternal::FixUp",
+      "size": 1272,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "caller": "0x827EEBF0",
+      "call_site": "0x827EEC18",
+      "evidence": "DecFIGS PostFixUp 0xAD56A8 calls the ProgramBuffer const* overload of ShaderConstantsExternal::FixUp at 0xACE718 for its four external constant blocks. ARTIST calls 0x827ED8D0 at 0x827EEC18, 0x827EEC24, 0x827EEC38 and 0x827EEC44 with the same +0x1C/+0x2C/+0x50/+0x60 blocks and the respective vertex/pixel program. Its streamed asserts at lines 1022 and 1036 match the overload's DWARF entries in CgsShaderConstants.cpp. The unity COFF provider already exists. This requests identity for the ProgramBuffer overload only."
     }
   },
   "native_leaf_functions": {
