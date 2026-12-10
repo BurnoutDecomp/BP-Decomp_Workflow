@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82868680": {
+      "exported_name": "CgsMemory::ScatterStream::Construct",
+      "aliases": {
+        "CgsMemory::GatherStream::Construct": "src/GameShared/GameClasses/Memory/CgsGatherStream.cpp"
+      },
+      "call_evidence": {
+        "CgsMemory::GatherStream::Construct": "ARTIST PoolModule::Construct 0x828FC0B8 (the inlined ScratchPool::Construct) calls 0x82868680 twice: at 0x828FC4FC with r3 = ScratchPool+0x100 (the mGatherStream member, DWARF CgsResourceScratchPool.h:188) and at 0x828FC504 with r3 = ScratchPool+0x180 (mScatterStream, :189). The PS3 body of ScratchPool::Construct (DecFIGS 0xCBC5DC, CgsResourceScratchPool.cpp:50 / :51) calls two distinct functions for the two members (sub_CB064C, sub_CB07FC), so the X360 linker folded two identical bodies. The 44 B body at 0x82868680 is DistributionStream::Construct's nine zero stores (0..0x20 of r3) followed by blr; our CgsGatherStream.cpp:54 body is the same call to DistributionStream::Construct. D7: the ARTIST callers of the shared address land where our source names GatherStream::Construct."
+      }
+    },
     "0x82B7A888": {
       "exported_name": "Snd::CSign8IntDecS16::SetState",
       "aliases": {
