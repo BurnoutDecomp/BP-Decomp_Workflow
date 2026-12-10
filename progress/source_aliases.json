@@ -45549,6 +45549,24 @@
       "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
       "caller": "Snd9::mp3PlayFile 0x82B83FA8",
       "evidence": "PROVISIONAL NAME (no audio PDB, MAP or DWARF name exists for 0x82B83F50; named in the sound library's style, marked in snd9_player.cpp). mp3PlayFile 0x82B83FA8 loads the address with the lis / addi pair at 0x82B84050 / 0x82B8405C and stores it at +0xFC of the player state, the pClientFunc slot of the state's Snd9::VariableTimerClient (the audio PDB's VariableTimerClient: list node, pClientFunc, pClientData; the state's pClientData at +0x100 is the state itself). SNDSYSI_variabletimerservice (0x82B74610) calls pClientFunc(pClientData) for every client on gVariableTimerList. The body takes that argument as the MP3 state, returns when it is null, and calls Snd9::SubmitAllPendingChunks while the stream can give a chunk (Stream::Gettable, +0xE0) and fewer than ten packets are submitted (+0xE8)."
+    },
+    "0x82B20D20": {
+      "exported_name": "sub_82B20D20",
+      "symbol": "_LobbyLoginSetContext",
+      "size": 288,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B21220",
+      "call_site": "0x82B212AC",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginSetContext(LobbyLoginRefT* pLogin, LobbyLoginContextE eContext, uint32_t bPushContext): DWARF core/source/lobby/lobbylogin.c:501. ARTIST's LobbyLoginSetContextCB (0x82B21220, exact) tail-calls it at 0x82B212A4 and 0x82B212AC with (pLogin, eNextContext, 0 or 1); its body holds the lobby login context messages ('_LobbyLoginSetContext back from [%d] to [%d]', 'lobbylogin: exceeded max context depth', 'lobbylogin: ignoring unknown context') and the PREVIOUS (0x1000) / OFFLINE arms of the PS3 body; it also calls itself with (PREVIOUS, 1) from the inlined _LobbyLoginTransitionBack loop (0x82B20DD0). Our body is 288 B like ARTIST's and compares 80.6 (same arms; the NetPrintfCode tail-merge sits at the last message in ours, the first in ARTIST)."
+    },
+    "0x82B73530": {
+      "exported_name": null,
+      "symbol": "Snd9::findchunk",
+      "size": 0,
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "caller": "Snd9::wavePlayMem 0x82B84868",
+      "call_site": "0x82B84970",
+      "evidence": "Snd9::wavePlayMem 0x82B84868 calls 0x82B73530 at 0x82B84970 and again at 0x82B84BFC with r3 = the file buffer, r4 = a four-character chunk id (0x666D7420 'fmt ' and 0x64617461 'data', loaded by the lis / ori pairs at 0x82B84960 and 0x82B84BE8) and r5 = the buffer size, and uses the returned pointer as the chunk (the fields at +0xA..+0x15 and +4..+7). The X360 audio PDB's procedure Snd9::findchunk has exactly this signature (char* pMem, unsigned findid, int memsize) -> char* and 180 bytes of code, which is this function's extent (0x82B73530..0x82B735E4). The body tests each of memsize start positions for the four id characters (signed chars, most significant first), returns the position at once on a match unless the id is 'data', for which a zero size word at +4 (read raw) skips the hit, and returns null when none matches."
     }
   },
   "native_leaf_functions": {
