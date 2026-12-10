@@ -46135,6 +46135,24 @@
       "caller": "0x82895C58",
       "call_site": "0x82895DEC",
       "evidence": "DWARF (CgsPlayersConnectionManager.cpp:275) declares PlayersConnectionManager::AddPlayer(const TimerStatus*, const char* lpacName, NetworkPlayerID lPlayerID, int32_t liPlayerIndex, bool lbLocalPlayer). ARTIST's 0x82890718 takes this in r3, the timer status in r4, the name in r5, the id in r6, the index in r7 and the local flag in r8, scans the seven connection entries (0x204 bytes each, from this+0x14) for a free player id, asserts the entry (line 1048, li r5,0x418 at 0x82890794), resets it (the memset of 0x40 bytes at +0xA8), calls PlayerManager::AddPlayer and registers the message types. UpdatePlayerList calls it with exactly those arguments: r4 = the timer status, r5 = the client's name at Clients[i] + 0x58, r6 = the new or self player id, r7 = the client index, r8 = the lbLocal flag (bl at 0x82895DEC for the local player and 0x82895EFC for a new remote player). Our PlayersConnectionManager::AddPlayer compiles to the same 460 bytes and compares exact against 0x82890718 (cmpaddr.py, CgsNetworkUnity.cpp, 100.0, calls_wrong 0, data_wrong 0) once its assert carries ARTIST's line 1048."
+    },
+    "0x824E7F78": {
+      "exported_name": "sub_824E7F78",
+      "symbol": "BrnGui::TextField::SetLocalisedText",
+      "size": 428,
+      "tu": "src/GameSource/Gui/Flow/Shared/Components/BrnTextField.cpp",
+      "caller": "0x824C9978",
+      "call_site": "0x824C9A74",
+      "evidence": "DWARF BrnTextField.cpp:416 declares the overload (text, format, value1, valueFormat1, value2, valueFormat2) and its streamed asserts sit at cpp:418 / :419 (li r5,0x1A2 / 0x1A3 at 0x824E8010 / 0x824E8094). ARTIST's body takes this in r3 and the text in r4, asserts the pointer and the string length (the inline strlen loop at 0x824E802C), then calls the two-value FormatTextFromInt (0x828659E8, bl at 0x824E8100) into a 1024-byte buffer and adopts the result with SetDatabaseText + OutputAptData (0x824E810C / 0x824E8114), returning 1. CarSelectVehicle::SetupComponents calls it at 0x824C9A74 with r4 = the 'CAR_SELECT_AVAILABLE' id (0x82065F58), r5 = 9, r6 / r8 = the two statics at 0x82FB4958 / 0x82FB495C and r7 / r9 = 0xB. Our TextField::SetLocalisedText(const char*, ParameterFormatType, s32, ParameterFormatType, s32, ParameterFormatType) compiles to the same 428 bytes and compares exact against 0x824E7F78 (cmpaddr.py, BrnTextField.cpp, 100.0, calls_wrong 0, data_wrong 0)."
+    },
+    "0x828659E8": {
+      "exported_name": "sub_828659E8",
+      "symbol": "CgsLanguage::LanguageManager::FormatTextFromInt",
+      "size": 392,
+      "tu": "src/GameShared/GameClasses/Language/CgsLanguageManager.cpp",
+      "caller": "0x824E7F78",
+      "call_site": "0x824E8100",
+      "evidence": "DWARF CgsLanguageManager.h:285 declares the two-value overload (target, length, text, format, value1, valueFormat1, value2, valueFormat2) and the dump lists lacMainBuffer[1024], lacParamBuffers[2][64] and lParams[4] (cpp:1253..1258), with its streamed asserts at cpp:1259 / :1260 (li r5,0x4EB / 0x4EC at 0x82865A80 / 0x82865AE0). ARTIST's body resolves the text into the 1024-byte slot (bl 0x82864C48 at 0x82865B18), renders each value into its own 64-byte slot with FormatText(int) (0x82865B30 / 0x82865B48) and calls CgsUnicode::_Print with two parameters (li r7,2 at 0x82865B4C, bl at 0x82865B60). TextField::SetLocalisedText (two integers) calls it at 0x824E8100 with the buffer in r4, the text in r6, the first format in r7, the first value in r8, its format in r9, the second value in r10 and the second format on the stack. Our LanguageManager::FormatTextFromInt(char*, u32, const char*, ParameterFormatType, s32, ParameterFormatType, s32, ParameterFormatType) compiles to the same 392 bytes and compares exact against 0x828659E8 (cmpaddr.py, CgsLanguageManager.cpp, 100.0, calls_wrong 0, data_wrong 0)."
     }
   },
   "native_leaf_functions": {
