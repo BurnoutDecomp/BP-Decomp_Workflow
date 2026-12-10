@@ -26681,6 +26681,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "DecFIGS _compile/BrnSharedClassesUnity.cpp:6628 names the full descriptor method and its lpData, luSize and lBodypartIndex locals. ARTIST reads the part and glass counts at 0x8267D384/0x8267D38C and adds a 64-byte stride per rigid body from the +0x1C byte table at 0x8267D3F8-0x8267D414. The existing typed method in the SharedClasses unity uses those same sizing inputs and formats the descriptor."
+    },
+    "BrnGameState::GameStateM": {
+      "symbol": "BrnGameState::GameStateModuleIO::OutputBuffer::GetTriggerManagementInputInterface",
+      "file": "GameSource/GameState/BrnGameStateModuleIO.cpp",
+      "x360_address": "0x823B9AE0",
+      "byte_match": true,
+      "evidence": "The export text is cut at 24 characters and is unique among the ARTIST exports (one row, 0x823B9AE0, 168 B; checked against progress/bytematch/universe.json.gz). BridgeGameStateToWorld 0x823E1890 calls it at 0x823E1900 with the const OutputBuffer in r3 and passes the result to UpdateInputBuffer::AppendTriggerManagementInputInterface (0x823DB778); DWARF lists OutputBuffer::GetTriggerManagementInputInterface in that function's call list, in this position. The tree's const overload (BrnGameStateModuleIO.cpp, read-lock streamed assert at line 283, returns this + 0x9050) compares exact by address (cmpaddr.py: 168 B, 100.0, calls_wrong 0, data_wrong 0)."
     }
   },
   "sdk_entry_groups": {
