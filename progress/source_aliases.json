@@ -26913,6 +26913,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "The export is cut at `CgsAttribSys::AttribSysPackageAllocator>::reser` (unique in the universe). Called by the DatabasePrivate constructor (bl at 0x8280C72C) with r3 = &mCompiledTypes and r4 = numTypes + 1: when the request exceeds the capacity it allocates the new block (DoAllocate 0x82809048), copies the old elements, frees the old block (DoFree 0x82805348) and stores begin / end / capacity. DWARF vector.h:595 `reserve(size_type)` (locals pNewData :604, nPrevSize :608; its call list names DoRealloc, uninitialized_copy_ptr, DoDestroyValues and DoFree)."
+    },
+    "CgsGui::CgsGuiModuleIO::OutputBuffe": {
+      "symbol": "CgsGui::CgsGuiModuleIO::OutputBuffer::GetGameActionQueue",
+      "file": "GameShared/GameClasses/Gui/CgsGuiModuleIO_OutputBuffer_Getters.cpp",
+      "x360_address": "0x824F7968",
+      "byte_match": true,
+      "evidence": "The export text is cut at 35 characters and is unique among the ARTIST exports (one row, 0x824F7968, 164 B; the cut text of the const overload 0x823B41D8 is shorter and of the resource-request getter longer). Non-const overload: it tests IOBuffer write-lock bit 3 and streams 'Not locked for writing' at CgsGuiModuleIO.h:335 (0x824F79F8, file string 0x82036FD0), then returns this + 0x5024. Called from BrnGui::GuiModule::UpdateCarPoolValidation at 0x825142FC and 0x825145E0 (DWARF lists OutputBuffer::GetGameActionQueue among its calls). The tree's non-const GetGameActionQueue compiles to the same 164 bytes and compares exact against 0x824F7968 (cmpaddr.py, 100.0, calls_wrong 0, data_wrong 0)."
     }
   },
   "sdk_entry_groups": {
@@ -46153,6 +46160,24 @@
       "caller": "0x824E7F78",
       "call_site": "0x824E8100",
       "evidence": "DWARF CgsLanguageManager.h:285 declares the two-value overload (target, length, text, format, value1, valueFormat1, value2, valueFormat2) and the dump lists lacMainBuffer[1024], lacParamBuffers[2][64] and lParams[4] (cpp:1253..1258), with its streamed asserts at cpp:1259 / :1260 (li r5,0x4EB / 0x4EC at 0x82865A80 / 0x82865AE0). ARTIST's body resolves the text into the 1024-byte slot (bl 0x82864C48 at 0x82865B18), renders each value into its own 64-byte slot with FormatText(int) (0x82865B30 / 0x82865B48) and calls CgsUnicode::_Print with two parameters (li r7,2 at 0x82865B4C, bl at 0x82865B60). TextField::SetLocalisedText (two integers) calls it at 0x824E8100 with the buffer in r4, the text in r6, the first format in r7, the first value in r8, its format in r9, the second value in r10 and the second format on the stack. Our LanguageManager::FormatTextFromInt(char*, u32, const char*, ParameterFormatType, s32, ParameterFormatType, s32, ParameterFormatType) compiles to the same 392 bytes and compares exact against 0x828659E8 (cmpaddr.py, CgsLanguageManager.cpp, 100.0, calls_wrong 0, data_wrong 0)."
+    },
+    "0x8285AE20": {
+      "exported_name": "sub_8285AE20",
+      "symbol": "CgsGui::CgsGuiModuleIO::OutputBuffer::AddGuiOutEvents",
+      "size": 276,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiModuleIO_OutputBuffer.cpp",
+      "caller": "0x8285DD40",
+      "call_site": "0x8285DDE8",
+      "evidence": "DWARF CgsGuiModuleIO.h:33 declares void AddGuiOutEvents(const InputBuffer::GuiEventQueue *). ARTIST 0x8285AE20 takes the write lock test and a non-null source test, streaming Not locked for writing (line 251, 0x8285AEB8) and Invalid event queue pointer sent to OutputBuffer::AddGuiOutEvents (line 252, 0x8285AF18) with the header path string 0x82036FD0, then appends the 18,432-byte queue into mOutEvents (Append<4096,16>... the tree compiles it to the same 276 bytes: cmpaddr.py 100.0, calls_wrong 0, data_wrong 0). GuiModule::BridgeFromModelToOutput 0x8285DD40 calls it at 0x8285DDE8 with the model output buffers event queue."
+    },
+    "0x8285DC28": {
+      "exported_name": "sub_8285DC28",
+      "symbol": "CgsGui::CgsGuiModuleIO::OutputBuffer::AddGuiOutEvents",
+      "size": 276,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiModuleIO_OutputBuffer.cpp",
+      "caller": "0x8285DE10",
+      "call_site": "0x8285DE78",
+      "evidence": "DWARF CgsGuiModuleIO.h:40 declares AddGuiOutEvents(const GuiEventQueueTiny *) with an inline body. ARTIST 0x8285DC28 streams the same two header asserts at lines 285 / 286 (0x8285DCC0 / 0x8285DD20, file string 0x82036FD0) and appends the 256-event queue. The tree compiles it to the same 276 bytes: cmpaddr.py 100.0, calls_wrong 0, data_wrong 0. GuiModule::BridgeFromViewToOutput 0x8285DE10 calls it at 0x8285DE78."
     }
   },
   "native_leaf_functions": {
