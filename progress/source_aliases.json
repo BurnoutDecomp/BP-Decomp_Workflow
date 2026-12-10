@@ -45886,6 +45886,15 @@
       "size": 136,
       "tu": "src/GameShared/GameClasses/Network/Buddies/DirtySock/CgsBuddyManagerDirtySock.cpp",
       "evidence": "BuddyManagerBase's buddy-list comparator, the static _SortBuddyFunction(void* lpUserData, int liSortContext, void* lpHLBBuddy1, void* lpHLBBuddy2): it asserts the two buddy pointers (plain asserts 'lpHLBBuddy1' / 'lpHLBBuddy2' at CgsBuddyManagerDirtySock.cpp lines 1306 / 1307, ARTIST 0x8287DCA0 / 0x8287DCC4), reads both names and returns LobbyNameCmp of them. It sits between the named BuddyManagerBase::RevokeAllInvites (0x8287DC00, ends 0x8287DC64) and GetAllBuddyNames (0x8287DD68), in the member order of the .cpp. Our member compiles to the same 136 bytes (compared by address: exact). The function has an unwind extent (it calls the assert machinery), so no leaf witness applies."
+    },
+    "0x8276DDB8": {
+      "exported_name": "sub_8276DDB8",
+      "symbol": "BrnAI::DistancePointToLine",
+      "size": 724,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "caller": "0x82777730",
+      "call_site": "0x82777810",
+      "evidence": "The 724-byte ARTIST extent subtracts the three VPU Vector2 arguments at 0x8276DDC8 and 0x8276DDD4 and returns the signed distance in f1 at 0x8276E07C. Its assert at 0x8276E074 attests BrnAIUtils.cpp:117. BrnAIUtils.h DecFIGS :7 and _compile/BrnWorldAIUnity.cpp:5181 identify the three-argument float overload. The caller at 0x82777810 sends only v1/v2/v3 and stores f1 at 0x82777818. The existing native definition is in BrnAIUtils.cpp."
     }
   },
   "native_leaf_functions": {
