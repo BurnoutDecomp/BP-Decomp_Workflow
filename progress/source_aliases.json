@@ -45574,6 +45574,88 @@
       "caller": "Snd9::wavePlayMem 0x82B84868",
       "call_site": "0x82B84970",
       "evidence": "Snd9::wavePlayMem 0x82B84868 calls 0x82B73530 at 0x82B84970 and again at 0x82B84BFC with r3 = the file buffer, r4 = a four-character chunk id (0x666D7420 'fmt ' and 0x64617461 'data', loaded by the lis / ori pairs at 0x82B84960 and 0x82B84BE8) and r5 = the buffer size, and uses the returned pointer as the chunk (the fields at +0xA..+0x15 and +4..+7). The X360 audio PDB's procedure Snd9::findchunk has exactly this signature (char* pMem, unsigned findid, int memsize) -> char* and 180 bytes of code, which is this function's extent (0x82B73530..0x82B735E4). The body tests each of memsize start positions for the four id characters (signed chars, most significant first), returns the position at once on a match unless the id is 'data', for which a zero size word at +4 (read raw) skips the hit, and returns null when none matches."
+    },
+    "0x82B1FC68": {
+      "exported_name": "sub_82B1FC68",
+      "symbol": "_LobbyLoginValidateLength",
+      "size": 120,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B212C0",
+      "call_site": "0x82B21370",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginValidateLength(const char* pTagField, int32_t iLengthMin, int32_t iLengthMax): DWARF core/source/lobby/lobbylogin.c:247 (locals strTemp, bRes, iLength). ARTIST's _LobbyLoginCreateAccount (0x82B212C0) calls it with (MAIL field, 7, 64) and (PASS field, 4, 16) at 0x82B21370 and 0x82B21414. Our body compares exact (120 B)."
+    },
+    "0x82B20440": {
+      "exported_name": "sub_82B20440",
+      "symbol": "_LobbyLoginSetUCS2Field",
+      "size": 108,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B204B0",
+      "call_site": "0x82B20768",
+      "evidence": "X360-only helper of _LobbyLoginSetXenonInfo (0x82B204B0): UTF-8 encodes a UCS-2 profile field into a 256-byte buffer initialised from the empty string literal and sets it as a tagfield; called eight times for FIRSTNAME ... ZIP and twice more for MAIL at 0x82B20768 onward. PROVISIONAL NAME: no DWARF/PS3/SDK name found. Our body compares exact (108 B)."
+    },
+    "0x82B208A0": {
+      "exported_name": "sub_82B208A0",
+      "symbol": "_LobbyLoginRequest",
+      "size": 252,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B21A08",
+      "call_site": "0x82B21B64",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginRequest(LobbyLoginRefT*, int32_t iKind, char* pMesg, int32_t iMesgSize, LobbyApiCallbackT*): DWARF lobbylogin.c:1267. ARTIST's _LobbyLoginDoLogin (0x82B21A08) calls it with the 'auth' and 'lath' request kinds at 0x82B21B64. Our body compares exact (252 B)."
+    },
+    "0x82B20A08": {
+      "exported_name": "sub_82B20A08",
+      "symbol": "_LobbyLoginLostPasswordCallback",
+      "size": 160,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginLostPasswordCallback(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1916. It is the 'lost' request's callback (SubmitCB, 0x82B21D38, passes it to _LobbyLoginRequest with kind 'lost' in its DUPACCT arm) and holds the message \"got unexpected response ... from 'lost' request\". Our body compares exact (160 B)."
+    },
+    "0x82B20AA8": {
+      "exported_name": "sub_82B20AA8",
+      "symbol": "_LobbyLoginPMailCallbak",
+      "size": 192,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginPMailCallbak(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1958 spells the name with the missing letter (the PS3 symbol too). It is the 'acct' request's callback of SubmitCB's PMAIL arm (0x82B21D38) and holds \"got unexpected response ... from 'pmal' request\". Our body compares exact (192 B)."
+    },
+    "0x82B20F98": {
+      "exported_name": "sub_82B20F98",
+      "symbol": "_LobbyLoginPersCallback",
+      "size": 220,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B21078",
+      "call_site": "0x82B210B0",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginPersCallback(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1626. It is the 'pers' request's callback: _LobbyLoginAuthCallback (0x82B214F8) passes it to _LobbyLoginRequest at 0x82B2177C (r7 = 0x82B20F98), and _LobbyLoginLathCallback (0x82B21078) calls it at 0x82B210B0. Our body compares exact (220 B)."
+    },
+    "0x82B21078": {
+      "exported_name": "sub_82B21078",
+      "symbol": "_LobbyLoginLathCallback",
+      "size": 156,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DirtySDK lobbylogin.c _LobbyLoginLathCallback(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1875. It is the 'lath' request's callback (_LobbyLoginDoLogin, 0x82B21A08, loads 0x82B21078 as the callback of its 'lath' request at 0x82B21B1C) and holds \"got unexpected response ... from 'lath' request\". Our body compares exact (156 B)."
+    },
+    "0x82B212C0": {
+      "exported_name": "sub_82B212C0",
+      "symbol": "_LobbyLoginCreateAccount",
+      "size": 564,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "caller": "0x82B214F8",
+      "call_site": "0x82B21834",
+      "evidence": "DirtySDK lobbylogin.c static _LobbyLoginCreateAccount(LobbyLoginRefT*, LobbyLoginContextE eContext): DWARF lobbylogin.c:1471 (locals strMesg, bMailLength, bMailForm, bPassLength); it holds the \"Alert on : %s\" message. ARTIST's _LobbyLoginAuthCallback (0x82B214F8) and LobbyLoginSubmitCB (0x82B21D38) call it with the CREATE / DEACTIVATED / DUPACCT contexts (0x82B21834, 0x82B21F00, 0x82B21FC0). Our body compares exact (564 B)."
+    },
+    "0x82B214F8": {
+      "exported_name": "sub_82B214F8",
+      "symbol": "_LobbyLoginAuthCallback",
+      "size": 1296,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DirtySDK lobbylogin.c _LobbyLoginAuthCallback(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1686 (locals pLogin, pCheatChal, strPat, strInit). It is the 'auth' request's callback (_LobbyLoginDoLogin, 0x82B21A08, loads 0x82B214F8 at 0x82B21B50) and holds \"cheat detection returned MD5 string\", \"auth response has an empty persona list\" and the NAME / PERSONAS / CPAT / NUCLEUSMSG / AUTOPASS tagfield names. Our body compares exact (1,296 B)."
+    },
+    "0x82B2AD78": {
+      "exported_name": null,
+      "symbol": "ds_strnzcat",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/plat-str.c",
+      "caller": "0x82B24440",
+      "call_site": "0x82B244E8",
+      "evidence": "DirtySDK ds_strnzcat(char* pDst, const char* pSrc, int32_t iDstLen): DWARF platform/plat-str.c:344 (locals iDst, iSrc) and the PS3 body. ARTIST's _ProtoHttpFormatRequest (0x82B24440) calls it at 0x82B244E8 (and again at 0x82B24524). Frameless leaf with a trailing pad word; our body compares exact at 100 B."
     }
   },
   "native_leaf_functions": {
