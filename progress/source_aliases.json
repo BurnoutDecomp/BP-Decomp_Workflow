@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82AD5228": {
+      "exported_name": "AptValueVector::GetNumValues",
+      "aliases": {
+        "HasherCount": "vendor/dirtysdk/src/x360/lobbyhasher.cpp"
+      },
+      "call_evidence": {
+        "HasherCount": "ICF fold of `lwz r3,4(r3); blr` (8 B) already aliased at this address. DWARF core/source/util/lobbyhasher.c:105 declares extern int32_t HasherCount(HasherRef*) and HasherRef's second member is `items` (+4). ARTIST's +usm handler 0x82B32F88 calls 0x82AD5228 at 0x82B33110 with r3 = the user-set-member hasher, then stores the result at +0x1FB4 (UserSet.iCount); no out-of-line HasherCount exists in the image. Our HasherCount is the same 8 bytes with no relocations. D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function."
+      }
+    },
     "0x82868680": {
       "exported_name": "CgsMemory::ScatterStream::Construct",
       "aliases": {
