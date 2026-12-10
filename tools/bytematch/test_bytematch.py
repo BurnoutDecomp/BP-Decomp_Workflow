@@ -1841,6 +1841,68 @@ def test_universe_round_trip(tmp_path):
     assert path.read_bytes() == first          # deterministic: no gzip timestamp churn
 
 
+GCM = "C:/WINDOWS/TEMP/DBSWORK/a/C:/usr/local/cell//target/ppu/include/cell/gcm/gcm_implementation_sub.h"
+ALTIVEC = "C:/WINDOWS/TEMP/DBSWORK/a/c:/usr/local/cell/host-win32/ppu/bin/../lib/gcc/ppu-lv2/4.0.2/include/altivec.h"
+INTRINSICS = "C:/WINDOWS/TEMP/DBSWORK/a/C:/usr/local/cell//target/ppu/include/ppu_intrinsics_gcc.h"
+TU_KEYS = ["GameSource/Network/Utilities/BrnNetworkRounder.cpp",
+           "GameSource/Unity/../Graphics/PostFx/BrnPostFxBloom.cpp",
+           "GameSource/Unity/../World/AI/BrnAIUtils.cpp",
+           "class:BrnTrigger::BoxRegion", GCM, ALTIVEC, INTRINSICS]
+
+
+def test_toolchain_paths_are_not_game_files():
+    for path in (GCM, ALTIVEC, INTRINSICS, "/usr/local/cell/target/ppu/include/altivec.h", "c:/sdk/x.h"):
+        assert bytematch.is_toolchain_path(path), path
+    for path in ("GameSource/Unity/../Graphics/PostFx/BrnPostFxBloom.cpp", "class:BrnAI::AIModule",
+                 "vendor:zlib", "module:apt/aptcore", "SDKs/EATech/include/rw/math/fpu/scalar.h", None):
+        assert not bytematch.is_toolchain_path(path), path
+
+
+def test_real_tu_keeps_a_game_tu():
+    # Only a toolchain TU is replaced: game, class and vendor TUs are the ledger's own.
+    for tu in ("GameSource/Network/Utilities/BrnNetworkRounder.cpp", "class:BrnTrigger::BoxRegion", None):
+        assert bytematch.real_tu(tu, decfigs={"home_file": "Elsewhere.cpp"}, native=["src/Other.cpp"],
+                                 tu_keys=TU_KEYS) == tu
+
+
+def test_real_tu_takes_the_decfigs_home_file():
+    # BrnNetwork::NetworkRounder::RoundFloatToAccuracy @0x8258B090: its first line entry is an
+    # inlined ppu_intrinsics_gcc.h fsel idiom; DecFIGS's home file is its real source.
+    decfigs = {"home_file": "GameSource/Network/Utilities/BrnNetworkRounder.cpp",
+               "inlined_files": [INTRINSICS, "SDKs/EATech/include/rw/math/fpu/scalar.h"]}
+    assert bytematch.real_tu(INTRINSICS, decfigs=decfigs, native=[], tu_keys=TU_KEYS) == \
+        "GameSource/Network/Utilities/BrnNetworkRounder.cpp"
+
+
+def test_real_tu_skips_an_inlined_sdk_header_for_the_game_file_it_inlines_into():
+    # BrnAI::FindUnsignedAngleBetween2DVectors @0x82766B20: DecFIGS's entry file is itself an
+    # inlined EATech math header; the one game .cpp among its spans is the definition.
+    decfigs = {"home_file": "SDKs/EATech/include/rw/math/vpu/detail/vector2_operation_inline.h",
+               "inlined_files": [ALTIVEC, "GameSource/Unity/../World/AI/BrnAIUtils.cpp",
+                                 "SDKs/EATech/include/rw/math/vpu/detail/vec_float_type_inline.h"]}
+    assert bytematch.real_tu(ALTIVEC, decfigs=decfigs, native=["src/GameSource/Unity/BrnWorldAIUnity.cpp"],
+                             tu_keys=TU_KEYS) == "GameSource/Unity/../World/AI/BrnAIUtils.cpp"
+
+
+def test_real_tu_falls_back_to_the_native_source_in_the_ledger_spelling():
+    # DecFIGS names only a header and no game .cpp: the native source that defines the function
+    # decides, unity files aside, spelled like the ledger's existing TU for that file.
+    decfigs = {"home_file": "GameSource/Graphics/PostFx/BrnPostFxBloom.h", "inlined_files": [GCM]}
+    native = ["src/GameSource/Unity/BrnGraphicsUnity.cpp", "src/GameSource/Graphics/PostFx/BrnPostFxBloom.cpp"]
+    assert bytematch.real_tu(GCM, decfigs=decfigs, native=native, tu_keys=TU_KEYS) == \
+        "GameSource/Unity/../Graphics/PostFx/BrnPostFxBloom.cpp"
+    # a native file the ledger has no TU for keeps its own path, without the tree's src/ prefix
+    assert bytematch.real_tu(GCM, decfigs=None, native=["src/SharedClasses/Trigger/BrnRegion.cpp"],
+                             tu_keys=TU_KEYS) == "SharedClasses/Trigger/BrnRegion.cpp"
+
+
+def test_real_tu_keeps_a_game_header_when_nothing_else_names_the_function():
+    decfigs = {"home_file": "SharedClasses/Trigger/BrnRegion.h", "inlined_files": [ALTIVEC]}
+    assert bytematch.real_tu(ALTIVEC, decfigs=decfigs, native=[], tu_keys=TU_KEYS) == "SharedClasses/Trigger/BrnRegion.h"
+    # and no evidence at all leaves the function unassigned, never under a toolchain path
+    assert bytematch.real_tu(ALTIVEC, decfigs=None, native=[], tu_keys=TU_KEYS) is None
+
+
 def test_untyped_entry_points_run_to_the_next_symbol():
     # one code section holding two assembly entry points (type 0), like libcMT's crtgpr.obj
     words = [0xF9C1FF68, 0xF9E1FF70, 0x4E800020]
