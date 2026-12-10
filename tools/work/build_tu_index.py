@@ -16,6 +16,10 @@ Output: progress/tu_index.json  -- the list of work units the ledger is seeded f
 """
 import json, os, re
 from collections import defaultdict
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "bytematch"))
+import tuhome  # noqa: E402  (shared with the byte-match universe)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 IDENTITY = os.path.join(ROOT, "progress", "identity.json")
@@ -67,18 +71,39 @@ def class_path(canonical: str) -> str:
     return name[:last]
 
 
-def main():
-    if not os.path.exists(IDENTITY):
-        raise SystemExit("run build_identity.py first (progress/identity.json missing)")
-    identity = json.load(open(IDENTITY, encoding="utf-8"))
-    reclass = {}
-    for path in RECLASS_MAPS:
-        if os.path.exists(path):
-            reclass.update(json.load(open(path, encoding="utf-8")))
+def native_sources():
+    """{x360 address: [native source]} from the committed byte-match records: the file of the
+    native tree that defines each function, the fallback evidence for a toolchain TU."""
+    import ledger
+    native = defaultdict(set)
+    for record in ledger.load_records():
+        for fn in record.get("functions", []):
+            if fn.get("artist"):
+                native[int(fn["artist"], 16)].add(record["source"])
+    return native
 
+
+def build_index(identity, reclass, decfigs=None, native=None):
+    """{TU key: unit} for every function of `identity`.
+
+    A DecFIGS primary_file outside the game tree (an inlined PS3 Cell SDK header, see
+    tools/bytematch/tuhome.py) is replaced by the file that defines the function, spelled like
+    the TU that file already has; with no evidence the function falls back to its class TU.
+    `decfigs` is {PS3 address: decfigs_func_files entry}, `native` {x360 address: [source]}.
+    """
+    decfigs = decfigs or {}
+    native = native or {}
+    tu_keys = sorted({e["primary_file"] for e in identity.values()
+                      if e.get("primary_file") and not tuhome.is_toolchain_path(e["primary_file"])})
     tus = defaultdict(lambda: {"source": None, "functions": [], "n_decfigs": 0})
     for canonical, e in identity.items():
         pf = e.get("primary_file")
+        if tuhome.is_toolchain_path(pf):
+            sources = set()
+            for text in e.get("x360_addrs") or []:
+                sources.update(native.get(int(text, 16), ()))
+            pf = tuhome.real_tu(pf, decfigs=decfigs.get(str(e.get("decfigs_ps3_addr"))),
+                                native=sorted(sources), tu_keys=tu_keys)
         if pf:
             key, source = pf, "decfigs"
         else:
@@ -99,6 +124,10 @@ def main():
         if pf:
             tu["n_decfigs"] += 1
 
+    return _finalize(tus)
+
+
+def _finalize(tus):
     # finalize: counts, status, deterministic order
     index = {}
     for key in sorted(tus):
@@ -110,6 +139,23 @@ def main():
             "n_decfigs": tu["n_decfigs"],
             "functions": sorted(tu["functions"]),
         }
+    return index
+
+
+def main():
+    if not os.path.exists(IDENTITY):
+        raise SystemExit("run build_identity.py first (progress/identity.json missing)")
+    identity = json.load(open(IDENTITY, encoding="utf-8"))
+    reclass = {}
+    for path in RECLASS_MAPS:
+        if os.path.exists(path):
+            reclass.update(json.load(open(path, encoding="utf-8")))
+    decfigs = {}
+    if os.path.exists(tuhome.DECFIGS_FILES):
+        decfigs = json.load(open(tuhome.DECFIGS_FILES, encoding="utf-8"))
+    else:
+        print(f"warning: {tuhome.DECFIGS_FILES} missing (a local input): toolchain TUs fall back to native sources")
+    index = build_index(identity, reclass, decfigs=decfigs, native=native_sources())
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(index, open(OUT, "w", encoding="utf-8"), indent=1)

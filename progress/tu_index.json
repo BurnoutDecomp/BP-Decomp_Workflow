@@ -1,81 +1,4 @@
 {
- "C:/WINDOWS/TEMP/DBSWORK/a/C:/usr/local/cell//target/ppu/include/cell/gcm/gcm_implementation_sub.h": {
-  "source": "decfigs",
-  "status": "todo",
-  "n_funcs": 27,
-  "n_decfigs": 27,
-  "functions": [
-   "BrnBlobbyShadowManager::Render",
-   "BrnCoronaManager::Render",
-   "BrnGraphics::Im3dBlend::BeginRendering",
-   "BrnGraphics::Im3dSmokeRenderer::SetConstants",
-   "BrnParticle::Native::BrnDebrisRenderer::BeginRender",
-   "BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray",
-   "BrnParticle::Native::SparkRenderer::Dispatch",
-   "BrnParticle::Native::TrailRenderer::BeginRender",
-   "BrnParticle::Native::TrailRenderer::Render",
-   "BrnPostFxBloom::Generate1PassBlurredBloomBuffer",
-   "BrnPostFxBloom::Generate2PassBlurredBloomBuffer",
-   "BrnPostFxBloom::PrepareDownSampleBuffer",
-   "BrnPostFxShader::Shader::SetProgram",
-   "BrnRendererMemory::BlitComposite",
-   "BrnSunCorona::GenerateOcclusionBuffer",
-   "BrnSunCorona::RenderOccludedFlare",
-   "CgsGraphics::Im2d::SetMaskPixelShaderState",
-   "CgsGraphics::Im2d::SetProgram",
-   "CgsGraphics::Im3d::SetMaskPixelShaderState",
-   "CgsGraphics::Im3d::SetProgram",
-   "CgsGraphics::Im3dRenderBuffer::HandleCommand",
-   "ICPUShader::SetShaderConstant",
-   "rw::graphics::postfx::PfxHelper::Blur9",
-   "rw::graphics::postfx::PfxHelper::DownSample",
-   "rw::graphics::postfx::PfxHelper::RenderQuad",
-   "shadow::Device::DrawInstancedIndexedPrimitive_Custom",
-   "shadow::Device::FrameBegin"
-  ]
- },
- "C:/WINDOWS/TEMP/DBSWORK/a/C:/usr/local/cell//target/ppu/include/ppu_intrinsics_gcc.h": {
-  "source": "decfigs",
-  "status": "todo",
-  "n_funcs": 1,
-  "n_decfigs": 1,
-  "functions": [
-   "BrnNetwork::NetworkRounder::RoundFloatToAccuracy"
-  ]
- },
- "C:/WINDOWS/TEMP/DBSWORK/a/c:/usr/local/cell/host-win32/ppu/bin/../lib/gcc/ppu-lv2/4.0.2/include/altivec.h": {
-  "source": "decfigs",
-  "status": "todo",
-  "n_funcs": 25,
-  "n_decfigs": 25,
-  "functions": [
-   "BrnAI::FindUnsignedAngleBetween2DVectors",
-   "BrnDirector::Camera::BehaviourFailsafe::Update",
-   "BrnDirector::Camera::BehaviourGameplayExternal::ApplyJumpEffects",
-   "BrnDirector::Camera::Camera::CopyToCgsCamera",
-   "BrnDirector::Camera::FrustrumCollisionResolver::GetHeightAboveTraffic",
-   "BrnDirector::Camera::Utils::EulerAnglesZXYFromMatrix44Affine",
-   "BrnDirector::Camera::Utils::ExponentialLerp",
-   "BrnDirector::Camera::Utils::RotateMatrix44AffineByEulerAnglesZXY",
-   "BrnDirector::Camera::Utils::SafeSLerp",
-   "BrnGraphics::EnvironmentMap::Prepare",
-   "BrnGui::SatNavMapIcon::SetRotation",
-   "BrnPhysics::Vehicle::SimpleVehiclePhysics::GetWheelsWorldTransfrom",
-   "BrnPhysics::Vehicle::VehiclePhysics::GetMaxSteeringAngleDuringDrift",
-   "BrnPhysics::Vehicle::VehiclePhysics::StabiliseAfterHardLanding",
-   "BrnPhysics::Vehicle::VehiclePhysics::UpdateBrakesAndGetBrakingFactor",
-   "BrnPhysics::Vehicle::VehiclePhysics::UpdateDrift",
-   "BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour",
-   "BrnTrigger::BoxRegion::ComputeDirection",
-   "BrnTrigger::BoxRegion::ComputeTransform",
-   "BrnWorld::PropEntityInstance::Update",
-   "CgsDev::Debug3DImmediateRender::DrawAngleRad",
-   "CgsDev::DebugRender::Draw2DLineAtAngle",
-   "CgsGraphics::Camera::Construct",
-   "CgsNetwork::Message::GetAnglesFromVector",
-   "CgsNetwork::Message::GetEulerAnglesFromMatrix"
-  ]
- },
  "GameShared/GameClasses/Containers/./CgsBitArray.h": {
   "source": "decfigs",
   "status": "todo",
@@ -1859,8 +1782,8 @@
  "GameShared/GameClasses/Development/DebugSystem/Render/CgsDebug3DImmediateRender.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 27,
-  "n_decfigs": 27,
+  "n_funcs": 28,
+  "n_decfigs": 28,
   "functions": [
    "CgsDev::Debug3DImmediateRender::AddLine",
    "CgsDev::Debug3DImmediateRender::AddQuad",
@@ -1870,6 +1793,7 @@
    "CgsDev::Debug3DImmediateRender::Construct",
    "CgsDev::Debug3DImmediateRender::CreateDebugRenderStates",
    "CgsDev::Debug3DImmediateRender::Draw2DLineForVectorFont",
+   "CgsDev::Debug3DImmediateRender::DrawAngleRad",
    "CgsDev::Debug3DImmediateRender::DrawArrow",
    "CgsDev::Debug3DImmediateRender::DrawAxis",
    "CgsDev::Debug3DImmediateRender::DrawBox",
@@ -1894,10 +1818,11 @@
  "GameShared/GameClasses/Development/DebugSystem/Render/CgsDebugRender.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 3,
-  "n_decfigs": 3,
+  "n_funcs": 4,
+  "n_decfigs": 4,
   "functions": [
    "CgsDev::DebugRender::Draw2DArrowHead",
+   "CgsDev::DebugRender::Draw2DLineAtAngle",
    "CgsDev::DebugRender::Draw2DTextJustified",
    "CgsDev::DebugRender::DrawCross"
   ]
@@ -2407,10 +2332,11 @@
  "GameShared/GameClasses/Graphics/CgsCamera.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 5,
-  "n_decfigs": 5,
+  "n_funcs": 6,
+  "n_decfigs": 6,
   "functions": [
    "CgsGraphics::Camera::Clone",
+   "CgsGraphics::Camera::Construct",
    "CgsGraphics::Camera::GetCgsFrustum",
    "CgsGraphics::Camera::GetCgsFrustumParallel",
    "CgsGraphics::Camera::GetViewProjectionMatrixModified",
@@ -2582,9 +2508,10 @@
  "GameShared/GameClasses/Graphics/Dispatch/CgsMaterialAnimation.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 4,
-  "n_decfigs": 4,
+  "n_funcs": 5,
+  "n_decfigs": 5,
   "functions": [
+   "ICPUShader::SetShaderConstant",
    "ShaderConstantsCPU::FixUp",
    "ShaderConstantsCPU::GetSizeOf",
    "ShaderConstantsCPU::GetValue",
@@ -2654,10 +2581,12 @@
  "GameShared/GameClasses/Graphics/Dispatch/shadowingdevice.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 4,
-  "n_decfigs": 4,
+  "n_funcs": 6,
+  "n_decfigs": 6,
   "functions": [
    "shadow::Device::DrawIndexedMultipleStreams_Custom",
+   "shadow::Device::DrawInstancedIndexedPrimitive_Custom",
+   "shadow::Device::FrameBegin",
    "shadow::Device::GetVertexProgramState",
    "shadow::Device::Initialize",
    "shadow::Device::SetVertexProgramInternal"
@@ -2696,6 +2625,16 @@
    "CgsGraphics::TextRenderer::RenderStringInternal"
   ]
  },
+ "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2d.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 2,
+  "n_decfigs": 2,
+  "functions": [
+   "CgsGraphics::Im2d::SetMaskPixelShaderState",
+   "CgsGraphics::Im2d::SetProgram"
+  ]
+ },
  "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2dTransform.h": {
   "source": "decfigs",
   "status": "todo",
@@ -2703,6 +2642,16 @@
   "n_decfigs": 1,
   "functions": [
    "CgsGraphics::Im2dTransform::SetAspectCorrectionMatrix"
+  ]
+ },
+ "GameShared/GameClasses/Graphics/ImmediateMode/CgsIm3d.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 2,
+  "n_decfigs": 2,
+  "functions": [
+   "CgsGraphics::Im3d::SetMaskPixelShaderState",
+   "CgsGraphics::Im3d::SetProgram"
   ]
  },
  "GameShared/GameClasses/Graphics/ImmediateMode/CgsImRenderer.cpp": {
@@ -2742,6 +2691,15 @@
   "n_decfigs": 1,
   "functions": [
    "CgsGraphics::Im2dRenderBuffer::Dispatch"
+  ]
+ },
+ "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 1,
+  "n_decfigs": 1,
+  "functions": [
+   "CgsGraphics::Im3dRenderBuffer::HandleCommand"
   ]
  },
  "GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsImRenderBuffer.h": {
@@ -4394,10 +4352,12 @@
  "GameShared/GameClasses/Network/Packeting/Messages/CgsMessage.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 4,
-  "n_decfigs": 4,
+  "n_funcs": 6,
+  "n_decfigs": 6,
   "functions": [
    "CgsNetwork::Message::Construct",
+   "CgsNetwork::Message::GetAnglesFromVector",
+   "CgsNetwork::Message::GetEulerAnglesFromMatrix",
    "CgsNetwork::Message::GetVectorFromAngles",
    "CgsNetwork::Message::PackOrUnpack",
    "CgsNetwork::Message::PackOrUnpackBuffer"
@@ -8284,9 +8244,10 @@
  "GameSource/Director/Camera/Behaviours/BehaviourGameplayExternal.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 10,
-  "n_decfigs": 10,
+  "n_funcs": 11,
+  "n_decfigs": 11,
   "functions": [
+   "BrnDirector::Camera::BehaviourGameplayExternal::ApplyJumpEffects",
    "BrnDirector::Camera::BehaviourGameplayExternal::ApplySlideyEffects",
    "BrnDirector::Camera::BehaviourGameplayExternal::CalculateCameraTransform",
    "BrnDirector::Camera::BehaviourGameplayExternal::Construct",
@@ -8403,12 +8364,13 @@
  "GameSource/Director/Camera/Behaviours/BrnBehaviourFailsafe.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 3,
-  "n_decfigs": 3,
+  "n_funcs": 4,
+  "n_decfigs": 4,
   "functions": [
    "BrnDirector::Camera::BehaviourFailsafe::Construct",
    "BrnDirector::Camera::BehaviourFailsafe::GetName",
-   "BrnDirector::Camera::BehaviourFailsafe::Prepare"
+   "BrnDirector::Camera::BehaviourFailsafe::Prepare",
+   "BrnDirector::Camera::BehaviourFailsafe::Update"
   ]
  },
  "GameSource/Director/Camera/Behaviours/BrnBehaviourFixedCam.cpp": {
@@ -8693,11 +8655,12 @@
  "GameSource/Director/Camera/BrnCollisionPolicy.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 10,
-  "n_decfigs": 10,
+  "n_funcs": 11,
+  "n_decfigs": 11,
   "functions": [
    "BrnDirector::Camera::FrustrumCollisionResolver::CalculateFrustumLineTests",
    "BrnDirector::Camera::FrustrumCollisionResolver::GenerateSceneQueries",
+   "BrnDirector::Camera::FrustrumCollisionResolver::GetHeightAboveTraffic",
    "BrnDirector::Camera::FrustrumCollisionResolver::ProcessSceneQueryResults",
    "BrnDirector::Camera::GeometryCollisionPredictor::ProcessSceneQueryResults",
    "BrnDirector::Camera::GroundConstraint::GenerateSceneQueries",
@@ -8720,10 +8683,11 @@
  "GameSource/Director/Camera/Camera.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 3,
+  "n_decfigs": 3,
   "functions": [
    "BrnDirector::Camera::Camera::Construct",
+   "BrnDirector::Camera::Camera::CopyToCgsCamera",
    "BrnDirector::Camera::Camera::ValidateTransformWithDebugInfo"
   ]
  },
@@ -8858,16 +8822,20 @@
  "GameSource/Director/Camera/Utils/CameraUtils.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 8,
-  "n_decfigs": 8,
+  "n_funcs": 12,
+  "n_decfigs": 12,
   "functions": [
    "BrnDirector::Camera::Utils::CreateLookAt",
+   "BrnDirector::Camera::Utils::EulerAnglesZXYFromMatrix44Affine",
+   "BrnDirector::Camera::Utils::ExponentialLerp",
    "BrnDirector::Camera::Utils::GetSizeOnScreen",
    "BrnDirector::Camera::Utils::GetSmallestDifferenceBetweenDegsAngles",
    "BrnDirector::Camera::Utils::GetSmallestDifferenceBetweenRadAngles",
    "BrnDirector::Camera::Utils::PointWillLeaveFrustrum",
    "BrnDirector::Camera::Utils::PositiveValueTendToLimit",
    "BrnDirector::Camera::Utils::ResolveLineTestNearestUsingNormalStrict",
+   "BrnDirector::Camera::Utils::RotateMatrix44AffineByEulerAnglesZXY",
+   "BrnDirector::Camera::Utils::SafeSLerp",
    "BrnDirector::Camera::Utils::SineLerp"
   ]
  },
@@ -13819,8 +13787,8 @@
  "GameSource/Gui/SatNav/BrnMapIconManager.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 30,
-  "n_decfigs": 30,
+  "n_funcs": 31,
+  "n_decfigs": 31,
   "functions": [
    "BrnGui::MapIconManager::AppendExpectedAptComponents",
    "BrnGui::MapIconManager::Construct",
@@ -13851,7 +13819,8 @@
    "BrnGui::MapIconManager::UpdateSatNavIcons",
    "BrnGui::MapIconManager::UpdateSatNavInfo",
    "BrnGui::MapIconManager::UpdateSatNavParams",
-   "BrnGui::MapIconManager::UpdateWorldIcons"
+   "BrnGui::MapIconManager::UpdateWorldIcons",
+   "BrnGui::SatNavMapIcon::SetRotation"
   ]
  },
  "GameSource/Gui/SatNav/BrnMapManager.cpp": {
@@ -15360,10 +15329,11 @@
  "GameSource/Network/Utilities/BrnNetworkRounder.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 3,
+  "n_decfigs": 3,
   "functions": [
    "BrnNetwork::NetworkRounder::RoundDistanceToNetworkAccuracy",
+   "BrnNetwork::NetworkRounder::RoundFloatToAccuracy",
    "BrnNetwork::NetworkRounder::RoundTimeToNetworkAccuracy"
   ]
  },
@@ -16013,16 +15983,19 @@
  "GameSource/Unity/../../SDKs/RenderEngineClub/MAIN/components/src/postfx/src/rwgpfxhelper.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 7,
-  "n_decfigs": 7,
+  "n_funcs": 10,
+  "n_decfigs": 10,
   "functions": [
+   "rw::graphics::postfx::PfxHelper::Blur9",
    "rw::graphics::postfx::PfxHelper::CreateProgram",
    "rw::graphics::postfx::PfxHelper::CreateStates",
+   "rw::graphics::postfx::PfxHelper::DownSample",
    "rw::graphics::postfx::PfxHelper::InitWeights_Blur16",
    "rw::graphics::postfx::PfxHelper::InitWeights_Blur16WithBilinear",
    "rw::graphics::postfx::PfxHelper::InitWeights_DirBlur9Quadratic",
    "rw::graphics::postfx::PfxHelper::PfxHelper",
-   "rw::graphics::postfx::PfxHelper::Release"
+   "rw::graphics::postfx::PfxHelper::Release",
+   "rw::graphics::postfx::PfxHelper::RenderQuad"
   ]
  },
  "GameSource/Unity/../../SDKs/RenderEngineClub/MAIN/components/src/postfx/src/rwgpfxrendertarget.cpp": {
@@ -16855,13 +16828,33 @@
  "GameSource/Unity/../Effects/Particles/Native/BrnDebrisRenderer.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 4,
-  "n_decfigs": 4,
+  "n_funcs": 6,
+  "n_decfigs": 6,
   "functions": [
    "BrnParticle::Native::BrnDebrisArray::Construct",
    "BrnParticle::Native::BrnDebrisArray::FreeExpiredBuckets",
    "BrnParticle::Native::BrnDebrisArray::SpawnDebris",
-   "BrnParticle::Native::BrnDebrisRenderer::Construct"
+   "BrnParticle::Native::BrnDebrisRenderer::BeginRender",
+   "BrnParticle::Native::BrnDebrisRenderer::Construct",
+   "BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray"
+  ]
+ },
+ "GameSource/Unity/../Effects/Particles/Native/BrnIm3dSmokeRenderer.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 1,
+  "n_decfigs": 1,
+  "functions": [
+   "BrnGraphics::Im3dSmokeRenderer::SetConstants"
+  ]
+ },
+ "GameSource/Unity/../Effects/Particles/Native/BrnLionBlendIm3d.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 1,
+  "n_decfigs": 1,
+  "functions": [
+   "BrnGraphics::Im3dBlend::BeginRendering"
   ]
  },
  "GameSource/Unity/../Effects/Particles/Native/BrnLionBlendRenderer.cpp": {
@@ -16900,10 +16893,21 @@
  "GameSource/Unity/../Effects/Particles/Native/BrnSparkRenderer.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 1,
-  "n_decfigs": 1,
+  "n_funcs": 2,
+  "n_decfigs": 2,
   "functions": [
-   "BrnParticle::Native::SparkArray::SpawnSpark"
+   "BrnParticle::Native::SparkArray::SpawnSpark",
+   "BrnParticle::Native::SparkRenderer::Dispatch"
+  ]
+ },
+ "GameSource/Unity/../Effects/Particles/Native/BrnTrailRender.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 2,
+  "n_decfigs": 2,
+  "functions": [
+   "BrnParticle::Native::TrailRenderer::BeginRender",
+   "BrnParticle::Native::TrailRenderer::Render"
   ]
  },
  "GameSource/Unity/../Effects/Particles/Native/BrnTrailSystem.cpp": {
@@ -18696,20 +18700,22 @@
  "GameSource/Unity/../Graphics/BrnBlobbyShadowManager.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 1,
-  "n_decfigs": 1,
+  "n_funcs": 2,
+  "n_decfigs": 2,
   "functions": [
-   "BrnBlobbyShadowManager::BrnBlobbyShadowBuffer::AddShadow"
+   "BrnBlobbyShadowManager::BrnBlobbyShadowBuffer::AddShadow",
+   "BrnBlobbyShadowManager::Render"
   ]
  },
  "GameSource/Unity/../Graphics/BrnCoronaManager.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 3,
-  "n_decfigs": 3,
+  "n_funcs": 4,
+  "n_decfigs": 4,
   "functions": [
    "BrnCoronaManager::BrnSubmissionInterface::AddCorona",
    "BrnCoronaManager::BrnSubmissionInterface::AddPropCorona",
+   "BrnCoronaManager::Render",
    "BrnCoronaManager::SetTextureAtlas"
   ]
  },
@@ -18727,9 +18733,10 @@
  "GameSource/Unity/../Graphics/BrnRendererMemory.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 3,
+  "n_decfigs": 3,
   "functions": [
+   "BrnRendererMemory::BlitComposite",
    "BrnRendererMemory::Construct",
    "BrnRendererMemory::CreateBackBuffer"
   ]
@@ -18823,11 +18830,13 @@
  "GameSource/Unity/../Graphics/BrnSunCorona.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 4,
+  "n_decfigs": 4,
   "functions": [
    "BrnSunCorona::Construct",
-   "BrnSunCorona::Destruct"
+   "BrnSunCorona::Destruct",
+   "BrnSunCorona::GenerateOcclusionBuffer",
+   "BrnSunCorona::RenderOccludedFlare"
   ]
  },
  "GameSource/Unity/../Graphics/ImmediateMode/BrnIm3d.cpp": {
@@ -18856,24 +18865,28 @@
  "GameSource/Unity/../Graphics/PostFx/BrnPostFxBloom.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 5,
+  "n_decfigs": 5,
   "functions": [
    "BrnPostFxBloom::Construct",
+   "BrnPostFxBloom::Generate1PassBlurredBloomBuffer",
+   "BrnPostFxBloom::Generate2PassBlurredBloomBuffer",
+   "BrnPostFxBloom::PrepareDownSampleBuffer",
    "BrnPostFxBloom::Render"
   ]
  },
  "GameSource/Unity/../Graphics/PostFx/BrnPostFxShader.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 5,
-  "n_decfigs": 5,
+  "n_funcs": 6,
+  "n_decfigs": 6,
   "functions": [
    "BrnPostFxShader::Construct",
    "BrnPostFxShader::Destruct",
    "BrnPostFxShader::Render",
    "BrnPostFxShader::Shader::Construct",
-   "BrnPostFxShader::Shader::Destruct"
+   "BrnPostFxShader::Shader::Destruct",
+   "BrnPostFxShader::Shader::SetProgram"
   ]
  },
  "GameSource/Unity/../Math/BrnMathUtils.cpp": {
@@ -19764,8 +19777,8 @@
  "GameSource/Unity/../Physics/VehicleManager/VehiclePhysics/BrnSimpleVehiclePhysics.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 12,
-  "n_decfigs": 12,
+  "n_funcs": 13,
+  "n_decfigs": 13,
   "functions": [
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::AddTractionPoint",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::CalculateNewWheelPlane",
@@ -19773,6 +19786,7 @@
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::Construct",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::Destruct",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::GetSimpleVehicleBox",
+   "BrnPhysics::Vehicle::SimpleVehiclePhysics::GetWheelsWorldTransfrom",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::Prepare",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::Reset",
    "BrnPhysics::Vehicle::SimpleVehiclePhysics::SetAboveGroundTestResult",
@@ -19862,8 +19876,8 @@
  "GameSource/Unity/../Physics/VehicleManager/VehiclePhysics/VehiclePhysics.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 51,
-  "n_decfigs": 51,
+  "n_funcs": 56,
+  "n_decfigs": 56,
   "functions": [
    "BrnPhysics::Vehicle::VehiclePhysics::AddAirRam",
    "BrnPhysics::Vehicle::VehiclePhysics::AddShunt",
@@ -19882,6 +19896,7 @@
    "BrnPhysics::Vehicle::VehiclePhysics::Construct",
    "BrnPhysics::Vehicle::VehiclePhysics::Destruct",
    "BrnPhysics::Vehicle::VehiclePhysics::GetDownForce",
+   "BrnPhysics::Vehicle::VehiclePhysics::GetMaxSteeringAngleDuringDrift",
    "BrnPhysics::Vehicle::VehiclePhysics::GetSteeringAngle",
    "BrnPhysics::Vehicle::VehiclePhysics::GetSurfaceGrip",
    "BrnPhysics::Vehicle::VehiclePhysics::GetSurfaceLinearDrag",
@@ -19896,17 +19911,21 @@
    "BrnPhysics::Vehicle::VehiclePhysics::SetCrashing",
    "BrnPhysics::Vehicle::VehiclePhysics::SetTransformFromPositionOnRoad",
    "BrnPhysics::Vehicle::VehiclePhysics::SetupSuspension",
+   "BrnPhysics::Vehicle::VehiclePhysics::StabiliseAfterHardLanding",
    "BrnPhysics::Vehicle::VehiclePhysics::SwitchAIDonuttingAttribs",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateAirRam",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateBoost",
+   "BrnPhysics::Vehicle::VehiclePhysics::UpdateBrakesAndGetBrakingFactor",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateDownForce",
+   "BrnPhysics::Vehicle::VehiclePhysics::UpdateDrift",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateDriftScale",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateDriftState",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateDriving",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateFreezing",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateHandBrake",
+   "BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateInWaterBehaviour",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateRoadNoise",
    "BrnPhysics::Vehicle::VehiclePhysics::UpdateShunt",
@@ -21311,10 +21330,11 @@
  "GameSource/Unity/../World/AI/BrnAIUtils.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 3,
+  "n_decfigs": 3,
   "functions": [
    "BrnAI::Calc2DIntersectionEquationData",
+   "BrnAI::FindUnsignedAngleBetween2DVectors",
    "BrnAI::StepTo"
   ]
  },
@@ -21902,10 +21922,11 @@
  "GameSource/Unity/../World/EntityModules/PropEntityModule/BrnPropEntityInstance.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 2,
-  "n_decfigs": 2,
+  "n_funcs": 3,
+  "n_decfigs": 3,
   "functions": [
    "BrnWorld::PropEntityInstance::CalculateEaseInSpeedModulation",
+   "BrnWorld::PropEntityInstance::Update",
    "BrnWorld::PropEntityInstance::UpdateConstraints"
   ]
  },
@@ -22950,10 +22971,11 @@
  "GameSource/Unity/../World/EnvironmentMap/BrnEnvironmentMap.cpp": {
   "source": "decfigs",
   "status": "todo",
-  "n_funcs": 3,
-  "n_decfigs": 3,
+  "n_funcs": 4,
+  "n_decfigs": 4,
   "functions": [
    "BrnGraphics::EnvironmentMap::Construct",
+   "BrnGraphics::EnvironmentMap::Prepare",
    "BrnGraphics::EnvironmentMap::Release",
    "BrnGraphics::EnvironmentMap::Update"
   ]
@@ -24588,6 +24610,16 @@
   "functions": [
    "BrnTraffic::TrafficLightCollection::RenderCoronasForInstance",
    "BrnTraffic::TrafficLightManager::TrafficLightGotSmashed"
+  ]
+ },
+ "SharedClasses/Trigger/BrnRegion.cpp": {
+  "source": "decfigs",
+  "status": "todo",
+  "n_funcs": 2,
+  "n_decfigs": 2,
+  "functions": [
+   "BrnTrigger::BoxRegion::ComputeDirection",
+   "BrnTrigger::BoxRegion::ComputeTransform"
   ]
  },
  "SharedClasses/World/BrnWorldRegion.h": {
