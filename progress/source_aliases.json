@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82B734C0": {
+      "exported_name": "Snd9::aiffGetStatus",
+      "aliases": {
+        "Snd9::waveGetStatus": "src/SDKs/EATech/include/snd/snd9_player.cpp"
+      },
+      "call_evidence": {
+        "Snd9::waveGetStatus": "ARTIST's wave driver table slot 0x82F88054 holds 0x82B734C0, the same word as the aiff driver table's GetStatus slot: one 16-byte body (`lwz r11,0xc(r3) ; stw r11,0(r4) ; li r3,0 ; blr`, the player state's status word at +0xC in AIFFSTATE and WAVESTATE alike, the X360 audio PDB). The audio MAP lists aiffGetStatus and waveGetStatus as separate functions, so the linker folded identical bodies. The source defines both with the one body."
+      }
+    },
     "0x82BA1710": {
       "exported_name": "rw::audio::core::Gain::`scalar deleting destructor'",
       "aliases": [
@@ -1969,29 +1978,31 @@
     "0x82B7B358": {
       "exported_name": "AptCIH::GetAnimationInst",
       "aliases": {
-        "Snd9::Mix::ReadCursor<Snd9::Mix::PcmFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopPcmFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::MicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopMicroTalkFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopXaFilter>": "src/SDKs/EATech/include/snd/sndfilter.cpp"
+        "SFILTER_unpackfgetframe": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpacklfgetframe": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpackgetframemtf": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpackgetframemtlf": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpackgetframexalf": "src/SDKs/EATech/include/snd/sndfilter.cpp"
       },
       "call_evidence": {
-        "Snd9::Mix::ReadCursor<Snd9::Mix::PcmFilter>": "The fold body is `lwz r3,0x20(r3) ; blr` (8 B) at 0x82B7B358, the cursor word of the PCM, looped PCM, MicroTalk, looped MicroTalk and looped XA filters (+0x20 in each; the plain XA filter's cursor is at +0x28 and has its own body, 0x82AD5F20 SFILTER_unpackgetframexaf). The audio MAP lists them as separate functions (SFILTER_unpackfgetframe, SFILTER_unpacklfgetframe, SFILTER_unpackgetframemtf, SFILTER_unpackgetframemtlf, SFILTER_unpackgetframexalf); the linker folded the identical bodies into the first, the name the ledger shows. Function-pointer references (VoiceStartParams offset 0x24, `stw r11,0x24(r4)` after the lis / addi pair): SFILTER_unpackfinit 0x82B7C8B8 at 0x82B7C8C8, SFILTER_unpacklfinit 0x82B7C998 at 0x82B7C9A8, SFILTER_unpackmtfinit 0x82B85500 at 0x82B8552C, SFILTER_unpackmtlfinit 0x82B85688 at 0x82B8574C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B81428; our sndfilter.cpp stores ReadCursor<PcmFilter> / <LoopPcmFilter> / <MicroTalkFilter> / <LoopMicroTalkFilter> / <LoopXaFilter> at exactly those five sites and nowhere else (D7 condition met).",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopPcmFilter>": "",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::MicroTalkFilter>": "",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopMicroTalkFilter>": "",
-        "Snd9::Mix::ReadCursor<Snd9::Mix::LoopXaFilter>": ""
+        "SFILTER_unpackfgetframe": "SFILTER_unpackfinit 0x82B7C8B8 stores 0x82B7B358 as unpackgetframe (`lis/addi` pair), the audio MAP's ?SFILTER_unpackfgetframe@@YAHPAX@Z. Body `lwz r3,0x20(r3) ; blr`.",
+        "SFILTER_unpacklfgetframe": "SFILTER_unpacklfinit 0x82B7C998 stores 0x82B7B358 as unpackgetframe; the MAP's ?SFILTER_unpacklfgetframe@@YAHPAX@Z.",
+        "SFILTER_unpackgetframemtf": "SFILTER_unpackmtfinit 0x82B85500 stores 0x82B7B358 as unpackgetframe; the MAP's ?SFILTER_unpackgetframemtf@@YAHPAX@Z.",
+        "SFILTER_unpackgetframemtlf": "SFILTER_unpackmtlfinit 0x82B85688 stores 0x82B7B358 as unpackgetframe; the MAP's ?SFILTER_unpackgetframemtlf@@YAHPAX@Z.",
+        "SFILTER_unpackgetframexalf": "SFILTER_unpackxalfinit 0x82B81388 stores 0x82B7B358 as unpackgetframe; the MAP's ?SFILTER_unpackgetframexalf@@YAHPAX@Z."
       }
     },
     "0x82B7F560": {
       "exported_name": "SFILTER_unpackxalfrestore",
       "aliases": {
         "SFILTER_unpackxafrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp",
-        "SFILTER_unpackmtlfrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp"
+        "SFILTER_unpackmtlfrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp",
+        "SFILTER_unpackxapfrestore": "src/SDKs/EATech/include/snd/sndfilter.cpp"
       },
       "call_evidence": {
-        "SFILTER_unpackxafrestore": "ARTIST 0x82B7F560 (32 B: `lwz r3,0x1c(r3) ; cmplwi ; beqlr ; ... bctr` through the sound allocator's free hook 0x83277834) is stored as the restore callback (filter header +4) by three init functions: SFILTER_unpackxafinit 0x82B81200 at 0x82B8121C, SFILTER_unpackxalfinit 0x82B81388 at 0x82B813A4 and SFILTER_unpackmtlfinit 0x82B85688 at 0x82B856A4. The audio MAP lists three separate functions for them (SFILTER_unpackxafrestore, SFILTER_unpackxalfrestore, SFILTER_unpackmtlfrestore): identical bodies, one linker fold. The source defines the three under the MAP's names, each stored at exactly the site that names it: SFILTER_unpackxafrestore by xafinit, SFILTER_unpackxalfrestore by xalfinit, SFILTER_unpackmtlfrestore by mtlfinit.",
-        "SFILTER_unpackmtlfrestore": ""
+        "SFILTER_unpackxafrestore": "SFILTER_unpackxafinit 0x82B81200 stores 0x82B7F560 at filter header +4 (0x82B8121C).",
+        "SFILTER_unpackmtlfrestore": "SFILTER_unpackmtlfinit 0x82B85688 stores 0x82B7F560 at filter header +4 (0x82B856A4).",
+        "SFILTER_unpackxapfrestore": "SFILTER_unpackxapfinit 0x82B815B8 stores the same restore word; the MAP lists ?SFILTER_unpackxapfrestore@@YAXPAX@Z."
       }
     },
     "0x824EF880": {
