@@ -46191,6 +46191,15 @@
       "caller": "0x8285DE10",
       "call_site": "0x8285DE78",
       "evidence": "DWARF CgsGuiModuleIO.h:40 declares AddGuiOutEvents(const GuiEventQueueTiny *) with an inline body. ARTIST 0x8285DC28 streams the same two header asserts at lines 285 / 286 (0x8285DCC0 / 0x8285DD20, file string 0x82036FD0) and appends the 256-event queue. The tree compiles it to the same 276 bytes: cmpaddr.py 100.0, calls_wrong 0, data_wrong 0. GuiModule::BridgeFromViewToOutput 0x8285DE10 calls it at 0x8285DE78."
+    },
+    "0x8284E0A0": {
+      "exported_name": "sub_8284E0A0",
+      "symbol": "CgsGui::ModelIO::InputBuffer::GetLoadRequests",
+      "size": 168,
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsModelModuleIO.cpp",
+      "caller": "0x8285F360",
+      "call_site": "0x8285F49C",
+      "evidence": "The const overload of the Model input buffer's GetLoadRequests (DWARF CgsModelModuleIO.h:151 const GuiEventQueueSmall * GetLoadRequests() const). ARTIST 0x8284E0A0 tests IOBuffer read-lock bit 4 and streams 'Not locked for reading' at CgsModelModuleIO.h:198 (0x8284E130, header path string), then returns this + 0x8014. The non-const overload 0x824F7490 (write-lock, h:214) is already named and exact. ModelModule::Update 0x8285F360 calls it at 0x8285F49C and passes the result to GuiResourceModuleIO::InputBuffer::AddResourceRequests."
     }
   },
   "native_leaf_functions": {
