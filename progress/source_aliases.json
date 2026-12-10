@@ -4505,10 +4505,10 @@
       "evidence": "The export truncates the name CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream. Of the 7 compiled native functions whose names extend it, only that one, compiled from src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp, equals this 44-byte function word for word outside its relocation fields. (Replaces an inert entry that named CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream.)"
     },
     "CgsSound::Playback::Aem": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::AemsVoiceCsisClass>::DoGetTypeName",
       "x360_address": "0x8268DD38",
-      "evidence": "Slot 0 of vtable 0x820AD9E4 whose slots 4-5 are EntityFixer<AemsVoiceCsisClass>::DoFixUp/DoFixDown; returns AemsVoiceCsisClass::SK_TYPE_NAME (the word GetEntity<AemsVoiceCsisClass> keys on)."
+      "byte_match": true,
+      "evidence": "Cut export name. Slot 0 of the fixer vtable 0x820AD9E4 (its first word is 0x8268DD38). The body loads the Name global 0x82FFBD90, written by the dynamic initializer at 0x82C658FC as MakeHash of '~AemsVoiceCsisClass~' (literal 0x820BA128): AemsVoiceCsisClass::SK_TYPE_NAME (DWARF CgsAemsDataStructures.h:42). Our EntityFixer<AemsVoiceCsisClass>::DoGetTypeName (src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsDataStructures.cpp) compares exact against this address (16 B)."
     },
     "CgsSound::Playback::Aems": {
       "symbol": "CgsSound::Playback::AemsFactory::Create",
@@ -4531,10 +4531,10 @@
       "evidence": "Handle<T>::operator* for the player-voice handle: asserts 'mpObject' at baked CgsHandle.h:305 (operator* declared at :303) and returns the pointee; AemsRWSampleFactory::CreateInstance passes the result to the AemsRWSamplePlayer ctor."
     },
     "CgsSound::Playback::Con": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoGetTypeName",
       "x360_address": "0x8268DB80",
-      "evidence": "Slot 0 of vtable 0x820AD5F8 whose slots 1-5 are EntityFixer<ContentType>::DoUnresolve..DoFixDown; returns by value the word every ContentType>:: fixer compares against (ContentType::SK_TYPE_NAME)."
+      "byte_match": true,
+      "evidence": "Cut export name. 0x8268DB80 is slot 0 of the fixer vtable 0x820AD5F8 (the fixer's constructor 0x82C64FD8 stores that vtable and links the fixer into IEntityFixer::spHead 0x82FFB9DC), and slot 0 of IEntityFixer is DoGetTypeName (DWARF CgsDataStructures.h:264; IEntityFixer::GetFixer 0x826809B0 calls it through the vtable). The body loads the Name global 0x830082F8, written by the dynamic initializer at 0x82C64FC4 as MakeHash of the literal '~ContentType~' (0x820B9C74): ContentType::SK_TYPE_NAME. Our EntityFixer<ContentType>::DoGetTypeName (src/GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp) compares exact against this address (16 B)."
     },
     "CgsSound::Playback::Envi": {
       "symbol": "CgsSound::Playback::Environment::Create",
@@ -4550,16 +4550,16 @@
       "evidence": "Handle<Environment>::operator->: asserts 'mpObject' at baked CgsHandle.h:287 and returns it; Module::Prepare calls it on mhEnvironment (+0x2258) for the environment size print."
     },
     "CgsSound::Playback::Fea": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoGetTypeName",
       "x360_address": "0x8268DBB0",
-      "evidence": "Slot 0 of vtable 0x820AD678 whose slots 1-5 are EntityFixer<FeatureSchema>::DoUnresolve..DoFixDown; returns FeatureSchema::SK_TYPE_NAME (the word GetEntity<FeatureSchema> keys on)."
+      "byte_match": true,
+      "evidence": "Cut export name. Slot 0 of the fixer vtable 0x820AD678 (constructor 0x82C650E8). The body loads the Name global 0x830083E8, written by the dynamic initializer at 0x82C650CC as MakeHash of '~FeatureSchema~' (literal 0x820B9CA8): FeatureSchema::SK_TYPE_NAME. Our EntityFixer<FeatureSchema>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
     },
     "CgsSound::Playback::Gen": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::GenericRwacFeatureImplementation>::DoGetTypeName",
       "x360_address": "0x8268DBF0",
-      "evidence": "Slot 0 of vtable 0x820AD7C8 whose slot 1 asserts 'GenericRwacFeatureImplementation::SK_TYPE_NAME == lEntity.GetTypeName()'; returns the word GetEntity<GenericRwacFeatureImplementation> keys on."
+      "byte_match": true,
+      "evidence": "Cut export name. Slot 0 of the fixer vtable 0x820AD7C8 (its first word is 0x8268DBF0). The body loads the Name global 0x83008368, written by the dynamic initializer at 0x82C6546C as MakeHash of '~GenericRwacFeatureImplementation~' (literal 0x820B9E8C): GenericRwacFeatureImplementation::SK_TYPE_NAME. Our EntityFixer<GenericRwacFeatureImplementation>::DoGetTypeName (src/GameShared/GameClasses/Sound/Playback/RWAC/CgsGenericRwacFactory.cpp) compares exact against this address (16 B)."
     },
     "CgsSound::Playback::GenericRwacFact": {
       "symbol": "CgsSound::Playback::GenericRwacFactory::GetFeatureImplementation",
@@ -4606,10 +4606,10 @@
       "evidence": "Handle<Environment>::operator=: Module::Prepare assigns the Environment::Create temp into mhEnvironment (+0x2258, DWARF Module::EnvironmentHandle) and Module::Release null-assigns it; acquire source, release old, store."
     },
     "CgsSound::Playback::Par": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ParameterSchema>::DoGetTypeName",
       "x360_address": "0x8268DB90",
-      "evidence": "Slot 0 of vtable 0x820AD610 whose slots 4-5 are EntityFixer<ParameterSchema>::DoFixUp/DoFixDown; returns ParameterSchema::SK_TYPE_NAME (the word GetEntity<ParameterSchema> keys on)."
+      "byte_match": true,
+      "evidence": "Cut export name. Slot 0 of the fixer vtable 0x820AD610 (constructor 0x82C65038). The body loads the Name global 0x830085EC, written by the dynamic initializer at 0x82C6501C as MakeHash of '~ParameterSchema~' (literal 0x820B9C84): ParameterSchema::SK_TYPE_NAME. Our EntityFixer<ParameterSchema>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
     },
     "CgsSound::Playback::S": {
       "symbol": "CgsSound::Playback::SplicerFactory::Create",
@@ -4618,10 +4618,10 @@
       "evidence": "Allocates 4*(entities+0x1C0)+data+strings through the environment allocator tagged 'SplicerFactory', runs SplicerFactory::SplicerFactory(env, spec), stores the sret handle and bumps the +4 refcount; Module::Prepare's mhSplicerFactory create."
     },
     "CgsSound::Playback::Slo": {
-      "symbol": "CgsSound::Playback::EntityFixer<T>::DoGetTypeName",
-      "file": "GameShared/GameClasses/Sound/Playback/CgsDataStructures.h",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::SlotSchema>::DoGetTypeName",
       "x360_address": "0x8268DBA0",
-      "evidence": "Slot 0 of vtable 0x820AD660 whose slots 1-5 are EntityFixer<SlotSchema>::DoUnresolve..DoFixDown; returns SlotSchema::SK_TYPE_NAME (the word GetEntity<SlotSchema> keys on)."
+      "byte_match": true,
+      "evidence": "Cut export name. Slot 0 of the fixer vtable 0x820AD660 (constructor 0x82C65090). The body loads the Name global 0x82FFBD7C, written by the dynamic initializer at 0x82C65074 as MakeHash of '~SlotSchema~' (literal 0x820B9C98): SlotSchema::SK_TYPE_NAME. Our EntityFixer<SlotSchema>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
     },
     "RealmcCore::MessagePtr,clas": {
       "symbol": "RealmcCore::MessageList::DoCreateNode",
@@ -46200,6 +46200,30 @@
       "caller": "0x8285F360",
       "call_site": "0x8285F49C",
       "evidence": "The const overload of the Model input buffer's GetLoadRequests (DWARF CgsModelModuleIO.h:151 const GuiEventQueueSmall * GetLoadRequests() const). ARTIST 0x8284E0A0 tests IOBuffer read-lock bit 4 and streams 'Not locked for reading' at CgsModelModuleIO.h:198 (0x8284E130, header path string), then returns this + 0x8014. The non-const overload 0x824F7490 (write-lock, h:214) is already named and exact. ModelModule::Update 0x8285F360 calls it at 0x8285F49C and passes the result to GuiResourceModuleIO::InputBuffer::AddResourceRequests."
+    },
+    "0x8268DBC0": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoGetTypeName",
+      "size": 0,
+      "evidence": "Export hole (leaf, no unwind extent). Slot 0 of the fixer vtable 0x820AD690 (the constructor 0x82C65140 stores it and links the fixer into spHead 0x82FFB9DC); slot 0 of IEntityFixer is DoGetTypeName (DWARF CgsDataStructures.h:264). The body loads the Name global 0x83008280, written by the dynamic initializer at 0x82C65124 as MakeHash of '~VoiceSchema~' (literal 0x820B9CB8): VoiceSchema::SK_TYPE_NAME. Our EntityFixer<VoiceSchema>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
+    },
+    "0x8268DBD0": {
+      "exported_name": "sub_8268DBD0",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoGetTypeName",
+      "size": 16,
+      "evidence": "Unnamed export (a sub_ row, leaf). Slot 0 of the fixer vtable 0x820AD6A8 (constructor 0x82C65198). The body loads the Name global 0x830086A8, written by the dynamic initializer at 0x82C6517C as MakeHash of '~VoiceSpec~' (literal 0x820B9CC8): VoiceSpec::SK_TYPE_NAME. Our EntityFixer<VoiceSpec>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
+    },
+    "0x8268DBE0": {
+      "exported_name": "sub_8268DBE0",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentSpec>::DoGetTypeName",
+      "size": 16,
+      "evidence": "Unnamed export (a sub_ row, leaf). Slot 0 of the fixer vtable 0x820AD6C0 (constructor 0x82C651F0). The body loads the Name global 0x830080B8, written by the dynamic initializer at 0x82C651D4 as MakeHash of '~ContentSpec~' (literal 0x820B9CD4): ContentSpec::SK_TYPE_NAME. Our EntityFixer<ContentSpec>::DoGetTypeName (src/GameShared/GameClasses/Sound/Playback/CgsContentSpecFixer.cpp:24) compares exact against this address (16 B)."
+    },
+    "0x8268DD28": {
+      "exported_name": "sub_8268DD28",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentClass>::DoGetTypeName",
+      "size": 16,
+      "evidence": "Unnamed export (a sub_ row, leaf). Slot 0 of the fixer vtable 0x820AD5E0 (constructor 0x82C64F88). The body loads the Name global 0x82FFBD78, written by the dynamic initializer at 0x82C64F6C as MakeHash of '~ContentClass~' (literal 0x820B9C64): ContentClass::SK_TYPE_NAME. Our EntityFixer<ContentClass>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
     }
   },
   "native_leaf_functions": {
