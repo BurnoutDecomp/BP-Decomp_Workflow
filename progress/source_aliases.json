@@ -45221,6 +45221,33 @@
       "caller": "0x82B32F88",
       "call_site": "0x82B33008",
       "evidence": "DWARF core/source/lobby/lobbyapiutil.c:411 extern void LobbyApiExtractUserSetMember(LobbyApiUserSetMemberT*, const char*), between LobbyApiExtractUserSet (:380, ARTIST 0x82B34170, named) and LobbyApiColor (:443, 0x82B34400, named). ARTIST's +usm handler 0x82B32F88 calls it at 0x82B33008 with the freshly allocated member. Ours compares exact against the 300-byte extent."
+    },
+    "0x82B41C28": {
+      "exported_name": "sub_82B41C28",
+      "symbol": "_Multiply",
+      "size": 544,
+      "tu": "vendor/dirtysdk/src/x360/cryptrsa.c",
+      "caller": "0x82B41EF0",
+      "call_site": "0x82B41FA4",
+      "evidence": "DirtySDK cryptrsa.c static _Multiply(u16* pResult, s32 iWidth, u16* pMul1, u16* pMul2, u16* pMod): DWARF core/source/crypt/cryptrsa.c:188 lists iCount, iCarry, Temp1[256], Temp2[256], pCur, pAlt, with _Addition (:78), _Subtract (:118) and _BitTest (:157) inlined. ARTIST calls it from _Exponentiate (0x82B41EF0: bl at 0x82B41FA4 and 0x82B41FBC). Our _Multiply in vendor/dirtysdk/src/x360/cryptrsa.c compiles to the same 544 bytes (compared by address: exact)."
+    },
+    "0x82B41E48": {
+      "exported_name": "sub_82B41E48",
+      "symbol": "_ToWords",
+      "size": 164,
+      "tu": "vendor/dirtysdk/src/x360/cryptrsa.c",
+      "caller": "0x82B41EF0",
+      "call_site": "0x82B41F18",
+      "evidence": "DirtySDK cryptrsa.c static _ToWords(u16* pResult, s32 iWidth, const u8* pSource, s32 iLength): DWARF core/source/crypt/cryptrsa.c:250 lists iFullWordCount and iWordCount; it sits between _Multiply (:188) and _FromWords (:295). ARTIST calls it from _Exponentiate (0x82B41EF0: bl at 0x82B41F18 and 0x82B41F2C). Our _ToWords compiles to the same 164 bytes (compared by address: exact)."
+    },
+    "0x82B41EF0": {
+      "exported_name": null,
+      "symbol": "_Exponentiate",
+      "size": 768,
+      "tu": "vendor/dirtysdk/src/x360/cryptrsa.c",
+      "caller": "0x82B42310",
+      "call_site": "0x82B42324",
+      "evidence": "DirtySDK cryptrsa.c static _Exponentiate(u8* pResult, u8* pPowerof, const u8* pModulus, s32 iModSize, const u8* pExponent, s32 iExpSize): DWARF core/source/crypt/cryptrsa.c:331 lists iIndex, iWidth, uExponent, Modulus[256], Powerof[256], Accumul[256]. ARTIST's CryptRSAEncrypt (0x82B42310, named, DWARF :534) tail-calls it (b at 0x82B42324). Our _Exponentiate compiles to the same 768 bytes (compared by address: exact)."
     }
   },
   "native_leaf_functions": {
