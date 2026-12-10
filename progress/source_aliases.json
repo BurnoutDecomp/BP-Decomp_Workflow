@@ -16,6 +16,49 @@
     }
   },
   "folded_functions": {
+    "0x82B7A888": {
+      "exported_name": "Snd::CSign8IntDecS16::SetState",
+      "aliases": {
+        "Snd::CSign16IntDecS16::SetState": "src/SDKs/EATech/include/snd/CSign16IntDecS16.cpp",
+        "Snd::CSign16BigIntDecS16::SetState": "src/SDKs/EATech/include/snd/CSign16BigIntDecS16.cpp",
+        "Snd::CUnSign8IntDecS16::SetState": "src/SDKs/EATech/include/snd/CUnSign8IntDecS16.cpp",
+        "Snd::CSign24bIntDecS16::SetState": "src/SDKs/EATech/include/snd/CSign24bIntDecS16.cpp",
+        "Snd::CSign24IntDecS16::SetState": "src/SDKs/EATech/include/snd/CSign24IntDecS16.cpp"
+      },
+      "call_evidence": {
+        "Snd::CSign16IntDecS16::SetState": "The six decoder classes' vtables (0x82156550 .. 0x821565A0, stride 0x10) all hold 0x82B7A888 in slot 2 (SetState): `lhz r11,0(r4) ; sth r11,0x14(r3) ; blr`. The X360 audio PDB declares `virtual SetState void (short *)` in every class; one body, folded.",
+        "Snd::CSign16BigIntDecS16::SetState": "Same vtable slot 2: 0x82B7A888.",
+        "Snd::CUnSign8IntDecS16::SetState": "Same vtable slot 2: 0x82B7A888.",
+        "Snd::CSign24bIntDecS16::SetState": "Same vtable slot 2: 0x82B7A888.",
+        "Snd::CSign24IntDecS16::SetState": "Same vtable slot 2: 0x82B7A888."
+      }
+    },
+    "0x82B7A7A0": {
+      "exported_name": "Snd::CSign24IntDecS16::Feed",
+      "aliases": {
+        "Snd::CSign16IntDecS16::Feed": "src/SDKs/EATech/include/snd/CSign16IntDecS16.cpp",
+        "Snd::CSign16BigIntDecS16::Feed": "src/SDKs/EATech/include/snd/CSign16BigIntDecS16.cpp",
+        "Snd::CUnSign8IntDecS16::Feed": "src/SDKs/EATech/include/snd/CUnSign8IntDecS16.cpp",
+        "Snd::CSign24bIntDecS16::Feed": "src/SDKs/EATech/include/snd/CSign24bIntDecS16.cpp",
+        "Snd::CSign8IntDecS16::Feed": "src/SDKs/EATech/include/snd/CSign8IntDecS16.cpp"
+      },
+      "call_evidence": {
+        "Snd::CSign16IntDecS16::Feed": "The six decoder classes' vtables (0x82156550, 0x82156560, 0x82156570, 0x82156580, 0x82156590, 0x821565A0) all hold 0x82B7A7A0 in slot 0 (Feed). The X360 audio PDB declares `virtual Feed int (void *, int, int)` in every class of the family; one 52-byte body, folded.",
+        "Snd::CSign16BigIntDecS16::Feed": "Same vtable slot 0 (0x82156560 / 0x82156570 family): 0x82B7A7A0.",
+        "Snd::CUnSign8IntDecS16::Feed": "Same vtable slot 0: 0x82B7A7A0.",
+        "Snd::CSign24bIntDecS16::Feed": "Same vtable slot 0: 0x82B7A7A0.",
+        "Snd::CSign8IntDecS16::Feed": "Same vtable slot 0: 0x82B7A7A0."
+      }
+    },
+    "0x82B73C40": {
+      "exported_name": "Snd9::waveGetCurPosInTime",
+      "aliases": {
+        "Snd9::aiffGetCurPosInTime": "src/SDKs/EATech/include/snd/snd9_player.cpp"
+      },
+      "call_evidence": {
+        "Snd9::aiffGetCurPosInTime": "ARTIST's aiff driver table (0x82F87E6C) holds 0x82B73C40 at 0x82F87E9C (slot GetCurPosInTime, +0x30) and the wave driver table (0x82F88028) holds the same word at 0x82F88058: one 64-byte body (`lwa +8` the samples played, `lhz +0x8C` the sample format's rate, both converted and divided; the two player states keep them at the same offsets). The audio MAP lists ?aiffGetCurPosInTime@Snd9@@YA?AW4Result@1@PAXPAM@Z and ?waveGetCurPosInTime@... as separate functions, so the linker folded identical bodies. The source defines both with the one body."
+      }
+    },
     "0x82B734C0": {
       "exported_name": "Snd9::aiffGetStatus",
       "aliases": {
@@ -45248,6 +45291,30 @@
       "caller": "0x82B42310",
       "call_site": "0x82B42324",
       "evidence": "DirtySDK cryptrsa.c static _Exponentiate(u8* pResult, u8* pPowerof, const u8* pModulus, s32 iModSize, const u8* pExponent, s32 iExpSize): DWARF core/source/crypt/cryptrsa.c:331 lists iIndex, iWidth, uExponent, Modulus[256], Powerof[256], Accumul[256]. ARTIST's CryptRSAEncrypt (0x82B42310, named, DWARF :534) tail-calls it (b at 0x82B42324). Our _Exponentiate compiles to the same 768 bytes (compared by address: exact)."
+    },
+    "0x82B81870": {
+      "exported_name": null,
+      "symbol": "Snd9::aiffStop",
+      "size": 312,
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "evidence": "The word 0x82B81870 sits at 0x82F87E7C in the aiff player's driver table (the audio MAP's Snd9::aiffdriver, a Snd9::PlayerDriver of 0x3C bytes at 0x82F87E6C: PlayMem 0x82B83160, PlayFile 0x82B82B58, Pause 0x82B7FB88, Resume 0x82B7FBC8, then slot +0x10 = this body, SetDry 0x82B819A8, ...). The wave table (0x82F88028) holds waveStop 0x82B82028 in the same slot (+0x10), and the PDB's PlayerDriver declares Stop between Resume and SetDry. The body is waveStop's with the aiff state (firstFrame +0x98, packetHandle +0xA4, pPreBufferChunk +0xC4): stop the voice through SNDPKTPLAY_stop, drop the channel through SNDPKTPLAY_destroy, give back the stream's chunks and the coda buffers through aiffFilePacketRelease 0x82B7D8B0 and free the state. The audio MAP lists ?aiffStop@Snd9@@YA?AW4Result@1@PAX@Z between aiffPlayFile and aiffPlayMem. Our copy compares exact by address (312 B, 0 wrong calls)."
+    },
+    "0x82B7D950": {
+      "exported_name": null,
+      "symbol": "Snd9::aiffMemPacketRelease",
+      "size": 424,
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "caller": "Snd9::aiffPlayMem 0x82B83160",
+      "evidence": "aiffPlayMem 0x82B83160 loads 0x82B7D950 (lis 0x82B8 at 0x82B831B8, addi -0x26b0 at 0x82B831C4) as the packet-released callback of its SNDPKTPLAY_create call (0x82B83214), exactly as aiffPlayFile 0x82B82B58 loads aiffFilePacketRelease 0x82B7D8B0; the body re-feeds the decoder from the memory image (pMem +0xA0, memSize +0x9C) and resubmits the packet, the memory twin of aiffFilePacketRelease. The audio MAP lists ?aiffMemPacketRelease@Snd9@@YAXPAX0@Z directly after aiffPlayMem. Our copy compares exact by address (424 B, 0 wrong calls)."
+    },
+    "0x82B7E350": {
+      "exported_name": null,
+      "symbol": "SNDPKTPLAY_destroy",
+      "size": 96,
+      "tu": "src/SDKs/EATech/include/snd/sndpacket.cpp",
+      "caller": "Snd9::waveStop 0x82B82028",
+      "call_site": "0x82B8209C",
+      "evidence": "waveStop 0x82B82028 (and aiffStop 0x82B81870, mp3Stop 0x82B81DD8) call 0x82B7E350 with the packet handle straight after SNDPKTPLAY_stop 0x82B80010, the stop / destroy pair of the packet player; the body takes the system lock, clears sndpps.ppc[handle] (0x83277C14 + 4 * handle, the table SNDPKTPLAY_create 0x82B7E290 fills) and returns 0. The audio MAP lists ?SNDPKTPLAY_destroy@@YAHH@Z right after ?SNDPKTPLAY_stop@@YAHH@Z. Our copy compares exact by address (96 B, 0 wrong calls)."
     }
   },
   "native_leaf_functions": {
