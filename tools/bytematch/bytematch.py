@@ -281,7 +281,14 @@ def measure_object(path, artist):
             for address in candidates:
                 size, _ = artist.size(address)
                 if size:
-                    trials.append((compare(fn, obj, artist, address, size), fn, address))
+                    result = compare(fn, obj, artist, address, size)
+                    # A C++ symbol (`?strstr@@YAPADPADPBD@Z`, <cstring>'s inline overload) is not the C library
+                    # function of the same name: the archive symbol is `strstr`. Where its bytes are not the
+                    # library's either, it is a function of its own, not a failed attempt at that one. (Equal
+                    # bytes still pair: a folded body, e.g. a bare `blr`, is one function under several names.)
+                    if result.status != "exact" and fn.symbol.startswith("?") and address in artist.c_linkage:
+                        continue
+                    trials.append((result, fn, address))
         trials.sort(key=lambda t: (t[0].status != "exact", -t[0].score, t[2]))
         taken_fn, taken_addr = set(), set()
         for result, fn, address in trials:
@@ -971,7 +978,9 @@ def universe(args):
     meta = {"generated_at": ledger.now_iso(), "functions": len(rows), "categories": dict(counts),
             "sizes": dict(sizes_from), "xdk": "6534.4", "compiler": compiler_version(xdk),
             "pack_sha256": hashlib.sha256((REPO / "progress/asmaudit_artist.json.gz").read_bytes()).hexdigest(),
-            "providers": {"%08X" % a: f"{p['lib']}:{p['member']}" for a, p in sorted(provided.items())}}
+            "providers": {"%08X" % a: f"{p['lib']}:{p['member']}" for a, p in sorted(provided.items())},
+            # measure_object pairs a C++ symbol with these only where its bytes are the library's: the archive symbol is C
+            "c_linkage": ["%08X" % a for a, p in sorted(provided.items()) if not p["symbol"].startswith("?")]}
     ledger.write_universe({"meta": meta, "functions": rows})
     print(json.dumps({k: v for k, v in meta.items() if k != "providers"}, indent=1))
 

@@ -9,6 +9,12 @@ functions are only claimed when the names confirm which one.
 
 The result also checks the toolchain: if ARTIST's CRT matches XDK 6534's libcMT byte
 for byte, that is the SDK release the game was linked against.
+
+A library symbol can cover more or less than the ARTIST function that holds its bytes, so
+`library_extents` also offers the spans the library's own metadata marks out (its primary
+unwind record, a later named label); each is compared in full, never trimmed to fit, and
+needs the names to agree. The ARTIST side is likewise measured to the function's own end:
+`Artist.size` leaves out the next function's exception header that IDA counts with a leaf.
 """
 from __future__ import annotations
 
@@ -389,6 +395,30 @@ def _verify_linker_imports(artist, lib_dir, claims):
     return found
 
 
+def library_extents(obj, fn, entry, sizes):
+    """(body, cut) for every extent of a library routine that ARTIST may export as a function of its own.
+
+    The whole routine first. Then the shorter spans the XDK's own metadata marks out, where ARTIST
+    exports less than the archive's symbol covers (each is read from the archive, never trimmed to fit):
+    - the routine's primary unwind record. The archive symbol runs on into the next function's two-word
+      header or into the funclet that has its own record (`cut` is ""), so the record's length is the body;
+    - a later named label of the same section (`cut` is its symbol): ARTIST exports `_NLG_Notify` and
+      `__NLG_Dispatch`, `__savevmx` and `__savevmx_64`, where the archive has one symbol per label.
+    """
+    yield fn, None
+    whole = len(fn.code)
+    records = None if entry else function_unwind_records(fn, obj)
+    if records and 0 in records and records[0] >> 30 in (1, 3):
+        length = ((records[0] >> 8) & 0x3FFFFF) * 4
+        if 0 < length < whole and length in sizes:
+            yield obj.slice(fn, length), ""
+    limit = len(obj.sections[fn.section].data) - fn.offset
+    for offset, name in obj.labels(fn.section):
+        length = offset - fn.offset
+        if 0 < length <= limit and length != whole and length in sizes:
+            yield obj.slice(fn, length), name
+
+
 def matching_provider_names(artist, provided):
     """Drop archive guesses contradicted by an independently recovered function name."""
     return {address: proof for address, proof in provided.items()
@@ -421,34 +451,36 @@ def identify(artist: Artist, lib_dir, log=print):
         if lib != current:
             current = lib
             log(f"sdk: {lib} ({seen} library functions so far, {len(claims)} ARTIST functions claimed)")
-        if len(fn.code) not in by_size:
-            continue
-        head_relocated = any(r.offset == 0 and r.type not in (0x00, 0x12) for r in fn.relocs)
-        candidates = by_size[len(fn.code)] if head_relocated else by_head.get((len(fn.code), fn.code[:4]), ())
-        if not candidates:
-            continue
-        name = normal_name(demangle(fn.symbol))
-        hits = []
-        for address in candidates:
-            result = compare(fn, obj, artist, address, len(fn.code), fuzzy=False)
-            if result.status == "exact":
-                hits.append((address, artist.name_at(address)))
-        if not hits:
-            continue
-        named = {
-            a: 2 if n is not None and normal_name(n) == name else 1
-            for a, n in hits if artist.matches_name(a, name)
-        }
-        if named:
-            chosen = named
-        elif entry:
-            continue   # an assembly entry point is claimed only where the names agree
-        elif len(hits) == 1 and len(fn.code) > TINY:
-            chosen = [hits[0][0]]
-        else:
-            continue
-        for address in chosen:
-            claims[address][(lib, member, fn.symbol)] = named.get(address, 0)
+        for body, cut in library_extents(obj, fn, entry, by_size):
+            length = len(body.code)
+            head_relocated = any(r.offset == 0 and r.type not in (0x00, 0x12) for r in body.relocs)
+            candidates = by_size.get(length, ()) if head_relocated else by_head.get((length, body.code[:4]), ())
+            if not candidates:
+                continue
+            name = normal_name(demangle(fn.symbol))
+            hits = []
+            for address in candidates:
+                result = compare(body, obj, artist, address, length, fuzzy=False)
+                if result.status == "exact":
+                    hits.append((address, artist.name_at(address)))
+            if not hits:
+                continue
+            named = {
+                a: 2 if n is not None and normal_name(n) == name else 1
+                for a, n in hits
+                # a label cut also needs ARTIST to name the function after it like the label
+                if artist.matches_name(a, name) and (not cut or artist.matches_name(a + length, demangle(cut)))
+            }
+            if named:
+                chosen = named
+            elif entry or body is not fn:
+                continue   # an entry point or a cut span is claimed only where the names agree
+            elif len(hits) == 1 and length > TINY:
+                chosen = [hits[0][0]]
+            else:
+                continue
+            for address in chosen:
+                claims[address][(lib, member, fn.symbol)] = named.get(address, 0)
     log(f"sdk: {seen} library functions scanned, {len(claims)} ARTIST functions provided")
     out = {}
     for address, (ordinal, module) in stubs.items():

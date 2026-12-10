@@ -178,6 +178,26 @@ class ObjectFile:
         return out
 
 
+    def slice(self, fn, length):
+        """`fn` cut to its first `length` bytes, read from its section (an entry point's own code
+        stops at the next label, so a longer span needs the section), with the relocations inside."""
+        section = self.sections[fn.section]
+        start = fn.offset
+        relocs = [Reloc(r.offset - start, r.symbol, r.type) for r in section.relocs
+                  if start <= r.offset < start + length]
+        return Function(fn.symbol, section.data[start:start + length], relocs, fn.section, start, fn.static)
+
+    def labels(self, section):
+        """[(byte offset, name)] of a code section's named symbols, in offset order: the places a
+        library routine can end or be entered. Assembler labels (`.bf`, `$LN12`) are not named symbols."""
+        cache = self.__dict__.setdefault("_labels", {})
+        if section not in cache:
+            cache[section] = sorted(
+                (sym.value, sym.name) for sym in self.symbols.values()
+                if sym.section == section and sym.storage in (CLASS_EXTERNAL, CLASS_STATIC)
+                and not sym.name.startswith((".", "$")))
+        return cache[section]
+
     def entry_points(self):
         """External code symbols without the function type: entry points into hand-written
         assembly (the CRT's __savegprlr_N / __restgprlr_N / __savevmx_N ... helpers). Each

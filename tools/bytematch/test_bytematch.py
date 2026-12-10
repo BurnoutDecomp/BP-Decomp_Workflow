@@ -192,6 +192,7 @@ class FakeArtist(Artist):
                 self.memory[address + 4 * i] = struct.pack(">I", w)
         super().__init__(pack=pack, read=self._read_memory)
         self._extents = {}
+        self._exception_extents = {}
 
     def _read_memory(self, address, length):
         out = b""
@@ -2056,3 +2057,145 @@ def test_data_address_outside_code_stays_unchecked():
     art = FakeArtist([(address, "F", words)])
     result = compare(obj.functions()[0], obj, art, address, 12)
     assert result.status == "exact" and result.data_unchecked == 1 and not result.code_refs_checked
+
+
+# ---- crt lane, round 1: XDK library functions the scan did not recognise (2026-12-10) ----------------
+
+def test_ida_size_drops_the_exception_header_of_the_next_function():
+    # ARTIST's CRT leaves (toupper, clearerr, _unlock, ...) are followed by a function with a scope
+    # table. The XDK puts that function's two-word header (handler, table) right before it, and the
+    # export's extent swallows it, so the library body (without the header) never matched in size.
+    leaf, following, handler = 0x82100000, 0x82100014, 0x82100100
+
+    def build(handler_name="__C_specific_handler", last=BLR, framed=True):
+        art = FakeArtist([(leaf, "Leaf", [0x38600000, last, 0, handler, artist.RDATA_START]),
+                          (following, "Framed", [0x7D8802A6, BLR]),
+                          (handler, handler_name, [BLR])])
+        art._exception_extents = {following: 8} if framed else {}
+        return art
+
+    assert build().size(leaf) == (8, "ida")
+    assert build(last=0x48000010).size(leaf) == (8, "ida")           # a tail branch ends a body too
+    assert build("__CxxFrameHandler").size(leaf) == (8, "ida")
+    assert build("SomethingElse").size(leaf) == (20, "ida")           # the first word is not a handler
+    assert build(framed=False).size(leaf) == (20, "ida")              # the next function has no handler record
+    assert build(last=0x38600001).size(leaf) == (20, "ida")           # the body does not end where the header begins
+
+
+def _labeled_object(words, symbols, unwind=()):
+    """One code section holding `words`, with symbols [(name, byte offset, is_function)] and, when
+    `unwind` ([(symbol name, addend, flags)]) is given, a .pdata section relocated against them."""
+    code = struct.pack(">%dI" % len(words), *words)
+    names = [name for name, _, _ in symbols]
+    strtab, symtab = b"", b""
+    for name, offset, is_function in symbols:
+        raw = name.encode()
+        if len(raw) <= 8:
+            field = raw.ljust(8, b"\0")
+        else:
+            field = struct.pack("<II", 0, 4 + len(strtab))
+            strtab += raw + b"\0"
+        symtab += field + struct.pack("<IhHBB", offset, 1, 0x20 if is_function else 0, coff.CLASS_EXTERNAL, 0)
+    pdata = b"".join(struct.pack(">II", addend, flags) for _, addend, flags in unwind)
+    relocs = b"".join(struct.pack("<IIH", 8 * i, names.index(name), coff.REL_ADDR32)
+                      for i, (name, _, _) in enumerate(unwind))
+    nsec = 2 if unwind else 1
+    code_at = 20 + 40 * nsec
+    pdata_at = code_at + len(code)
+    reloc_at = pdata_at + len(pdata)
+    sections = b".text\0\0\0" + struct.pack("<IIIIIIHHI", 0, 0, len(code), code_at, 0, 0, 0, 0,
+                                           coff.SCN_CNT_CODE | 0x60000000)
+    if unwind:
+        sections += b".pdata\0\0" + struct.pack("<IIIIIIHHI", 0, 0, len(pdata), pdata_at, reloc_at, 0,
+                                               len(unwind), 0, 0x40000040)
+    symptr = reloc_at + len(relocs)
+    head = struct.pack("<HHIIIHH", coff.MACHINE_PPCBE, nsec, 0, symptr, len(symbols), 0, 0)
+    return head + sections + code + pdata + relocs + symtab + struct.pack("<I", 4 + len(strtab)) + strtab
+
+
+def _scan(monkeypatch, tmp_path, art, obj, members):
+    monkeypatch.setattr(sdk, "library_functions", lambda *_, **__: [
+        ("a.lib", "m.obj", obj, fn, entry) for fn, entry in members])
+    return sdk.identify(art, tmp_path, log=lambda _: None)
+
+
+def test_identify_cuts_a_library_function_at_its_primary_unwind_record(monkeypatch, tmp_path):
+    # mainCRTStartup: the archive function runs on into its 36-byte funclet (a second unwind record),
+    # while ARTIST exports the primary body alone. The library's own record gives the length.
+    address = 0x82100000
+    primary = [0x38600001, 0x38800002, 0x38A00003, BLR]
+    funclet = [0x38600009, BLR]
+    flags = (3 << 30) | (len(primary) << 8)
+    obj = coff.ObjectFile(_labeled_object(primary + funclet, [("Main", 0, True)], unwind=[("Main", 0, flags)]))
+    fn, = obj.functions()
+    assert len(fn.code) == 4 * len(primary + funclet)
+    providers = _scan(monkeypatch, tmp_path, FakeArtist([(address, "Main", primary)]), obj, [(fn, False)])
+    assert providers[address]["symbol"] == "Main"
+    # the names must still agree, and the bytes must still be the library's
+    assert not _scan(monkeypatch, tmp_path, FakeArtist([(address, "Other", primary)]), obj, [(fn, False)])
+    changed = [primary[0] + 1, *primary[1:]]
+    assert not _scan(monkeypatch, tmp_path, FakeArtist([(address, "Main", changed)]), obj, [(fn, False)])
+    # no unwind record: the whole function is the only extent
+    plain = coff.ObjectFile(_labeled_object(primary + funclet, [("Main", 0, True)]))
+    assert not _scan(monkeypatch, tmp_path, FakeArtist([(address, "Main", primary)]), plain,
+                     [(plain.functions()[0], False)])
+
+
+def test_identify_cuts_a_library_function_at_a_label_artist_names(monkeypatch, tmp_path):
+    # _NLG_Notify ends where the entry label __NLG_Dispatch begins; ARTIST exports both. The cut counts
+    # only where ARTIST names the function that follows it like the label (so a stray body match cannot cut).
+    address = 0x82100000
+    words = [0x38600001, 0x38800002, BLR]
+    obj = coff.ObjectFile(_labeled_object(words, [("Notify", 0, True), ("Dispatch", 8, False)]))
+    notify, = obj.functions()
+    dispatch, = obj.entry_points()
+    assert len(notify.code) == 12 and len(dispatch.code) == 4
+    members = [(notify, False), (dispatch, True)]
+    both = FakeArtist([(address, "Notify", words[:2]), (address + 8, "Dispatch", words[2:])])
+    providers = _scan(monkeypatch, tmp_path, both, obj, members)
+    assert set(providers) == {address, address + 8}
+    other = FakeArtist([(address, "Notify", words[:2]), (address + 8, "Other", words[2:])])
+    assert address not in _scan(monkeypatch, tmp_path, other, obj, members)
+    unnamed = FakeArtist([(address, "Notify", words[:2]), (address + 8, "sub_82100008", words[2:])])
+    assert address not in _scan(monkeypatch, tmp_path, unnamed, obj, members)
+
+
+def test_identify_cuts_an_entry_point_at_a_later_label(monkeypatch, tmp_path):
+    # __restvmx_14 spans the restores of v14..v31 before the label __restvmx_64; an entry point runs
+    # to the next label in the archive, so its own extent is shorter than ARTIST's row.
+    address = 0x82100000
+    words = [0x38600001, 0x38800002, 0x38A00003, 0x38C00004, BLR]
+    obj = coff.ObjectFile(_labeled_object(words, [("Rest_14", 0, False), ("Rest_15", 4, False),
+                                                  ("Rest_64", 12, False)]))
+    entries = {fn.symbol: fn for fn in obj.entry_points()}
+    art = FakeArtist([(address, "Rest_14", words[:3]), (address + 12, "Rest_64", words[3:])])
+    providers = _scan(monkeypatch, tmp_path, art, obj, [(fn, True) for fn in entries.values()])
+    assert providers[address]["symbol"] == "Rest_14"
+    assert providers[address + 12]["symbol"] == "Rest_64"
+
+
+def test_measure_does_not_pair_a_cpp_overload_with_a_c_library_function(monkeypatch, tmp_path):
+    # <cstring>'s `char *strstr(char *, const char *)` is a 4-byte inline overload that branches to the C
+    # library's strstr. Its decorated name differs from the archive symbol `strstr`, so it is not that
+    # function; pairing them by the demangled name scored the overload 0.0 against the library body.
+    from bytematch import measure_object
+
+    address = 0x82100000
+    body = [0x38600001, 0x38800002, BLR]
+    monkeypatch.setattr(artist, "demangle", lambda symbol: "strstr" if symbol.lstrip("?").startswith("strstr") else symbol)
+    art = FakeArtist([(address, "strstr", body)])
+    art._c_linkage = frozenset({address})
+    path = tmp_path / "overload.obj"
+    path.write_bytes(make_object([("?strstr@@YAPADPADPBD@Z", [0x48000000], [(0, "strstr", coff.REL_REL24)])]))
+    row, = measure_object(path, art)
+    assert row["status"] == "unpaired"
+    path.write_bytes(make_object([("strstr", body, [])]))      # the C function itself (extern "C") still pairs
+    row, = measure_object(path, art)
+    assert row["status"] == "exact" and row["artist"] == f"{address:08X}"
+    path.write_bytes(make_object([("?strstr@@YAPADPADPBD@Z", body, [])]))   # equal bytes (a folded body) still pair
+    row, = measure_object(path, art)
+    assert row["status"] == "exact" and row["artist"] == f"{address:08X}"
+    art._c_linkage = frozenset()                              # not a C library function: pairs as before
+    path.write_bytes(make_object([("?strstr@@YAPADPADPBD@Z", [0x48000000], [(0, "strstr", coff.REL_REL24)])]))
+    row, = measure_object(path, art)
+    assert row["status"] == "nonmatching" and row["artist"] == f"{address:08X}"

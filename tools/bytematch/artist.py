@@ -43,6 +43,8 @@ CRT_LEAF_EXTENDED_OPS = {0x7C00040E, 0x7C00044E, 0x7C0000A6, 0x7C000164,
                          0x7C000028, 0x7C00012D, 0x7C0003A6}
 BLR = 0x4E800020
 BCTR = 0x4E800420
+# The two handlers whose `.long handler, .long table` header the XDK places right before a function.
+EXCEPTION_HANDLER_NAMES = frozenset({"__C_specific_handler", "__CxxFrameHandler"})
 # Witness fields of a native leaf that a `native_leaf_splits` part may not carry.
 NATIVE_SPLIT_FOREIGN_KEYS = frozenset({
     "crt_slot", "vtable_slots", "function_table_slots", "fallthrough", "table_entry",
@@ -251,6 +253,7 @@ class Artist:
         self.sdk_leaves = {}
         self.leaf_extents = {}
         self._extents = None
+        self._exception_extents = None
         self._trimmed = {}
         identities = {}
         leaves = {}
@@ -361,6 +364,29 @@ class Artist:
             self._extents = packed_extents(self.read(PDATA_START, PDATA_END - PDATA_START))
         return self._extents
 
+    @property
+    def exception_extents(self):
+        """{function address: length} of the functions that carry an exception handler (kind 3 records)."""
+        if self._exception_extents is None:
+            self._exception_extents = packed_extents(self.read(PDATA_START, PDATA_END - PDATA_START), record_kind=3)
+        return self._exception_extents
+
+    _c_linkage = None
+
+    @property
+    def c_linkage(self):
+        """Addresses of the ARTIST functions the XDK's libraries provide under an undecorated (C) archive
+        symbol, from the universe (`work match universe` records them). No C++ symbol is such a function."""
+        if self._c_linkage is None:
+            from ledger import UNIVERSE
+
+            try:
+                with gzip.open(UNIVERSE, "rt", encoding="utf-8") as fh:
+                    self._c_linkage = frozenset(int(a, 16) for a in json.load(fh)["meta"].get("c_linkage", ()))
+            except (OSError, ValueError, KeyError):
+                self._c_linkage = frozenset()
+        return self._c_linkage
+
     def _group_native_exception_functions(self, proofs):
         """Attach only explicitly attested, independently catalogued C scope funclets."""
         pdata = self.bytes(PDATA_START, PDATA_END - PDATA_START)
@@ -394,7 +420,7 @@ class Artist:
                 size = preceding_leaf["size"]
                 padding = address - 8 - leaf - size
                 if (self.name_at(leaf) != preceding_leaf["symbol"]
-                        or self.size(leaf) != (address - leaf, "ida")
+                        or self.size(leaf) not in ((address - leaf, "ida"), (size, "ida"))
                         or size <= 0 or (leaf | size | padding) % 4 or not 0 <= padding < 16):
                     raise ValueError(f"Native exception function {address:08X} has an incompatible preceding leaf")
                 body = self.bytes(leaf, size + padding)
@@ -923,11 +949,31 @@ class Artist:
                 data = self.bytes(address, size)
             except KeyError:
                 data = b""
-            trimmed = size
+            trimmed = self._before_next_header(address, size, data)
             while trimmed > 4 and data[trimmed - 4:trimmed] == b"\0\0\0\0":
                 trimmed -= 4
             self._trimmed[address] = trimmed
         return trimmed, "ida"
+
+    def _before_next_header(self, address, size, data):
+        """An export's length without the exception header of the function that follows it.
+
+        The XDK places a function's `.long handler, .long scope table` (8 bytes) immediately before it, and
+        IDA counts those words with the frameless leaf in front (toupper 32 bytes for a 20-byte body). They
+        are the next function's: it starts right after them and has an unwind record with a handler, the
+        first word is that handler's address and the second a table in .rdata, and the leaf before them ends
+        in a return or a tail branch (alignment zeros allowed). Anything else keeps the whole extent.
+        """
+        if size < 12 or len(data) != size or address + size not in self.exception_extents:
+            return size
+        handler, table = struct.unpack(">II", data[size - 8:])
+        if self.names.get(handler) not in EXCEPTION_HANDLER_NAMES or not RDATA_START <= table < RDATA_END:
+            return size
+        end = size - 8
+        while end > 4 and data[end - 4:end] == b"\0\0\0\0":
+            end -= 4
+        last, = struct.unpack(">I", data[end - 4:end])
+        return end if last == BLR or last & 0xFC000003 == 0x48000000 else size
 
     def name_at(self, address: int):
         name = self.names.get(address)
