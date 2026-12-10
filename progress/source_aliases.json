@@ -26688,6 +26688,139 @@
       "x360_address": "0x823B9AE0",
       "byte_match": true,
       "evidence": "The export text is cut at 24 characters and is unique among the ARTIST exports (one row, 0x823B9AE0, 168 B; checked against progress/bytematch/universe.json.gz). BridgeGameStateToWorld 0x823E1890 calls it at 0x823E1900 with the const OutputBuffer in r3 and passes the result to UpdateInputBuffer::AppendTriggerManagementInputInterface (0x823DB778); DWARF lists OutputBuffer::GetTriggerManagementInputInterface in that function's call list, in this position. The tree's const overload (BrnGameStateModuleIO.cpp, read-lock streamed assert at line 283, returns this + 0x9050) compares exact by address (cmpaddr.py: 168 B, 100.0, calls_wrong 0, data_wrong 0)."
+    },
+    "Nicotine::DMixIO::`vector deleting destructor'": {
+      "symbol": "Nicotine::DMixIO::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/Nicotine/DMixIO.cpp",
+      "x360_address": "0x82B44A08",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 72 B, exact against this address (cmpaddr.py, the cached object of DMixIO.cpp: exact 100.0). The address is held only by the vtable word at 0x8214780C (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::Decoder::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::Decoder::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/BB_runtime.rwaudiocore_cmn.cpp",
+      "x360_address": "0x82B678D8",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of BB_runtime.rwaudiocore_cmn.cpp: exact 100.0). The address is held only by the vtable word at 0x8214B1D0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::Profiler::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::Profiler::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/BB_runtime.rwaudiocore_cmn.cpp",
+      "x360_address": "0x82B6DC20",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of BB_runtime.rwaudiocore_cmn.cpp: exact 100.0). The address is held only by the vtable word at 0x8214B264 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "Snd::CShortDestDecoder::`vector deleting destructor'": {
+      "symbol": "Snd::CShortDestDecoder::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "x360_address": "0x82B73330",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of BB_runtime.rwaudiocore_9.cpp: exact 100.0). The address is held only by the base vtable 0x821563F0 (word 0x821563FC) (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "Snd::CSign8IntDecS16::`vector deleting destructor'": {
+      "symbol": "Snd::CSign8IntDecS16::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "x360_address": "0x82B7D098",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 80 B, exact against this address (cmpaddr.py, the cached object of BB_runtime.rwaudiocore_9.cpp: exact 100.0). The address is held only by the vtable word at 0x8215659C (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "Snd::CSign16IntDecS16::`vector deleting destructor'": {
+      "symbol": "Snd::CSign16IntDecS16::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "x360_address": "0x82B7D0E8",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 80 B, exact against this address (cmpaddr.py, the cached object of BB_runtime.rwaudiocore_9.cpp: exact 100.0). The address is held only by the vtable word at 0x8215656C (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::BandPassFir64::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::BandPassFir64::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/BandPassFir64.cpp",
+      "x360_address": "0x82BA15F0",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of BandPassFir64.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F3A0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::BandPassIir2::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::BandPassIir2::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/BandPassIir2.cpp",
+      "x360_address": "0x82BA1638",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of BandPassIir2.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F3B0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::GainFader::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::GainFader::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/GainFader.cpp",
+      "x360_address": "0x82BA1758",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of GainFader.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F3F0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::HighPassButterworth::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::HighPassButterworth::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/HighPassButterworth.cpp",
+      "x360_address": "0x82BA17A0",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of HighPassButterworth.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F400 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::HighPassFir64::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::HighPassFir64::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/HighPassFir64.cpp",
+      "x360_address": "0x82BA17E8",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of HighPassFir64.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F410 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::LowPassButterworth::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::LowPassButterworth::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/LowPassButterworth.cpp",
+      "x360_address": "0x82BA1908",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of LowPassButterworth.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F450 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::LowPassFir64::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::LowPassFir64::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/LowPassFir64.cpp",
+      "x360_address": "0x82BA1950",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of LowPassFir64.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F460 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::LowPassIir2::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::LowPassIir2::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/LowPassIir2.cpp",
+      "x360_address": "0x82BA1998",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of LowPassIir2.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F470 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::Pan2D::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::Pan2D::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/Pan2D.cpp",
+      "x360_address": "0x82BA1AB8",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of Pan2D.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F4B0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::PeakingIir2::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::PeakingIir2::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/PeakingIir2.cpp",
+      "x360_address": "0x82BA1B90",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of PeakingIir2.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F4E0 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::SubMix::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::SubMix::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/SubMix.cpp",
+      "x360_address": "0x82BA1DE8",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of SubMix.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F560 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "rw::audio::core::UserMusicArbiter::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::UserMusicArbiter::`scalar deleting destructor'",
+      "file": "vendor/renderware/src/rw/audio/core/plugins/UserMusicArbiter.cpp",
+      "x360_address": "0x82BA1E78",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 68 B, exact against this address (cmpaddr.py, the cached object of UserMusicArbiter.cpp: exact 100.0). The address is held only by the vtable word at 0x8217F580 (plus the unwind table), as a vtable entry, with no direct caller."
+    },
+    "BrnGraphics::LionBlendVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<BrnGraphics::LionBlendVertex>::Construct",
+      "x360_address": "0x8228E890",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Im3dBlend::Construct calls the 556-byte specialization at ARTIST 0x8229B318. DecFIGS _compile/BrnEffectsUnity.cpp:3332 supplies the full specialization and signature. The target's own CgsImRenderer.h assertions at lines 439 and 451 through 454 corroborate the template."
     }
   },
   "sdk_entry_groups": {
@@ -45656,6 +45789,13 @@
       "caller": "0x82B24440",
       "call_site": "0x82B244E8",
       "evidence": "DirtySDK ds_strnzcat(char* pDst, const char* pSrc, int32_t iDstLen): DWARF platform/plat-str.c:344 (locals iDst, iSrc) and the PS3 body. ARTIST's _ProtoHttpFormatRequest (0x82B24440) calls it at 0x82B244E8 (and again at 0x82B24524). Frameless leaf with a trailing pad word; our body compares exact at 100 B."
+    },
+    "0x82289820": {
+      "exported_name": "sub_82289820",
+      "symbol": "BrnParticle::IInternalAllocator::Alloc",
+      "size": 88,
+      "tu": "src/GameSource/Effects/Particles/ParticleModule_InternalAllocator.cpp",
+      "evidence": "The IInternalAllocator vtable slot at 0x82011E18 points to 0x82289820. DecFIGS _compile/BrnEffectsUnity.cpp:250 declares Alloc(size_t, const char*, unsigned int, unsigned int, unsigned int). The alignment-offset check carries ParticleModule.cpp:124 at ARTIST 0x82289840. This overload compares exact by address with zero wrong calls or data after batch 138."
     }
   },
   "native_leaf_functions": {
