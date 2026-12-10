@@ -45331,6 +45331,49 @@
       "caller": "Snd9::waveStop 0x82B82028",
       "call_site": "0x82B8209C",
       "evidence": "waveStop 0x82B82028 (and aiffStop 0x82B81870, mp3Stop 0x82B81DD8) call 0x82B7E350 with the packet handle straight after SNDPKTPLAY_stop 0x82B80010, the stop / destroy pair of the packet player; the body takes the system lock, clears sndpps.ppc[handle] (0x83277C14 + 4 * handle, the table SNDPKTPLAY_create 0x82B7E290 fills) and returns 0. The audio MAP lists ?SNDPKTPLAY_destroy@@YAHH@Z right after ?SNDPKTPLAY_stop@@YAHH@Z. Our copy compares exact by address (96 B, 0 wrong calls)."
+    },
+    "0x82B18898": {
+      "exported_name": null,
+      "symbol": "TagFieldGetFlags",
+      "size": 0,
+      "tu": "vendor/dirtysdk/src/lobbytagfield.c",
+      "caller": "0x82B33710",
+      "call_site": "0x82B33848",
+      "evidence": "DirtySDK lobbytagfield.c TagFieldGetFlags(const char* pData, s32 iDefault): DWARF core/source/util/lobbytagfield.c:1466 lists iShift and uFlags; it sits between TagFieldGetEpoch and TagFieldSetAddress (:1504). The body reads the 256-entry signed table flag_decode (DWARF file-scope const char[256], ARTIST 0x82146480) and ORs 1 << iShift until a negative entry. ARTIST's LobbyApiAsyncMoveRoom (0x82B33710) calls it at 0x82B33848. Our TagFieldGetFlags in vendor/dirtysdk/src/lobbytagfield.c compiles to the same 84 bytes (compared by address: exact)."
+    },
+    "0x82B1B0D0": {
+      "exported_name": "sub_82B1B0D0",
+      "symbol": "_LobbyApiDebugWrap",
+      "size": 328,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapi.cpp",
+      "caller": "0x82B1B218",
+      "call_site": "0x82B1B37C",
+      "evidence": "DirtySDK lobbyapi.c static _LobbyApiDebugWrap(LobbyApiRefT* pLobbyApi, const char* pData, s32 iWrapCol): DWARF core/source/lobby/lobbyapi.c:131 lists pTemp, pEnd, pEqual, pSpace, strTemp[128], bDone and iLen. ARTIST's _LobbyApiDebug (0x82B1B218, DWARF :226) calls it at 0x82B1B37C with the wrap column 80 when the data holds no binary byte. Our _LobbyApiDebugWrap in vendor/dirtysdk/src/x360/lobbyapi.cpp compiles to the same 328 bytes (compared by address: exact)."
+    },
+    "0x821FCDA8": {
+      "exported_name": "sub_821FCDA8",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::Behaviour>::Get",
+      "size": 100,
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.h",
+      "caller": "BrnDirector::MomentHardStop::Update 0x82271438",
+      "call_site": "0x822714D4",
+      "evidence": "DWARF lists BehaviourManager::BehaviourHandle<Behaviour>::Get among MomentHardStop::Update's calls (BrnMomentHardStop.cpp:270 / :278 / :298 / :313 read the handle's behaviour through it). The 100-byte body is the handle's guarded getter (the pool slot lookup with its assert); cmpaddr.py of x360's own instance against 0x821FCDA8 in BrnDirectorUnity.cpp: exact, 100.0, calls_wrong=0, data_wrong=0. Called from MomentHardStop::Update at 0x822714D4, 0x822714F0, 0x82271538, 0x8227154C and ten more sites, every one the handle's Get (a 9(r3) / 0xb(r3) flag read of the returned behaviour)."
+    },
+    "0x8223E6E0": {
+      "exported_name": "sub_8223E6E0",
+      "symbol": "BrnDirector::Camera::ValidityAccount::Print",
+      "size": 688,
+      "tu": "src/GameSource/Director/Camera/BrnCameraValidityAccount.cpp",
+      "caller": "BrnDirector::MomentHardStop::Update 0x82271438",
+      "call_site": "0x8227152C",
+      "evidence": "DWARF lists ValidityAccount::Print among MomentHardStop::Update's calls: after the 'Hardstop: Camera A failed' log line the update passes the failed camera's validity account (the handle's GetCamera() + 0x138) and the DebugLog (the 0x4FC member of the shared info) to it (0x8227152C and 0x82271588). x360's Print(DebugLog&) (BrnCameraValidityAccount.cpp, now the signed liFlag >= 0 loop test as ARTIST compares at 0x8223E750 / 0x8223E980) compares exact against it: cmpaddr.py 100.0, calls_wrong=0, data_wrong=0."
+    },
+    "0x82C6F7B8": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::`dynamic initializer for 'KA_LOOSE_OCTREE_CHILD_OFFSETS''",
+      "size": 0,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2F9C (the table word holds 0x82C6F7B8, between 0x82C6F790 and 0x82C6F870). It builds four Vector3 rows on the stack from -0.25f (0x8200D56C), 0.0f (0x82001CC0) and 0.25f (0x82003F40) with zero w words and stores them with four stvx128 at 0x83085A70..0x83085AA0, the array DWARF declares as `Vector3 KA_LOOSE_OCTREE_CHILD_OFFSETS[4]` at CgsLooseOctree.cpp:62 (no `extern`: internal linkage, non-const). Its readers are LooseOctree::PrepareRecursive (0x828BB424) and SplitAndPropogateRecursive (0x828BBD90), which load 0x83085A70. The native initializer of the array in GameShared/GameClasses/SceneManager/SpatialPartitionModule/SpatialPartitions/CgsLooseOctree.cpp (compiled in CgsSceneManagerUnity.cpp) compares exact across the full 180-byte ARTIST extent."
     }
   },
   "native_leaf_functions": {
