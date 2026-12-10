@@ -26920,6 +26920,19 @@
       "x360_address": "0x824F7968",
       "byte_match": true,
       "evidence": "The export text is cut at 35 characters and is unique among the ARTIST exports (one row, 0x824F7968, 164 B; the cut text of the const overload 0x823B41D8 is shorter and of the resource-request getter longer). Non-const overload: it tests IOBuffer write-lock bit 3 and streams 'Not locked for writing' at CgsGuiModuleIO.h:335 (0x824F79F8, file string 0x82036FD0), then returns this + 0x5024. Called from BrnGui::GuiModule::UpdateCarPoolValidation at 0x825142FC and 0x825145E0 (DWARF lists OutputBuffer::GetGameActionQueue among its calls). The tree's non-const GetGameActionQueue compiles to the same 164 bytes and compares exact against 0x824F7968 (cmpaddr.py, 100.0, calls_wrong 0, data_wrong 0)."
+    },
+    "BrnPhysics::Deformation::DeformationManager::GetPlaye": {
+      "symbol": "BrnPhysics::Deformation::DeformationManager::GetPlayerCarModel",
+      "x360_address": "0x825B44F0",
+      "byte_match": true,
+      "evidence": "Cut export name (the export ends at 'GetPlaye', unique in the universe). The full name is DWARF's GetPlayerCarModel (BrnDeformationManager.h:274, declared again at :578/:870; DWARF's _compile call list of DeformationManager::ProcessEvents names it). Our body compares exact by address (cmpaddr.py / adiff.py at the pushing commit: 188 B, streamed assert 'Trying to access deformable object for player when it isn't active' on the header path BrnDeformationManager.h line 677, then &mpaModels[miPlayerModelIndex]). Its only ARTIST caller DeformationManager::ProcessEvents 0x82644E38 calls it at 0x82644EA0 and is otherwise exact in BrnPhysicsUnity2 (calls_wrong lists only this call)."
+    },
+    "short,65536>::Randomize": {
+      "symbol": "CgsSound::Utils::SelectionHistory<512,unsigned short,unsigned short,65536>::Randomize",
+      "x360_address": "0x826C5900",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Cut export name (a template instance whose export keeps only 'short,65536>::Randomize'; it is the only function of that name in the universe). The default constructor SelectionHistory<512,unsigned short,unsigned short,65536>::SelectionHistory 0x826DC9C8 calls it at 0x826DCBE8 with the 0xDEADF00D seed literal (0x826DCB5C) and compares identical to ours except that call target (score 99.3, calls_wrong lists only this call); SelectionHistory::Update 0x826C6800 re-seeds with the same call. Our body (src/GameShared/GameClasses/Sound/CgsSoundUtils.cpp, SelectionHistory::Randomize) is 616 B against ARTIST's 616 B and not yet exact (95.8, loop register allocation), so this is a name on evidence alone."
     }
   },
   "sdk_entry_groups": {
