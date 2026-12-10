@@ -26821,6 +26821,41 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Im3dBlend::Construct calls the 556-byte specialization at ARTIST 0x8229B318. DecFIGS _compile/BrnEffectsUnity.cpp:3332 supplies the full specialization and signature. The target's own CgsImRenderer.h assertions at lines 439 and 451 through 454 corroborate the template."
+    },
+    "destructor'`adjustor{4}'": {
+      "symbol": "BrnSound::Logic::Passby::PassbyEffect::`vector deleting destructor'`adjustor{4}' ",
+      "x360_address": "0x826AFE80",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "8 bytes: addi r3,r3,-4 ; b 0x826C9200, which ARTIST names BrnSound::Logic::Passby::PassbyEffect::`scalar deleting destructor'. Slot 15 of the vtable run that starts at 0x820B135C (address 0x820B1398) holds this thunk: the secondary-base deleting-destructor slot, entered with this+4. Same shape and naming as the already named 0x826C9028 (MusicEffect) and 0x826967E0 (BrnEffectObject)."
+    },
+    "destructor'`adjustor{": {
+      "symbol": "BrnSound::Logic::Traffic::TrafficControl::`vector deleting destructor'`adjustor{4}' ",
+      "x360_address": "0x826B2578",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "8 bytes: addi r3,r3,-4 ; b 0x826B2580, which ARTIST names BrnSound::Logic::Traffic::TrafficControl::`scalar deleting destructor'. Slot 9 of the vtable run that starts at 0x820B188C (address 0x820B18B0), right after TrafficState's State slots and before TrafficControl::GetController/AttachController: the secondary-base deleting-destructor slot."
+    },
+    "destructor'`adjustor{4": {
+      "symbol": "CgsSound::Playback::AemsRWSampleFactory::`vector deleting destructor'`adjustor{4}' ",
+      "x360_address": "0x826C2898",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "8 bytes: addi r3,r3,-4 ; b 0x826C2848, which ARTIST names CgsSound::Playback::AemsRWSampleFactory::`scalar deleting destructor'. Slot 0 of the vtable at 0x820B2F70 (0x826C2898, then Factory::DoDispose, three _purecall slots, AemsRWSampleFactory::CreateInstance): the secondary vtable's deleting destructor entered with this+4."
+    },
+    "destructor'`adjustor{4}": {
+      "symbol": "BrnSound::Vehicles::Wheels::SkidEffect::`vector deleting destructor'`adjustor{4}' ",
+      "x360_address": "0x826C8D48",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "8 bytes: addi r3,r3,-4 ; b 0x826E1048. 0x826E1048 (132 bytes, export hole sub_826E1048) calls BrnSound::Vehicles::Wheels::SkidEffect::~SkidEffect 0x826CF940, tests the delete flag and frees: SkidEffect's `scalar deleting destructor'. Slot 0 of the vtable at 0x820B3714 holds this thunk, followed by SkidEffect::AttachController / Attach / UpdateParams / ProcessUpdate / Detach / GetTypeInfo."
+    },
+    "destructor'`adjustor": {
+      "symbol": "BrnSound::Vehicles::Engines::ShiftControl::`vector deleting destructor'`adjustor{4}' ",
+      "x360_address": "0x826AF178",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "Not in the conductor's list of seven: the same cut family, filed under class:<global>. 8 bytes: addi r3,r3,-4 ; b 0x826AF200, which ARTIST names BrnSound::Vehicles::Engines::ShiftControl::`scalar deleting destructor'. Slot 0 of the vtable at 0x820B11B0, followed by ShiftControl::GetController / AttachController / Attach / UpdateParams."
     }
   },
   "sdk_entry_groups": {
@@ -45805,6 +45840,13 @@
       "caller": "rw::audio::core::CMpegLayer3Base::Stereo 0x82B8C628",
       "call_site": "0x82B8C7F4",
       "evidence": "CMpegLayer3Base::Stereo 0x82B8C628 calls 0x82B8C5A0 at 0x82B8C7F4 (and again at 0x82B8C9EC, 0x82B8CB1C, 0x82B8CD28) with r3 = this, r4 = the intensity position read from mIs_pos (the value is tested against 7 just before), r5 = the granule's scalefac_compress bit 0 (the LSF table row), r6 = the line index and r7 = this->0x2D0 (the scale-pair buffer, two rows of 576 floats), only when the header's LSF flag (this+0x3B) is set. The body stores 1.0 / 1.0 for position 0, an odd position's row[(pos + 1) >> 1] to the left row and 1.0 to the right, and 1.0 and row[pos >> 1] for an even one, from the 2 x 32 float table at 0x821599F0. The X360 audio PDB's procedure rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values has the parameters is_pos, io_type, i and k and 132 bytes of code, which is this function's extent (0x82B8C5A0..0x82B8C623)."
+    },
+    "0x826E1048": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Wheels::SkidEffect::`scalar deleting destructor'",
+      "size": 132,
+      "tu": "class:BrnSound::Vehicles::Wheels::SkidEffect",
+      "evidence": "132 bytes, an export hole: mflr; stwu 0x80; calls BrnSound::Vehicles::Wheels::SkidEffect::~SkidEffect 0x826CF940; `clrlwi r11,r30,31 ; beq` skips the free when the delete flag is clear; same 132-byte frame as the exact PassbyEffect and AISkidEffect scalar deleting destructors (0x826C9200, 0x826E5E88). The thunk at 0x826C8D48 (slot 0 of the SkidEffect vtable 0x820B3714) branches here with this-4."
     }
   },
   "native_leaf_functions": {
