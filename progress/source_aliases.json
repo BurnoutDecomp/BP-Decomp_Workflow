@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82BAC980": {
+      "exported_name": "MassiveAdClient3::XMassiveAdClientSubscriber::MediaDownload",
+      "aliases": {
+        "rw::collision::AABBoxMemoryDumpPolicy::Fixup": "src/vendor/renderware/collision/AABBox.cpp"
+      },
+      "call_evidence": {
+        "rw::collision::AABBoxMemoryDumpPolicy::Fixup": "0x82BAC980 is `li r3,1 ; blr` (8 B), the body every trivially-true fix-up folds onto. Two ARTIST callers load a box's address and call it: KDTree::Fixup 0x82BBBBE0 (`addi r3,r11,0x10` = &m_bbox, `bl 0x82bac980` at 0x82BBBC08, then `li r3,1`) and Aggregate::Fixup 0x82BBBBD8 (the whole 4-byte function is `b 0x82bac980`, a tail call with the arguments untouched). The PS3 bodies name the callee: KDTree::Fixup (DecFIGS 0xDD48F0) calls `AABBoxMemoryDumpPolicy::Fixup(this + 16, a2, a3)` and Aggregate::Fixup (0xDDFF28) is `return AABBoxMemoryDumpPolicy::Fixup(this, a2, a3)`; DWARF aabbox.h:74 declares `RwBool Fixup(void *, rw::core::arena::ArenaIterator *)` on the box template's policy. Our AABBoxMemoryDumpPolicy::Fixup (AABBox.cpp) is the same 8 bytes with no relocations."
+      }
+    },
     "0x82AD5228": {
       "exported_name": "AptValueVector::GetNumValues",
       "aliases": {
@@ -46316,6 +46325,15 @@
       "caller": "0x82903328",
       "call_site": "0x82903380",
       "evidence": "DWARF CgsInputPads.h:81 declares InputPads::Update(OutputBuffer *), and CgsInputPads.cpp:216 lists its locals (luPadIndex, lePortToBind, leInputPort, leInputDeviceType, lpPadOutInfo, lpActionInfo, liPlayerIndex, lbPadIdle) and calls (GetPadInfo, GetActionInfo, GetPlayerID, SetPlayerId, IsBound, SetType, the ActionInfo SetAs* members, SetPadIdle). The 1,600-byte body (0x828F8690..0x828F8CCC, ends with __restgprlr_16) calls ManagerX360::UpdateConnectedDevices 0x828DC480 first (0x828F86A4), then ManagerX360::Update 0x828F0028 (0x828F874C), then walks the pad output records of the OutputBuffer in r4 (r16): FillRawData 0x828E7350 (0x828F8864 / 0x828F88C0), the pad-disconnected queue AddEvent, the unrolled action-state loop and SetPadIdle (the idle flag store at +0x3A0). Its only caller is the 152-byte unnamed function 0x82903328 at 0x82903380 (`addi r3,r31,0x230 ; mr r4,r30 ; bl 0x828F8690`, guarded by a bool argument)."
+    },
+    "0x82909790": {
+      "exported_name": null,
+      "symbol": "cParticleEmitter::BucketRemove",
+      "size": 0,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/include/ParticleEmitter.cpp",
+      "caller": "0x8290F378",
+      "call_site": "0x8290F41C",
+      "evidence": "DWARF ParticleEmitter.cpp:277 declares cParticleEmitter::BucketRemove(cParticleBucket* apBuck) with locals p_item / p_prev and the calls GetEmitterNext, SetEmitterNext x2 and ClearEmitter. ARTIST's 0x82909790 takes this in r3 and the bucket in r4, returns when the emitter's bucket list (+0x200) or the argument is null, handles the head case, walks the list through the bucket's next link (+8) keeping the previous node, unlinks the bucket and clears its next link (+8) and its emitter (+4) on every exit. cParticleBucketManager::Free (0x8290F378, DWARF ParticleBucketManager.cpp:246 p_emitter) calls it with the bucket's emitter in r3 and the bucket in r4 at 0x8290F41C, right after loading the bucket's emitter at +4 and testing it. Our BucketRemove (ParticleEmitter.cpp) compiles to the same 124 bytes and compares exact against 0x82909790 (calls_wrong 0, data_wrong 0)."
     }
   },
   "native_leaf_functions": {
