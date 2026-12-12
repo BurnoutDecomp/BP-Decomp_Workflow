@@ -1041,7 +1041,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "src/GameSource/Game/BrnGameModuleIO.cpp",
         "CgsGameTalk::GameTalk::Release": "src/GameShared/GameClasses/System/GameTalk/CgsGameTalk.cpp",
         "BrnMassive::BrnMassive::Release": "src/GameSource/Massive/BrnMassive.cpp",
-        "CgsDev::Assert::IsCurrentThreadRenderSafe": "src/GameSource/Game/BrnGameModule.cpp"
+        "CgsDev::Assert::IsCurrentThreadRenderSafe": "src/GameSource/Game/BrnGameModule.cpp",
+        "BrnGameState::StreetManager::Release": "src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp"
       },
       "evidence": "CgsNetwork::ServerInterfaceCustomCommands::Prepare compares exact across 8 bytes and the aligned caller at 0x8258378C targets this address. CgsNetwork::ServerInterfaceCustomCommands::Release compares exact across 8 bytes and the aligned caller at 0x82583824 targets this address. BrnNetwork::LiveRevengeDebugComponent::Release compares exact across 8 bytes and the aligned caller at 0x8255AB10 targets this address. The inherited GraphicsSpecResourceType DeSerialise slots at 0x820A1648 and 0x820A1678 are the same linked address. The eight-byte original CgsResource::Type::DeSerialise and the typed particle resource caller were verified. ARTIST BufferedDispatchFrame vtable 0x820D5174 slots +4/+8 point to 0x82C296C8. DecFIGS CgsBufferedDispatchFrame.h:77/95 lists the Prepare and Release slots, and both native providers match return true exactly. BrnNetwork::TeamSelectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE30. BrnNetwork::EventScoresManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DE70. BrnNetwork::ChallengeSuccessManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DEB0. BrnNetwork::NetworkDirtyTrickManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258DFCC. BrnNetwork::NetworkAggressiveDrivingManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E00C. BrnNetwork::TrafficManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E068. BrnNetwork::StandingsManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E084. BrnNetwork::ConnectionManager::Release: 8 exact bytes and BrnNetworkManager::Release call at 0x8258E16C. BrnNetwork::ConnectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AEA4. BrnNetwork::StandingsManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259AF84. BrnNetwork::NetworkAggressiveDrivingManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B008. BrnNetwork::NetworkDirtyTrickManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B04C. BrnNetwork::ChallengeSuccessManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B184. BrnNetwork::EventScoresManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B1C4. BrnNetwork::TeamSelectionManager::Prepare: 8 exact bytes and BrnNetworkManager::Prepare call at 0x8259B204.",
       "call_evidence": {
@@ -1053,7 +1054,8 @@
         "BrnGame::BrnGameModuleIO::OutputBuffer::Release": "The BrnGameModule vtable at 0x820D14A8 has five original method anchors. Its slot +0x34 calls the OutputBuffer method at 0x827E31F4. The native typed slot has the same branch offset. DecFIGS BrnGameModuleIO.h dump line 58 declares OutputBuffer::Release and its native linked body matches all 8 bytes without relocations.",
         "CgsGameTalk::GameTalk::Release": "BrnResource::GameDataModule::Release 0x82664380 calls 0x82C296C8 at 0x82664418 with r3 = this+0x61908 (mGameTalk; offsetof pinned in BrnGameDataModule.cpp) in its GameTalk stage, and the callee is the shared `li r3,1; blr`. The PS3 symbol table names CgsGameTalk::GameTalk::Release (_ZN11CgsGameTalk8GameTalk7ReleaseEv); the PS3 GameDataModule::Release has no such call, so the X360 body is the transport-less `return true`. Our body is that `return true` (CgsGameTalk.cpp); with this call target aliased GameDataModule::Release is byte-identical (392 B; the only difference in the diff is this call's name, 88.8 before the alias, caller 0x82664418 targets this address as the folded-function rule requires).",
         "BrnMassive::BrnMassive::Release": "Both bodies are `return true;` (li r3,1; blr: the 8 bytes at 0x82C296C8). BrnWorld::WorldEntityModule::Release (0x822A8498, 248 B) calls 0x82C296C8 at 0x822A853C (`addi r3, r31, 0x6790 ; bl`, the result ignored: the MASSIVE release stage on the embedded Massive client at +0x6790) where ours calls mMassive.Release() (BrnMassive::Release, a provisional name: the Massive client has no DWARF or PS3 symbol); it is byte-identical apart from that call, so the alias makes it exact (checked in memory: the six jump-table words are relocation fields in our object).",
-        "CgsDev::Assert::IsCurrentThreadRenderSafe": "ARTIST RenderThreadAsserts calls the 8-byte return-true body at 0x8282051C, and HandleAssert calls it at 0x828206D0. Both narrow the bool and then test Device::GetState() == 2. DecFIGS CanRenderAssert 0xB1A67C calls a thunk at 0xB1A688. The thunk 0x81F54C branches to CgsDev::Assert::IsCurrentThreadRenderSafe 0x2DA1E0, also the two instructions li r3,1 and blr. DWARF BrnGameModule.cpp:3299 declares the bool function, and the DecFIGS line table places its definition there."
+        "CgsDev::Assert::IsCurrentThreadRenderSafe": "ARTIST RenderThreadAsserts calls the 8-byte return-true body at 0x8282051C, and HandleAssert calls it at 0x828206D0. Both narrow the bool and then test Device::GetState() == 2. DecFIGS CanRenderAssert 0xB1A67C calls a thunk at 0xB1A688. The thunk 0x81F54C branches to CgsDev::Assert::IsCurrentThreadRenderSafe 0x2DA1E0, also the two instructions li r3,1 and blr. DWARF BrnGameModule.cpp:3299 declares the bool function, and the DecFIGS line table places its definition there.",
+        "BrnGameState::StreetManager::Release": "GameStateModule::Release 0x823756A8 calls 0x82C296C8 at 0x82375798 in its stage 3. DWARF BrnGameStateStreetManager.cpp:84 / h:226 declares bool StreetManager::Release(); the universe holds no ARTIST function of that name; the stage-3 call in GameStateModule::Release (PS3 line table BrnGameStateModule.cpp:867) targets 0x82C296C8, a `li r3,1 ; blr` body shared by other classes' return-true members."
       }
     },
     "0x82B42DC0": {
@@ -26962,6 +26964,40 @@
       "x360_address": "0x826C5328",
       "byte_match": true,
       "evidence": "The export is the method name cut at 65 characters; DWARF's name is GetSerialisedResourceDescriptor (CgsVoiceHierarchyResourceType.cpp:101, _compile/BrnSoundUnity.cpp entry with the locals luTotalSize, lpHierarchy, liNumNodes, liCurrentNode, lpNode, lSerialHierarchyDescriptor). Our VoiceHierarchyResourceType::GetSerialisedResourceDescriptor (src/GameShared/GameClasses/Sound/Logic/CgsVoiceHierarchy.cpp) compares exact by address (372 B) with the returned descriptor built by the (size, alignment) constructor."
+    },
+    "CgsInput::InputIO::OutputBuffer:": {
+      "symbol": "CgsInput::InputIO::OutputBuffer::GetUnbindResultQueue",
+      "file": "GameShared/GameClasses/System/Input/CgsInputModuleIO.cpp",
+      "x360_address": "0x828E6DD0",
+      "byte_match": true,
+      "evidence": "Left-truncated export name (the only function with exactly this text in the universe) of the non-const OutputBuffer::GetUnbindResultQueue (164 B). Its caller is InputModule::PreWorldUpdate 0x82903328 at 0x82903398 (`mr r3,r30 ; bl 0x828E6DD0 ; addi r4,r31,0x1378 ; bl 0x82369CE0` = BaseEventQueue<UnBindResult>::Append of mOutputUnbindResultQueue). Our non-const GetUnbindResultQueue (CgsInputModuleIO.cpp:214, the same write-lock assert then this+112) compares byte-identical to the 164 bytes at 0x828E6DD0 (score 100.0, no wrong calls), as GetBindResultQueue 0x828E6D28 does at the other offset. The unity holds the three getters in the order Bind / UnBind / PadDisconnected (0x828E6D28 / 0x828E6DD0 / 0x828E6E78), as the DecFIGS getters appear in CgsInputModuleIO.h."
+    },
+    "CgsInput::InputIO::OutputBuffe": {
+      "symbol": "CgsInput::InputIO::OutputBuffer::GetPadDisconnectedQueue",
+      "file": "GameShared/GameClasses/System/Input/CgsInputModuleIO.cpp",
+      "x360_address": "0x828E6E78",
+      "byte_match": true,
+      "evidence": "Left-truncated export name (the only function with exactly this text in the universe) of the non-const OutputBuffer::GetPadDisconnectedQueue (164 B). Its caller is InputPads::Update 0x828F8690 at 0x828F88A0 (the pad-disconnected arm: `mr r3,r16 ; bl 0x828E6E78 ; mr r4,r29 ; bl 0x82367E98` = BaseEventQueue<BaseInputEvent>::AddEvent of lPadDisconnectedEvent; DWARF CgsInputPads.cpp:216 lists GetPadDisconnectedQueue and AddEvent among Update's calls). Our non-const GetPadDisconnectedQueue (CgsInputModuleIO.cpp:222) compares byte-identical to the 164 bytes at 0x828E6E78 (score 100.0, no wrong calls). The same queue's named copy sits at 0x823B1188."
+    },
+    "BrnSound::Logic::Collision::CollisionStateMan": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::FindCollisionContentSpec",
+      "x360_address": "0x826A0598",
+      "byte_match": true,
+      "evidence": "DWARF declares `ECollisionSpliceBankType FindCollisionContentSpec(const char *) const` (BrnCollisionStateManager.h:786, body cpp:3376; _compile/BrnSoundUnity.cpp locals `Name lName` :3378 and `uint32_t i` :3379). The export is the 45-character head of the name (the unnamed-export cut, 'CollisionStateMan'). The body hashes its argument with CgsSound::Playback::Name::MakeHash and walks the one-entry table K_CollisionSpliceBanks at 0x83005F24, returning the index on a hit and E_COLLISION_SPLICE_BANK_MAX (1) on a miss; SelectBin<crashbinlist, crashbin> calls it at 0x826AA770 with the bin's mSpliceBankAsset and SetCollisionBinList inlines it (0x826A075C..). Our CollisionStateManager::FindCollisionContentSpec compares exact by address (100 B)."
+    },
+    "??$SelectBin@Vcrashbinlist@Gen@Attrib@@Vcrashbin@23@@CollisionStateManager@Collision@Logic@BrnSound@@IAAXABVcrashbinlis": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::SelectBin<Attrib::Gen::crashbinlist,Attrib::Gen::crashbin>",
+      "x360_address": "0x826A97E8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "DWARF names the member template CollisionStateManager::SelectBin<Attrib::Gen::crashbinlist, Attrib::Gen::crashbin>(const crashbinlist&, OutputCollision&) (BrnCollisionStateManager.h:733, protected; _compile/BrnSoundUnity.cpp:40399 with locals lCache, luBinCount, lbAllowInverseLookup, luBinIndex, lBinsMaterialA/B, lbMaterialMatch, i, lEntry, lbMatch, lbInverseMatch, lBinKey, lCrashBin, lIntensityNormalized, lacBufferA/B). The export is the mangled name cut at 119 characters ('?...IAAXABVcrashbinlis' = protected, void (const crashbinlist&, ...)). Our body was an invented SelectCollisionBin (24 percent); on DWARF's locals and ARTIST's statement shapes it is 88.8 percent in BrnSoundUnity (4,080 B against 4,032 B; the rest is register numbering, see logs/physnd.md round 47)."
+    },
+    "??$SelectBin@Vpropscrashbinlist@Gen@Attrib@@Vpropscrashbin@23@@CollisionStateManager@Collision@Logic@BrnSound@@IAAXABVp": {
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::SelectBin<Attrib::Gen::propscrashbinlist,Attrib::Gen::propscrashbin>",
+      "x360_address": "0x826A8828",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "The propscrashbin twin of 0x826A97E8: DWARF _compile/BrnSoundUnity.cpp:40589, same locals with propscrashbin lCrashBin; the export is cut at 119 characters."
     }
   },
   "sdk_entry_groups": {
@@ -46334,9 +46370,61 @@
       "caller": "0x8290F378",
       "call_site": "0x8290F41C",
       "evidence": "DWARF ParticleEmitter.cpp:277 declares cParticleEmitter::BucketRemove(cParticleBucket* apBuck) with locals p_item / p_prev and the calls GetEmitterNext, SetEmitterNext x2 and ClearEmitter. ARTIST's 0x82909790 takes this in r3 and the bucket in r4, returns when the emitter's bucket list (+0x200) or the argument is null, handles the head case, walks the list through the bucket's next link (+8) keeping the previous node, unlinks the bucket and clears its next link (+8) and its emitter (+4) on every exit. cParticleBucketManager::Free (0x8290F378, DWARF ParticleBucketManager.cpp:246 p_emitter) calls it with the bucket's emitter in r3 and the bucket in r4 at 0x8290F41C, right after loading the bucket's emitter at +4 and testing it. Our BucketRemove (ParticleEmitter.cpp) compiles to the same 124 bytes and compares exact against 0x82909790 (calls_wrong 0, data_wrong 0)."
+    },
+    "0x828E6D28": {
+      "exported_name": null,
+      "symbol": "CgsInput::InputIO::OutputBuffer::GetBindResultQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/System/Input/CgsInputModuleIO.cpp",
+      "caller": "0x82903328",
+      "call_site": "0x82903388",
+      "evidence": "Unnamed 164-byte export, the non-const OutputBuffer::GetBindResultQueue: its caller InputModule::PreWorldUpdate 0x82903328 calls it at 0x82903388 (`mr r3,r30 ; bl 0x828E6D28 ; addi r4,r31,0x130C ; bl 0x82369BF0` = BaseEventQueue<BindResult>::Append of mOutputBindResultQueue, DWARF CgsInputModule.h:119). Our non-const GetBindResultQueue (CgsInputModuleIO.cpp:190, the write-lock assert then this+4) compares byte-identical to these 164 bytes (score 100.0, no wrong calls). Its named copy is 0x823B1038."
+    },
+    "0x82903328": {
+      "exported_name": null,
+      "symbol": "CgsInput::InputModule::PreWorldUpdate",
+      "size": 152,
+      "tu": "src/GameShared/GameClasses/Input/CgsInputModule.cpp",
+      "evidence": "DWARF CgsInputModule.h:82 / the dump's member list declares `virtual void PreWorldUpdate(IOBufferStack *, IOBufferStack *, const PreWorldInputBuffer *, OutputBuffer *, bool)` defined at CgsInputModule.cpp:212, with members mControllers (:118), mOutputBindResultQueue (:119) and mOutputUnbindResultQueue (:120). ARTIST's 152-byte body takes this in r3, the pre-world buffer in r6, the output buffer in r7 and the bool in r8 (`mr r30,r7 ; mr r29,r6 ; mr r28,r8`), write-locks the output (IOBuffer::LockForWrite 0x82204A18), read-locks the input (LockForRead 0x82204C88), calls ProcessRumbleRequests 0x828FFE50, unlocks the input, calls InputPads::Update 0x828F8690 on this+0x230 when the bool is set, appends the output buffer's bind and unbind queues to this+0x130C / this+0x1378, zeroes the two counts at +0x1314 / +0x1380 and unlocks the output (0x82204BB8). The virtual has no direct caller (it is reached through the module's vtable slot, BrnGameModule::DoUpdate_InputPreWorld). Our body (CgsInputModule.cpp:54) differs from the 152 bytes only in the four call names this file resolves (0x828FFE50, 0x828F8690, 0x828E6D28, 0x828E6DD0)."
+    },
+    "0x828FFE50": {
+      "exported_name": null,
+      "symbol": "CgsInput::InputModule::ProcessRumbleRequests",
+      "size": 688,
+      "tu": "src/GameShared/GameClasses/Input/CgsInputModule.cpp",
+      "caller": "0x82903328",
+      "call_site": "0x82903360",
+      "evidence": "DWARF CgsInputModule.h declares `void ProcessRumbleRequests(const PreWorldInputBuffer *, bool)` (private, defined at CgsInputModule.cpp:426). ARTIST's 688-byte body is called once, by InputModule::PreWorldUpdate 0x82903328 at 0x82903360 (`mr r5,r28 ; mr r4,r29 ; mr r3,r31 ; bl 0x828FFE50`: this, the pre-world buffer, the bool). Its work is the four rumble queues of the pre-world buffer, in the order jolt (0x828FFE70, GetPlayJoltEffectEventQueue 0x828E6740 -> InputPads::PlayJoltEvent 0x828DC128), stop (0x828FFEB0 -> StopRumbleEvent 0x828DC3C0), play (0x828FFEF4 -> PlayRumbleEvent 0x828DC208) and change-volume (0x828FFFC8 -> ChangeVolumeRumbleEvent 0x828DC318), then the game timer step and InputPads::UpdateRumble's inlined body (DWARF CgsInputPads.cpp:688) with the pause flag `mbPauseRumble || !lbUpdatePads`. Our body (CgsInputModule.cpp:105), written on DWARF's locals (liIndex :429, liLength :430, lfTimeStep :480 and the four const event references :442 / :453 / :464 / :475, from _compile/CgsSystemUnity.cpp), compares byte-identical to the 688 bytes (score 100.0, no wrong calls)."
+    },
+    "0x82AFCFC8": {
+      "exported_name": "sub_82AFCFC8",
+      "symbol": "AptValue::toString",
+      "size": 96,
+      "tu": "src/SDKs/EATech/include/Apt/AptValue/AptValueConvert.cpp",
+      "caller": "0x82B07B80",
+      "call_site": "0x82B07CA0",
+      "evidence": "The char* overload of AptValue::toString, beside the string-object form 0x82AF8FA0. ARTIST 0x82AFCFC8 builds an empty string (the sentinel 0x82F72FF8), calls AptValue::toString 0x82AF8FA0 on it, copies the characters including the terminator into r4's buffer, and releases the string (EAStringC::DecreaseInternalRefCount 0x82AE3358). AptCallMemberFunctionInternal 0x82B07B80 calls it at 0x82B07CA0 with the top operand-stack value and the caller's return-value buffer, when that buffer is non-null. Our body compiles to the same instructions except the copy loop's condition register and the byte register (79.2: ours cr6 / r10, ARTIST cr0 / r9), so this is a name request, not an exact-match request."
     }
   },
   "native_leaf_functions": {
+    "0x82816AA0": {
+      "symbol": "CgsDev::DebugController::CopyKeyboardToPad",
+      "size": 756,
+      "previous_size": 384,
+      "tu": "src/GameShared/GameClasses/Development/DebugSystem/Controller/CgsDebugController.cpp",
+      "caller": "0x82816AA0",
+      "call_site": "0x82816AAC",
+      "evidence": "A frameless leaf with no .pdata record, so the universe sized it from the export's instruction-line count (96 lines, 384 B), but the export prints each of its three jump tables as one '.long' line. Its code and tables run from 0x82816AA0 to its return at 0x82816D90 (the 89-entry table at 0x82816AD4 for the bctr at 0x82816AD0, then 4-entry tables at 0x82816CD4 and 0x82816D44); 0x82816D94 is a zero alignment word. The tail witness is the head's own beq cr6,0x82816CA0 at 0x82816AAC (the zero-key arm); CgsDev::DebugUI::DebugUI::Update calls the function at 0x82833F2C. Our CopyKeyboardToPad compiles to 756 B with no differing word (physnd r45/r46)."
+    },
+    "0x823590A0": {
+      "symbol": "BrnGameState::TrainingManager::IsTipAllowedInGameMode",
+      "size": 796,
+      "previous_size": 320,
+      "tu": "src/GameSource/GameState/TrainingManager/BrnTrainingManager.cpp",
+      "caller": "0x823590A0",
+      "call_site": "0x823590C0",
+      "evidence": "A frameless leaf with no .pdata record, so the universe sized it from the export's instruction-line count (320 B), but the export prints its jump table as one '.long' line. Its code and table run from 0x823590A0 to its return at 0x823593B8; 0x823593BC is a zero alignment word. The tail witness is the head's own beq cr6,0x823593B4 at 0x823590C0 (the return-false arm); TrainingManager::RequestTraining calls the function at 0x82365BB4 (also OnTakedownTo and DriveThruManager::PlayAutoRepairTraining)."
+    },
     "0x82BC7220": {
       "symbol": "rw::core::stdc::StringCopy",
       "size": 40,
