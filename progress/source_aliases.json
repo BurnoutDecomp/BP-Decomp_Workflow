@@ -751,7 +751,8 @@
         "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "src/GameShared/GameClasses/Network/ServerInterface/DirtySock/Components/CgsServerInterfaceCustomCommands.cpp",
         "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "src/GameSource/Network/Managers/X360/BrnNetworkBuddyManagerX360.cpp",
         "CgsResource::GtByteSwap": "src/GameShared/GameClasses/System/Resource/CgsResourceID.cpp",
-        "CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors": "src/GameShared/GameClasses/Geometric/Intersection/CgsIntersectionPerfMon.cpp"
+        "CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors": "src/GameShared/GameClasses/Geometric/Intersection/CgsIntersectionPerfMon.cpp",
+        "CgsLanguage::LanguageManager::Destruct": "src/GameShared/GameClasses/Language/CgsLanguageManager.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -804,7 +805,8 @@
         "CgsNetwork::ServerInterfaceCustomCommands::Destruct": "ARTIST BrnServerInterfaceBase::Destruct 0x82589B88 resets the embedded BrnServerInterfaceCustomCommands inline (r3 = this + 0xBA8: stores to +0x10, +0x24, +0x28, +0x14, +0x18, +0x1C and the constant 11 into +0x20, 0x82589C10..0x82589C28) and then calls the relocation-free 4-byte blr 0x8284CB38 at 0x82589C2C with that same r3: the base component's empty Destruct, called after the leaf reset as every other embedded component's base Destruct is. Our CgsNetwork::ServerInterfaceCustomCommands::Destruct (CgsServerInterfaceCustomCommands.cpp:29) is an empty body, the same four bytes, and its sibling lifecycle hooks Prepare / Release already fold onto the shared `return true` body 0x82C296C8. D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function; CgsDev::DebugComponent::Destruct (the call at 0x82589BA0 with r3 = this + 0xBE0) is already an alias of the same entry.",
         "BrnNetwork::BuddyManagerX360::UpdateJoinableStatus": "ARTIST BrnNetworkManager::TriggerEventFromServerInterface 0x82598BE0 calls the relocation-free 4-byte blr 0x8284CB38 with r3 = this + 0x1EFC0 (addis r3,r31,2 ; addi r3,r3,-0x1040), the BuddyManagerX360 member whose vftable the manager constructor stores at 0x827E55F4 (r11 = this + 0x1EFC0), at 0x82598D54 (after OutputGameParameters), 0x825993DC (events 10 and 11) and 0x82599410 (after SuspendToLeaveGame). The PS3 body calls ._ZN10BrnNetwork15BuddyManagerPS320UpdateJoinableStatusEv from the same cases (BrnNetworkManager.cpp:1541, :1759 and the shared tail of cases 10 and 11). Our BuddyManagerX360::UpdateJoinableStatus is an empty body, the same four bytes (blr, no relocations). D7 condition met: an ARTIST caller lands on the shared address where our source names the folded function.",
         "CgsResource::GtByteSwap": "ARTIST BrnMassive::MassiveLookupTable::FixUp 0x8267F0D8 and FixDown 0x8267F138 loop over the table's items (count at +0, item base at +4, 64-byte items) and call the relocation-free 4-byte blr 0x8284CB38 with r3 = the item base + the running offset + 0x20 (the scene ID inside the item): `addi r3,r11,0x20 ; bl 0x8284CB38` at 0x8267F114 and 0x8267F16C. The PS3 bodies (FixUp 0x80E96C, FixDown 0x80A0E8) call thunk 0x4C20A8 from the same loop, and that thunk branches to ._ZN11CgsResource10GtByteSwapERNS_2IDE, CgsResource::GtByteSwap(CgsResource::ID &). DWARF declares it at CgsResourceID.cpp:86 (`extern void GtByteSwap(ID &)`); the _compile entry of CgsSystemUnity.cpp:2861 (a member of the same unity as ARTIST's range 0x828D6938..0x82907FCC) lists the parameter lID and no local, an empty body. Our CgsResource::GtByteSwap(ID&) is the same four bytes (blr, no relocations). D7 condition met: the ARTIST caller lands on the shared address where our source names the folded function (the shared lane's MassiveLookupTable bodies call it).",
-        "CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors": "ARTIST CgsSceneManager::TriangleCollisionDebugComponent::Construct 0x828B3340 ends, right after its sixth CgsDev::PerfMonCpu::AddMonitor (the handle stored at +0xCC, 0x828B3558), with `bl 0x8284CB38` at 0x828B355C: a call with no argument set up (r3 still holds the monitor handle), the relocation-free 4-byte blr. The PS3 body of the same constructor (DecFIGS 0xC4A2FC, source line CgsTriangleCollisionDebugComponent.cpp:148) ends with a call to ._ZN12CgsGeometric26PolygonSoupTestPerformance27RegisterPerformanceMonitorsEv, whose PS3 body (DecFIGS 0xB54E08) is a bare return; DWARF CgsIntersectionPerfMon.cpp:54 lists it with no locals and no calls. Our CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors is the same four bytes (blr, no relocations). D7 condition met: the ARTIST caller lands on the shared address where our source names the function."
+        "CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors": "ARTIST CgsSceneManager::TriangleCollisionDebugComponent::Construct 0x828B3340 ends, right after its sixth CgsDev::PerfMonCpu::AddMonitor (the handle stored at +0xCC, 0x828B3558), with `bl 0x8284CB38` at 0x828B355C: a call with no argument set up (r3 still holds the monitor handle), the relocation-free 4-byte blr. The PS3 body of the same constructor (DecFIGS 0xC4A2FC, source line CgsTriangleCollisionDebugComponent.cpp:148) ends with a call to ._ZN12CgsGeometric26PolygonSoupTestPerformance27RegisterPerformanceMonitorsEv, whose PS3 body (DecFIGS 0xB54E08) is a bare return; DWARF CgsIntersectionPerfMon.cpp:54 lists it with no locals and no calls. Our CgsGeometric::PolygonSoupTestPerformance::RegisterPerformanceMonitors is the same four bytes (blr, no relocations). D7 condition met: the ARTIST caller lands on the shared address where our source names the function.",
+        "CgsLanguage::LanguageManager::Destruct": "ARTIST CgsGui::ViewModule::Destruct 0x82858688 (92 B) starts with `addi r3,r31,0x7C0C ; bl 0x8284CB38` (0x8285869C..0x828586A0): the member mLanguageManager at +0x7C0C, the same offset ViewModule::Construct 0x828605A0 passes to CgsLanguage::LanguageManager::Construct (0x828605C4..0x828605CC). The PS3 CgsGui::ViewModule::Destruct (0xB93784) calls the PS3 LanguageManager::Destruct 0xBB8004, whose whole body is a bare blr. Our LanguageManager::Destruct is the same empty body (a four-byte blr with no relocations). D7 condition met: an ARTIST caller lands on the shared address where our source calls the folded destructor by its own name."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -26933,6 +26935,24 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "Cut export name (a template instance whose export keeps only 'short,65536>::Randomize'; it is the only function of that name in the universe). The default constructor SelectionHistory<512,unsigned short,unsigned short,65536>::SelectionHistory 0x826DC9C8 calls it at 0x826DCBE8 with the 0xDEADF00D seed literal (0x826DCB5C) and compares identical to ours except that call target (score 99.3, calls_wrong lists only this call); SelectionHistory::Update 0x826C6800 re-seeds with the same call. Our body (src/GameShared/GameClasses/Sound/CgsSoundUtils.cpp, SelectionHistory::Randomize) is 616 B against ARTIST's 616 B and not yet exact (95.8, loop register allocation), so this is a name on evidence alone."
+    },
+    "CgsSound::Playback::AemsVoiceCsisClass>::DoFixUp": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::AemsVoiceCsisClass>::DoFixUp",
+      "x360_address": "0x8268AAC0",
+      "byte_match": true,
+      "evidence": "The export drops the 'EntityFixer<' head of the template name, as the ten DoGetTypeName leaves of msgs/physnd-r44-names.json do. The body compares the entity's type name (lwz r10,4(r4)) with the interned Name global 0x82FFBD90 (AemsVoiceCsisClass::SK_TYPE_NAME) and asserts at the header path 0x820ADA38 line 163 (li r5,0xa3) with the message at 0x820AD9FC; every other EntityFixer<T>::DoFixUp of the universe (ParameterSchema 0x82689B30, ContentSpec 0x826929D0, ...) is exact under the same shape. Our EntityFixer<AemsVoiceCsisClass>::DoFixUp (src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsDataStructures.cpp) compares exact by address (80 B)."
+    },
+    "CgsSound::Playback::AemsVoiceCsisClass>::DoFixDow": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::AemsVoiceCsisClass>::DoFixDown",
+      "x360_address": "0x8268AB10",
+      "byte_match": true,
+      "evidence": "Cut export name of DoFixDown, the twin of 0x8268AAC0 with the assert at header line 172 (li r5,0xac). Our EntityFixer<AemsVoiceCsisClass>::DoFixDown (CgsAemsDataStructures.cpp) compares exact by address (80 B)."
+    },
+    "CgsResource::VoiceHierarchyResourceType::GetSerialisedResourceDesc": {
+      "symbol": "CgsResource::VoiceHierarchyResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x826C5328",
+      "byte_match": true,
+      "evidence": "The export is the method name cut at 65 characters; DWARF's name is GetSerialisedResourceDescriptor (CgsVoiceHierarchyResourceType.cpp:101, _compile/BrnSoundUnity.cpp entry with the locals luTotalSize, lpHierarchy, liNumNodes, liCurrentNode, lpNode, lSerialHierarchyDescriptor). Our VoiceHierarchyResourceType::GetSerialisedResourceDescriptor (src/GameShared/GameClasses/Sound/Logic/CgsVoiceHierarchy.cpp) compares exact by address (372 B) with the returned descriptor built by the (size, alignment) constructor."
     }
   },
   "sdk_entry_groups": {
@@ -46224,6 +46244,60 @@
       "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentClass>::DoGetTypeName",
       "size": 16,
       "evidence": "Unnamed export (a sub_ row, leaf). Slot 0 of the fixer vtable 0x820AD5E0 (constructor 0x82C64F88). The body loads the Name global 0x82FFBD78, written by the dynamic initializer at 0x82C64F6C as MakeHash of '~ContentClass~' (literal 0x820B9C64): ContentClass::SK_TYPE_NAME. Our EntityFixer<ContentClass>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
+    },
+    "0x8285DFF8": {
+      "exported_name": "sub_8285DFF8",
+      "symbol": "CgsGui::ModelModule::AddGuiEvents",
+      "size": 168,
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsModelModule.cpp",
+      "caller": "0x828602C8",
+      "call_site": "0x82860350",
+      "evidence": "The overload taking the Gui input queue (GuiEventQueueBase<32768,16>) beside the named overload 0x8285DF50 (VariableEventQueue<18432,16> source). Both stream 'Not locked for input' at CgsModelModule.cpp (lines 373 and 392) and forward to the matching ModelIO::InputBuffer::AddGuiEvents (0x8285B210 / 0x8285B2C0, its call at 0x8285E094). GuiModule::Update 0x828602C8 (BridgeFromInputToModel inlined) calls it at 0x82860350."
+    },
+    "0x8285B2C0": {
+      "exported_name": "sub_8285B2C0",
+      "symbol": "CgsGui::ModelIO::InputBuffer::AddGuiEvents",
+      "size": 176,
+      "tu": "src/GameShared/GameClasses/Gui/Model/CgsModelModuleIO_InputBuffer.cpp",
+      "caller": "0x8285DFF8",
+      "call_site": "0x8285E094",
+      "evidence": "The GuiEventQueueBase<32768,16> overload beside the named 0x8285B210 (CgsModelModuleIO.cpp:88); it streams 'Not locked for writing' at CgsModelModuleIO.cpp:105 and appends to mGuiEvents with Append<32768,16>. Called by ModelModule::AddGuiEvents 0x8285DFF8 at 0x8285E094."
+    },
+    "0x8284F0E8": {
+      "exported_name": "sub_8284F0E8",
+      "symbol": "CgsGui::ViewIO::OutputBuffer::GetGuiEventQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/Gui/View/CgsGuiViewModuleIO.cpp",
+      "caller": "0x828602C8",
+      "call_site": "0x82860510",
+      "evidence": "The non-const overload beside the named const 0x8284F040 (DWARF CgsGuiViewModuleIO.h:84 const / :87 non-const). It tests the IOBuffer write-lock bit and streams 'Not locked for writing' at CgsGuiViewModuleIO.h:253 (ARTIST 0x8284F178, header path string), then returns this + 4. GuiModule::Update 0x828602C8 calls it at 0x82860510 before appending AptCommunicator's trigger queue (DWARF _compile/CgsGuiUnity.cpp:10186)."
+    },
+    "0x82C21078": {
+      "exported_name": null,
+      "symbol": "XGSetSurfaceHeader",
+      "size": 140,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/pixelbuffer.cpp",
+      "caller": "renderengine::PixelBuffer::Initialize 0x82B621A8",
+      "call_site": "0x82B622C0",
+      "evidence": "PixelBuffer::Initialize (pixelbuffer.cpp:73) calls the XDK's XGSetSurfaceHeader(width, height, format, multiSampleType, pParameters, pSurface, pHierarchicalZSize) with the Parameters' width / height / format / multiSampleType, the XGSURFACE_PARAMETERS it filled (r7) and the D3DSurface it is building (r8, at +8 of the buffer object) plus an out-size local (r9); the `bl` at 0x82B622C0 follows `lwz r3,8(r31)` (the parameters' width). The body is a thin XDK wrapper: it zeroes a 0x30-byte D3DSurface header on its own stack (0x60..0x8F), calls the XDK helper 0x82940AA8 with the stack addresses of two out-values, memcpy's the 0x30-byte header into the caller's surface (r8) when non-null (`bl 0x82C0A630`, r5 = 0x30), stores the first out-value through r9 when non-null and returns the second (the byte size). That is XGSetSurfaceHeader's contract (writes the surface header, reports the Hi-Z size through the last pointer, returns the size)."
+    },
+    "0x829478F8": {
+      "exported_name": null,
+      "symbol": "Direct3D_CreateDevice",
+      "size": 224,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/device.cpp",
+      "caller": "renderengine::Device::Start 0x82B63BA8",
+      "call_site": "0x82B63C20",
+      "evidence": "Device::Start (device.cpp:240) calls the XDK's Direct3D_CreateDevice(adapter 0, D3DDEVTYPE_HAL 1, hFocusWindow 0, behaviorFlags, &presentParameters, &pDevice): the `bl` at 0x82B63C20 follows `li r4,1` (D3DDEVTYPE_HAL) and `li r3,0` (adapter 0), and the result is tested `cmpwi r3,0` (the HRESULT). The body allocates the 0x5780-byte device object with D3D::MemAllocAligned (0x82947430, alignment 0x80), returns E_OUTOFMEMORY 0x8007000E when that fails, initialises the common device state (D3D::InitializeCommonDeviceState 0x82953C48), frees the block with XMemFree on failure, and branches on the device type (r29 == 2, D3DDEVTYPE_REF) before storing the new device through the out-pointer in r27 (zeroed first, `stw r11,0(r27)`). That is the XDK's D3D device-creation entry; the tree already calls it by this name."
+    },
+    "0x8284A0B8": {
+      "exported_name": "sub_8284A0B8",
+      "symbol": "CgsGui::AptCommunicator::FindAptComponent",
+      "size": 320,
+      "tu": "src/GameShared/GameClasses/Gui/View/AptInterface/CgsAptCommunicator.cpp",
+      "caller": "0x82850618",
+      "call_site": "0x8285076C",
+      "evidence": "The overload taking the component reference (AptValue*), beside the named const char* overload 0x82849F48. DWARF CgsAptCommunicator.cpp:808..814 declares FindAptComponent(AptValue* lpComponentReference) with locals lStrStream (:810), lnComponent (:812), luIndex (:814) and the call AptComponentList::GetAptValue. ARTIST streams 'Invalid component reference sent to AptCommunicator::FindAptComponent' at line 810 (0x8284A134, li r5,0x32A), then scans the component list (GetAptValue's asserts, CgsAptCommunicator.h:166 / :167, at 0x8284A188 / 0x8284A1A8). AptCommunicator::sMethod_GetComponentData 0x82850618 calls it at 0x8285076C."
     }
   },
   "native_leaf_functions": {
