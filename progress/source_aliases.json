@@ -46457,6 +46457,13 @@
       "caller": "BrnGameState::ModeManager::PrepareForMode",
       "call_site": "0x82342CFC",
       "evidence": "DWARF BrnScoringSystem.h:3351 / :3356 lists ScoringSystem::AddPlayer(RoadRulesRecvData::NetworkPlayerID lNetworkPlayerID, GameStateModuleIO::EPlayerTeam leTeam) with locals lePlayerIndex and leCheckPlayerIndex (an EPlayerScoringIndex iterator, the BrnGameStateSharedEnums.h:155 postfix-++ check fires at 0x8231E3C8). ARTIST 0x8231E340 calls the no-argument AddPlayer 0x8231E288 at 0x8231E358, asserts 'lNetworkPlayerID != maCarData[leCheckPlayerIndex].GetNetworkPlayerID()' (BrnScoringSystem.h:3260, 0x8231E3A4 li r5,0xcbc) across the eight slots, then stores the team (+0x503C), the round-start team (+0x5040) and the network id (+0x5048) through maCarData[lePlayerIndex]. Our overload compares exact against it as a 200 B body (compare() with the explicit size: exact, 100.0, calls_checked 9, strings_checked 4). Callers: ModeManager::PrepareForMode 0x82342CFC and GameStateModule::ProcessGameEvents 0x823A2374 (both bl)."
+    },
+    "0x82846638": {
+      "exported_name": null,
+      "symbol": "CgsResource::HudMessageListResourceType::FixUp",
+      "size": 0,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiHudMessageUnity.cpp",
+      "evidence": "HudMessageListResourceType::FixUp (DWARF CgsGuiHudMessageListType.cpp:114, virtual FixUp(void*, const Resource&)). ARTIST 0x82846638 is the 12-byte tail call `mr r3,r4 ; lwz r4,0(r5) ; b 0x82846580` into CgsGui::GuiHudMessageListResource::FixUp, the same shape as its sibling HudMessageResourceType::FixUp 0x828465D8 (exact). The vtable of the type (0x820A0F00: GetTypeID 0x828465D0, 0x82846698, 0x82C296C8, FixDown 0x82846648, FixUp 0x82846638) holds it at +16, next to the named FixDown. The gui tree defines it as a single call to the list resource's FixUp with the rw::Resource's load base."
     }
   },
   "native_leaf_functions": {
