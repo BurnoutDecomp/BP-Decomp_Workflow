@@ -46298,6 +46298,24 @@
       "caller": "0x82850618",
       "call_site": "0x8285076C",
       "evidence": "The overload taking the component reference (AptValue*), beside the named const char* overload 0x82849F48. DWARF CgsAptCommunicator.cpp:808..814 declares FindAptComponent(AptValue* lpComponentReference) with locals lStrStream (:810), lnComponent (:812), luIndex (:814) and the call AptComponentList::GetAptValue. ARTIST streams 'Invalid component reference sent to AptCommunicator::FindAptComponent' at line 810 (0x8284A134, li r5,0x32A), then scans the component list (GetAptValue's asserts, CgsAptCommunicator.h:166 / :167, at 0x8284A188 / 0x8284A1A8). AptCommunicator::sMethod_GetComponentData 0x82850618 calls it at 0x8285076C."
+    },
+    "0x828F0028": {
+      "exported_name": null,
+      "symbol": "CgsInput::ManagerX360::Update",
+      "size": 100,
+      "tu": "src/GameShared/GameClasses/System/Input/Devices/X360/CgsInputManagerX360.cpp",
+      "caller": "0x828F8690",
+      "call_site": "0x828F874C",
+      "evidence": "DWARF CgsInputManager.h:81 declares Manager::Update() and CgsInputManagerPS3.h:117 ManagerPS3::Update(); the X360 manager has the same shape (CgsInputManagerX360.h). The body walks the four-entry bound-pad table at this+0x60 (`addi r31,r30,0x60`, a counter of 4), and for each non-null pad loads its port (pad+0xF0), indexes the 24-byte slot records by it (the 0x18 stride UpdateConnectedDevices 0x828DC480 uses) and calls DeviceX360Pad::Update 0x828E7AB0 with the slot's connected byte (+0x14, passed without a test), device type (+0) and state record (+4). The single caller is InputPads::Update 0x828F8690, which calls UpdateConnectedDevices at 0x828F86A4 and this function at 0x828F874C (`bl 0x828F0028`, r3 = the manager at InputPads+0x78)."
+    },
+    "0x828F8690": {
+      "exported_name": null,
+      "symbol": "CgsInput::InputPads::Update",
+      "size": 1600,
+      "tu": "src/GameShared/GameClasses/System/Input/CgsInputPads.cpp",
+      "caller": "0x82903328",
+      "call_site": "0x82903380",
+      "evidence": "DWARF CgsInputPads.h:81 declares InputPads::Update(OutputBuffer *), and CgsInputPads.cpp:216 lists its locals (luPadIndex, lePortToBind, leInputPort, leInputDeviceType, lpPadOutInfo, lpActionInfo, liPlayerIndex, lbPadIdle) and calls (GetPadInfo, GetActionInfo, GetPlayerID, SetPlayerId, IsBound, SetType, the ActionInfo SetAs* members, SetPadIdle). The 1,600-byte body (0x828F8690..0x828F8CCC, ends with __restgprlr_16) calls ManagerX360::UpdateConnectedDevices 0x828DC480 first (0x828F86A4), then ManagerX360::Update 0x828F0028 (0x828F874C), then walks the pad output records of the OutputBuffer in r4 (r16): FillRawData 0x828E7350 (0x828F8864 / 0x828F88C0), the pad-disconnected queue AddEvent, the unrolled action-state loop and SetPadIdle (the idle flag store at +0x3A0). Its only caller is the 152-byte unnamed function 0x82903328 at 0x82903380 (`addi r3,r31,0x230 ; mr r4,r30 ; bl 0x828F8690`, guarded by a bool argument)."
     }
   },
   "native_leaf_functions": {
