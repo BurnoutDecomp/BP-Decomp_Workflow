@@ -471,6 +471,13 @@ def measure(args):
         index = compile_sources(tree, xdk, rebuild, jobs=args.jobs)
     if args.record:
         unverified = list(unverified_objects(tree, xdk, head, inputs, index, sources, allow_failed=True))
+        if unverified and not args.no_compile:
+            # A busy machine (another process writing the shared object index mid-run) can leave an entry
+            # that does not match the head although the source compiles. Recompile those sources once and
+            # verify again; a source that still fails the check stops the record as before.
+            print(f"{len(unverified)} object(s) not verified at {head[:12]}; recompiling them once: {unverified[0]}")
+            index = compile_sources(tree, xdk, unverified, jobs=min(args.jobs, len(unverified)))
+            unverified = list(unverified_objects(tree, xdk, head, inputs, index, sources, allow_failed=True))
         if unverified:
             raise SystemExit(f"Cached native build not verified for this commit: {unverified[0]}. Run measure --compile --record.")
         if clean_build_head(tree) != head:
