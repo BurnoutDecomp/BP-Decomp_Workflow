@@ -46464,6 +46464,15 @@
       "size": 0,
       "tu": "src/GameShared/GameClasses/Gui/CgsGuiHudMessageUnity.cpp",
       "evidence": "HudMessageListResourceType::FixUp (DWARF CgsGuiHudMessageListType.cpp:114, virtual FixUp(void*, const Resource&)). ARTIST 0x82846638 is the 12-byte tail call `mr r3,r4 ; lwz r4,0(r5) ; b 0x82846580` into CgsGui::GuiHudMessageListResource::FixUp, the same shape as its sibling HudMessageResourceType::FixUp 0x828465D8 (exact). The vtable of the type (0x820A0F00: GetTypeID 0x828465D0, 0x82846698, 0x82C296C8, FixDown 0x82846648, FixUp 0x82846638) holds it at +16, next to the named FixDown. The gui tree defines it as a single call to the list resource's FixUp with the rw::Resource's load base."
+    },
+    "0x8290A648": {
+      "exported_name": "sub_8290A648",
+      "symbol": "cParticleRandomSeed::Build",
+      "size": 348,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x8290D720",
+      "call_site": "0x8290D7B8",
+      "evidence": "DecFIGS ParticleRandomSeed.h:117 declares `Vector3Plus Build(Vector4, Vector4)` beside `Vector3Plus BuildLerp(Vector4, Vector4)` (h:130, ARTIST 0x8290A7A8, named). BaseColourWithVarianceBehaviour::Process 0x8290D720 (exact in the Lion unity since this round) switches on cParticleBehaviour::mRGBAVarianceMode (+0x264): mode 1 calls 0x8290A648 at 0x8290D7B8 with the build data's mvRGBA0 / mvRGBADiff in v1 / v2 and the seed in r4 and a stack return slot in r3, mode 2 calls BuildLerp 0x8290A7A8 at 0x8290D798 with the same arguments. The body is the per-lane draw bracketed by the same perf monitor (gLionPerfMon +0x54, 0x8290A67C) as the other Build overloads. The source body (ParticleRandomSeed.cpp:193) does not yet compare exact, so name evidence only."
     }
   },
   "native_leaf_functions": {
