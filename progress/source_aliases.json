@@ -46404,6 +46404,24 @@
       "caller": "0x82B07B80",
       "call_site": "0x82B07CA0",
       "evidence": "The char* overload of AptValue::toString, beside the string-object form 0x82AF8FA0. ARTIST 0x82AFCFC8 builds an empty string (the sentinel 0x82F72FF8), calls AptValue::toString 0x82AF8FA0 on it, copies the characters including the terminator into r4's buffer, and releases the string (EAStringC::DecreaseInternalRefCount 0x82AE3358). AptCallMemberFunctionInternal 0x82B07B80 calls it at 0x82B07CA0 with the top operand-stack value and the caller's return-value buffer, when that buffer is non-null. Our body compiles to the same instructions except the copy loop's condition register and the byte register (79.2: ours cr6 / r10, ARTIST cr0 / r9), so this is a name request, not an exact-match request."
+    },
+    "0x8284DE00": {
+      "exported_name": null,
+      "symbol": "CgsGui::GuiResourceModuleIO::InputBuffer::GetLoadRequests",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/Gui/Model/Resources/CgsGuiResourceModuleIO_InputBuffer.cpp",
+      "caller": "0x828581A8",
+      "call_site": "0x828581BC",
+      "evidence": "The const read-lock accessor of GuiResourceModuleIO::InputBuffer (DWARF CgsGuiResourceModuleIO.h:205, `const GuiEventQueue * GetLoadRequests() const`, no .cpp body in the dumps). ARTIST 0x8284DE00 tests the buffer's read-lock bit (lbz 0(r3), rlwinm 28), fires a streamed assert 'Not locked for reading\\n' whose file is CgsGuiResourceModuleIO.h line 297 (assert_kind.py), and returns this + 4. It compares exact by address in the gui tree (cmpaddr.py 100.0, calls_wrong 0, data_wrong 0). Caller GuiResourceModule::ProcessIncomingLoadRequests 0x828581A8 calls it at 0x828581BC with the input buffer and tests the result against zero (DWARF lpLoadRequestQueue). The sibling OutputBuffer::GetResourceRequestQueue const 0x8284DEA8 has the same form."
+    },
+    "0x8290D3B8": {
+      "exported_name": "sub_8290D3B8",
+      "symbol": "UpdateLocatorVelocity",
+      "size": 384,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x8290DF28",
+      "call_site": "0x8290DFB0",
+      "evidence": "DecFIGS ParticleEmitter.cpp:49 declares the file-local (no extern) `void UpdateLocatorVelocity(const cParticleBehaviour& lpBhv, const cParticleDescriptor& emitter_descriptor, const RenderedParticle& lParticle, cVector& position)` with locals lvPosition, lvfDeltaTime and lScale. ARTIST's body gates on the behaviour flag 0x2000000 (lwz 0x2c4(r3)) and the descriptor flag 0x10 (lwz 0x20(r4)), then adds the particle's locator velocity (particle + 0x20) scaled by its w lane and a weight computed from the particle life (particle + 0x60 lane 1) against the behaviour's start / end weights (0x490 / 0x494), stored through r6 (stvx128 at 0x8290D530). Its callers are MatrixSimulationHelper::UpdateLocatorVelocity 0x8290DF28 (bl at 0x8290DFB0, r6 = the stack copy of the translation row) and SimulateParticlesInBucketGeneral<VectorSimulationHelper> 0x829123E0 (bl at 0x8291259C, r6 = the helper's vector slot), the two helpers DWARF's _compile list has call it. The body does not yet compare exact (no pairing before the name), so name evidence only."
     }
   },
   "native_leaf_functions": {
