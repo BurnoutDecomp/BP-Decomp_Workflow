@@ -46422,6 +46422,14 @@
       "caller": "0x8290DF28",
       "call_site": "0x8290DFB0",
       "evidence": "DecFIGS ParticleEmitter.cpp:49 declares the file-local (no extern) `void UpdateLocatorVelocity(const cParticleBehaviour& lpBhv, const cParticleDescriptor& emitter_descriptor, const RenderedParticle& lParticle, cVector& position)` with locals lvPosition, lvfDeltaTime and lScale. ARTIST's body gates on the behaviour flag 0x2000000 (lwz 0x2c4(r3)) and the descriptor flag 0x10 (lwz 0x20(r4)), then adds the particle's locator velocity (particle + 0x20) scaled by its w lane and a weight computed from the particle life (particle + 0x60 lane 1) against the behaviour's start / end weights (0x490 / 0x494), stored through r6 (stvx128 at 0x8290D530). Its callers are MatrixSimulationHelper::UpdateLocatorVelocity 0x8290DF28 (bl at 0x8290DFB0, r6 = the stack copy of the translation row) and SimulateParticlesInBucketGeneral<VectorSimulationHelper> 0x829123E0 (bl at 0x8291259C, r6 = the helper's vector slot), the two helpers DWARF's _compile list has call it. The body does not yet compare exact (no pairing before the name), so name evidence only."
+    },
+    "0x82851CB8": {
+      "exported_name": null,
+      "symbol": "CgsGui::AptCallbackRender::SetColourTransform",
+      "size": 408,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "caller": "0x8285EE68",
+      "evidence": "The Apt host-callback AptCallbackRender::SetColourTransform (DWARF CgsAptRender.cpp:409, AptCallbackRender namespace list; the _compile entry lists lpAptRenderHandler :413, VecFloat KF_ONE_OVER_255 :429, Vector4::Set x2 and operator*= x2). It compares exact by address in the gui tree (cmpaddr.py 100.0, calls_wrong 0, data_wrong 0). ARTIST 0x82851CB8 makes the two streamed asserts at CgsAptRender.cpp lines 411 / 414 ('Invalid pointer to AptColourTransform in AptCallbackRender::SetColourTransform', 'Invalid pointer to apt render handler in AptCallbackRender::SetColourTransform'), sets the transform's colour rows from the CXForm's translate and scale floats in (R, G, B, A) order and scales both by 1/255 (0x82010C1C). It is installed into the Apt host-function table by AptAux::ConstructApt 0x8285EE68 (lis r25 at 0x8285EEC0, addi r10,r25,0x1cb8 at 0x8285F058); the sibling callbacks SetBackgroundColour 0x8284AF78, GetStageWidth 0x82851E50 and GetStageHeight 0x82854388 are named and exact."
     }
   },
   "native_leaf_functions": {
