@@ -1,13 +1,13 @@
 {
- "blob": "87905e33fae68b09c1315294ca1931e0ad93d632",
- "commit": "1d3c2b8153a5b0a4e4b5df2973545a6ee331c018",
+ "blob": "8d77273a0798b9af2c48a1946a61e5c89af94930",
+ "commit": "5893747431fd4d7f77f7a7df7318dec53f2e42c5",
  "compiled": true,
- "measured": "2026-12-10T13:37:28Z",
+ "measured": "2026-12-12T23:31:58Z",
  "schema": 1,
  "source": "src/GameShared/GameClasses/System/Resource/CgsResourceModule.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 141,
+ "unpaired": 144,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -37,6 +37,9 @@
   {"artist": "8236A308", "artist_size": 728, "data_unchecked": 14, "name": "CgsModule::VariableEventQueue<256,16>::GetNextEvent", "score": 100.0, "size": 728, "status": "exact", "symbol": "?GetNextEvent@?$VariableEventQueue@$0BAA@$0BA@@CgsModule@@QBAHPBUEvent@2@PAPBU32@PAH@Z"},
   {"artist": "823B03E0", "artist_size": 168, "data_unchecked": 5, "name": "CgsModule::VariableEventQueue<4096,16>::GetFirstWritePointer", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetFirstWritePointer@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QBAPBDXZ"},
   {"artist": "823B0488", "artist_size": 168, "data_unchecked": 5, "name": "CgsModule::VariableEventQueue<4096,16>::GetSizeInBytes", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetSizeInBytes@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QBAHXZ"},
+  {"artist": "823B6FE0", "artist_size": 124, "name": "CgsModule::LockBuffersForIO", "score": 100.0, "size": 124, "status": "exact", "symbol": "?LockBuffersForIO@CgsModule@@YAXPAUIOBuffer@1@PBU21@@Z"},
+  {"artist": "823B7060", "artist_size": 124, "name": "CgsModule::UnlockBuffersForIO", "score": 100.0, "size": 124, "status": "exact", "symbol": "?UnlockBuffersForIO@CgsModule@@YAXPAUIOBuffer@1@PBU21@@Z"},
+  {"artist": "823C72A0", "artist_size": 412, "data_unchecked": 11, "name": "CgsModule::VariableEventQueue<4096,16>::Append<4096,16>", "score": 100.0, "size": 412, "status": "exact", "symbol": "??$Append@$0BAAA@$0BA@@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QAA_NABV01@@Z"},
   {"artist": "823FF7D0", "artist_size": 116, "name": "rw::IResourceAllocator::AllocateMemoryResource", "score": 100.0, "size": 116, "status": "exact", "symbol": "?AllocateMemoryResource@IResourceAllocator@rw@@QAAPAXIIPBD@Z"},
   {"artist": "82663928", "artist_size": 320, "data_unchecked": 5, "name": "CgsModule::BaseEventReceiverQueue::AddEvent", "score": 100.0, "size": 320, "status": "exact", "symbol": "?AddEvent@BaseEventReceiverQueue@CgsModule@@QAA_NPBUEvent@2@HH@Z"},
   {"artist": "8279BDF8", "artist_size": 168, "data_unchecked": 5, "name": "CgsModule::VariableEventQueue<8192,16>::GetFirstWritePointer", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetFirstWritePointer@?$VariableEventQueue@$0CAAA@$0BA@@CgsModule@@QBAPBDXZ"},
@@ -106,7 +109,7 @@
   {"artist": "829070B0", "artist_size": 440, "first_diff": 100, "name": "CgsResource::ResourceModule::AddOpenReadStreamRequest", "score": 88.7, "size": 444, "status": "nonmatching", "symbol": "?AddOpenReadStreamRequest@ResourceModule@CgsResource@@QAA_NPBUOpenReadStreamRequest@Events@2@@Z"},
   {"artist": "82907268", "artist_size": 792, "data_unchecked": 1, "name": "CgsResource::ResourceModule::ProcessResourceRequests", "score": 100.0, "size": 792, "status": "exact", "symbol": "?ProcessResourceRequests@ResourceModule@CgsResource@@QAAXPBUInputBuffer@ResourceIO@2@PAV3MemoryIO@CgsMemory@@PAUInputBuffer_Update@BundleLoaderIO@2@PAU3PoolIO@2@@Z"},
   {"artist": "82907580", "artist_size": 180, "name": "CgsResource::ResourceModule::ProcessBundleLoaderStreamRequests", "score": 100.0, "size": 180, "status": "exact", "symbol": "?ProcessBundleLoaderStreamRequests@ResourceModule@CgsResource@@QAAXPBUOutputBuffer@BundleLoaderIO@2@@Z"},
-  {"artist": "82907948", "artist_size": 1668, "first_diff": 8, "name": "CgsResource::ResourceModule::Update", "score": 52.3, "size": 1376, "status": "nonmatching", "symbol": "?Update@ResourceModule@CgsResource@@QAA?AW4EUpdateResult@12@PAUIOBufferStack@CgsModule@@0PBUInputBuffer@ResourceIO@2@PAUOutputBuffer@72@@Z"},
+  {"artist": "82907948", "artist_size": 1668, "first_diff": 488, "name": "CgsResource::ResourceModule::Update", "score": 87.5, "size": 1660, "status": "nonmatching", "symbol": "?Update@ResourceModule@CgsResource@@QAA?AW4EUpdateResult@12@PAUIOBufferStack@CgsModule@@0PBUInputBuffer@ResourceIO@2@PAUOutputBuffer@72@@Z"},
   {"artist": "82C08DF0", "artist_size": 192, "first_diff": 0, "name": "operator new", "score": 4.0, "size": 8, "status": "nonmatching", "symbol": "??2@YAPAXIPAX@Z"}
  ]
 }
