@@ -46482,6 +46482,22 @@
       "caller": "0x82910118",
       "call_site": "0x829102EC",
       "evidence": "DecFIGS ParticleRandomSeed.h:107 declares `void Build(Vector3 &, Vector3, Vector3)` (local lMonitor, _compile/Lion_Unity.cpp:3717) beside the other Build overloads (0x8290A360 FP32, 0x8290A438 S32, 0x8290A648 Vector4, all named). cParticleEmitter::ParticleBuild 0x82910118 calls it once at 0x829102EC in its DO_RADIAL arm with the destination reference in r4 and the base / variance in v1 / v2, and the body is the same perf monitor (gLionPerfMon +0x54) around CgsNumeric::Random::RandomVector3 (CgsRandom.h:98, two LCG steps, three refilled slots). The tree's body compares exact against 0x8290A510 (308 B) in the Lion unity via the address diff (scratch/BYTEMATCH_1123/c33/adiff.py)."
+    },
+    "0x82AE8ED8": {
+      "exported_name": "sub_82AE8ED8",
+      "symbol": "?UTF8_Mid@EAStringC@@QBA?AV1@HH@Z",
+      "size": 156,
+      "tu": "src/SDKs/EATech/include/Apt/AptString/EAString.cpp",
+      "caller": "AptString::sMethod_slice",
+      "call_site": "0x82AFC4C4",
+      "evidence": "r3 = hidden return slot, r4 = this, r5 = first character, r6 = count; a negative first character is pulled to 0 and the count grows by the same amount (`subf r27,r5,r6` at 0x82AE8EFC),. Called from AptString::sMethod_slice at 0x82AFC4C4 and AptString::sMethod_substr at 0x82AFC880, each with the string as this; the tree's EAStringC::UTF8_Mid(int, int) compiles to these 156 bytes."
+    },
+    "0x82AFC7B0": {
+      "exported_name": null,
+      "symbol": "?sMethod_substr@AptString@@SAPAVAptValue@@PAV1@H@Z",
+      "size": 252,
+      "tu": "src/SDKs/EATech/include/Apt/AptValue/AptString.cpp",
+      "evidence": "The String.substr(start, length) native between sMethod_slice 0x82AFC3C0 and sMethod_substring 0x82AFC8B0 in the same bulk run: reads its two arguments with AptValue::toInteger (0x82AFC814 / 0x82AFC838), builds the source string with AptValue::toString (0x82AFC848), measures it with EAStringC::UTF8_Size (0x82AFC850), extracts with UTF8_Mid(int, int) (0x82AFC880) and boxes the result through AptString::Create (0x82AFC868). The registered native table slot is its only caller, so no `bl` witness exists; the body is not a leaf (frame, __savegprlr_27)."
     }
   },
   "native_leaf_functions": {
