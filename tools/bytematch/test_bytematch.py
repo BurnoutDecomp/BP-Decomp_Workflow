@@ -1650,6 +1650,29 @@ def test_summary_counts_and_best_copy_wins():
     assert "Byte matching" in ledger.render_markdown(s)
 
 
+def test_unity_only_member_is_not_a_compile_failure():
+    member = "src/GameSource/Physics/PropManager/BrnPropDebugComponent.cpp"
+    assert member in ledger.UNITY_ONLY_SOURCES
+    failed_member = dict(_record(member, "c1", "blobM", []), compiled=False, errors=["C2065"])
+    failed_other = dict(_record("src/other.cpp", "c1", "blobO", []), compiled=False, errors=["C2065"])
+    unity = _record("src/unity.cpp", "c1", "blobU", [
+        {"artist": "82100000", "status": "exact", "score": 100.0, "size": 40, "artist_size": 40}])
+    s = ledger.build_summary(_universe(), [failed_member, unity], head="c1", generated_at="2026-11-19T01:00:00Z")
+    objects = s["totals"]["objects"]
+    assert (objects["sources"], objects["compiled"], objects["unity_only"]) == (2, 2, 1)
+    text = ledger.render_markdown(s)
+    assert "0 failed to compile" in text and "1 compiled only inside their unity" in text
+    # An unlisted source that fails is still a compile failure.
+    s = ledger.build_summary(_universe(), [failed_other, unity], head="c1", generated_at="2026-11-19T01:00:00Z")
+    objects = s["totals"]["objects"]
+    assert (objects["compiled"], objects["unity_only"]) == (1, 0)
+    assert "1 failed to compile" in ledger.render_markdown(s)
+    # A listed member that compiles on its own is counted once, normally.
+    s = ledger.build_summary(_universe(), [_record(member, "c1", "blobM", []), unity], head="c1",
+                             generated_at="2026-11-19T01:00:00Z")
+    assert (s["totals"]["objects"]["compiled"], s["totals"]["objects"]["unity_only"]) == (2, 0)
+
+
 def test_first_exact_survives_and_regressions_drop_out():
     row = {"artist": "82100000", "status": "exact", "score": 100.0, "size": 40, "artist_size": 40}
     exact = [_record("src/a.cpp", "c1", "blobA", [row])]

@@ -38,6 +38,24 @@ BRANCH = "x360"
 MATCH_ASSERT_LOCATIONS_FLAG = "/DCGS_MATCH_ASSERT_LOCATIONS=1"
 
 STATUSES = ("exact", "nonmatching", "missing", "sdk", "unnamed")
+
+# Sources the original compiled only inside their unity: they use a file-scope name another member of the
+# same unity defines, so a standalone compile of the member fails exactly as it would have for the original.
+# Their functions are measured in the unity's object. The summary counts such a member as compiled within
+# its unity (objects.unity_only), not as a compile failure; a listed member that does compile on its own is
+# counted normally. Each entry names the unity and the evidence.
+UNITY_ONLY_SOURCES = {
+    "src/GameSource/Physics/PropManager/BrnPropDebugComponent.cpp": (
+        "BrnPhysicsUnity2: KF_PROP_ANGULAR_DRAG / LINEAR_DRAG / MAX_ANGULAR_VEL / MAX_LINEAR_VEL / RESTITUTION are "
+        "non-const internal-linkage floats of BrnPropManager.cpp (DWARF BrnPropManager.cpp:45..49, no external "
+        "attribute; ARTIST .data 0x82F2A388..0x82F2A398), and the unity map has BrnPropManager.cpp directly before "
+        "BrnPropDebugComponent.cpp (members 32 and 33), whose OnActivate registers their addresses."),
+}
+
+
+def unity_only_failure(record) -> bool:
+    """A record of a listed unity-only member whose standalone compile failed."""
+    return not record.get("compiled", True) and record.get("source") in UNITY_ONLY_SOURCES
 RANK = {"exact": 3, "nonmatching": 2}
 
 
@@ -343,8 +361,10 @@ def build_summary(universe, records, *, head=None, head_blobs=None, state=None, 
         "matched": game["exact"] + totals["sdk"]["functions"],
         "matched_bytes": _covered_bytes(row for row in rows if row[3] in ("exact", "sdk")),
     }
-    objects = {"sources": len(records), "compiled": sum(1 for r in records if r.get("compiled", True)),
-               "stale": len(stale_sources), "unpaired": sum(unpaired.values())}
+    unity_only = sum(1 for r in records if unity_only_failure(r))
+    objects = {"sources": len(records),
+               "compiled": sum(1 for r in records if r.get("compiled", True)) + unity_only,
+               "unity_only": unity_only, "stale": len(stale_sources), "unpaired": sum(unpaired.values())}
     area_rows = []
     for area, bucket in areas.items():
         bucket["fuzzy_bytes"] = round(bucket["fuzzy_bytes"], 1)
@@ -419,7 +439,9 @@ def render_markdown(summary) -> str:
         f"Game functions: {game['exact']:,} exact, {game['nonmatching']:,} compiled but not matching, "
         f"{game['missing']:,} with no compiled body yet. Objects: {totals['objects']['sources']:,} measured, "
         f"{totals['objects']['sources'] - totals['objects']['compiled']:,} failed to compile, "
-        f"{totals['objects']['stale']:,} changed since they were measured.",
+        + (f"{totals['objects']['unity_only']:,} compiled only inside their unity (as the original), "
+           if totals['objects'].get('unity_only') else "")
+        + f"{totals['objects']['stale']:,} changed since they were measured.",
         "",
         "## By area",
         "",
