@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82BCC6C0": {
+      "exported_name": "AptSharedPtrIncRef",
+      "aliases": {
+        "EA::Jobs::AtomicIncrement": "src/SDKs/EATech/eajobs/jobs.cpp"
+      },
+      "call_evidence": {
+        "EA::Jobs::AtomicIncrement": "CgsGraphics::DispatchBin::HandleMemoryOverflow calls 0x82BCC6C0 at 0x827F7438. ARTIST HandleMemoryOverflow loads the shared block counter (this + 0x2C, after the `mpSharedBinBlockNextFree_Atomic != NULL` assert at CgsDispatcher.cpp:421) and calls 0x82BCC6C0 at 0x827F7438, then subtracts 1 for the claimed block index (`addi r29,r3,-1`); the callee is the interrupt-masked lwarx / stwcx. increment returning the new value, 36 bytes, the sibling of EA::Jobs::AtomicStore 0x82BCC6E8 in jobs.cpp. PS3 names the increment EA::Jobs::AtomicIncrement (thunk 0x82253C called from the HandleMemoryOverflow body 0xAD1684). The other ARTIST caller, AptCallbackFile::Load 0x82854088, uses the same body under the Apt name it was exported by."
+      }
+    },
     "0x82AD5060": {
       "exported_name": "AptDisplayListState::GetFirstItem",
       "aliases": {
@@ -46502,6 +46511,38 @@
       "size": 252,
       "tu": "src/SDKs/EATech/include/Apt/AptValue/AptString.cpp",
       "evidence": "The String.substr(start, length) native between sMethod_slice 0x82AFC3C0 and sMethod_substring 0x82AFC8B0 in the same bulk run: reads its two arguments with AptValue::toInteger (0x82AFC814 / 0x82AFC838), builds the source string with AptValue::toString (0x82AFC848), measures it with EAStringC::UTF8_Size (0x82AFC850), extracts with UTF8_Mid(int, int) (0x82AFC880) and boxes the result through AptString::Create (0x82AFC868). The registered native table slot is its only caller, so no `bl` witness exists; the body is not a leaf (frame, __savegprlr_27)."
+    },
+    "0x82310EF0": {
+      "exported_name": "sub_82310EF0",
+      "symbol": "BrnGameState::ScoringSystem::GetCarDataFromPlayerScoringIndex",
+      "size": 188,
+      "tu": "src/GameSource/GameState/ModeManager/Scoring/BrnScoringSystem_Lookup.cpp",
+      "evidence": "DWARF BrnScoringSystem.h:1073 declares the non-const `CarData* GetCarDataFromPlayerScoringIndex(EPlayerScoringIndex)` (the named 0x82310E30, assert line 0xB35 = 2869) and :1077 the const twin `const CarData* GetCarDataFromPlayerScoringIndex(EPlayerScoringIndex) const`. 0x82310EF0 is the same 188-byte body with its own streamed assert at line 0xB3E (2878, 'lePlayerScoringIndex=' then the index), the range test cmpwi 0 / cmpwi 8 and the result `this + index * 0x158 + 0x4F00`. It is called from a const member (SetupOnlineStartingGrid 0x82337600 reaches it through the const ScoringSystem)."
+    },
+    "0x828172D8": {
+      "exported_name": null,
+      "symbol": "CgsDev::PerfMonCpu::SetNumIterationsTaken",
+      "size": 0,
+      "tu": "src/GameShared/GameClasses/Development/PerfMon/Cpu/CgsPerfMonCpu.cpp",
+      "evidence": "DWARF CgsPerfMonCpu.h declares the static void SetNumIterationsTaken(int32_t) and BrnGameModule::GameMain (BrnGameModule.cpp:1902) calls it with miNumSimFramesRequired. ARTIST 0x823CB5C0 calls 0x828172D8 with that count in r3 (the lwz r3,0(r27) at 0x823CB5BC), and the 12-byte body is lis r11 / stw r3,-0x7110(r11) / blr, a store of the argument into the global at 0x83018EF0 = PerfMonCpu::miNumIterations. GameMain compares exact (0x823CB498, 700 B) with our SetNumIterationsTaken at that call."
+    },
+    "0x829083D8": {
+      "exported_name": null,
+      "symbol": "cLionBlockAlloc::DeAlloc",
+      "size": 0,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82914FF0",
+      "call_site": "0x82915020",
+      "evidence": "DecFIGS LionBlockAlloc.h:31 declares `void DeAlloc(void *)` (LionBlockAlloc.cpp:147, locals lOff :149 and lMask :150). ARTIST 0x829083D8 is a frameless 116-byte leaf: a null test on r4, offset = (entry - mpData(+8)) / mItemSize(+0x10) with the divide-by-zero trap, an early return when the offset is negative or not below mItemCount(+0xC), then the bit clear in mpBits(+4) and a decrement of mAllocCount(+0x14). cLionEffectManager::EffectDestroy 0x82914FF0 calls it three times with each pool's own address in r3 (0x82915020, 0x82915038, 0x82915048) and once more with its own allocator at +0x14 (0x82915130). The source body (LionBlockAlloc.cpp:97), with the range test restored, compares exact through the address diff (net-r66-cmp.py, 100.0)."
+    },
+    "0x82473918": {
+      "exported_name": "sub_82473918",
+      "symbol": "BrnGui::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Gui/Flow/HUD/States/BrnCrashedStuntHudState.cpp",
+      "caller": "BrnGui::CrashedStuntHudState::UpdateRunning",
+      "call_site": "824817C4",
+      "evidence": "The 92-byte body at 0x82473918 is the postfix step DWARF declares at BrnCrashedStuntHudState.h:199 `extern CrashRunningState operator++(CrashRunningState &, int)` (the dump's header namespace BrnGui, no .cpp body): it loads the old value from *r3, stores old + 1, asserts the new value <= 4 (cmpwi r11,4 ; ble) and returns the old value. Its assert text at 0x8205B7B4 is \"leEnumIndex <= CrashedStuntHudState::E_CRASHRUNNINGSTATE_COUNT\", its file 0x8205B7F8 is the header BrnCrashedStuntHudState.h and its line is 199 (li r5,0xc7). Its one caller is CrashedStuntHudState::UpdateRunning 0x82481650, which calls it at 0x824817C4 with r4 = 0 (the postfix dummy int) right after the miStartScore / miFinishScore tests and re-reads the state (lwz r11,0x3c(r30)) to test it against 4."
     }
   },
   "native_leaf_functions": {
