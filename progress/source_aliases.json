@@ -46654,6 +46654,33 @@
       "caller": "BrnDirector::Camera::Utils::Looker::Zoom",
       "call_site": "82222F78",
       "evidence": "DWARF BrnDepthOfField.h:69 SetParams(float32_t lfFocalDistance, float32_t lfDepthOfField), whose _compile entry (BrnDirectorUnity.cpp:9306) lists the local lfClearDepth at BrnDepthOfField.h:168. Its asserts load BrnDepthOfField.h lines 178 / 179 / 180 with the texts lfFocalDistance >= 0.0f, lfClearDepth >= 0.0f, lfDepthOfField >= lfClearDepth. Looker::Zoom calls it with r3 = the camera's DepthOfField block (+0x124) and the two scaled scalars (0x82222F78). Our instance compares exact (cmpaddr.py 100.0, 356 B)."
+    },
+    "0x82B2B0A0": {
+      "exported_name": "sub_82B2B0A0",
+      "symbol": "SocketFindName",
+      "size": 172,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2CEB0",
+      "call_site": "0x82B2CF3C",
+      "evidence": "ARTIST 0x82B2B0A0 walks the 0x68-byte name-map records from state+0x208 until an empty match string, calls 0x82B2AF40 (the wildcard compare) on each, prints the two 'name remap' lines on a hit and returns the record or 0. SocketLookup 0x82B2CEB0 calls it at 0x82B2CF3C with (state, text) when the DNS remap is set. Ours compares exact (172 bytes) in the unit."
+    },
+    "0x82B2AF40": {
+      "exported_name": "sub_82B2AF40",
+      "symbol": "SocketNameMatch",
+      "size": 348,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2B0A0",
+      "call_site": "0x82B2B0C8",
+      "evidence": "ARTIST 0x82B2AF40 is the wildcard name compare SocketFindName 0x82B2B0A0 calls once per record at 0x82B2B0C8: a pattern may start or end with '*' (three arms: start wildcard, end wildcard, plain strcmp). Ours is 324 B and scores 63.1 (the arm layout and the character types of the loops differ)."
+    },
+    "0x82B2B150": {
+      "exported_name": "sub_82B2B150",
+      "symbol": "SocketMapAddress",
+      "size": 388,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2BE88",
+      "call_site": "0x82B2BEEC",
+      "evidence": "ARTIST 0x82B2B150 maps a destination sockaddr through the name map (SocketFindName 0x82B2B0A0) and the 32-entry address map (state+0x4), copying the input and rewriting its port and address bytes on a hit, else returning the input; SocketConnect 0x82B2BE88 calls it at 0x82B2BEEC and SocketSendto 0x82B2BFF0 at 0x82B2C090 with a stack sockaddr as output. Ours scores 63.9 (the parameter registers: ARTIST keeps input in r31 and output in r30)."
     }
   },
   "native_leaf_functions": {
