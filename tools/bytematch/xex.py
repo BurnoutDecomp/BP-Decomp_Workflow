@@ -223,6 +223,26 @@ def promote_latest(folder: Path, latest: Path, head: str, pct: float | None = No
     return stem
 
 
+KEEP_BUILDS = 2   # per-commit build folders kept after a good link (latest/ holds the promoted copy)
+KEEP_LOGS = 4
+
+
+def prune_old_builds(out: Path, keep: Path) -> None:
+    """Delete all but the newest KEEP_BUILDS per-commit build folders and KEEP_LOGS build logs.
+
+    Each record builds a ~100 MB folder named <date>_<head12>; 60 of them had piled up (6 GB). latest/ and
+    objects/ are not touched, and neither is the folder just built."""
+    import re
+
+    folders = sorted((p for p in out.iterdir() if p.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}_[0-9a-f]{12}", p.name)),
+                     key=lambda p: p.stat().st_mtime, reverse=True)
+    for old in [p for p in folders if p != keep][KEEP_BUILDS - 1:]:
+        shutil.rmtree(old, ignore_errors=True)
+    logs = sorted(out.glob("build-*.log"), key=lambda p: p.stat().st_mtime, reverse=True)
+    for old in logs[KEEP_LOGS:]:
+        old.unlink(missing_ok=True)
+
+
 def build(head: str, jobs: int = 6, force: bool = False) -> int:
     import bytematch
 
@@ -259,6 +279,7 @@ def build(head: str, jobs: int = 6, force: bool = False) -> int:
         linked, report = summarize(folder)
         if linked and run.returncode == 0:
             promote_latest(folder, OUT / "latest", head)
+            prune_old_builds(OUT, keep=folder)
         print(report)
         return 0 if linked and run.returncode == 0 else 1
     finally:
