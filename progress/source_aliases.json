@@ -46620,6 +46620,15 @@
       "caller": "AptDisplayList::instantiateCharacter",
       "call_site": "0x82B06258",
       "evidence": "The reference Apt source's AptDisplayListState::insert(int nDepth, AptCharacter *pCharacter, AptCIH *pParent) (AptDisplayList.cpp:824): AptCIH::operator new(0x28) (0x82B008D0) and, when it returns non-null, AptCIH::AptCIH(char, parent) (0x82B008E4, bl 0x82B00638), findInst (0x82B00908), the node's depth store through GetRenderItemWritable (0x82B00910, sth r28,0x14(r11) 0x82B00924), then insert(prev, node) (0x82B00928, bl 0x82AEE6B8). Called from instantiateCharacter's create arm (0x82B06258) with the state, the depth, the character and the parent."
+    },
+    "0x82289158": {
+      "exported_name": "sub_82289158",
+      "symbol": "BrnParticle::LionParticleRender::Render",
+      "size": 576,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "caller": "0x82913C80",
+      "call_site": "0x8291430C",
+      "evidence": "The cVector overload of LionParticleRender::Render (DWARF LionParticleRender.h:114 `void Render(EffectsVertexBufferIterator &, RenderedParticle *, const cVector *, U32, U32, const cParticleEmitter *, const cLionFog *, const cTime &)`, with the iParticleRender stub at ParticleRender.h:71 / ParticleRender.cpp:83). ARTIST 0x82289158 widens each cVector of the run into a 4x4 matrix on its stack (the 1.0f / 0.0f stores at 0x82289198..0x822892E4, four per loop pass) and calls the cMatrix overload with the widened array BrnParticle::LionParticleRender::Render 0x82289050 (bl at 0x8228938C). EmitterCubeRender 0x82913C80 calls it from the vector arm (0x8291430C) where its matrix arms call 0x82289050 (0x829142F0 / 0x8291431C); EmitterRender 0x82913928 does the same at 0x82913B50. Size 576 (0x82289158..0x82289398)."
     }
   },
   "native_leaf_functions": {
