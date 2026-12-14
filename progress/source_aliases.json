@@ -45305,15 +45305,6 @@
       "size": 124,
       "evidence": "ARTIST 82696FE0 (124 B, frame) is the collection-key constructor of the generated attribute class vehicleengine: it builds the 64-bit collection hash (0x482CB3BF / 0x7F161D94), calls Attrib::FindCollection and Attrib::Instance::Instance, and falls back to Attrib::DefaultDataArea(0x230) when the instance has no layout, the shape of the RefSpec constructor 0x82696F38 (168 B) that the ledger already names Attrib::Gen::vehicleengine::vehicleengine. DWARF lists the constructor among SweetenersEffect::Attach's calls; the caller is Attach 0x826FD7A0 at 0x826FD93C (the key comes from PhysicsControl::GetEngineComponentKey). The native constructor compiles byte-identical to it (measured with this entry applied in memory)."
     },
-    "0x826BA788": {
-      "exported_name": null,
-      "symbol": "BrnSound::Vehicles::Environment::ReverbEffect::GetActiveReverb",
-      "size": 0,
-      "tu": "src/GameSource/Sound/Vehicles/Environment/BrnReverbEffect.cpp",
-      "caller": "0x826D1498",
-      "call_site": "0x826D14B8",
-      "evidence": "ARTIST 826BA788 (160 B, frameless leaf, ppcdis) sits between ReverbEffect::ProcessUpdate 0x826BA590 and CarStereoEffect::ProcessUpdate 0x826BA828, the source order of DWARF BrnReverbEffect.cpp (ProcessUpdate :298, then the private const member GetActiveReverb :333, `using namespace BrnTrigger`). Its one caller is ReverbEffect::UpdateParams 0x826D1498, which calls it at 0x826D14B8 with the adjusted this (r3 = r31 - 4) and feeds the result to mReverbType.Update (the exact UpdateParams in x360 calls it). The native member (160 B, 80.0 measured with this entry applied as a native leaf) reads the logic module's impact time (this+0x2C, +0x13568: 4 -> 10 ReverbTypeSuperSloMo, anything but 1 -> 9 ReverbTypeImpactTime) and otherwise the enclosure control's (this+0x70) trigger bit mask at +0x38, bits 0..5 -> types 1..6, the highest set bit winning, 0 (ReverbTypeNone) when none is set."
-    },
     "0x826F04A0": {
       "exported_name": null,
       "symbol": "BrnSound::Logic::Traffic::TrafficHorn::ProcessUpdate",
@@ -45328,15 +45319,6 @@
       "tu": "src/SDKs/EATech/include/snd/sndresample.cpp",
       "caller": "SFILTER_rsfinit 0x82B7B2E8",
       "evidence": "The unnamed 280-byte function at 0x82B7A898 is the cubic resampling kernel: SFILTER_rsfinit 0x82B7B2E8 loads its address with lis (0x82B7B320) / addi (0x82B7B324) and stores it as the filter's kernel pointer (`stw r10,0x24(r3)` 0x82B7B32C) on the cubic branch (`li r9,1 ; sth r9,0x2a(r3)` 0x82B7B31C / 0x82B7B328), where the linear branch stores rsflc 0x82B7A9B0 (the audio MAP's plain-named `rsflc`). The audio MAP lists the plain name `rsfcc` immediately before `rsflc` in the SND object (address order rsfcc < rsflc, as 0x82B7A898 < 0x82B7A9B0), and no other plain `rsf*` kernel exists. Our copy (extern C rsfcc) compares 10.8 against it by address: the same loop shape, the caller's pointers read and written in every iteration in ARTIST."
-    },
-    "0x82B73000": {
-      "exported_name": null,
-      "symbol": "SNDI_aztospkrvol",
-      "size": 0,
-      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
-      "caller": "Snd9::Hal::SetPan 0x82B7F910",
-      "call_site": "0x82B7F99C",
-      "evidence": "The 128-byte function at 0x82B73000 (frameless, no unwind extent: ARTIST names it sub_82B73000 in SetPan's call) is the azimuth-to-speaker-balance distributor: Hal::SetPan calls it (`bl 0x82b73000`, 0x82B7F99C) with r3 = the channel's azimuth (`lhz r3,0x1c(r11)`, 0x82B7F998) and r4 = the channel's SNDDRVVOICE (`add r4,r9,r10`, 0x82B7F940) on the non-LFE arm, and it fills that voice's balances from the byte table sndaztospkr (0x83277700) times 1/255 (0x82010C1C) and sets balances[5] to zero. The audio MAP lists ?SNDI_aztospkrvol@@YAXHQAM@Z (void (int, float[])) between SNDI_precalcaztospkrvol (ARTIST 0x82B7CBD8, MAP order) and SNDI_freespkrtable, and no other function of the object takes an azimuth and a float array. Our copy is SNDI_aztospkrvol."
     },
     "0x82BBBBE0": {
       "exported_name": null,
@@ -45378,15 +45360,6 @@
       "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
       "evidence": "The word 0x82B821A8 sits at 0x82F88050 in the wave player's driver table (Snd9::wavedriver, slot SetHighPass = +0x28; the neighbouring slot +0x24 holds waveSetLowPass 0x82B7FF38). The body rounds PlayerState::highpass (+0x14) half away from zero and passes it to SNDCTRL_highpass 0x82B7FFA0 with the state's sHandle (+0xA4), the wave twin of aiffSetHighPass 0x82B81A88 and mp3SetHighPass 0x82B81F50. The audio MAP lists ?waveSetHighPass@Snd9@@YA?AW4Result@1@PAUPlayerState@1@PAX@Z after waveSetVolume / waveSetLowPass. Our copy compares 89.8 by address (the same difference every setter of the three families shows)."
     },
-    "0x82B73DF0": {
-      "exported_name": null,
-      "symbol": "SNDI_cos",
-      "size": 0,
-      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
-      "caller": "calcFIRCoeffs 0x82B7AB20",
-      "call_site": "0x82B7ABE8",
-      "evidence": "calcFIRCoeffs 0x82B7AB20 calls 0x82B73DF0 (`bl`, 0x82B7ABE8, 0x82B7AD18 and 0x82B7AD64) as the cosine of the Hamming window argument and of the band-pass centre frequency, where it calls SNDI_sin 0x82B73E78 for the sine (0x82B7ABD4, 0x82B7AC44, 0x82B7AC9C). The body is the sibling of SNDI_sin: it reduces the angle by 2*pi (0x82001C94) while it is above it, then evaluates the even polynomial 1 - x^2/2 + x^4/24 - ... in x^2 (the lfs of the same coefficient pool 0x82156418..0x82156420). It ends at 0x82B73E78, where SNDI_sin begins, and the audio MAP lists ?SNDI_cos@@YAMM@Z immediately before ?SNDI_sin@@YAMM@Z. Our snd_panning_x360.cpp already defines SNDI_cos (extern C) beside SNDI_sin."
-    },
     "0x82363450": {
       "exported_name": "sub_82363450",
       "symbol": "BrnGameState::ScoringSystem::GetPlayerScoringIndex",
@@ -45409,15 +45382,6 @@
       "symbol": "`dynamic initializer for 'MATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH''",
       "size": 52,
       "evidence": "The ARTIST CRT slot at 0x82CD2B04 contains 0x82C6BE80. The body hashes the 11-byte AnimPrivate literal at 0x820D8754 and stores to 0x83011114, the address Execute loads at 0x827EC368. DecFIGS CgsMaterialAnimation.h:114 names the hash. cmpaddr.py compares ??__EMATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH@@YAXXZ exact for 52 bytes."
-    },
-    "0x82B2FDF8": {
-      "exported_name": null,
-      "symbol": "NetIdleDel",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/dirtylib.c",
-      "caller": "0x82B2D150",
-      "call_site": "0x82B2D198",
-      "evidence": "DirtySDK dirtylib.c NetIdleDel(void (*pProc)(void*), void* pRef): DWARF core/source/dirtysock/dirtylib.c:127 declares it with the local iProc (:128), next to NetIdleReset (:70), NetIdleAdd (:94, ARTIST 0x82B2FDB8) and NetIdleDone (:167, ARTIST 0x82B2FE70), all named exports; ARTIST lays the four out back to back (0x82B2FDA8, 0x82B2FDB8, 0x82B2FDF8, 0x82B2FE70). The 116-byte body is a leaf: a null pProc prints through NetPrintfCode (0x82B29970, tail call at 0x82B2FE08, the 'attempt to delete an invalid idle function' string), then it scans the idle list (0x8324EBE0, 8-byte entries, size word at +0x100) for an entry equal to both arguments and zeroes it. Our NetIdleDel in vendor/dirtysdk/src/dirtylib.cpp compiles to the same 116 bytes word for word."
     },
     "0x82C627F8": {
       "exported_name": "sub_82C627F8",
@@ -45467,15 +45431,6 @@
       "size": 172,
       "tu": "src/GameShared/GameClasses/Graphics/Dispatch/CgsMaterialAnimation.cpp",
       "evidence": "X360 image words at 0x820D6B78 are 0x82C296C8, 0x827EC330, 0x8284CB38 and 0x827F0290. These bind the shared count, Execute and attach slots, then the stepped animation override. DecFIGS _compile/CgsGraphicsUnity.cpp:2468 names SteppedLoopAnimation::OnCalculateOffset. ARTIST 0x827F02B0 anchors the duration and U-frame name pointers, and the body calculates one stepped axis. Identity only. The current native body still differs."
-    },
-    "0x82C44850": {
-      "exported_name": null,
-      "symbol": "RealmcCore::Crc32",
-      "size": 0,
-      "tu": "src/SDKs/Realmc/RealmcCrc32.cpp",
-      "caller": "0x82B53F60",
-      "call_site": "0x82B53F98",
-      "evidence": "The 136-byte body at 0x82C44850 is a leaf: it returns 0 below four bytes, seeds from the complemented big-endian first word of the buffer, then folds one byte per step through the 256-word table at 0x82FA7C88 (the 0x04C11DB7 polynomial table, non-reflected) and returns the complemented state. It is called five times, all from RealmcIface::XenonUtil: VerifyFileHeader 0x82B53F60 (bl at 0x82B53F98, r4 = 0x18), ReadFileLayer2 0x82B540F0 (bl at 0x82B541B8), SaveDataRegular 0x82B53FF0 (bl at 0x82B5405C, 0x82B5406C, 0x82B540AC). Our RealmcCore::Crc32 in src/SDKs/Realmc/RealmcCrc32.cpp compiles to the same 136 bytes word for word (measured with an explicit size: exact)."
     },
     "0x826B5CA0": {
       "exported_name": null,
@@ -45737,15 +45692,6 @@
       "call_site": "0x82B8209C",
       "evidence": "waveStop 0x82B82028 (and aiffStop 0x82B81870, mp3Stop 0x82B81DD8) call 0x82B7E350 with the packet handle straight after SNDPKTPLAY_stop 0x82B80010, the stop / destroy pair of the packet player; the body takes the system lock, clears sndpps.ppc[handle] (0x83277C14 + 4 * handle, the table SNDPKTPLAY_create 0x82B7E290 fills) and returns 0. The audio MAP lists ?SNDPKTPLAY_destroy@@YAHH@Z right after ?SNDPKTPLAY_stop@@YAHH@Z. Our copy compares exact by address (96 B, 0 wrong calls)."
     },
-    "0x82B18898": {
-      "exported_name": null,
-      "symbol": "TagFieldGetFlags",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbytagfield.c",
-      "caller": "0x82B33710",
-      "call_site": "0x82B33848",
-      "evidence": "DirtySDK lobbytagfield.c TagFieldGetFlags(const char* pData, s32 iDefault): DWARF core/source/util/lobbytagfield.c:1466 lists iShift and uFlags; it sits between TagFieldGetEpoch and TagFieldSetAddress (:1504). The body reads the 256-entry signed table flag_decode (DWARF file-scope const char[256], ARTIST 0x82146480) and ORs 1 << iShift until a negative entry. ARTIST's LobbyApiAsyncMoveRoom (0x82B33710) calls it at 0x82B33848. Our TagFieldGetFlags in vendor/dirtysdk/src/lobbytagfield.c compiles to the same 84 bytes (compared by address: exact)."
-    },
     "0x82B1B0D0": {
       "exported_name": "sub_82B1B0D0",
       "symbol": "_LobbyApiDebugWrap",
@@ -45903,15 +45849,6 @@
       "call_site": "0x82B212AC",
       "evidence": "DirtySDK lobbylogin.c static _LobbyLoginSetContext(LobbyLoginRefT* pLogin, LobbyLoginContextE eContext, uint32_t bPushContext): DWARF core/source/lobby/lobbylogin.c:501. ARTIST's LobbyLoginSetContextCB (0x82B21220, exact) tail-calls it at 0x82B212A4 and 0x82B212AC with (pLogin, eNextContext, 0 or 1); its body holds the lobby login context messages ('_LobbyLoginSetContext back from [%d] to [%d]', 'lobbylogin: exceeded max context depth', 'lobbylogin: ignoring unknown context') and the PREVIOUS (0x1000) / OFFLINE arms of the PS3 body; it also calls itself with (PREVIOUS, 1) from the inlined _LobbyLoginTransitionBack loop (0x82B20DD0). Our body is 288 B like ARTIST's and compares 80.6 (same arms; the NetPrintfCode tail-merge sits at the last message in ours, the first in ARTIST)."
     },
-    "0x82B73530": {
-      "exported_name": null,
-      "symbol": "Snd9::findchunk",
-      "size": 0,
-      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
-      "caller": "Snd9::wavePlayMem 0x82B84868",
-      "call_site": "0x82B84970",
-      "evidence": "Snd9::wavePlayMem 0x82B84868 calls 0x82B73530 at 0x82B84970 and again at 0x82B84BFC with r3 = the file buffer, r4 = a four-character chunk id (0x666D7420 'fmt ' and 0x64617461 'data', loaded by the lis / ori pairs at 0x82B84960 and 0x82B84BE8) and r5 = the buffer size, and uses the returned pointer as the chunk (the fields at +0xA..+0x15 and +4..+7). The X360 audio PDB's procedure Snd9::findchunk has exactly this signature (char* pMem, unsigned findid, int memsize) -> char* and 180 bytes of code, which is this function's extent (0x82B73530..0x82B735E4). The body tests each of memsize start positions for the four id characters (signed chars, most significant first), returns the position at once on a match unless the id is 'data', for which a zero size word at +4 (read raw) skips the hit, and returns null when none matches."
-    },
     "0x82B1FC68": {
       "exported_name": "sub_82B1FC68",
       "symbol": "_LobbyLoginValidateLength",
@@ -45985,30 +45922,12 @@
       "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
       "evidence": "DirtySDK lobbylogin.c _LobbyLoginAuthCallback(LobbyApiRefT*, LobbyApiMsgT*, void*): DWARF lobbylogin.c:1686 (locals pLogin, pCheatChal, strPat, strInit). It is the 'auth' request's callback (_LobbyLoginDoLogin, 0x82B21A08, loads 0x82B214F8 at 0x82B21B50) and holds \"cheat detection returned MD5 string\", \"auth response has an empty persona list\" and the NAME / PERSONAS / CPAT / NUCLEUSMSG / AUTOPASS tagfield names. Our body compares exact (1,296 B)."
     },
-    "0x82B2AD78": {
-      "exported_name": null,
-      "symbol": "ds_strnzcat",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/plat-str.c",
-      "caller": "0x82B24440",
-      "call_site": "0x82B244E8",
-      "evidence": "DirtySDK ds_strnzcat(char* pDst, const char* pSrc, int32_t iDstLen): DWARF platform/plat-str.c:344 (locals iDst, iSrc) and the PS3 body. ARTIST's _ProtoHttpFormatRequest (0x82B24440) calls it at 0x82B244E8 (and again at 0x82B24524). Frameless leaf with a trailing pad word; our body compares exact at 100 B."
-    },
     "0x82289820": {
       "exported_name": "sub_82289820",
       "symbol": "BrnParticle::IInternalAllocator::Alloc",
       "size": 88,
       "tu": "src/GameSource/Effects/Particles/ParticleModule_InternalAllocator.cpp",
       "evidence": "The IInternalAllocator vtable slot at 0x82011E18 points to 0x82289820. DecFIGS _compile/BrnEffectsUnity.cpp:250 declares Alloc(size_t, const char*, unsigned int, unsigned int, unsigned int). The alignment-offset check carries ParticleModule.cpp:124 at ARTIST 0x82289840. This overload compares exact by address with zero wrong calls or data after batch 138."
-    },
-    "0x82B8C5A0": {
-      "exported_name": null,
-      "symbol": "rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values",
-      "size": 0,
-      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
-      "caller": "rw::audio::core::CMpegLayer3Base::Stereo 0x82B8C628",
-      "call_site": "0x82B8C7F4",
-      "evidence": "CMpegLayer3Base::Stereo 0x82B8C628 calls 0x82B8C5A0 at 0x82B8C7F4 (and again at 0x82B8C9EC, 0x82B8CB1C, 0x82B8CD28) with r3 = this, r4 = the intensity position read from mIs_pos (the value is tested against 7 just before), r5 = the granule's scalefac_compress bit 0 (the LSF table row), r6 = the line index and r7 = this->0x2D0 (the scale-pair buffer, two rows of 576 floats), only when the header's LSF flag (this+0x3B) is set. The body stores 1.0 / 1.0 for position 0, an odd position's row[(pos + 1) >> 1] to the left row and 1.0 to the right, and 1.0 and row[pos >> 1] for an even one, from the 2 x 32 float table at 0x821599F0. The X360 audio PDB's procedure rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values has the parameters is_pos, io_type, i and k and 132 bytes of code, which is this function's extent (0x82B8C5A0..0x82B8C623)."
     },
     "0x826E1048": {
       "exported_name": null,
@@ -46389,15 +46308,6 @@
       "call_site": "0x82903380",
       "evidence": "DWARF CgsInputPads.h:81 declares InputPads::Update(OutputBuffer *), and CgsInputPads.cpp:216 lists its locals (luPadIndex, lePortToBind, leInputPort, leInputDeviceType, lpPadOutInfo, lpActionInfo, liPlayerIndex, lbPadIdle) and calls (GetPadInfo, GetActionInfo, GetPlayerID, SetPlayerId, IsBound, SetType, the ActionInfo SetAs* members, SetPadIdle). The 1,600-byte body (0x828F8690..0x828F8CCC, ends with __restgprlr_16) calls ManagerX360::UpdateConnectedDevices 0x828DC480 first (0x828F86A4), then ManagerX360::Update 0x828F0028 (0x828F874C), then walks the pad output records of the OutputBuffer in r4 (r16): FillRawData 0x828E7350 (0x828F8864 / 0x828F88C0), the pad-disconnected queue AddEvent, the unrolled action-state loop and SetPadIdle (the idle flag store at +0x3A0). Its only caller is the 152-byte unnamed function 0x82903328 at 0x82903380 (`addi r3,r31,0x230 ; mr r4,r30 ; bl 0x828F8690`, guarded by a bool argument)."
     },
-    "0x82909790": {
-      "exported_name": null,
-      "symbol": "cParticleEmitter::BucketRemove",
-      "size": 0,
-      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/include/ParticleEmitter.cpp",
-      "caller": "0x8290F378",
-      "call_site": "0x8290F41C",
-      "evidence": "DWARF ParticleEmitter.cpp:277 declares cParticleEmitter::BucketRemove(cParticleBucket* apBuck) with locals p_item / p_prev and the calls GetEmitterNext, SetEmitterNext x2 and ClearEmitter. ARTIST's 0x82909790 takes this in r3 and the bucket in r4, returns when the emitter's bucket list (+0x200) or the argument is null, handles the head case, walks the list through the bucket's next link (+8) keeping the previous node, unlinks the bucket and clears its next link (+8) and its emitter (+4) on every exit. cParticleBucketManager::Free (0x8290F378, DWARF ParticleBucketManager.cpp:246 p_emitter) calls it with the bucket's emitter in r3 and the bucket in r4 at 0x8290F41C, right after loading the bucket's emitter at +4 and testing it. Our BucketRemove (ParticleEmitter.cpp) compiles to the same 124 bytes and compares exact against 0x82909790 (calls_wrong 0, data_wrong 0)."
-    },
     "0x828E6D28": {
       "exported_name": null,
       "symbol": "CgsInput::InputIO::OutputBuffer::GetBindResultQueue",
@@ -46566,15 +46476,6 @@
       "caller": "AptDisplayList::AddToDisplayList",
       "call_site": "0x82B0B238",
       "evidence": "The reference Apt source's AptDisplayList::placeObject(AptPseudoCIHT *pNewItem, AptCIH *pParentSprite) (AptDisplayList.cpp:1771), in ARTIST's older form (PlaceObject2 arm only): the name from the record's name flag (EAStringC::InitFromBuffer + operator= 0x82B0B0C0 / 0x82B0B0CC), placeObjectNCXForm 0x82B0AD28 with force-new-instance 1 and the snapshot's character / matrix / colour / handlers / ratio / clip depth (0x82B0B0E8..0x82B0B11C), then SetCreatedOnFrame from the snapshot's frame word (0x82B0B120..0x82B0B134) and return the placed node. Called by `bl` from AddToDisplayList at 0x82B0B238 (r4 = the pseudo node, r5 = the parent). 96.1 in the tree: the one difference is the frame bitfield read (lha against ARTIST's lwz + rlwimi rotate 2)."
-    },
-    "0x82699238": {
-      "exported_name": null,
-      "symbol": "BrnSound::Vehicles::Engines::EngineControl::ShouldTurnOnClutch",
-      "size": 0,
-      "tu": "src/GameSource/Sound/Vehicles/Engines/BrnEngineControl.cpp",
-      "caller": "BrnSound::Vehicles::Engines::EngineControl::UpdateRPM",
-      "call_site": "0x8269939C",
-      "evidence": "DWARF BrnEngineControl.h declares `bool ShouldTurnOnClutch(float32_t)` on EngineControl and the PS3 line table (BrnEngineControl.cpp:662) calls it from UpdateRPM right after the control-state chain, passing the current RPM in f1. ARTIST's UpdateRPM calls 0x82699238 at 0x8269939C with r3 = this (`mr r3,r31`) and tests the returned bool (`clrlwi r11,r3,24 ; cmplwi`) before it sets mbClutchStateOn (+0xA0). The 124-byte leaf (no frame) reads mpClutchControl (+0x44) state (+0x60), mpShiftControl (+0x40) state (+0x58: 3 or non-zero, then != 7), mfAudioRpm.GetCurrent (+0x50) against KF_CLUTCH_MODEL_RPM_THRESHOLD (0x82F2CC2C), and mpPhysicsControl (+0x3C) gear (+0x44) == 1 through addi -1 / cntlzw / rlwinm."
     },
     "0x82650BC0": {
       "exported_name": null,
@@ -48242,6 +48143,94 @@
       "call_site": "0x82B35748",
       "size": 100,
       "evidence": "DirtySDK cryptarc4.c CryptArc4Apply(CryptArc4T* pState, unsigned char* pBuffer, int32_t iLength): DWARF core/source/crypt/cryptarc4.c:147 lists the locals uTemp0 / uTemp1 / uWalk / uSwap (:148..:151) and sits between CryptArc4Init (:85, ARTIST 0x82B3B200, named) and CryptArc4Advance (:192, ARTIST 0x82B3B300, named); ARTIST lays the three out back to back. The 100-byte body is a leaf: it loads the walk and swap bytes from +0x100 / +0x101 of the state, and for each of iLength bytes advances walk, swaps the two table entries and XORs the buffer byte with the table entry at (a + b) & 0xFF, then stores walk and swap back. Our CryptArc4Apply in vendor/dirtysdk/src/x360/cryptarc4.c compiles to the same 100 bytes word for word (measured at an explicit size: exact). Callers (leaf witness): the unnamed function 0x82B356A0 (bl at 0x82B35748); more at 0x82B2DA60, 0x82B2E038, 0x82B2E0C8, 0x82B2E814, 0x82B2E890. The leaf runs from 0x82B3B298 through its blr at 0x82B3B2F8 (100 bytes; 0x82B3B2FC is alignment padding) and has no .pdata record, so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x826BA788": {
+      "symbol": "BrnSound::Vehicles::Environment::ReverbEffect::GetActiveReverb",
+      "tu": "src/GameSource/Sound/Vehicles/Environment/BrnReverbEffect.cpp",
+      "caller": "0x826D1498",
+      "call_site": "0x826D14B8",
+      "size": 160,
+      "evidence": "ARTIST 826BA788 (160 B, frameless leaf, ppcdis) sits between ReverbEffect::ProcessUpdate 0x826BA590 and CarStereoEffect::ProcessUpdate 0x826BA828, the source order of DWARF BrnReverbEffect.cpp (ProcessUpdate :298, then the private const member GetActiveReverb :333, `using namespace BrnTrigger`). Its one caller is ReverbEffect::UpdateParams 0x826D1498, which calls it at 0x826D14B8 with the adjusted this (r3 = r31 - 4) and feeds the result to mReverbType.Update (the exact UpdateParams in x360 calls it). The native member (160 B, 80.0 measured with this entry applied as a native leaf) reads the logic module's impact time (this+0x2C, +0x13568: 4 -> 10 ReverbTypeSuperSloMo, anything but 1 -> 9 ReverbTypeImpactTime) and otherwise the enclosure control's (this+0x70) trigger bit mask at +0x38, bits 0..5 -> types 1..6, the highest set bit winning, 0 (ReverbTypeNone) when none is set. Frameless leaf with no .pdata record: it runs from 0x826BA788 through its blr at 0x826BA824 (160 bytes; the next function starts at 0x826BA828), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B73000": {
+      "symbol": "SNDI_aztospkrvol",
+      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
+      "caller": "0x82B7F910",
+      "call_site": "0x82B7F99C",
+      "size": 124,
+      "evidence": "The 128-byte function at 0x82B73000 (frameless, no unwind extent: ARTIST names it sub_82B73000 in SetPan's call) is the azimuth-to-speaker-balance distributor: Hal::SetPan calls it (`bl 0x82b73000`, 0x82B7F99C) with r3 = the channel's azimuth (`lhz r3,0x1c(r11)`, 0x82B7F998) and r4 = the channel's SNDDRVVOICE (`add r4,r9,r10`, 0x82B7F940) on the non-LFE arm, and it fills that voice's balances from the byte table sndaztospkr (0x83277700) times 1/255 (0x82010C1C) and sets balances[5] to zero. The audio MAP lists ?SNDI_aztospkrvol@@YAXHQAM@Z (void (int, float[])) between SNDI_precalcaztospkrvol (ARTIST 0x82B7CBD8, MAP order) and SNDI_freespkrtable, and no other function of the object takes an azimuth and a float array. Our copy is SNDI_aztospkrvol. Frameless leaf with no .pdata record: it runs from 0x82B73000 through its blr at 0x82B73078 (124 bytes; the next function starts at 0x82B73080), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B73DF0": {
+      "symbol": "SNDI_cos",
+      "tu": "src/SDKs/EATech/include/snd/snd_panning_x360.cpp",
+      "caller": "0x82B7AB20",
+      "call_site": "0x82B7ABE8",
+      "size": 132,
+      "evidence": "calcFIRCoeffs 0x82B7AB20 calls 0x82B73DF0 (`bl`, 0x82B7ABE8, 0x82B7AD18 and 0x82B7AD64) as the cosine of the Hamming window argument and of the band-pass centre frequency, where it calls SNDI_sin 0x82B73E78 for the sine (0x82B7ABD4, 0x82B7AC44, 0x82B7AC9C). The body is the sibling of SNDI_sin: it reduces the angle by 2*pi (0x82001C94) while it is above it, then evaluates the even polynomial 1 - x^2/2 + x^4/24 - ... in x^2 (the lfs of the same coefficient pool 0x82156418..0x82156420). It ends at 0x82B73E78, where SNDI_sin begins, and the audio MAP lists ?SNDI_cos@@YAMM@Z immediately before ?SNDI_sin@@YAMM@Z. Our snd_panning_x360.cpp already defines SNDI_cos (extern C) beside SNDI_sin. Frameless leaf with no .pdata record: it runs from 0x82B73DF0 through its blr at 0x82B73E70 (132 bytes; the next function starts at 0x82B73E78), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B2FDF8": {
+      "symbol": "NetIdleDel",
+      "tu": "vendor/dirtysdk/src/dirtylib.c",
+      "caller": "0x82B2D150",
+      "call_site": "0x82B2D198",
+      "size": 116,
+      "evidence": "DirtySDK dirtylib.c NetIdleDel(void (*pProc)(void*), void* pRef): DWARF core/source/dirtysock/dirtylib.c:127 declares it with the local iProc (:128), next to NetIdleReset (:70), NetIdleAdd (:94, ARTIST 0x82B2FDB8) and NetIdleDone (:167, ARTIST 0x82B2FE70), all named exports; ARTIST lays the four out back to back (0x82B2FDA8, 0x82B2FDB8, 0x82B2FDF8, 0x82B2FE70). The 116-byte body is a leaf: a null pProc prints through NetPrintfCode (0x82B29970, tail call at 0x82B2FE08, the 'attempt to delete an invalid idle function' string), then it scans the idle list (0x8324EBE0, 8-byte entries, size word at +0x100) for an entry equal to both arguments and zeroes it. Our NetIdleDel in vendor/dirtysdk/src/dirtylib.cpp compiles to the same 116 bytes word for word. Frameless leaf with no .pdata record: it runs from 0x82B2FDF8 through its blr at 0x82B2FE68 (116 bytes; the next function starts at 0x82B2FE70), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82C44850": {
+      "symbol": "RealmcCore::Crc32",
+      "tu": "src/SDKs/Realmc/RealmcCrc32.cpp",
+      "caller": "0x82B53F60",
+      "call_site": "0x82B53F98",
+      "size": 136,
+      "evidence": "The 136-byte body at 0x82C44850 is a leaf: it returns 0 below four bytes, seeds from the complemented big-endian first word of the buffer, then folds one byte per step through the 256-word table at 0x82FA7C88 (the 0x04C11DB7 polynomial table, non-reflected) and returns the complemented state. It is called five times, all from RealmcIface::XenonUtil: VerifyFileHeader 0x82B53F60 (bl at 0x82B53F98, r4 = 0x18), ReadFileLayer2 0x82B540F0 (bl at 0x82B541B8), SaveDataRegular 0x82B53FF0 (bl at 0x82B5405C, 0x82B5406C, 0x82B540AC). Our RealmcCore::Crc32 in src/SDKs/Realmc/RealmcCrc32.cpp compiles to the same 136 bytes word for word (measured with an explicit size: exact). Frameless leaf with no .pdata record: it runs from 0x82C44850 through its blr at 0x82C448D4 (136 bytes; the next function starts at 0x82C448D8), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B18898": {
+      "symbol": "TagFieldGetFlags",
+      "tu": "vendor/dirtysdk/src/lobbytagfield.c",
+      "caller": "0x82B33710",
+      "call_site": "0x82B33848",
+      "size": 84,
+      "evidence": "DirtySDK lobbytagfield.c TagFieldGetFlags(const char* pData, s32 iDefault): DWARF core/source/util/lobbytagfield.c:1466 lists iShift and uFlags; it sits between TagFieldGetEpoch and TagFieldSetAddress (:1504). The body reads the 256-entry signed table flag_decode (DWARF file-scope const char[256], ARTIST 0x82146480) and ORs 1 << iShift until a negative entry. ARTIST's LobbyApiAsyncMoveRoom (0x82B33710) calls it at 0x82B33848. Our TagFieldGetFlags in vendor/dirtysdk/src/lobbytagfield.c compiles to the same 84 bytes (compared by address: exact). Frameless leaf with no .pdata record: it runs from 0x82B18898 through its blr at 0x82B188E8 (84 bytes; the next function starts at 0x82B188F0), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B73530": {
+      "symbol": "Snd9::findchunk",
+      "tu": "src/SDKs/EATech/include/snd/snd9_player.cpp",
+      "caller": "0x82B84868",
+      "call_site": "0x82B84970",
+      "size": 180,
+      "evidence": "Snd9::wavePlayMem 0x82B84868 calls 0x82B73530 at 0x82B84970 and again at 0x82B84BFC with r3 = the file buffer, r4 = a four-character chunk id (0x666D7420 'fmt ' and 0x64617461 'data', loaded by the lis / ori pairs at 0x82B84960 and 0x82B84BE8) and r5 = the buffer size, and uses the returned pointer as the chunk (the fields at +0xA..+0x15 and +4..+7). The X360 audio PDB's procedure Snd9::findchunk has exactly this signature (char* pMem, unsigned findid, int memsize) -> char* and 180 bytes of code, which is this function's extent (0x82B73530..0x82B735E4). The body tests each of memsize start positions for the four id characters (signed chars, most significant first), returns the position at once on a match unless the id is 'data', for which a zero size word at +4 (read raw) skips the hit, and returns null when none matches. Frameless leaf with no .pdata record: it runs from 0x82B73530 through its blr at 0x82B735E0 (180 bytes; the next function starts at 0x82B735E8), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B2AD78": {
+      "symbol": "ds_strnzcat",
+      "tu": "vendor/dirtysdk/src/plat-str.c",
+      "caller": "0x82B24440",
+      "call_site": "0x82B244E8",
+      "size": 100,
+      "evidence": "DirtySDK ds_strnzcat(char* pDst, const char* pSrc, int32_t iDstLen): DWARF platform/plat-str.c:344 (locals iDst, iSrc) and the PS3 body. ARTIST's _ProtoHttpFormatRequest (0x82B24440) calls it at 0x82B244E8 (and again at 0x82B24524). Frameless leaf with a trailing pad word; our body compares exact at 100 B. Frameless leaf with no .pdata record: it runs from 0x82B2AD78 through its blr at 0x82B2ADD8 (100 bytes; the next function starts at 0x82B2ADE0), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82B8C5A0": {
+      "symbol": "rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values",
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "caller": "0x82B8C628",
+      "call_site": "0x82B8C7F4",
+      "size": 132,
+      "evidence": "CMpegLayer3Base::Stereo 0x82B8C628 calls 0x82B8C5A0 at 0x82B8C7F4 (and again at 0x82B8C9EC, 0x82B8CB1C, 0x82B8CD28) with r3 = this, r4 = the intensity position read from mIs_pos (the value is tested against 7 just before), r5 = the granule's scalefac_compress bit 0 (the LSF table row), r6 = the line index and r7 = this->0x2D0 (the scale-pair buffer, two rows of 576 floats), only when the header's LSF flag (this+0x3B) is set. The body stores 1.0 / 1.0 for position 0, an odd position's row[(pos + 1) >> 1] to the left row and 1.0 to the right, and 1.0 and row[pos >> 1] for an even one, from the 2 x 32 float table at 0x821599F0. The X360 audio PDB's procedure rw::audio::core::CMpegLayer3Base::I_Stereo_K_Values has the parameters is_pos, io_type, i and k and 132 bytes of code, which is this function's extent (0x82B8C5A0..0x82B8C623). Frameless leaf with no .pdata record: it runs from 0x82B8C5A0 through its blr at 0x82B8C620 (132 bytes; the next function starts at 0x82B8C628), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82909790": {
+      "symbol": "cParticleEmitter::BucketRemove",
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/include/ParticleEmitter.cpp",
+      "caller": "0x8290F378",
+      "call_site": "0x8290F41C",
+      "size": 124,
+      "evidence": "DWARF ParticleEmitter.cpp:277 declares cParticleEmitter::BucketRemove(cParticleBucket* apBuck) with locals p_item / p_prev and the calls GetEmitterNext, SetEmitterNext x2 and ClearEmitter. ARTIST's 0x82909790 takes this in r3 and the bucket in r4, returns when the emitter's bucket list (+0x200) or the argument is null, handles the head case, walks the list through the bucket's next link (+8) keeping the previous node, unlinks the bucket and clears its next link (+8) and its emitter (+4) on every exit. cParticleBucketManager::Free (0x8290F378, DWARF ParticleBucketManager.cpp:246 p_emitter) calls it with the bucket's emitter in r3 and the bucket in r4 at 0x8290F41C, right after loading the bucket's emitter at +4 and testing it. Our BucketRemove (ParticleEmitter.cpp) compiles to the same 124 bytes and compares exact against 0x82909790 (calls_wrong 0, data_wrong 0). Frameless leaf with no .pdata record: it runs from 0x82909790 through its blr at 0x82909808 (124 bytes; the next function starts at 0x82909810), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82699238": {
+      "symbol": "BrnSound::Vehicles::Engines::EngineControl::ShouldTurnOnClutch",
+      "tu": "src/GameSource/Sound/Vehicles/Engines/BrnEngineControl.cpp",
+      "caller": "0x826992E0",
+      "call_site": "0x8269939C",
+      "size": 124,
+      "evidence": "DWARF BrnEngineControl.h declares `bool ShouldTurnOnClutch(float32_t)` on EngineControl and the PS3 line table (BrnEngineControl.cpp:662) calls it from UpdateRPM right after the control-state chain, passing the current RPM in f1. ARTIST's UpdateRPM calls 0x82699238 at 0x8269939C with r3 = this (`mr r3,r31`) and tests the returned bool (`clrlwi r11,r3,24 ; cmplwi`) before it sets mbClutchStateOn (+0xA0). The 124-byte leaf (no frame) reads mpClutchControl (+0x44) state (+0x60), mpShiftControl (+0x40) state (+0x58: 3 or non-zero, then != 7), mfAudioRpm.GetCurrent (+0x50) against KF_CLUTCH_MODEL_RPM_THRESHOLD (0x82F2CC2C), and mpPhysicsControl (+0x3C) gear (+0x44) == 1 through addi -1 / cntlzw / rlwinm. Frameless leaf with no .pdata record: it runs from 0x82699238 through its blr at 0x826992B0 (124 bytes; the next function starts at 0x826992B8), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
     }
   },
   "sdk_archive_splits": {
