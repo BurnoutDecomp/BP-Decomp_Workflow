@@ -27037,6 +27037,27 @@
       "x360_address": "0x821FCCD8",
       "byte_match": true,
       "evidence": "IDA cut the template argument; the key is unique in the universe (0x821FCCD8, 100 B; the only other 'BrnDirector::Camera::BehaviourManager::BehaviourHandle<' cut is 0x821FCF48). DWARF BrnBehaviourManager.h:574 Get(). ICEMoviePlayer::Update 0x82267010 calls it eight times on its two BehaviourInterpolate handles (0x82267064, 0x822670A4, 0x82267128, 0x8226713C, 0x82267158, 0x8226716C, 0x82267184, 0x8226719C). Our non-const BehaviourHandle<BehaviourInterpolate>::Get (the h:589 IsAllocated assert plus the helper-pool lookup) equals the 100 bytes word for word (cmpaddr.py exact 100.0)."
+    },
+    "AptCharacterShapeInst::`vector deleting destructor'": {
+      "symbol": "AptCharacterShapeInst::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/Apt/AptCharacterInst.cpp",
+      "x360_address": "0x82AF8620",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 88 B, exact against this address (cmpaddr.py over the cached object of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp: exact 100.0). The address is held only by the vtable word at 0x82145FC4 (CreateCharacterInst stores it at 0x82B000E4, shape type 1) and the unwind table, as a vtable entry with no direct caller."
+    },
+    "AptCharacterLevelInst::`vector deleting destructor'": {
+      "symbol": "AptCharacterLevelInst::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/Apt/AptCharacterInst.cpp",
+      "x360_address": "0x82AF8728",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 88 B, exact against this address (cmpaddr.py over the cached object of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp: exact 100.0). The address is held only by the vtable word at 0x82145FD0 (CreateCharacterInst stores it at 0x82AFFFBC, the character-less case) and the unwind table, as a vtable entry with no direct caller."
+    },
+    "AptCharacterInst::`vector deleting destructor'": {
+      "symbol": "AptCharacterInst::`scalar deleting destructor'",
+      "file": "SDKs/EATech/include/Apt/AptCharacterInst.cpp",
+      "x360_address": "0x82AF7F28",
+      "byte_match": true,
+      "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 76 B, exact against this address (cmpaddr.py over the cached object of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp: exact 100.0; it frees through the global operator delete, 0x82C08FB0). The address is held only by the base vtable word 0x82145F80 and the unwind table, as a vtable entry with no direct caller."
     }
   },
   "sdk_entry_groups": {
@@ -46580,6 +46601,13 @@
       "caller": "BrnDirector::ICEMoviePlayer::Update",
       "call_site": "82267110",
       "evidence": "DWARF's Update call list names BehaviourHandle<BehaviourInterpolate>::SetUpdatesDuringPause followed by BehaviourManager::SetBehaviourUpdatesDuringPause (the handle's own body). Update calls it with r3 = the out-interpolator handle and r4 = mbInterpolateOutUpdatesDuringPause (0x82267108..0x82267110); the IsAllocated assert is BrnBehaviourManager.h:676. Our instantiation compares exact against the address (cmpaddr.py 100.0, 112 B)."
+    },
+    "0x82B00858": {
+      "exported_name": null,
+      "symbol": "??_GAptCharacterAnimationInst@@UAAPAXI@Z",
+      "size": 88,
+      "tu": "src/SDKs/EATech/include/Apt/AptCharacterInst.cpp",
+      "evidence": "Vtable word 0x82145FE8 (the animation leaf's vtable, stamped by its constructor 0x82AFFE0C and destructor 0x82AFFED8): the body calls AptCharacterAnimationInst::~AptCharacterAnimationInst (0x82AFFEC0) and, when the delete flag is set, DOGMA_PoolManager::Deallocate(0x8324D808 pool, this, 0x2C). Our compile of the class's compiler-generated scalar deleting destructor is 88 B and exact against this address (cmpaddr.py: exact 100.0)."
     }
   },
   "native_leaf_functions": {
@@ -48265,6 +48293,17 @@
       "call_site": "0x8269939C",
       "size": 124,
       "evidence": "DWARF BrnEngineControl.h declares `bool ShouldTurnOnClutch(float32_t)` on EngineControl and the PS3 line table (BrnEngineControl.cpp:662) calls it from UpdateRPM right after the control-state chain, passing the current RPM in f1. ARTIST's UpdateRPM calls 0x82699238 at 0x8269939C with r3 = this (`mr r3,r31`) and tests the returned bool (`clrlwi r11,r3,24 ; cmplwi`) before it sets mbClutchStateOn (+0xA0). The 124-byte leaf (no frame) reads mpClutchControl (+0x44) state (+0x60), mpShiftControl (+0x40) state (+0x58: 3 or non-zero, then != 7), mfAudioRpm.GetCurrent (+0x50) against KF_CLUTCH_MODEL_RPM_THRESHOLD (0x82F2CC2C), and mpPhysicsControl (+0x3C) gear (+0x44) == 1 through addi -1 / cntlzw / rlwinm. Frameless leaf with no .pdata record: it runs from 0x82699238 through its blr at 0x826992B0 (124 bytes; the next function starts at 0x826992B8), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
+    },
+    "0x82AF83A0": {
+      "symbol": "?ListErase@@YAXPAPAUAptSingleListNode@@0@Z",
+      "name": "ListErase",
+      "tu": "src/SDKs/EATech/include/Apt/AptLinker.cpp",
+      "size": 84,
+      "caller": "0x82AFAE18",
+      "call_site": "0x82AFAE58",
+      "name_evidence": true,
+      "byte_match": false,
+      "evidence": "Frameless, no .pdata record: 21 words from 0x82AF83A0 to its last instruction, the tail branch `b 0x82AF5020` at 0x82AF83F0 (0x82AF83F4 is a separate 4-byte `blr`). Body: r9 = *r4 (the node to erase), r11 = *r3 (the list head); if equal, tail-call 0x82AF50B8 (pop front, 0x82AF83B0); otherwise walk r11 until r11->next == r9 (0x82AF83BC..0x82AF83CC), then r3 = r11->next, r11->next = r3->next (0x82AF83D0..0x82AF83E0) and, when r3 is non-null, tail-call 0x82AF5020(r3, 1) (the node's deleting destructor: releases the counted thingy, frees the 8-byte node). The same single-list Erase for the AptFile list is the named ARTIST function CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::Erase at 0x82AEC470 (84 B, same walk, its tail is DOGMA_PoolManager::Deallocate); this one is the instance for the linker's counted AptLinkerThingy list (AptLinker::mpThingyListHead). Called by `bl` from AptLinker::CancelLoad 0x82AFAE58, 0x82B00AF8 (AptLinker::ConvertToZombie), 0x82B068BC (AptLinker::Load) and 0x82B0CE50 (AptLinker::Update); the tree's ListErase is called at the same four sites. Our hand-expanded body is 192 B, so this is a name only."
     }
   },
   "sdk_archive_splits": {
