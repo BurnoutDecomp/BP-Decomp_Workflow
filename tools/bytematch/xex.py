@@ -138,6 +138,7 @@ def acquire_lock(wait_seconds: int = LOCK_WAIT_SECONDS, poll: int = 15):
     A lane's own `work match xex` can hold the lock when a record links; giving up at once left the
     recorded head unlinked (record 132). Returns the lock's file descriptor, or None after the wait."""
     waited = 0
+    LOCK.parent.mkdir(parents=True, exist_ok=True)  # build/x360 may not exist yet (fresh clone, cleaned disk)
     while True:
         try:
             return os.open(LOCK, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
