@@ -45477,15 +45477,6 @@
       "call_site": "0x82B53F98",
       "evidence": "The 136-byte body at 0x82C44850 is a leaf: it returns 0 below four bytes, seeds from the complemented big-endian first word of the buffer, then folds one byte per step through the 256-word table at 0x82FA7C88 (the 0x04C11DB7 polynomial table, non-reflected) and returns the complemented state. It is called five times, all from RealmcIface::XenonUtil: VerifyFileHeader 0x82B53F60 (bl at 0x82B53F98, r4 = 0x18), ReadFileLayer2 0x82B540F0 (bl at 0x82B541B8), SaveDataRegular 0x82B53FF0 (bl at 0x82B5405C, 0x82B5406C, 0x82B540AC). Our RealmcCore::Crc32 in src/SDKs/Realmc/RealmcCrc32.cpp compiles to the same 136 bytes word for word (measured with an explicit size: exact)."
     },
-    "0x82B3B298": {
-      "exported_name": null,
-      "symbol": "CryptArc4Apply",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/x360/cryptarc4.c",
-      "caller": "0x82B356A0",
-      "call_site": "0x82B35748",
-      "evidence": "DirtySDK cryptarc4.c CryptArc4Apply(CryptArc4T* pState, unsigned char* pBuffer, int32_t iLength): DWARF core/source/crypt/cryptarc4.c:147 lists the locals uTemp0 / uTemp1 / uWalk / uSwap (:148..:151) and sits between CryptArc4Init (:85, ARTIST 0x82B3B200, named) and CryptArc4Advance (:192, ARTIST 0x82B3B300, named); ARTIST lays the three out back to back. The 100-byte body is a leaf: it loads the walk and swap bytes from +0x100 / +0x101 of the state, and for each of iLength bytes advances walk, swaps the two table entries and XORs the buffer byte with the table entry at (a + b) & 0xFF, then stores walk and swap back. Our CryptArc4Apply in vendor/dirtysdk/src/x360/cryptarc4.c compiles to the same 100 bytes word for word (measured at an explicit size: exact). Callers (leaf witness): the unnamed function 0x82B356A0 (bl at 0x82B35748); more at 0x82B2DA60, 0x82B2E038, 0x82B2E0C8, 0x82B2E814, 0x82B2E890."
-    },
     "0x826B5CA0": {
       "exported_name": null,
       "symbol": "BrnSound::Vehicles::Wheels::SkidEffect::UpdateParams",
@@ -46629,6 +46620,31 @@
       "caller": "0x82913C80",
       "call_site": "0x8291430C",
       "evidence": "The cVector overload of LionParticleRender::Render (DWARF LionParticleRender.h:114 `void Render(EffectsVertexBufferIterator &, RenderedParticle *, const cVector *, U32, U32, const cParticleEmitter *, const cLionFog *, const cTime &)`, with the iParticleRender stub at ParticleRender.h:71 / ParticleRender.cpp:83). ARTIST 0x82289158 widens each cVector of the run into a 4x4 matrix on its stack (the 1.0f / 0.0f stores at 0x82289198..0x822892E4, four per loop pass) and calls the cMatrix overload with the widened array BrnParticle::LionParticleRender::Render 0x82289050 (bl at 0x8228938C). EmitterCubeRender 0x82913C80 calls it from the vector arm (0x8291430C) where its matrix arms call 0x82289050 (0x829142F0 / 0x8291431C); EmitterRender 0x82913928 does the same at 0x82913B50. Size 576 (0x82289158..0x82289398)."
+    },
+    "0x821F6A60": {
+      "exported_name": "sub_821F6A60",
+      "symbol": "BrnDirector::ICEResourceMgr::GetTakeData",
+      "size": 84,
+      "tu": "src/GameSource/Director/BrnDirectorResourceManager.cpp",
+      "evidence": "DWARF BrnDirectorResourceManager.h:408 `virtual const ICETakeData* GetTakeData(int32_t liGuid) const` (the overload of 0x821F6A00, DWARF h:405 `GetTakeData(ID)`); MSVC lays adjacent overloaded virtuals in reverse declaration order, and the ICEResourceMgr vtable at 0x820CEA3C reads {slot 0 = 0x821F6A60, slot 1 = 0x821F6A00}. PS3 DecFIGS 0x151B0 is `lwz this, 4(this); b DirectorResourceManager::GetKeyAnimFromGuid`; ARTIST's body is that forwarder expanded in the unity (FindEditedTakeFromGuid, then GetICETakeDataFromGuid). Our body (return mpResourceManager->GetKeyAnimFromGuid(liGuid)) compares exact against this address in BrnDirectorUnity.cpp (cmpaddr.py: exact 100.0, 84 B)."
+    },
+    "0x8223E990": {
+      "exported_name": "sub_8223E990",
+      "symbol": "BrnDirector::Camera::CameraReference::Setup",
+      "size": 120,
+      "tu": "src/GameSource/Director/Camera/BrnCameraReference.cpp",
+      "caller": "BrnDirector::ICEMoviePlayer::InterpolateFrom",
+      "call_site": "82263C94",
+      "evidence": "DWARF BrnCameraReference.h:45 `void Setup(BehaviourHelperIndex, const BehaviourManager*)`, the first of the three CameraReference::Setup overloads (:48 Setup(Camera) is 0x8223EA08, :51 Setup(const ICEWrapper*)). ARTIST's InterpolateFrom calls it with r3 = interpolator + 0x2B0 (GetCameraAForSetup's mFromCamera), r4 = a BehaviourHelperIndex, r5 = the BehaviourManager (0x82263C88..0x82263C94); ICEMoviePlayer::Update calls it for camera B at 0x82267194. Our overload compares 96.7 against this address (cmpaddr.py, 120 B, first_diff 44): name only, not byte_match."
+    },
+    "0x8224EE58": {
+      "exported_name": "sub_8224EE58",
+      "symbol": "BrnDirector::Camera::BehaviourInterpolate::Setup",
+      "size": 136,
+      "tu": "src/GameSource/Director/Camera/Behaviours/BrnBehaviourInterpolate.cpp",
+      "caller": "BrnDirector::InterpolaterHelper::Prepare",
+      "call_site": "822662DC",
+      "evidence": "DWARF BrnBehaviourInterpolate.h:238 `void Setup(float32_t, BehaviourHelperIndex, BehaviourHelperIndex, const BehaviourManager*)`, the first of the four Setup overloads (:255 / :272 / :288 are the camera forms). ARTIST InterpolaterHelper::Prepare (0x82266200, exact in BrnDirectorUnity.cpp) calls it with r3 = the interpolator behaviour, f1 = the duration, r5 / r6 = the two helper indices and r7 = the manager (0x822662C8..0x822662DC); our overload compares 91.2 against this address (cmpaddr.py, 136 B, first_diff 56): name only, not byte_match."
     }
   },
   "native_leaf_functions": {
@@ -48218,6 +48234,14 @@
       "caller": "0x82914FF0",
       "call_site": "0x82915020",
       "evidence": "DecFIGS LionBlockAlloc.h:31 declares `void DeAlloc(void *)` (LionBlockAlloc.cpp:147, locals lOff :149 and lMask :150). ARTIST 0x829083D8 is a frameless 116-byte leaf: a null test on r4, offset = (entry - mpData(+8)) / mItemSize(+0x10) with the divide-by-zero trap, an early return when the offset is negative or not below mItemCount(+0xC), then the bit clear in mpBits(+4) and a decrement of mAllocCount(+0x14). cLionEffectManager::EffectDestroy 0x82914FF0 calls it three times with each pool's own address in r3 (0x82915020, 0x82915038, 0x82915048) and once more with its own allocator at +0x14 (0x82915130). The source body (LionBlockAlloc.cpp:97), with the range test restored, compares exact through the address diff (net-r66-cmp.py, 100.0). The leaf runs from 0x829083D8 through its return at 0x82908448 (116 bytes; 0x8290844C is alignment padding) and has no .pdata record, so it is catalogued as a native leaf rather than an identity of an unwind extent."
+    },
+    "0x82B3B298": {
+      "symbol": "CryptArc4Apply",
+      "tu": "vendor/dirtysdk/src/x360/cryptarc4.c",
+      "caller": "0x82B356A0",
+      "call_site": "0x82B35748",
+      "size": 100,
+      "evidence": "DirtySDK cryptarc4.c CryptArc4Apply(CryptArc4T* pState, unsigned char* pBuffer, int32_t iLength): DWARF core/source/crypt/cryptarc4.c:147 lists the locals uTemp0 / uTemp1 / uWalk / uSwap (:148..:151) and sits between CryptArc4Init (:85, ARTIST 0x82B3B200, named) and CryptArc4Advance (:192, ARTIST 0x82B3B300, named); ARTIST lays the three out back to back. The 100-byte body is a leaf: it loads the walk and swap bytes from +0x100 / +0x101 of the state, and for each of iLength bytes advances walk, swaps the two table entries and XORs the buffer byte with the table entry at (a + b) & 0xFF, then stores walk and swap back. Our CryptArc4Apply in vendor/dirtysdk/src/x360/cryptarc4.c compiles to the same 100 bytes word for word (measured at an explicit size: exact). Callers (leaf witness): the unnamed function 0x82B356A0 (bl at 0x82B35748); more at 0x82B2DA60, 0x82B2E038, 0x82B2E0C8, 0x82B2E814, 0x82B2E890. The leaf runs from 0x82B3B298 through its blr at 0x82B3B2F8 (100 bytes; 0x82B3B2FC is alignment padding) and has no .pdata record, so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
     }
   },
   "sdk_archive_splits": {
@@ -48336,6 +48360,27 @@
         }
       ],
       "evidence": "GetIntervals loops back from 0x82BBA740 to 0x82BBA6FC and returns at 0x82BBA744. The current XDK GPTriangle.cpp body compares exact over those 104 bytes. FatTriangleLineSegIntersect independently calls 0x82BBA748 at 0x82BBB10C, setting output point and barycentrics in r3-r5 and four input vectors in v1-v4. The leaf rebuilds the closest point at 0x82BBA9EC-0x82BBA9F4, returns the feature region in r3 and ends at 0x82BBA9F8. This is the existing TriangleNearestPointRegion in GPTriangle.cpp and GPInstance.hpp. Its name is corroborated by the existing source and the call contract, with no DecFIGS name recovered. The zero at 0x82BBA9FC is outside the 796-byte ledger extent."
+    },
+    "0x82317250": {
+      "exported_name": "BrnGameState::RoadRulesDebugComponent::AddCrashScoreCallback",
+      "previous_size": 60,
+      "parts": [
+        {
+          "offset": 0,
+          "size": 20,
+          "symbol": "BrnGameState::RoadRulesDebugComponent::AddCrashScoreCallback"
+        },
+        {
+          "offset": 24,
+          "size": 36,
+          "symbol": "BrnGameState::CompareSectionWalkData",
+          "tu": "src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp",
+          "caller": "0x8233EAE8",
+          "refhi_site": "0x8233F0CC",
+          "reflo_site": "0x8233F0D4"
+        }
+      ],
+      "evidence": "IDA merged an export hole into the 60-byte row of RoadRulesDebugComponent::AddCrashScoreCallback. The real function is 20 bytes (lwz r11,0xc(r3); lwz r10,0x60(r11); addi r10,r10,0x64; stw r10,0x60(r11); blr), 0x82317264 is zero alignment padding, and 0x82317268..0x8231728C (36 bytes, ending before the next export row 0x82317290 StreetManager::AreRoadsAFollowOnPair) is the frameless qsort comparator BrnGameState::CompareSectionWalkData (DWARF BrnGameStateStreetManager.cpp:881): fabs of the floats at +0x20 of both records, returns 1 when the first is smaller, -1 otherwise. StreetManager::WalkAISection 0x8233EAE8 forms its address with lis r11,-0x7dcf (0x8233F0CC) / addi r6,r11,0x7268 (0x8233F0D4) and passes it to qsort (0x8233F0E0) with element size 0x28. Found by the state lane (round 66)."
     }
   }
 }
