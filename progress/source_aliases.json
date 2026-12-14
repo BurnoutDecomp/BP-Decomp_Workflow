@@ -43721,9 +43721,13 @@
     },
     "0x82AFD150": {
       "exported_name": "sub_82AFD150",
-      "symbol": "AptDispatchRemoveCommand",
+      "symbol": "?removeObject@AptDisplayList@@QAAXH@Z",
       "size": 72,
-      "evidence": "Unnamed 72 B export (sub_82AFD150), called only from AptMovie::doFrameControls at 0x82B0B7A0 (xrefs_to). Body: AptDisplayListState::findInst(list->state, depth, 0, &a, &b) then AptDisplayList::removeObject(list, b), the remove-object arm of the frame-command dispatch. Our file-local helper of that name (AptMovie.cpp:116, called from doFrameControls at :229) compiles to the same 72 bytes inside BB_runtime.Apt.cpp. The name is OURS (PROVISIONAL: no Xbox One export, DWARF, PS3 or audio-source name was found for it); rename on any later evidence."
+      "tu": "src/SDKs/EATech/include/Apt/AptDisplayList.cpp",
+      "caller": "AptMovie::doFrameControls",
+      "call_site": "0x82B0B94C",
+      "evidence": "The reference Apt source's AptDisplayList::removeObject(int nRemovalDepth) (AptDisplayList.cpp:1895): findInst(nRemovalDepth, NULL, &pCur) on the list's state, then removeObject(pCur) (the AptCIH* overload at 0x82AFD0B0). ARTIST's 72 B body is exactly that (0x82AFD174 findInst, 0x82AFD180 removeObject), r4 = the depth integer; its only caller is the tag-4 arm of AptMovie::doFrameControls (0x82B0B94C, `lwz r4,4(r30)` loads the record's depth). Replaces the provisional AptDispatchRemoveCommand entry (REPLACE, do not add: the helper is gone once msgs/sdk67_hold_removeobject.patch lands).",
+      "byte_match": true
     },
     "0x82B9B268": {
       "exported_name": null,
@@ -46543,6 +46547,24 @@
       "caller": "BrnGui::AboveCarRenderer::SetTransformMatrixForCar",
       "call_site": "824552F0",
       "evidence": "ARTIST 0x8244FC48 (unnamed sub_8244FC48) is the paired-matrix Im3dRenderBufferBase<BasicColouredTexturedVertex>::SetTransform(Matrix44 const&, Matrix44 const&) (DWARF _compile/BrnGuiCustomRendererUnity.cpp:7908 lists it among SetTransformMatrixForCar's calls; CgsIm3dRenderBuffer.h:29). Its body copies both 64-byte matrices from r4 / r5 to the stack (stvx128 sequence at 0x8244FC60..0x8244FCB0) and posts one 144-byte command (the paired command, sizeof ImCommandSetTransform3dMtwVp == 144, command type 20 in the PS3 twin: v32[0] = 20, v32[1] = 144, memcpy 0x90). SetTransformMatrixForCar calls it at 0x824552F0 with the camera billboard matrix and the view-projection matrix."
+    },
+    "0x82B0AE08": {
+      "exported_name": "sub_82B0AE08",
+      "symbol": "?placeObject@AptDisplayList@@QAAPAUAptCIH@@PBUAptPlaceObjectBody_t@@PAU2@@Z",
+      "size": 632,
+      "tu": "src/SDKs/EATech/include/Apt/AptDisplayList.cpp",
+      "caller": "AptMovie::doFrameControls",
+      "call_site": "0x82B0BA14",
+      "evidence": "The reference Apt source's AptDisplayList::placeObject(AptControlPlaceObject2 *pPlaceObject2, AptCIH *pParent) (AptDisplayList.cpp:1536), in ARTIST's older form (no character-index test): flags test 2 (Character) then 1 (Move); the Character arm builds the name (EAStringC::InitFromBuffer + operator= at 0x82B0AE6C / 0x82B0AE78) and calls AptDisplayList::placeObjectNCXForm 0x82B0AD28 (0x82B0AEEC); the Move arm does findInst (0x82B0AF20) then either the same character arm again (0x82B0AF30..0x82B0AFF0) or placeObjectNCXForm with the found node when its AS-changed bit is clear (0x82B0B000..0x82B0B06C). Called from the tag-3 arm of AptMovie::doFrameControls (0x82B0BA14, r4 = &record+4, r5 = the parent). The tree's overload compiles to these 632 bytes exact (cmpaddr: exact 100.0, 0 wrong calls)."
+    },
+    "0x82B0B080": {
+      "exported_name": null,
+      "symbol": "?placeObject@AptDisplayList@@QAAPAUAptCIH@@PAUAptPseudoCIH_t@@PAU2@@Z",
+      "size": 204,
+      "tu": "src/SDKs/EATech/include/Apt/AptDisplayList.cpp",
+      "caller": "AptDisplayList::AddToDisplayList",
+      "call_site": "0x82B0B238",
+      "evidence": "The reference Apt source's AptDisplayList::placeObject(AptPseudoCIHT *pNewItem, AptCIH *pParentSprite) (AptDisplayList.cpp:1771), in ARTIST's older form (PlaceObject2 arm only): the name from the record's name flag (EAStringC::InitFromBuffer + operator= 0x82B0B0C0 / 0x82B0B0CC), placeObjectNCXForm 0x82B0AD28 with force-new-instance 1 and the snapshot's character / matrix / colour / handlers / ratio / clip depth (0x82B0B0E8..0x82B0B11C), then SetCreatedOnFrame from the snapshot's frame word (0x82B0B120..0x82B0B134) and return the placed node. Called by `bl` from AddToDisplayList at 0x82B0B238 (r4 = the pseudo node, r5 = the parent). 96.1 in the tree: the one difference is the frame bitfield read (lha against ARTIST's lwz + rlwimi rotate 2)."
     }
   },
   "native_leaf_functions": {
