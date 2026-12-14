@@ -46602,6 +46602,24 @@
       "caller": "BrnDirector::ICEMoviePlaylist::DebugMenuNewMovie",
       "call_site": "8221D6F0",
       "evidence": "DebugMenuSerialiser::Serialise(const char* lpcName, ICEMoviePlaylist& lInOut), DWARF Serialisation.h:406 (the playlist overload; _compile/BrnDirectorUnity.cpp:18698 lists its call sequence AddToPath, StrCat (the inlined path append), SetDebugName, SetDebugComponent, ProcessFunction, RemoveFromPath, FindObject, ObjectPool operator[], DebugMenuRemoveData operator==, BitArray IsBitSet, GetMovieCount, Process<int>, with locals liLoop :416 and lRemoveData :420). ARTIST body: AddToPath(this, name); playlist+0x4E4 = name; playlist+0x4E0 = this+0x48 (mpDebugComponent) with its NULL assert at BrnICEMoviePlayer.h:563; ICEMoviePlaylist::Serialise<DebugMenuSerialiser> 0x8224B240; the per-movie loop (the 'Movie1'.. name table at 0x82008180, stride 10) with FindObject 0x8222E198, ObjectPool operator[] 0x82213400 and the inlined ProcessFunction ('Remove Movie' under the mode switch, unhandled-case assert line 311); the 'New Movie' ProcessFunction guarded by the movie count < 20; the inlined Process<int> for 'New Movie Index' and SetRange(1, count + 1). It is called from ICEMoviePlaylist::DebugMenuNewMovie (0x8221D6F0 and 0x8221D754, r3 = serialiser, r4 = mpDebugName, r5 = playlist) and DebugMenuRemoveMovie (0x8223BED0 / 0x8223BFC0), exactly the two `lDebugMenuSerialiser.Serialise(...)` statements of the DWARF-listed locals. Our body (BrnICEMoviePlayerSerialise.cpp) is written on DWARF's locals and scores 98.3 against this address (cmpaddr.py, measured in BrnDirectorUnity.cpp); the one differing call is 0x82213400, requested below."
+    },
+    "0x82AEE788": {
+      "exported_name": "sub_82AEE788",
+      "symbol": "?insert@AptDisplayListState@@QAAPAUAptCIH@@HPAU2@@Z",
+      "size": 88,
+      "tu": "src/SDKs/EATech/include/Apt/AptDisplayListState.cpp",
+      "caller": "AptDisplayList::instantiateCharacter",
+      "call_site": "0x82B062D4",
+      "evidence": "The reference Apt source's AptDisplayListState::insert(int nDepth, AptCIH *pItem) (AptDisplayList.cpp:839): findInst(nDepth, NULL, &pPrev, &pOldItem) (0x82AEE7AC, bl 0x82AD99F0 with r5 = 0), insert(pPrev, pItem) (0x82AEE7BC, bl 0x82AEE6B8 = the AptCIH*,AptCIH* overload), then the depth store through the render item (GetRenderItemWritable 0x82AEE7C8, sth r30,0x14(r11) 0x82AEE7D4) and the node returned in r3. Called from instantiateCharacter's reuse arm right after AptDisplayListState::remove (0x82B062C4) and before the vtable-slot-1 release of the node (0x82B062D8..0x82B062E8), the reference's remove -> insert -> APT_DEC sequence (AptDisplayList.cpp:1139..1148). The tree's member compiles to the same words (the diff of instantiateCharacter shows the call at the same offset)."
+    },
+    "0x82B008B0": {
+      "exported_name": "sub_82B008B0",
+      "symbol": "?insert@AptDisplayListState@@QAAPAUAptCIH@@HPAUAptCharacter@@PAU2@@Z",
+      "size": 132,
+      "tu": "src/SDKs/EATech/include/Apt/AptDisplayListState.cpp",
+      "caller": "AptDisplayList::instantiateCharacter",
+      "call_site": "0x82B06258",
+      "evidence": "The reference Apt source's AptDisplayListState::insert(int nDepth, AptCharacter *pCharacter, AptCIH *pParent) (AptDisplayList.cpp:824): AptCIH::operator new(0x28) (0x82B008D0) and, when it returns non-null, AptCIH::AptCIH(char, parent) (0x82B008E4, bl 0x82B00638), findInst (0x82B00908), the node's depth store through GetRenderItemWritable (0x82B00910, sth r28,0x14(r11) 0x82B00924), then insert(prev, node) (0x82B00928, bl 0x82AEE6B8). Called from instantiateCharacter's create arm (0x82B06258) with the state, the depth, the character and the parent."
     }
   },
   "native_leaf_functions": {
