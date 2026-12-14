@@ -46543,6 +46543,15 @@
       "caller": "BrnGui::CrashedStuntHudState::UpdateRunning",
       "call_site": "824817C4",
       "evidence": "The 92-byte body at 0x82473918 is the postfix step DWARF declares at BrnCrashedStuntHudState.h:199 `extern CrashRunningState operator++(CrashRunningState &, int)` (the dump's header namespace BrnGui, no .cpp body): it loads the old value from *r3, stores old + 1, asserts the new value <= 4 (cmpwi r11,4 ; ble) and returns the old value. Its assert text at 0x8205B7B4 is \"leEnumIndex <= CrashedStuntHudState::E_CRASHRUNNINGSTATE_COUNT\", its file 0x8205B7F8 is the header BrnCrashedStuntHudState.h and its line is 199 (li r5,0xc7). Its one caller is CrashedStuntHudState::UpdateRunning 0x82481650, which calls it at 0x824817C4 with r4 = 0 (the postfix dummy int) right after the miStartScore / miFinishScore tests and re-reads the state (lwz r11,0x3c(r30)) to test it against 4."
+    },
+    "0x8244FC48": {
+      "exported_name": "sub_8244FC48",
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::SetTransform",
+      "size": 344,
+      "tu": "src/GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp",
+      "caller": "BrnGui::AboveCarRenderer::SetTransformMatrixForCar",
+      "call_site": "824552F0",
+      "evidence": "ARTIST 0x8244FC48 (unnamed sub_8244FC48) is the paired-matrix Im3dRenderBufferBase<BasicColouredTexturedVertex>::SetTransform(Matrix44 const&, Matrix44 const&) (DWARF _compile/BrnGuiCustomRendererUnity.cpp:7908 lists it among SetTransformMatrixForCar's calls; CgsIm3dRenderBuffer.h:29). Its body copies both 64-byte matrices from r4 / r5 to the stack (stvx128 sequence at 0x8244FC60..0x8244FCB0) and posts one 144-byte command (the paired command, sizeof ImCommandSetTransform3dMtwVp == 144, command type 20 in the PS3 twin: v32[0] = 20, v32[1] = 144, memcpy 0x90). SetTransformMatrixForCar calls it at 0x824552F0 with the camera billboard matrix and the view-projection matrix."
     }
   },
   "native_leaf_functions": {
