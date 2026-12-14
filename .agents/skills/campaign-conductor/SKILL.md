@@ -158,6 +158,13 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
 - **The locks cover only this project's builds and harnesses.** Load from other projects or
   other work on the box is invisible to them, so before blaming a lane for box load, attribute it
   with a process query.
+- **Leave no storage behind.** Campaign scratch reached 739 GB on the maintainer's disk (game-run
+  captures, per-lane worktrees and game copies, toy-compile objects and listings) and filled it
+  (2026-12-14). Lanes work only in their own tree and never create another worktree or copy; they
+  delete their toy outputs (`.obj`, `.asm`, `.log`) before their final report. At every relaunch
+  and at the end of a campaign, delete the finished lanes' worktrees (`git worktree remove`, after
+  giving any commit no remote holds a `refs/archive/<date>/<name>` ref), their run captures and
+  their build copies. Keep only what the next round reads: its tree, the notes and logs.
 
 ## 7. While the lanes run
 
