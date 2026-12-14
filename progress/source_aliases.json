@@ -48521,6 +48521,14 @@
         "offset": 156
       },
       "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 19 is kind '+ils' at 0x82F832F8 with handler word 0x82B327F0 at 0x82F832FC; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'ilsg', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82ADA6B0": {
+      "symbol": "AptRenderingContext::expandBoundingRect",
+      "size": 348,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "caller": "0x82AE2B30",
+      "call_site": "0x82AE2C3C",
+      "evidence": "Frameless leaf (lfs ... blr at 0x82ADA808, next word 0x82ADA80C is padding): expands the accumulator rect (r5) by a bounds rect (r3) transformed by an affine matrix (r4). AptCIH::GetBoundingRect 0x82AE2B30 (exact) calls it at 0x82AE2C3C with (bounds, pMatrixMult, pRect) for a dynamic-text and a shape / static-text bounds; AptDisplayList and the character walk call it the same way. Our AptRenderingContext::expandBoundingRect compiles to 188 B against ARTIST's 348 B (a different loop shape), so the function is not exact; the name stands on the call witness. The reference declares it AptRenderingContext::expandBoundingRect(const AptRect*, const AptMatrix*, AptRect*) (AptCIH.cpp:4965)."
     }
   },
   "sdk_archive_splits": {
