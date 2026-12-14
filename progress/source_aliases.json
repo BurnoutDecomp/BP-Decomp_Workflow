@@ -46526,15 +46526,6 @@
       "tu": "src/GameShared/GameClasses/Development/PerfMon/Cpu/CgsPerfMonCpu.cpp",
       "evidence": "DWARF CgsPerfMonCpu.h declares the static void SetNumIterationsTaken(int32_t) and BrnGameModule::GameMain (BrnGameModule.cpp:1902) calls it with miNumSimFramesRequired. ARTIST 0x823CB5C0 calls 0x828172D8 with that count in r3 (the lwz r3,0(r27) at 0x823CB5BC), and the 12-byte body is lis r11 / stw r3,-0x7110(r11) / blr, a store of the argument into the global at 0x83018EF0 = PerfMonCpu::miNumIterations. GameMain compares exact (0x823CB498, 700 B) with our SetNumIterationsTaken at that call."
     },
-    "0x829083D8": {
-      "exported_name": null,
-      "symbol": "cLionBlockAlloc::DeAlloc",
-      "size": 0,
-      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
-      "caller": "0x82914FF0",
-      "call_site": "0x82915020",
-      "evidence": "DecFIGS LionBlockAlloc.h:31 declares `void DeAlloc(void *)` (LionBlockAlloc.cpp:147, locals lOff :149 and lMask :150). ARTIST 0x829083D8 is a frameless 116-byte leaf: a null test on r4, offset = (entry - mpData(+8)) / mItemSize(+0x10) with the divide-by-zero trap, an early return when the offset is negative or not below mItemCount(+0xC), then the bit clear in mpBits(+4) and a decrement of mAllocCount(+0x14). cLionEffectManager::EffectDestroy 0x82914FF0 calls it three times with each pool's own address in r3 (0x82915020, 0x82915038, 0x82915048) and once more with its own allocator at +0x14 (0x82915130). The source body (LionBlockAlloc.cpp:97), with the range test restored, compares exact through the address diff (net-r66-cmp.py, 100.0)."
-    },
     "0x82473918": {
       "exported_name": "sub_82473918",
       "symbol": "BrnGui::operator++",
@@ -48133,6 +48124,14 @@
       "caller": "0x8267DAA0",
       "call_site": "0x8267DADC",
       "evidence": "AISectionsData::FixDown passes each 0x18-byte section and the memory base to this body at 0x8267DADC. DecFIGS AISectionsData.cpp:340/:521 supplies both declarations. The body subtracts the base from the guarded portal and no-go arrays and from the corner pointer unconditionally, mirroring AISection::FixUp at 0x8267D8C8. The split compiler still calls Portal::FixDown."
+    },
+    "0x829083D8": {
+      "symbol": "cLionBlockAlloc::DeAlloc",
+      "size": 116,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82914FF0",
+      "call_site": "0x82915020",
+      "evidence": "DecFIGS LionBlockAlloc.h:31 declares `void DeAlloc(void *)` (LionBlockAlloc.cpp:147, locals lOff :149 and lMask :150). ARTIST 0x829083D8 is a frameless 116-byte leaf: a null test on r4, offset = (entry - mpData(+8)) / mItemSize(+0x10) with the divide-by-zero trap, an early return when the offset is negative or not below mItemCount(+0xC), then the bit clear in mpBits(+4) and a decrement of mAllocCount(+0x14). cLionEffectManager::EffectDestroy 0x82914FF0 calls it three times with each pool's own address in r3 (0x82915020, 0x82915038, 0x82915048) and once more with its own allocator at +0x14 (0x82915130). The source body (LionBlockAlloc.cpp:97), with the range test restored, compares exact through the address diff (net-r66-cmp.py, 100.0). The leaf runs from 0x829083D8 through its return at 0x82908448 (116 bytes; 0x8290844C is alignment padding) and has no .pdata record, so it is catalogued as a native leaf rather than an identity of an unwind extent."
     }
   },
   "sdk_archive_splits": {
