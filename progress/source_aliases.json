@@ -27080,6 +27080,34 @@
       "x360_address": "0x82C46770",
       "byte_match": true,
       "evidence": "ARTIST 0x82C46770 (92 B) walks the list, destroys each MessagePtr directly and frees the 16-byte nodes: the list<MessagePtr>::DoClear named by the export's cut text; MessageQueue::~MessageQueue (0x82C46FD0) calls it at 0x82C47000. Ours compares exact (92 B)."
+    },
+    "RealmcCore::allocator,64>::DoPopFront": {
+      "symbol": "RealmcCore::Allocator64::DoPopFront",
+      "x360_address": "0x82C45350",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82C45350 (116 B) is the DoPopFront of the allocator<..., 64> instance the export's cut text names; ours has the same 116 B and scores 82.8 against it (adiff.py by address, in RealmcCoreUnity.cpp)."
+    },
+    "RealmcCore::allocator,64>::DoFreeSubar": {
+      "symbol": "RealmcCore::Allocator64::DoFreeSubar",
+      "x360_address": "0x82C453C8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82C453C8 (88 B), the DoFreeSubar of the same instance; ours has the same 88 B and scores 77.3 against it."
+    },
+    "RealmcCore::allocator,64>::DoInit": {
+      "symbol": "RealmcCore::Allocator64::DoInit",
+      "x360_address": "0x82C455C0",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82C455C0 (276 B), the DoInit of the same instance (ours 260 B, 52.2)."
+    },
+    "RealmcCore::allocator,64>::DoPushBack": {
+      "symbol": "RealmcCore::Allocator64::DoPushBack",
+      "x360_address": "0x82C45A80",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "ARTIST 0x82C45A80 (196 B), the DoPushBack of the same instance (ours 192 B, 90.7)."
     }
   },
   "sdk_entry_groups": {
