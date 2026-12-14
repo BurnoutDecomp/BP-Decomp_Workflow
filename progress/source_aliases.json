@@ -27058,6 +27058,18 @@
       "x360_address": "0x82AF7F28",
       "byte_match": true,
       "evidence": "The ARTIST map labels this address with the vector form; our compile emits the scalar form of the same class, 76 B, exact against this address (cmpaddr.py over the cached object of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp: exact 100.0; it frees through the global operator delete, 0x82C08FB0). The address is held only by the base vtable word 0x82145F80 and the unwind table, as a vtable entry with no direct caller."
+    },
+    "RealmcCore::allocator>::DoErase": {
+      "symbol": "RealmcCore::MessageList::DoErase",
+      "x360_address": "0x82C46110",
+      "byte_match": true,
+      "evidence": "ARTIST 0x82C46110 (104 B) unlinks the node, destroys its MessagePtr (a direct call of ~MessagePtr) and frees the 16-byte node through the allocator: the eastl::list<MessagePtr, RealmcCore::allocator>::DoErase named by the export's cut text. Ours (src/SDKs/Realmc/RealmcContainers.cpp) compares exact."
+    },
+    "RealmcCore::allocator>::DoClear": {
+      "symbol": "RealmcCore::MessageList::DoClear",
+      "x360_address": "0x82C46770",
+      "byte_match": true,
+      "evidence": "ARTIST 0x82C46770 (92 B) walks the list, destroys each MessagePtr directly and frees the 16-byte nodes: the list<MessagePtr>::DoClear named by the export's cut text; MessageQueue::~MessageQueue (0x82C46FD0) calls it at 0x82C47000. Ours compares exact (92 B)."
     }
   },
   "sdk_entry_groups": {
@@ -45520,20 +45532,6 @@
       "call_site": "0x82381F74",
       "evidence": "The const operator-> of the AI-sections resource pointer: r3 = GameStateModule + 0x2C434 (ProgressionManager::mpAISectionData, DWARF BrnProgressionManager.h:116), the 'Can not instance resource pointer - it has no main memory resource' streamed assert (CgsResourcePtr.h; the PS3 body of ProgressionManager::FindAISectionIndexForPosition, DecFIGS 0x259D58, inlines the same operator-> with that message at CgsResourcePtr.h:562), returning the data pointer that SendRouteRequestAction hands to AISectionsData::FindNearestAISection. Our const operator-> copy (BrnGameStateUnity.cpp) scores 97.5 against it (cmpaddr.py: first_diff 136, data_wrong 1: the header path spelling in that unit), so name_evidence only."
     },
-    "0x82B32D58": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_ses",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "DWARF core/source/lobby/lobbyapiasync.c:68 _LobbyApi_AsyncTable[21] of {fourcc, handler}; ARTIST .data 0x82F83260 holds the pairs (kind word at +0, handler at +4), '+ses' (0x2B736573) first, handler word 0x82B32D58. LobbyApiAsyncProcess 0x82B33668 walks the table and calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word tail call LobbyApiGlobalCallback(api, 0, 4, 'play', iCode, pData); ours compiles to the same 28 bytes."
-    },
-    "0x82B32850": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_mgm",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 1 ('+mgm' 0x2B6D676D) of the ARTIST _LobbyApi_AsyncTable at 0x82F83260; the same tail-call body with kind 'game' (0x67616D65). Exact against ARTIST's 28 bytes."
-    },
     "0x82B32890": {
       "exported_name": "sub_82B32890",
       "symbol": "_LobbyApiAsyncProcess_msg",
@@ -45617,48 +45615,6 @@
       "size": 268,
       "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
       "evidence": "Table slot 13 ('+sst' 0x2B737374); DWARF :787 local pStats. Exact (268 B)."
-    },
-    "0x82B32610": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_bud",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 14 ('+bud' 0x2B627564); tail call LobbyApiGlobalCallback(api, 0, 4, 'budd', iCode, pData). Exact (28 B)."
-    },
-    "0x82B32870": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_mlg",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 15 ('+mlg' 0x2B6D6C67); kind 'mlog'. Exact (28 B)."
-    },
-    "0x82B32810": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_koh",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 16 ('+koh' 0x2B6B6F68); kind 'koth'. Exact (28 B)."
-    },
-    "0x82B32830": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_kik",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 17 ('+kik' 0x2B6B696B); kind 'kick'. Exact (28 B)."
-    },
-    "0x82B32630": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_ctl",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 18 ('+ctl' 0x2B63746C); kind 'ctrl'. Exact (28 B)."
-    },
-    "0x82B327F0": {
-      "exported_name": null,
-      "symbol": "_LobbyApiAsyncProcess_ils",
-      "size": 0,
-      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
-      "evidence": "Table slot 19 ('+ils' 0x2B696C73); kind 'ilsg'. Exact (28 B)."
     },
     "0x82B342D0": {
       "exported_name": null,
@@ -46608,6 +46564,33 @@
       "size": 88,
       "tu": "src/SDKs/EATech/include/Apt/AptCharacterInst.cpp",
       "evidence": "Vtable word 0x82145FE8 (the animation leaf's vtable, stamped by its constructor 0x82AFFE0C and destructor 0x82AFFED8): the body calls AptCharacterAnimationInst::~AptCharacterAnimationInst (0x82AFFEC0) and, when the delete flag is set, DOGMA_PoolManager::Deallocate(0x8324D808 pool, this, 0x2C). Our compile of the class's compiler-generated scalar deleting destructor is 88 B and exact against this address (cmpaddr.py: exact 100.0)."
+    },
+    "0x82B2B380": {
+      "exported_name": "sub_82B2B380",
+      "symbol": "_SocketOpen",
+      "size": 324,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "caller": "0x82B2BF60",
+      "call_site": "0x82B2BFC8",
+      "evidence": "DirtySDK's _SocketOpen (DecFIGS dirtynetps3.c:331 `SocketT * _SocketOpen(int32_t iSocket, int32_t iAddrFamily, int32_t iType, int32_t iProto, int32_t iOpened)`; the X360 form has no iOpened). ARTIST 0x82B2B380 takes (iSocket, family, type, protocol): with iSocket == -1 it creates the socket (`bl socket`, the 'dirtynetwin: error %d creating socket' print), then allocates the 0x5A4 record, sets FIONBIO, SO_BROADCAST for datagram sockets other than protocol 254, creates the receive event, inits the 'recvthread' critical section and links the record into the module list. SocketAccept 0x82B2BF60 calls it with the accepted handle (bl at 0x82B2BFC8); SocketOpen 0x82B2BBF0 is the same body with the creation arm only (the original expands _SocketOpen(-1, ...) there). Ours compares exact (324 bytes) once the source is named _SocketOpen."
+    },
+    "0x82B2B2D8": {
+      "exported_name": "sub_82B2B2D8",
+      "symbol": "_XlatError",
+      "size": 168,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2BD28",
+      "call_site": "0x82B2BE50",
+      "evidence": "The Xenon form of the DirtySock error translator named _XlatError in the PS3 platform file (DecFIGS dirtynetps3.c:110 `int32_t _XlatError(int32_t iErr)`). ARTIST 0x82B2B2D8 reads WSAGetLastError (bl at 0x82B2B2EC) and, when the winsock result is negative, maps the error through a compare ladder (10035 / 10054 / 997 -> 0, 10051 / 10065 -> -5, 10057 -> -2, 10061 -> -6, 10022 -> -11, else -7); non-negative results pass through. Its callers: SocketBind (bl 0x82B2BE50), SocketConnect (0x82B2BF00), SocketListen, SocketSendto (0x82B2C0B0), SocketControl. SocketRecvfrom 0x82B2C0C0 expands the same ladder inline (0x82B2C208..0x82B2C290) on the error it read earlier. Our _XlatError is a 56-byte wrapper that calls the ladder as a separate function, so it scores nonmatching (a name on evidence, not a byte match)."
+    },
+    "0x82B51ED8": {
+      "exported_name": "sub_82B51ED8",
+      "symbol": "RealmcIface::SaveCheckParams::SaveCheckParams",
+      "size": 172,
+      "tu": "src/SDKs/Realmc/RealmcIfaceSaveCheckParams.cpp",
+      "caller": "0x82B55F80",
+      "call_site": "0x82B55FB4",
+      "evidence": "The copy constructor of RealmcIface::SaveCheckParams: ARTIST 0x82B51ED8 takes (this, const SaveCheckParams* source), stores source->mCount and a null array pointer, allocates the 'SaveReq array' block (count << 2) when the count is non-zero, then copy-constructs each slot's SaveReq (sub_82B51DC0) from source->mppReqs[i] in a freshly allocated 0x164-byte block; the (count, sources) constructor 0x82B51E38 is the same walk over a caller array. SaveCheckTask's constructor 0x82B55F80 calls it with its SaveCheckParams argument (bl at 0x82B55FB4), where it previously read as the (count, ppReqs) constructor with two loads from the source; with this overload the SaveCheckTask constructor compares exact. Ours scores 78.2 against the 172-byte body (an extra `slwi r11,r11,0` conversion of the count and the string-base load order)."
     }
   },
   "native_leaf_functions": {
@@ -48304,6 +48287,86 @@
       "name_evidence": true,
       "byte_match": false,
       "evidence": "Frameless, no .pdata record: 21 words from 0x82AF83A0 to its last instruction, the tail branch `b 0x82AF5020` at 0x82AF83F0 (0x82AF83F4 is a separate 4-byte `blr`). Body: r9 = *r4 (the node to erase), r11 = *r3 (the list head); if equal, tail-call 0x82AF50B8 (pop front, 0x82AF83B0); otherwise walk r11 until r11->next == r9 (0x82AF83BC..0x82AF83CC), then r3 = r11->next, r11->next = r3->next (0x82AF83D0..0x82AF83E0) and, when r3 is non-null, tail-call 0x82AF5020(r3, 1) (the node's deleting destructor: releases the counted thingy, frees the 8-byte node). The same single-list Erase for the AptFile list is the named ARTIST function CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::Erase at 0x82AEC470 (84 B, same walk, its tail is DOGMA_PoolManager::Deallocate); this one is the instance for the linker's counted AptLinkerThingy list (AptLinker::mpThingyListHead). Called by `bl` from AptLinker::CancelLoad 0x82AFAE58, 0x82B00AF8 (AptLinker::ConvertToZombie), 0x82B068BC (AptLinker::Load) and 0x82B0CE50 (AptLinker::Update); the tree's ListErase is called at the same four sites. Our hand-expanded body is 192 B, so this is a name only."
+    },
+    "0x82B32D58": {
+      "symbol": "_LobbyApiAsyncProcess_ses",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 4
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 0 is kind '+ses' at 0x82F83260 with handler word 0x82B32D58 at 0x82F83264; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'play', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32850": {
+      "symbol": "_LobbyApiAsyncProcess_mgm",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 12
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 1 is kind '+mgm' at 0x82F83268 with handler word 0x82B32850 at 0x82F8326C; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'game', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32610": {
+      "symbol": "_LobbyApiAsyncProcess_bud",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 116
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 14 is kind '+bud' at 0x82F832D0 with handler word 0x82B32610 at 0x82F832D4; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'budd', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32870": {
+      "symbol": "_LobbyApiAsyncProcess_mlg",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 124
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 15 is kind '+mlg' at 0x82F832D8 with handler word 0x82B32870 at 0x82F832DC; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'mlog', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32810": {
+      "symbol": "_LobbyApiAsyncProcess_koh",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 132
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 16 is kind '+koh' at 0x82F832E0 with handler word 0x82B32810 at 0x82F832E4; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'koth', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32830": {
+      "symbol": "_LobbyApiAsyncProcess_kik",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 140
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 17 is kind '+kik' at 0x82F832E8 with handler word 0x82B32830 at 0x82F832EC; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'kick', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B32630": {
+      "symbol": "_LobbyApiAsyncProcess_ctl",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 148
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 18 is kind '+ctl' at 0x82F832F0 with handler word 0x82B32630 at 0x82F832F4; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'ctrl', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
+    },
+    "0x82B327F0": {
+      "symbol": "_LobbyApiAsyncProcess_ils",
+      "tu": "vendor/dirtysdk/src/lobbyapiasync.c",
+      "size": 28,
+      "data_table_slot": {
+        "address": "0x82F83260",
+        "offset": 156
+      },
+      "evidence": "DirtySDK lobbyapiasync.c _LobbyApi_AsyncTable (DWARF core/source/lobby/lobbyapiasync.c:68, 21 entries of {fourcc, handler}); ARTIST .data 0x82F83260 holds the pairs, slot 19 is kind '+ils' at 0x82F832F8 with handler word 0x82B327F0 at 0x82F832FC; LobbyApiAsyncProcess 0x82B33668 calls the handler through ctr (bctrl at 0x82B336CC). The body is the 7-word frameless tail call LobbyApiGlobalCallback(api, 0, 4, 'ilsg', iCode, pData) ending in `b 0x82B1B6A8`; it runs 28 bytes (the next word is alignment padding) and has no .pdata record, so it is a native leaf, not an identity of an unwind extent. Ours compiles to the same 28 bytes (exact)."
     }
   },
   "sdk_archive_splits": {
