@@ -46695,6 +46695,56 @@
       "caller": "0x82B2BE88",
       "call_site": "0x82B2BEEC",
       "evidence": "ARTIST 0x82B2B150 maps a destination sockaddr through the name map (SocketFindName 0x82B2B0A0) and the 32-entry address map (state+0x4), copying the input and rewriting its port and address bytes on a hit, else returning the input; SocketConnect 0x82B2BE88 calls it at 0x82B2BEEC and SocketSendto 0x82B2BFF0 at 0x82B2C090 with a stack sockaddr as output. Ours scores 63.9 (the parameter registers: ARTIST keeps input in r31 and output in r30)."
+    },
+    "0x82B2B6B0": {
+      "exported_name": "sub_82B2B6B0",
+      "symbol": "SocketRecvComplete",
+      "size": 160,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "caller": "0x82B2B750",
+      "call_site": "0x82B2B844",
+      "evidence": "ARTIST 0x82B2B6B0 stamps the receive time into the last four bytes of the source address for a non-stream socket, then fires the socket's callback when its tick is not -1 and bit 1 of its flags is set. Called by the receive start 0x82B2B750 (0x82B2B844) and the receive thread 0x82B2B860 (0x82B2B958). Ours compares exact (160 bytes) in the unit."
+    },
+    "0x82B2B750": {
+      "exported_name": "sub_82B2B750",
+      "symbol": "SocketRecvStart",
+      "size": 268,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "caller": "0x82B2B860",
+      "call_site": "0x82B2B988",
+      "evidence": "ARTIST 0x82B2B750 starts the asynchronous receive of a socket (WSARecvFrom for datagram sockets, WSARecv otherwise, 1264-byte buffer at socket+0xb4), records WSA_IO_PENDING (0x3e5) as pending and calls 0x82B2B6B0 on a completed read. Called by the receive thread 0x82B2B860 at 0x82B2B988. Ours scores 58.0 (ARTIST keeps the result in a saved register copied from the zero it also stores as the flags)."
+    },
+    "0x82B2B860": {
+      "exported_name": "sub_82B2B860",
+      "symbol": "SocketRecvThread",
+      "size": 528,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lifecycle_x360.cpp",
+      "caller": "0x82B2BA70",
+      "evidence": "ARTIST 0x82B2B860 is the receive thread SocketCreate 0x82B2BA70 starts: its CreateThread call loads this address as the start routine (lis 0x82B2BB80 / addi 0x82B2BB90). It prints 'receive thread started', then loops over the socket list collecting overlapped events, completing and restarting each receive and waiting on them. Ours compares exact (528 bytes) in the unit."
+    },
+    "0x82B2CBD8": {
+      "exported_name": "sub_82B2CBD8",
+      "symbol": "SocketLookupDnsDone",
+      "size": 220,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2CEB0",
+      "evidence": "ARTIST 0x82B2CBD8 is the Done callback SocketLookup 0x82B2CEB0 stores in the host record (stw r10,8(r31) at 0x82B2CF20, address from lis 0x82B2CF00 / addi 0x82B2CF0C) for a plain DNS lookup: it waits on the lookup's event, reads the XNDNS status and first address and prints the success / failure line. Ours compares exact (220 bytes) in the unit."
+    },
+    "0x82B2CCB8": {
+      "exported_name": "sub_82B2CCB8",
+      "symbol": "SocketLookupDnsFree",
+      "size": 108,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2CEB0",
+      "evidence": "ARTIST 0x82B2CCB8 is the Free callback SocketLookup stores in the host record (stw r9,0xc(r31) at 0x82B2CF1C, address from lis 0x82B2CEFC / addi 0x82B2CF04) for a plain DNS lookup: it releases the XNDNS and closes the event, then frees the record. Ours compares exact (108 bytes) in the unit."
+    },
+    "0x82B2CD28": {
+      "exported_name": "sub_82B2CD28",
+      "symbol": "SocketLookupLspDone",
+      "size": 304,
+      "tu": "vendor/dirtysdk/src/x360/dirtynet_lookup_x360.cpp",
+      "caller": "0x82B2CEB0",
+      "evidence": "ARTIST 0x82B2CD28 is the Done callback SocketLookup stores in the host record for an LSP lookup (stw r10,8(r31) at 0x82B2CF9C, address from lis 0x82B2CF8C / addi 0x82B2CF94): it queries DirtyLSPQueryDone, assigns the next virtual address and adds an address-map entry for each matching name-map record. Ours scores 69.7 (register numbering)."
     }
   },
   "native_leaf_functions": {
