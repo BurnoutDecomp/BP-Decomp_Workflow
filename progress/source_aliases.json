@@ -27108,6 +27108,13 @@
       "byte_match": false,
       "name_evidence": true,
       "evidence": "ARTIST 0x82C45A80 (196 B), the DoPushBack of the same instance (ours 192 B, 90.7)."
+    },
+    "BrnDepthOfField": {
+      "symbol": "BrnDirector::Camera::DepthOfField::SetParams",
+      "file": "GameSource/Director/Camera/BrnDepthOfField.h",
+      "x360_address": "0x821F1C20",
+      "byte_match": true,
+      "evidence": "IDA named the function after the header it asserts in. Its four asserts load BrnDepthOfField.h lines 146..149 (lfBlurDepth >= 0.0f; lfBlurriness >= 0.0f && lfBlurriness <= 1.0f; lfNearPlane >= 0.0f; lfFarPlane > lfNearPlane); DWARF BrnDepthOfField.h:64 is SetParams(float32_t lfNearPlane, lfFarPlane, lfBlurDepth, lfBlurriness) and the _compile entry of BrnDirectorUnity.cpp:28603 lists those parameter names. Its one caller, BehaviourRig::Update (0x822435A8), passes the rig parameters' DOF near / far / blur depth / intensity. Our instance compares exact (cmpaddr.py 100.0, 300 B)."
     }
   },
   "sdk_entry_groups": {
@@ -46638,6 +46645,15 @@
       "caller": "0x8266C410",
       "call_site": "0x8266C700",
       "evidence": "DWARF CgsResourcePtr.cpp:4 / :98 declares `CgsDev::StrStreamBase & operator<<(CgsDev::StrStreamBase &, const BaseResourcePtr &)` in namespace CgsResource, and _compile/CgsSystemUnity.cpp:8602 lists its definition. ARTIST 0x828E3658 (a .pdata frame, 104 B) loads the pointer's source entry (lwz r4,0x18(r4)), tail-calls the Entry formatter CgsResource::operator<< 0x828E0A10 when it is non-null, and otherwise streams \"[NULL]\" (0x820F9F84) through the stream's virtual Append. GameDataModule::PrepareVehicleList 0x8266C410 calls it once at 0x8266C700 in `*gpDebugPrint << \"VehicleListPtr: \" << lVehicleListPtr << \"\\n\"`. The body is in CgsResourcePtr.cpp now (core r70)."
+    },
+    "0x82204528": {
+      "exported_name": "sub_82204528",
+      "symbol": "BrnDirector::Camera::DepthOfField::SetParams",
+      "size": 356,
+      "tu": "src/GameSource/Director/Camera/BrnDepthOfField.h",
+      "caller": "BrnDirector::Camera::Utils::Looker::Zoom",
+      "call_site": "82222F78",
+      "evidence": "DWARF BrnDepthOfField.h:69 SetParams(float32_t lfFocalDistance, float32_t lfDepthOfField), whose _compile entry (BrnDirectorUnity.cpp:9306) lists the local lfClearDepth at BrnDepthOfField.h:168. Its asserts load BrnDepthOfField.h lines 178 / 179 / 180 with the texts lfFocalDistance >= 0.0f, lfClearDepth >= 0.0f, lfDepthOfField >= lfClearDepth. Looker::Zoom calls it with r3 = the camera's DepthOfField block (+0x124) and the two scaled scalars (0x82222F78). Our instance compares exact (cmpaddr.py 100.0, 356 B)."
     }
   },
   "native_leaf_functions": {
