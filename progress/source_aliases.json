@@ -27115,6 +27115,20 @@
       "x360_address": "0x821F1C20",
       "byte_match": true,
       "evidence": "IDA named the function after the header it asserts in. Its four asserts load BrnDepthOfField.h lines 146..149 (lfBlurDepth >= 0.0f; lfBlurriness >= 0.0f && lfBlurriness <= 1.0f; lfNearPlane >= 0.0f; lfFarPlane > lfNearPlane); DWARF BrnDepthOfField.h:64 is SetParams(float32_t lfNearPlane, lfFarPlane, lfBlurDepth, lfBlurriness) and the _compile entry of BrnDirectorUnity.cpp:28603 lists those parameter names. Its one caller, BehaviourRig::Update (0x822435A8), passes the rig parameters' DOF near / far / blur depth / intensity. Our instance compares exact (cmpaddr.py 100.0, 300 B)."
+    },
+    "CgsAttribSys::AttribSysIO::InputBuff": {
+      "symbol": "CgsAttribSys::AttribSysIO::InputBuffer::GetVaultRequestInterface",
+      "x360_address": "0x82664188",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `CgsAttribSys::AttribSysIO::InputBuff` (164 B). DWARF CgsAttribSysModuleIO.h:88 declares InputBuffer::GetVaultRequestInterface() (non-const) and the body is the write-lock accessor: IOBuffer status byte bit 3 test, streamed assert 'Not locked for writing' (file string the header's lowercased absolute path, line 88), then `addi r3,r28,0x814` (this+2068, DWARF's member mVaultRequestInterface, CgsAttribSysModuleIO.h:93). ARTIST calls it out of line from ProcessInternalAcquireResponse 0x826736D8 (the 40 / 50 / 66 legs: 0x826739C4, 0x82673E0C, 0x82673EE8) and from PrepareAttribSysSchemaResource 0x82673258 (xrefs); DWARF's _compile/BrnResourceUnity.cpp:4159 (ProcessInternalAcquireResponse) lists InputBuffer::GetVaultRequestInterface before each RegisterVault / UnregisterVault. The tree defines it today as a free function AttribSysIO::InputBuff (CgsAttribSysModuleIO.cpp:57, exact only by the cut name); once this name is applied the tree converts it to the DWARF member, header-inline with its assert at h:88, and the callers' call sites pair."
+    },
+    "CgsAttribSys::AttribSysIO::Inp": {
+      "symbol": "CgsAttribSys::AttribSysIO::InputBuffer::GetVaultRequestInterface",
+      "x360_address": "0x828042D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA truncated the symbol to `CgsAttribSys::AttribSysIO::Inp` (164 B). DWARF CgsAttribSysModuleIO.h:85 declares the const InputBuffer::GetVaultRequestInterface() const; the body is the read-lock accessor: status byte bit 4, streamed assert 'Not locked for reading' (header path, line 85), returning this+2068 (mVaultRequestInterface). Twin of 0x82664188 (the non-const, write-lock overload); its caller is the AttribSys module's input walk (CgsAttribSysModule.cpp ProcessInputs). The tree defines it as the free function AttribSysIO::Inp (CgsAttribSysModuleIO.cpp:47, exact by the cut name only)."
     }
   },
   "sdk_entry_groups": {
