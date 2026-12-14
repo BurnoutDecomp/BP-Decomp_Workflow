@@ -165,6 +165,15 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
   and at the end of a campaign, delete the finished lanes' worktrees (`git worktree remove`, after
   giving any commit no remote holds a `refs/archive/<date>/<name>` ref), their run captures and
   their build copies. Keep only what the next round reads: its tree, the notes and logs.
+- **Remove the links before you delete a folder tree.** Old campaign folders hold directory
+  junctions into the live checkout, and a delete that follows them empties the real folders: on
+  2026-12-14 a `robocopy /MIR` purge of `scratch/` emptied the parent's `tools/` and `build/`,
+  `b5-x360/src`, `b5-x360/vendor` and `b5-decomp/vendor` (restored from git; the build outputs and
+  object caches were lost). First list the links with
+  `Get-ChildItem -Recurse -Force -Attributes ReparsePoint <folder>`, which does not follow them,
+  and remove each with `cmd /c rmdir "<link>"`, which removes the link and never its target; then
+  delete the tree. Never purge with `robocopy /MIR`. Afterwards check `git status` in the parent,
+  `b5-decomp` and `b5-x360`: any ` D` line means the delete reached a checkout.
 
 ## 7. While the lanes run
 
