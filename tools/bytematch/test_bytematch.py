@@ -2242,3 +2242,25 @@ def test_compile_writes_the_generated_include_when_absent(tmp_path):
     include.write_text("kept")
     bytematch.ensure_generated_includes(tree)                 # present: the extractor does not run again
     assert include.read_text() == "kept"
+
+
+def test_xex_build_reuses_a_head_linked_while_waiting_for_the_lock(monkeypatch, tmp_path):
+    # Record 178 (2026-12-14): a manual `work match xex` waited on the lock while the record linked the same
+    # head; it then ran build_xex.py anyway, which refused ("Output already exists"), and exited 1.
+    import os
+
+    import xex
+
+    folder = tmp_path / "2026-12-14_269cca3b383b"
+    seen = []
+    monkeypatch.setattr(xex, "OUT", tmp_path)
+    monkeypatch.setattr(xex, "LOCK", tmp_path / "xex-tree.lock")
+    monkeypatch.setattr(xex, "_git", lambda *a: "269cca3b383b" + "0" * 28)
+    monkeypatch.setattr(xex, "build_folder", lambda out, head: folder if seen else None)
+    monkeypatch.setattr(xex, "acquire_lock", lambda: (seen.append(1), os.open(tmp_path / "xex-tree.lock", os.O_CREAT | os.O_WRONLY))[1])
+    monkeypatch.setattr(xex, "summarize", lambda f: (True, "linked"))
+    monkeypatch.setattr(xex, "_prepare_tree", lambda *a: pytest.fail("rebuilt a head another build had linked"))
+    import bytematch
+    monkeypatch.setattr(bytematch, "find_tree", lambda _: tmp_path)
+    assert xex.build("269cca3b383b") == 0
+    assert not (tmp_path / "xex-tree.lock").exists()

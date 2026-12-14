@@ -261,6 +261,13 @@ def build(head: str, jobs: int = 6, force: bool = False) -> int:
     try:
         os.write(fd, str(os.getpid()).encode())
         os.close(fd)
+        # Another build may have linked this head while we waited for the lock (a record's link and a
+        # manual `work match xex` of the same head): build_xex.py then refuses with "Output already exists".
+        existing = build_folder(OUT, head)
+        if existing and not force:
+            linked, report = summarize(existing)
+            print(f"already built at {head[:12]} while waiting for the lock\n{report}")
+            return 0 if linked else 1
         if existing:
             shutil.rmtree(existing)
         _prepare_tree(native, head)
