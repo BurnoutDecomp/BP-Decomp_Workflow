@@ -2222,3 +2222,23 @@ def test_measure_does_not_pair_a_cpp_overload_with_a_c_library_function(monkeypa
     path.write_bytes(make_object([("?strstr@@YAPADPADPBD@Z", [0x48000000], [(0, "strstr", coff.REL_REL24)])]))
     row, = measure_object(path, art)
     assert row["status"] == "nonmatching" and row["artist"] == f"{address:08X}"
+
+
+def test_compile_writes_the_generated_include_when_absent(tmp_path):
+    # A cleaned build/ (2026-12-14) left BrnLoadingScreenTextures.cpp without its generated include, and
+    # every compile recorded it as failing until someone ran the tree's extractor by hand.
+    tree = tmp_path / "tree"
+    bytematch.ensure_generated_includes(tree)                 # no extractor in the tree: nothing to do
+    assert not (tree / bytematch.LOADING_INCLUDE).exists()
+    script = tree / "tools" / bytematch.LOADING_TEXTURES
+    script.parent.mkdir(parents=True)
+    script.write_text("import sys, pathlib\n"
+                      "out = pathlib.Path(sys.argv[sys.argv.index('--out') + 1])\n"
+                      "out.mkdir(parents=True, exist_ok=True)\n"
+                      "(out / 'BrnLoadingScreenTextures.generated.inc').write_text('first')\n", encoding="utf-8")
+    bytematch.ensure_generated_includes(tree)
+    include = tree / bytematch.LOADING_INCLUDE
+    assert include.read_text() == "first"
+    include.write_text("kept")
+    bytematch.ensure_generated_includes(tree)                 # present: the extractor does not run again
+    assert include.read_text() == "kept"

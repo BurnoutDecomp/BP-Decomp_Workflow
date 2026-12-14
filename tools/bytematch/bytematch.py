@@ -157,8 +157,29 @@ def includes_from_log(log_text, tree):
     return sorted(out)
 
 
+LOADING_TEXTURES = "extract_x360_loading_textures.py"
+LOADING_INCLUDE = Path("build/x360/generated/BrnLoadingScreenTextures.generated.inc")
+
+
+def ensure_generated_includes(tree):
+    """Write the includes the tree generates from ARTIST (build/x360/generated/, never in git) when absent.
+
+    BrnLoadingScreenTextures.cpp includes four loading-screen arrays that the tree's own extractor reads
+    from the image; a fresh clone or a cleaned build/ has none, and the source then fails to compile.
+    """
+    script = Path(tree) / "tools" / LOADING_TEXTURES
+    include = Path(tree) / LOADING_INCLUDE
+    if include.is_file() or not script.is_file():
+        return
+    run = subprocess.run([sys.executable, "-B", str(script), "--reader", str(REPO / "tools" / "re" / "x360rd.py"),
+                          "--out", str(include.parent)], cwd=tree, capture_output=True, text=True)
+    if run.returncode != 0 or not include.is_file():
+        raise SystemExit(f"{LOADING_TEXTURES} could not write {include}:\n{run.stderr or run.stdout}")
+
+
 def compile_sources(tree, xdk, sources, jobs=8, batch=150):
     """Compile through the branch's own tools/build_x360.py (it owns the flags)."""
+    ensure_generated_includes(tree)
     out = cache_dir(tree) / "objects"
     index = load_index(tree)
     env = dict(os.environ, MSYS_NO_PATHCONV="1")
@@ -1056,6 +1077,9 @@ def setup(args):
     has_tree = (tree / "tools" / "build_x360.py").is_file()
     print(f"tree     {'ok  ' + str(tree) + '  ' + git(tree, 'rev-parse', '--abbrev-ref', 'HEAD').strip() if has_tree else 'MISSING: ' + str(tree) + '  (git -C b5-decomp fetch origin x360 && git -C b5-decomp worktree add ../b5-x360 x360; then the three vendor submodules, see README)'}")
     ok &= has_tree
+    if has_tree and (tree / "tools" / LOADING_TEXTURES).is_file():
+        made = (tree / LOADING_INCLUDE).is_file()
+        print(f"generated {'ok' if made else 'absent (written by the next compile from the ARTIST image)'}")
     try:
         from artist import Artist
         Artist().bytes(0x821F0000, 4)
