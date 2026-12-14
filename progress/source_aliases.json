@@ -27030,6 +27030,13 @@
       "x360_address": "0x82213400",
       "byte_match": true,
       "evidence": "The ledger holds the cut export name 'BrnD' (the only export with that name). It is the const overload `const T& operator[](TIndex) const` of CgsObjectPool.h: our const instance (symbol ??A?$ObjectPool@UDebugMenuRemoveData@ICEMoviePlaylist@BrnDirector@@$0BE@H@CgsContainers@@QBAABU...) compares exact against 0x82213400 (cmpaddr.py: exact 100.0, 348 B, asserts at CgsObjectPool.h lines 228 / 229). Called from the playlist debug-menu serialiser 0x8224F218 at 0x8224F368 (r3 = pool at playlist+0x3D8, r4 = FindObject's result)."
+    },
+    "BrnDirector::Camera::BehaviourManager::BehaviourHandl": {
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourInterpolate>::Get",
+      "file": "GameSource/Director/Camera/BrnBehaviourManager.h",
+      "x360_address": "0x821FCCD8",
+      "byte_match": true,
+      "evidence": "IDA cut the template argument; the key is unique in the universe (0x821FCCD8, 100 B; the only other 'BrnDirector::Camera::BehaviourManager::BehaviourHandle<' cut is 0x821FCF48). DWARF BrnBehaviourManager.h:574 Get(). ICEMoviePlayer::Update 0x82267010 calls it eight times on its two BehaviourInterpolate handles (0x82267064, 0x822670A4, 0x82267128, 0x8226713C, 0x82267158, 0x8226716C, 0x82267184, 0x8226719C). Our non-const BehaviourHandle<BehaviourInterpolate>::Get (the h:589 IsAllocated assert plus the helper-pool lookup) equals the 100 bytes word for word (cmpaddr.py exact 100.0)."
     }
   },
   "sdk_entry_groups": {
@@ -46555,6 +46562,24 @@
       "caller": "AptActionInterpreter::getName2",
       "call_site": "0x82AF7588",
       "evidence": "The reference Apt source's static _getNameString(AptCIH *pContext, AptNativeString &sBuf, NameStringType eNameStringType) (AptActionInterpreter.cpp:2008, Slash / Dot): the separator chosen from the mode (0x82AF7414..0x82AF7428: \"/\" or \".\"), the parentless arm printing \"_level%d\" over the depth through sprintf (0x82AF7470), the parented arm recursing on the parent (0x82AF749C, itself), appending separator + name through operator+ (0x82AF74C4) or, for an unnamed node, the separator, a Format(\"instance%ld\", depth) name (0x82AF7500), SetInstanceName and the parent character instance's native hash Set (0x82AF752C). Called by getName2 (0x82AF7588, mode 0 = Slash) and getName (0x82AF7614, mode 1 = Dot). The tree's static compiles to the same 320 B."
+    },
+    "0x8222DCA8": {
+      "exported_name": "sub_8222DCA8",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourInterpolate>::Release",
+      "size": 88,
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.h",
+      "caller": "BrnDirector::ICEMoviePlayer::Update",
+      "call_site": "822670BC",
+      "evidence": "DWARF BrnBehaviourManager.h Release(); ICEMoviePlayer::Update releases the finished in-interpolator with `mr r3,r29 ; stb 0,0x69c(r31) ; bl 0x8222DCA8` (handle only, after clearing mbInterpolateIn). Our BehaviourHandle<BehaviourInterpolate>::Release compares exact against the address (cmpaddr.py 100.0, 88 B)."
+    },
+    "0x822121B0": {
+      "exported_name": "sub_822121B0",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourInterpolate>::SetUpdatesDuringPause",
+      "size": 112,
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.h",
+      "caller": "BrnDirector::ICEMoviePlayer::Update",
+      "call_site": "82267110",
+      "evidence": "DWARF's Update call list names BehaviourHandle<BehaviourInterpolate>::SetUpdatesDuringPause followed by BehaviourManager::SetBehaviourUpdatesDuringPause (the handle's own body). Update calls it with r3 = the out-interpolator handle and r4 = mbInterpolateOutUpdatesDuringPause (0x82267108..0x82267110); the IsAllocated assert is BrnBehaviourManager.h:676. Our instantiation compares exact against the address (cmpaddr.py 100.0, 112 B)."
     }
   },
   "native_leaf_functions": {
