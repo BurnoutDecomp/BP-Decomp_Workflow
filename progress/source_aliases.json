@@ -46546,6 +46546,15 @@
       "caller": "BrnDirector::InterpolaterHelper::Prepare",
       "call_site": "822662DC",
       "evidence": "DWARF BrnBehaviourInterpolate.h:238 `void Setup(float32_t, BehaviourHelperIndex, BehaviourHelperIndex, const BehaviourManager*)`, the first of the four Setup overloads (:255 / :272 / :288 are the camera forms). ARTIST InterpolaterHelper::Prepare (0x82266200, exact in BrnDirectorUnity.cpp) calls it with r3 = the interpolator behaviour, f1 = the duration, r5 / r6 = the two helper indices and r7 = the manager (0x822662C8..0x822662DC); our overload compares 91.2 against this address (cmpaddr.py, 136 B, first_diff 56): name only, not byte_match."
+    },
+    "0x82AF7400": {
+      "exported_name": "sub_82AF7400",
+      "symbol": "?_getNameString@@YAXPAUAptCIH@@AAVEAStringC@@W4NameStringType@@@Z",
+      "size": 320,
+      "tu": "src/SDKs/EATech/include/Apt/AptActionInterpreter.cpp",
+      "caller": "AptActionInterpreter::getName2",
+      "call_site": "0x82AF7588",
+      "evidence": "The reference Apt source's static _getNameString(AptCIH *pContext, AptNativeString &sBuf, NameStringType eNameStringType) (AptActionInterpreter.cpp:2008, Slash / Dot): the separator chosen from the mode (0x82AF7414..0x82AF7428: \"/\" or \".\"), the parentless arm printing \"_level%d\" over the depth through sprintf (0x82AF7470), the parented arm recursing on the parent (0x82AF749C, itself), appending separator + name through operator+ (0x82AF74C4) or, for an unnamed node, the separator, a Format(\"instance%ld\", depth) name (0x82AF7500), SetInstanceName and the parent character instance's native hash Set (0x82AF752C). Called by getName2 (0x82AF7588, mode 0 = Slash) and getName (0x82AF7614, mode 1 = Dot). The tree's static compiles to the same 320 B."
     }
   },
   "native_leaf_functions": {
