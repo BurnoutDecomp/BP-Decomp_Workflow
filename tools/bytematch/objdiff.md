@@ -37,7 +37,36 @@ freshness. Individual unchanged object records can predate that state.
 * The dashboard's similarity meter and the report's overall fuzzy percentage
   both cover game and middleware only. Current nonmatches contribute their
   measured instruction similarity weighted by bytes. Shared ranges use the
-  highest score once per byte. Data and completion fields stay zero.
+  highest score once per byte. Data measures stay zero.
+
+## Link coverage
+
+`work match record --push` runs the existing XEX build after recording. A
+successful build now publishes `progress/bytematch-link.json` in a follow-up
+commit. It contains the native SHA, the exact Git tree ID of the ledger, artifact
+hashes and the resolved ARTIST addresses. The XDK, XEX, raw map and local paths
+stay local. The exporter requires both IDs to match.
+
+For a manual build at an already committed ledger head, run `work match xex`,
+then `python tools/bytematch/link_coverage.py` from the workflow root. Review
+and commit the evidence file before exporting. Use the resulting workflow
+revision for `--revision`. The build folder under `build/x360/xex/` contains
+`native-game.map` and `linked-functions.json`. The latter lists each ARTIST
+address, target size, original TU, linked VA, decorated symbol and selected
+object. An unresolved row has a null linked VA. Each covered target byte
+counts once, including where two map symbols share a native VA.
+
+* Native definitions require a current measurement in the selected object
+  and a matching decorated function symbol in that object's public or static
+  map rows. Unity objects supply their own measurements. Ambiguous symbols
+  and discarded copies receive no credit.
+* Archive definitions require the catalogue's provider, library member and
+  decorated symbol. The local recorder uses the SDK provider cache generated
+  by the universe scan. Imported thunks also require the verified image's
+  module and ordinal. Unidentified functions remain unresolved.
+* The local audit counts individual functions. Objdiff marks an entire unit
+  complete only when all its functions resolve, including nonmatching bodies.
+  Partial units earn zero complete bytes. This is static code coverage.
 
 ## Publishing
 
@@ -56,7 +85,9 @@ the [pinned decmp script](https://github.com/decmp/upload-action#or-as-a-script-
 with OIDC isolated to the upload job. Check that job separately because ByteMatch
 requires a successful run even when decmp is unavailable. A push usually
 precedes ledger recording. The job waits up to
-20 minutes for the matching state commit. If recording takes longer, rerun
+20 minutes for the matching state commit. The native Actions exporter waits
+up to another 45 minutes for the link evidence. Without matching evidence
+it reports zero completed units. If recording takes longer, rerun
 the original push job after main records that SHA. A manual
 dispatch requires the workflow on the repository default branch too. ByteMatch
 uses push runs for history. decmp derives identity from the Actions repository

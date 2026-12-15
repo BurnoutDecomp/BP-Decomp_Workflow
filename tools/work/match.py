@@ -26,4 +26,6 @@ def main(argv):
         if xex.main([]) != 0:
             print(f"recorded and pushed, but the XEX did not link and verify (exit {XEX_FAILED})")
             return XEX_FAILED
+        import link_coverage
+        link_coverage.publish()
     return rc

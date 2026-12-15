@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "work"))
 
 import xex  # noqa: E402
 import match  # noqa: E402
+import link_coverage  # noqa: E402
 
 HEAD = "a70486d3fb569816c689b91d6e2805037017bcac"
 
@@ -80,7 +81,8 @@ def test_summarize_reports_a_linked_build_and_a_failed_one(tmp_path):
 
 
 def _hook(monkeypatch, record_rc=0, xex_rc=0):
-    calls = {"bytematch": [], "xex": []}
+    calls = {"bytematch": [], "xex": [], "published": []}
+    monkeypatch.setattr(link_coverage, "publish", lambda: calls["published"].append(True))
     monkeypatch.setattr(match.bytematch, "main", lambda argv: calls["bytematch"].append(argv) or record_rc)
     monkeypatch.setattr(xex, "main", lambda argv: calls["xex"].append(argv) or xex_rc)
     return calls
@@ -89,7 +91,7 @@ def _hook(monkeypatch, record_rc=0, xex_rc=0):
 def test_record_push_builds_the_xex(monkeypatch):
     calls = _hook(monkeypatch)
     assert match.main(["record", "--pull", "--push"]) == 0
-    assert calls == {"bytematch": [["record", "--pull", "--push"]], "xex": [[]]}
+    assert calls == {"bytematch": [["record", "--pull", "--push"]], "xex": [[]], "published": [True]}
 
 
 def test_record_skips_the_xex_without_push_with_no_xex_or_on_failure(monkeypatch):
@@ -104,14 +106,15 @@ def test_record_skips_the_xex_without_push_with_no_xex_or_on_failure(monkeypatch
 
 
 def test_a_failed_xex_after_a_record_exits_4(monkeypatch):
-    _hook(monkeypatch, xex_rc=1)
+    calls = _hook(monkeypatch, xex_rc=1)
     assert match.main(["record", "--push"]) == match.XEX_FAILED
+    assert not calls["published"]
 
 
 def test_work_match_xex_routes_to_the_builder(monkeypatch):
     calls = _hook(monkeypatch)
     match.main(["xex", "--head", "abc", "--force"])
-    assert calls == {"bytematch": [], "xex": [["--head", "abc", "--force"]]}
+    assert calls == {"bytematch": [], "xex": [["--head", "abc", "--force"]], "published": []}
 
 
 def test_promote_latest_uses_matching_stem_and_cleans_old_files(tmp_path):

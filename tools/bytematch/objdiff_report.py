@@ -4,12 +4,15 @@ from collections import defaultdict
 import gzip
 import io
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
 import tarfile
+import time
 
 import ledger
+import link_coverage
 
 CATEGORIES = {"game": "Game and middleware", "sdk": "XDK libraries and imports",
               "unnamed": "Unidentified"}
@@ -20,7 +23,35 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
-def snapshot(revision, native, branch):
+def link_addresses(commit, sha, *, wait=False, history_tip=None):
+    """Only accept the linker's evidence for this exact native and ledger tree."""
+    tree = git(ledger.REPO, "rev-parse", commit + ":progress/bytematch").decode().strip()
+    deadline = time.monotonic() + (45 * 60 if wait else 0)
+    revision = history_tip or commit
+    while True:
+        # A link normally lands after the state commit. Restrict historical
+        # searches to evidence visible at the requested workflow revision.
+        candidates = [revision]
+        if revision != commit:
+            candidates = git(ledger.REPO, "log", "--first-parent", "--format=%H",
+                             "-S" + tree, commit + ".." + revision, "--",
+                             link_coverage.PATH).decode().splitlines() + [commit]
+        for candidate in candidates:
+            if not git(ledger.REPO, "ls-tree", candidate, "--", link_coverage.PATH):
+                continue
+            proof = json.loads(git(ledger.REPO, "show", candidate + ":" + link_coverage.PATH))
+            if proof["head"] == sha and proof["ledger_tree"] == tree:
+                return link_coverage.addresses(proof)
+        if time.monotonic() >= deadline:
+            print(f"No verified link coverage for {sha[:12]}. Exporting matching only.")
+            return set()
+        if revision != commit:
+            time.sleep(30)
+        git(ledger.REPO, "fetch", "--quiet", "origin", "main")
+        revision = "origin/main"
+
+
+def snapshot(revision, native, branch, *, expected=None, history_tip=None):
     """Read one immutable workflow tree and its certified native source tree."""
     commit = git(ledger.REPO, "rev-parse", "--verify", "--end-of-options",
                  revision + "^{commit}").decode().strip()
@@ -33,6 +64,8 @@ def snapshot(revision, native, branch):
     sha = state["verified_commit"]
     if not re.fullmatch("[0-9a-f]{40}", sha):
         raise ValueError("expected full verified_commit")
+    if expected is not None and sha != expected:
+        raise ValueError(f"verified {sha}, expected {expected}")
     git(native, "merge-base", "--is-ancestor", sha, branch)
     blobs = {}
     for entry in git(native, "ls-tree", "-rz", sha).split(b"\0"):
@@ -52,7 +85,10 @@ def snapshot(revision, native, branch):
         universe = json.loads(gzip.decompress(archive.extractfile(root + "universe.json.gz").read()))
     if not records or len(records) != state["sources"]:
         raise ValueError("incomplete verified snapshot")
-    return sha, report(universe, records, blobs)
+    wait = bool(expected and os.environ.get("GITHUB_REPOSITORY") == "BurnoutDecomp/b5-decomp"
+                and os.environ.get("GITHUB_SHA") == expected)
+    linked = link_addresses(commit, sha, wait=wait, history_tip=history_tip)
+    return sha, report(universe, records, blobs, linked)
 
 
 def similarity(items):
@@ -85,19 +121,27 @@ def measures(total, matched, functions, exact, units, fuzzy):
                 matched_data_percent=0, complete_code_percent=0, complete_data_percent=0)
 
 
-def group_measures(items, units):
-    # Union independently at each scope: overlapping functions retain their real sizes.
-    def coverage(rows):
-        ranges = ((int(f["metadata"]["virtual_address"]), int(f["size"])) for f in rows)
-        return sum(end - start for start, end in ledger.merged_extents(ranges))
+def coverage(rows):
+    ranges = ((int(f["metadata"]["virtual_address"]), int(f["size"])) for f in rows)
+    return sum(end - start for start, end in ledger.merged_extents(ranges))
 
+
+def group_measures(items, units):
     exact = [f for f in items if f["fuzzy_match_percent"] == 100]
     total, matched = coverage(items), coverage(exact)
     return measures(total, matched, len(items), len(exact), units,
                     similarity(items) / total if total else 0)
 
 
-def report(universe, records, blobs):
+def set_completion(totals, units):
+    complete = [unit for unit in units if unit["metadata"]["complete"]]
+    size = coverage(f for unit in complete for f in unit["functions"])
+    total = int(totals["total_code"])
+    totals.update(complete_units=len(complete), complete_code=str(size),
+                  complete_code_percent=100 * size / total if total else 0)
+
+
+def report(universe, records, blobs, linked=frozenset()):
     functions = {}
     for row in universe["functions"]:
         address, size, name, category, area, tu = row
@@ -112,6 +156,7 @@ def report(universe, records, blobs):
                                    head_blobs=blobs)
     groups = {key: defaultdict(list) for key in CATEGORIES}
     sources = defaultdict(set)
+    incomplete = set()
     providers = universe.get("meta", {}).get("providers", {})
     for address, name, size, status, score, source_index, stale_extent, *_ in sorted(summary["functions"]):
         category, area, tu = functions[address][3:]
@@ -131,6 +176,8 @@ def report(universe, records, blobs):
             unit = providers.get(address, area or "XDK").replace("\\", "/")
         else:
             unit = "Unidentified"
+        if address not in linked or stale_extent or status in ("missing", "unnamed"):
+            incomplete.add((category, unit))
         groups[category][unit].append(dict(
             name=name or f"sub_{address}", size=str(size), fuzzy_match_percent=score,
             metadata=dict(virtual_address=str(int(address, 16)))))
@@ -142,13 +189,15 @@ def report(universe, records, blobs):
         items = []
         start = len(units)
         for unit, rows in sorted(groups[category].items()):
-            metadata = dict(progress_categories=[category], complete=False)
+            metadata = dict(progress_categories=[category], complete=(category, unit) not in incomplete)
             if category == "game" and len(sources[unit]) == 1:
                 metadata["source_path"] = next(iter(sources[unit]))
             units.append(dict(name=category + "/" + unit, metadata=metadata,
                               sections=[], functions=rows, measures=group_measures(rows, 1)))
+            set_completion(units[-1]["measures"], [units[-1]])
             items.extend(rows)
         group = group_measures(items, len(units) - start)
+        set_completion(group, units[start:])
         bucket = totals[category]
         if group["total_functions"] != bucket["functions"]:
             raise ValueError(f"{category} function count disagrees with the dashboard")
@@ -164,6 +213,7 @@ def report(universe, records, blobs):
     game = next(c["measures"] for c in categories if c["id"] == "game")
     overall = measures(whole["bytes"], whole["matched_bytes"], whole["functions"],
                        whole["matched"], len(units), game["fuzzy_match_percent"])
+    set_completion(overall, units)
     return dict(version=2, measures=overall, units=units, categories=categories)
 
 
@@ -181,14 +231,13 @@ def main():
         parser.error("--history must be positive")
     revision = git(ledger.REPO, "rev-parse", "--verify", "--end-of-options",
                    args.revision + "^{commit}").decode().strip()
-    sha, result = snapshot(revision, args.native, args.branch)
-    if args.expect is not None and sha != args.expect:
-        parser.error(f"verified {sha}, expected {args.expect}")
+    # Native push jobs start before the recorder has finished its post-push XEX.
+    sha, result = snapshot(revision, args.native, args.branch, expected=args.expect)
     revisions = git(ledger.REPO, "log", "--first-parent", "--format=%H", f"-{args.history}",
                     revision, "--", "progress/bytematch/state.json").decode().splitlines()
     points = {sha: result["measures"]}
     for rev in revisions[1:]:
-        measured, old = snapshot(rev, args.native, args.branch)
+        measured, old = snapshot(rev, args.native, args.branch, history_tip=revision)
         points.setdefault(measured, old["measures"])
     history = []
     for measured, totals in reversed(points.items()):
