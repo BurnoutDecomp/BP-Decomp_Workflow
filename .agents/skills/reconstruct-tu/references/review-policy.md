@@ -20,14 +20,12 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
    - Parity GREEN lets a trivial or standard TU skip the LLM review; YELLOW prefers a review;
      RED means review and look hard at the flagged signal.
    - Otherwise review.
-3. **Choose** a provider and model from `providers` (only those with `have: true`) and a
-   thinking level inside that model's allowed range, following `review.selection_guidance`:
-   the cheapest capable model for `standard`; a stronger model and more thinking for
-   `complex`; bump model strength and/or thinking one notch (`escalate_when_unsure`) when you
-   doubt your own work (FP precision, signedness, guessed offsets, inferred data tables). You
-   make the call, and may deviate with a noted reason when a TU warrants it. For a batch,
-   choose once based on the hardest judgment across all packets. Check the effective model
-   and effort of the selected launch path before invoking the reviewer.
+3. **Choose the reviewer** using [Models and effort](../../campaign-conductor/references/launch-and-recovery.md#models-and-effort)
+   and `review.selection_guidance`. Use only authorized providers with `have: true`. The shipped
+   model IDs and thinking ladders are examples. Check the selected launcher's current options
+   and honor any explicit local restrictions. For a batch, choose one pair for the hardest
+   judgment across all packets. Escalate when unsure about FP precision, signedness, offsets
+   or inferred data tables. Check the effective model and effort before launch.
 4. **Invoke exactly one fresh-eyes reviewer**, giving it only the packet path(s)
    (`progress/reviews/<tu>.md`, as `work submit` printed). Never share your reconstruction
    reasoning, and never review your own work inline.
@@ -45,9 +43,9 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
      `{packet_path}`. A provider other than the tool you run in is another platform: ask the
      user in chat and wait for a clear yes before the first such review in a task (AGENTS.md).
      Its entry in `providers` is not that yes.
-     - `{thinking_flag}`: an empty string when the model has `"thinking": false`; otherwise
-       the provider's `thinking_flag` template with `{thinking}` replaced by the chosen level
-       (map it onto that provider's `thinking_ladder`).
+     - `{thinking_flag}` uses the provider's template with `{thinking}` replaced by the chosen
+       supported level. If effort is fixed or encoded in the model ID, omit the flag and
+       verify the effective setting.
      - `{packet_path}`: the path of the packet file. Never inline the packet contents as a
        shell argument: escaping breaks, and it is a command-injection risk.
    - **Quota.** Never more than one subagent at a time, and never one per function: reviews
@@ -59,9 +57,8 @@ invoke that choice yourself. The reviewer's own procedure is the `review-tu` ski
    `work review <tu> --verdict pass|fail [--notes "..."]`. A pass marks the TU `done` (its
    functions `reviewed`); a fail returns it to `in_progress` with the reviewer's notes. Fix,
    re-submit, review again.
-6. **No config?** Review every non-trivial TU with the cheapest capable model of the tool you
-   run in (Claude Code: Haiku or Sonnet; Codex: `gpt-6.2-sol` at low or medium effort;
-   Antigravity: Gemini 4 Hydrogen).
+6. **No config?** Review every non-trivial TU on your own platform. Apply the same model
+   and effort criteria in step 3 using the launcher's current catalog.
 
 `--notes` replaces the TU's note in the ledger. If the TU carries a `corrected path <path>`
 note (a misattributed TU, see quality-rules.md), repeat it in the verdict notes.

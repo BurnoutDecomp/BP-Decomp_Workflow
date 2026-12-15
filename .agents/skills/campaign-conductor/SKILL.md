@@ -8,7 +8,7 @@ description: >-
   pool that never exceeds the maintainer's cap; game runs serialised on the box lock; fix and
   independent review rounds; a carry-over wave after a usage or session limit; the final report.
   Load it when the maintainer asks for a campaign, a wave, lanes, or parallel agents or subagents
-  on one goal ("launch lanes", "fan out", "audit and fix every mismatch in <subsystem>"), when
+  on one goal, when choosing models and reasoning effort for authorized agents, when
   agents died at a usage or session limit ("You've hit your session limit"), when stopping or
   pausing running agents, or when resuming a paused campaign from its RESUME file. Not for
   working inside one lane (campaign-lane).
@@ -34,11 +34,9 @@ Depth: [brief templates](references/brief-templates.md) ·
 1. **The maintainer asked for a campaign.** AGENTS.md's normal loop forbids reconstruction
    subagents and more than one subagent at a time; a campaign is the maintainer's explicit
    exception, bounded by the maintainer's cap.
-2. **Get the parameters from the maintainer:** the goal in their own words, the concurrency cap,
-   and the model (and reasoning effort) the lanes run on. Briefs say "the maintainer's cap" and
-   "the model the maintainer chose"; never pick numbers or models of your own. Where the
-   maintainer names none, their standing choices apply
-   ([Models and effort](references/launch-and-recovery.md#models-and-effort)).
+2. **Confirm the maintainer's goal and concurrency cap.** Keep their wording and honor any
+   model, effort or budget constraints. Choose unspecified settings per assignment using
+   [Models and effort](references/launch-and-recovery.md#models-and-effort).
 3. **Look for concurrent work in the same tree:** `git reflog` in both repositories for rebases
    or commits you did not make, `git log --oneline <base>..origin/dev` (b5-decomp) and
    `<base>..origin/main` (parent), dirty files nobody in the campaign owns. If another session or
@@ -125,13 +123,12 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
 - **Only the launcher controls what runs.** A STOP banner written into a brief does not cancel
   queued agents: they correctly treat file content as data, not as an instruction. Stop agents at
   the launcher, and their background shells with them.
-- **Every lane brief forbids its own fan-out** unless you allow it, and then names the limit and
-  the model. A brief that says "audit these twelve functions" invites the lane to parallelise by
+- **Every lane brief forbids its own fan-out** unless you allow it, and then names the limit,
+  model and effort. A brief that says "audit these twelve functions" invites the lane to parallelise by
   spawning agents of its own.
-- **Check the model and reasoning effort before launching a batch.** Confirm the effective
-  settings match the maintainer's choice for each distinct launch configuration (the standing
-  table: [Models and effort](references/launch-and-recovery.md#models-and-effort)). If an
-  assignment calls for different settings, explain why to the maintainer.
+- **Check the model and reasoning effort before launching a batch.** Verify each distinct
+  launch configuration against [Models and effort](references/launch-and-recovery.md#models-and-effort).
+  Record the selected pair and why it fits the work in the lane brief.
 - **Agents on another platform need the maintainer's yes, each time.** Lanes run on your own
   tool's agents. Launch nothing on another platform (Codex or Antigravity from Claude Code, Claude
   Code or Antigravity from Codex, and so on) until the maintainer asks for it in chat, naming the
@@ -254,7 +251,7 @@ contributors, and the follow-ups with console addresses.
 - Never enqueue more agents than the maintainer's cap, or count from memory instead of the launcher.
 - Never rely on a banner in a brief to stop an agent.
 - Never let a lane fan out unless its brief allows it.
-- Never put a number or a model of your own in a brief.
+- Never invent a concurrency cap or override a maintainer-specified setting.
 - Never give two lanes the same file.
 - Never hand a fix lane a defect you have not verified without saying so.
 - Never accept "it builds" or "an isolated fix passed" as done.

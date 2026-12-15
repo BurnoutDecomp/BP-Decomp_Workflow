@@ -167,8 +167,8 @@ criteria, who commits parent files, and the subagent allowance.
 
 ## 10. Subagents
 
-None, unless your brief allows them; then no more than it allows, on the model it names. Do the
-work in this agent.
+Do the work in this agent unless your brief explicitly allows subagents. Stay within its
+limit and verify the specified model and effort before launching each one.
 
 ## 11. What done means
 

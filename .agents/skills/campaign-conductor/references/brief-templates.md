@@ -104,7 +104,7 @@ live run (report path, pass/fail, exe sha), anything another lane or the conduct
 
 ## Subagents
 <"Do NOT spawn subagents. Do the work in this agent." | "At most <n>, only if genuinely necessary,
-on <the model the maintainer chose>; they may not spawn their own.">
+using <selected model and effort>. They may not spawn their own.">
 ```
 
 ## Lane brief
@@ -115,6 +115,7 @@ on <the model the maintainer chose>; they may not spawn their own.">
 # Lane <NAME>: <one-line scope>
 
 Log: `<campaign dir>/<NAME>.md`. Trailer: `<the trailer for the model that runs this lane>`.
+Launch: <selected model and effort, with a brief reason for this assignment>.
 Read `<campaign dir>/COMMON_BRIEF.md` first; its rules bind you.
 
 ## Files you OWN (edit only these; other lanes own the rest)

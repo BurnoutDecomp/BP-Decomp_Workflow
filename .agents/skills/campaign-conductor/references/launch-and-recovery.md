@@ -13,7 +13,7 @@ pulling jobs from one shared queue:
 queue = dependency-aware list of jobs (audit, verify, fix, review), each with its brief
 def worker(w):
     while (job := queue.take_runnable()) is not None:   # skips jobs whose inputs are not done
-        result = launch(job.brief, model=<the model the maintainer chose>)
+        result = launch(job.brief, model=job.model, effort=job.effort)
         save_to_disk(job, result)                        # at once, never at the end
         for follow_up in job.follow_ups(result):         # e.g. a verify job after an audit found defects
             queue.push_front(follow_up)
@@ -58,46 +58,33 @@ started on its own.
 
 ## Models and effort
 
-**Effort: one rule for every provider,** AGENTS.md's: the effective effort fits the hardest judgment
-in the assignment. Claude, Codex and Antigravity name their levels alike (low, medium, high,
-xhigh), so the same assignment gets the same level whichever provider runs it. Set it explicitly on
-every launch rather than inheriting a default (Codex's config default is `xhigh`), and confirm the
-effective settings before launching.
+**Choose the model and reasoning effort together.** Honor the maintainer's explicit settings,
+budget and concurrency cap. Use your own platform unless the maintainer authorizes another
+for this task ([Agents from other providers](#agents-from-other-providers)). A model appearing
+in a catalog or an example grants no permission to delegate.
 
-**Models: the maintainer's standing choices (2026-12-07, updated 2026-12-10),** overridden by any
-request or campaign that names a model. Find the row of the tool you run in: its lanes and jobs
-run on that tool's own agents. Another tool's rows apply only after the maintainer has said yes
-to that platform ([Agents from other providers](#agents-from-other-providers)).
+1. **Check the launcher's current catalog** for available models and the efforts each supports.
+   Recheck after a release or a change of launcher. A family name, catalog rank or effort label
+   alone tells you little about cost or quality across versions.
+2. **Identify the hardest judgment.** A bounded, single-file change with a deterministic check
+   can use a lighter setting. Shared layouts, ambiguous assembly and independent fidelity
+   reviews need enough reasoning to catch errors even when the bytes match. For a batch,
+   choose a pair that can handle the hardest item.
+3. **Choose the lowest expected cost per verified result** among capable pairs. Compare a
+   stronger model at light or medium effort with a smaller one at higher effort. Account for
+   retries, review corrections, time and available quota. Prefer recent results on similar
+   repo tasks. Current benchmarks can guide a first choice when local evidence is sparse.
+   Benchmark cost per task, token prices and subscription usage measure different things.
+4. **Verify the effective pair in the parent** before each distinct launch configuration,
+   including CLI launches. Set both explicitly where supported and check any inherited defaults.
+   If a requested setting is unavailable, report the mismatch before substituting anything.
+5. **Reassess after verification.** When uncertain, try a bounded representative assignment
+   before scaling up. Escalate effort or change models if the work exposes a harder judgment
+   or repeated review failures. Keep the same acceptance checks.
 
-| You run in | Job | Model, effort |
-|---|---|---|
-| Claude Code | a lane: reconstruction, byte matching, a fix round | Sonnet, high (the 2026-12-08 trial: no Haiku lanes; medium only for routine rounds) |
-| Claude Code | structural or hard work: a shared-type change, a long DWARF rewrite, a hard diagnosis, a campaign's independent review round | Opus |
-| Claude Code | a relay, a status check, a mechanical read | Haiku |
-| Codex | a lane or a bounded job | `gpt-6.2-sol`, medium for a routine round, high for hard work |
-| Antigravity | a bulk read or a digest | Gemini 4 Hydrogen (`agy-delegate -t flash`, the default) |
-| Antigravity | a lane, a cross-model review, judgment | Gemini 4 Neon (`-t pro`) |
-
-Each tool spells the choice its own way: Claude Code's Agent tool takes `model` and `effort`;
-Codex takes `--model` and `--effort` (on `codex exec` or the companion's `task`); `agy-delegate`
-takes a tier (`-t`) and `--effort`. Set both on every launch, whichever tool you run in.
-
-Never, unless the maintainer asks for it by name:
-- the providers' top tiers: Claude Fable, Codex `gpt-*-astra` (Astra is the Fable equivalent);
-- Gemini Carbon or Argon (`-t carbon` / `-t argon`), and the Antigravity "Orchestrator" models;
-- Codex effort `max` or `ultra` (`ultra` delegates to sub-agents of its own);
-- Claude models through Antigravity (`agy models` lists them): Claude work runs in Claude Code.
-
-A stronger model at a higher effort costs more of that provider's quota: six Opus xhigh lanes used
-about 90% of a weekly Claude quota in 18 h (2026-12-03), so Opus at xhigh is for a few agents, not
-a swarm.
-
-A TU review in the reconstruction loop keeps its own rule (reconstruct-tu's review policy: the
-configured reviewer, else the cheapest model that can do it).
-
-A provider's catalog ranks models but does not choose for you: `codex debug models` gives a
-description and a `priority` per model (Astra ranks near the top; it is still not the choice);
-`agy models` lists names only, and the plugin's tiers are its only ranking.
+Codex effort `max` or `ultra` requires an explicit request by name. Any mode that starts its own
+agents must also respect delegation permissions and the cap. Keep each provider's work on its
+own platform. TU reviews also follow the [review policy](../../reconstruct-tu/references/review-policy.md).
 
 ## Agents from other providers
 
@@ -118,9 +105,8 @@ able to reach one is not permission to use it.
 - **Check before you count on one:** `node <codex plugin>/scripts/codex-companion.mjs setup --json`,
   `agy-doctor`, `claude --version`. A provider that is not installed or not signed in is not
   capacity; do not install or sign in on the maintainer's behalf.
-- **Each provider has its own usage limits,** separate from the session's. Tell the maintainer
-  which one you would use and why, and let them choose. As of 2026-12-07 the maintainer has far
-  more Claude usage than Codex or Antigravity.
+- **Each provider has its own usage limits.** Check current capacity where available and tell
+  the maintainer which platform you would use and why.
 - **A lane on another provider** (only once approved): at most one lane per provider at a time, on
   its own file area (an area no lane
   owns, or a lane's next round in place of the Claude agent), with the same brief, rules and gates as
@@ -142,18 +128,15 @@ able to reach one is not permission to use it.
   lane refuted parts of two of its four items with ARTIST evidence. Route each finding to the lane
   that owns the file, as a lead to verify (scratch/BYTEMATCH_1123/msgs/fidelity-review-1207.md is
   the worked example).
-- **Call the other provider directly; a relay subagent gets the cheapest model.** The Codex and
+- **Prefer a direct call to the authorized provider.** The Codex and
   Antigravity plugin subagents (`codex:codex-rescue`, `antigravity-delegate`) only forward the task
-  and wait for it. The work runs on the model and effort passed to the other provider. Prefer no
-  relay at all: run `node <codex plugin>/scripts/codex-companion.mjs task --write --model gpt-6.2-sol
-  --effort <level> --cwd <root> --prompt-file <file>` (or `agy-delegate ...`) in a background shell,
-  which reports when it exits. When a relay subagent is needed, launch it on your own tool's
-  cheapest model (Claude Code: Haiku), never on a lane's model.
-- **Pick the model and effort from [Models and effort](#models-and-effort).** An outdated client can
-  hide the chosen model: Codex CLI 0.157.1 was served a catalog without the `gpt-6.2-*` models, so
-  the config's `gpt-6.2-sol` died in seconds ("model_not_found"). `codex update` fixed it (ask the
-  maintainer first: it downloads and installs). Check `codex debug models` for the model, and
-  diagnose a failed task with `codex-companion.mjs status --json`.
+  and wait for it. For example, run `node <codex plugin>/scripts/codex-companion.mjs task --write
+  --model <model-id> --effort <level> --cwd <root> --prompt-file <file>` in a background shell
+  for an approved writing task. If a relay is needed, select its settings separately from the
+  worker's using [Models and effort](#models-and-effort).
+- **Check the actual client.** An outdated client can hide a model. For `model_not_found`,
+  check `codex debug models` and diagnose the task with `codex-companion.mjs status --json`.
+  Ask the maintainer before installing an update.
 - **After a Codex update, restart the plugin's runtime:** the `codex app-server` the plugin's broker
   started (node `app-server-broker.mjs`, parent of a `codex.exe app-server`) keeps the old binary.
   Stop that pair only if this session started it (check the parent chain and start time; never the

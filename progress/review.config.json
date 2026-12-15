@@ -1,7 +1,7 @@
 {
   "_comment": "Verification OPTIONS + POLICY for the decomp workflow. This file does NOT auto-run anything. The reverser agent (the one you chat with) reads it and CHOOSES, per translation unit: (a) whether a fresh-eyes review pass is needed at all, and (b) which provider / model / thinking-level to use — then invokes that choice itself. Compile-gate settings are separate, in tools/build/msvc_flags.txt + msvc_includes.txt (MSVC located by tools/build/msvc_env.bat). See the reconstruct-tu skill (.agents/skills/reconstruct-tu/references/review-policy.md).",
   "providers": {
-    "_comment": "Declare only the agentic systems you actually have (have:true). For each, list the models the reverser may pick and, per model, the allowed thinking range. 'invoke' tells the agent HOW to run that provider once it chooses it.",
+    "_comment": "Use only available (have:true), authorized providers. The bundled model IDs, thinking capabilities and ladders are examples. Check the launcher's current catalog for supported pairs and honor explicit local restrictions. 'invoke' describes how to run the selected provider.",
     "claude-code": {
       "have": true,
       "invoke": "in-session-subagent",
@@ -90,7 +90,7 @@
       ]
     }
   },
-  "_thinking_note": "Generic ordered levels are mapped dynamically to the provider's local thinking_ladder. Each model's 'thinking' is a boolean value indicating whether it supports reasoning effort. If a model has 'thinking': false, then {thinking_flag} in the provider command is substituted with an empty string. If 'thinking': true, {thinking_flag} is populated with the provider's thinking_flag template using the chosen level (e.g. --effort high). {packet_path} is substituted with the path to the review packet (e.g. progress/reviews/<tu>.md), never inlining the packet body directly to prevent escaping and command-injection bugs.",
+  "_thinking_note": "Verify the current model's effort controls before launch. Substitute the provider's thinking_flag template with the chosen supported level when available. Use an empty flag for fixed effort or effort encoded in the model ID. Pass only the packet path as {packet_path}, never the packet body.",
   "review": {
     "enabled": true,
     "_enabled_note": "Master switch. false => never review; compile-gate + the reverser's self-check is the only gate and the reverser records the pass itself.",
@@ -104,9 +104,9 @@
     "selection_guidance": {
       "_comment": "Guidance for the reverser; it has final say per TU and may deviate with a noted reason.",
       "trivial": "skip the review pass (gate-only); record pass with note 'trivial; gate-only'",
-      "standard": "review with the cheapest capable available model, low-to-medium thinking",
-      "complex": "review with a stronger available model, medium-to-high thinking",
-      "escalate_when_unsure": "if you doubt your own reconstruction (FP precision, signedness, guessed offsets, inferred data tables), bump model strength and/or thinking one notch regardless of class"
+      "standard": "choose the capable model and effort pair with the lowest expected cost per verified result",
+      "complex": "apply the same criterion, accounting for the hardest judgment and the risk of missed errors across dependent files",
+      "escalate_when_unsure": "if uncertain about FP precision, signedness, guessed offsets or inferred data tables, choose more reasoning effort or a model better suited to that judgment"
     }
   },
   "automated_check": {

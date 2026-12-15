@@ -114,13 +114,11 @@ Xbox One x64 export for Apt and every 64-bit width/offset, B4Extern, the X360 au
 
 ## Rules for every task
 
-- **Check the model and reasoning effort before launching an authorized subagent.** Do this
-  in the parent agent, including when you launch through a CLI. Check that the effective
-  settings, including inherited defaults, fit the hardest judgment in the assignment.
-  Honor settings the user specified. This effort rule is the same for every tool; the
-  maintainer's standing model choices for each tool you may run in (Claude Code, Codex,
-  Antigravity: which model for which job, and the tiers never to use) are in
-  `campaign-conductor`, references/launch-and-recovery.md "Models and effort".
+- **Check the model and reasoning effort before launching an authorized subagent.** Honor
+  the user's settings. Where unspecified, compare currently available model and effort
+  combinations by expected cost per verified result and ability to handle the hardest
+  judgment in the assignment. The parent checks the effective settings, including inherited
+  defaults and CLI launches. See [Models and effort](.agents/skills/campaign-conductor/references/launch-and-recovery.md#models-and-effort).
 - **Launch an agent on another platform only when the user says yes.** Your own tool's
   subagents follow the rule above. Never start an agent, task or job on a different platform
   (Codex or Antigravity from Claude Code; Claude Code or Antigravity from Codex; Claude Code or

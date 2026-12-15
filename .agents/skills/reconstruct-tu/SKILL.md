@@ -2,7 +2,7 @@
 name: reconstruct-tu
 description: >-
   The work loop for reconstructing X360 translation units as PC C++ under b5-decomp/src:
-  resuming ("continue"; fresh clone -> work bootstrap, then work claim), work next / claim /
+  resuming ("continue" on a fresh clone runs work bootstrap, then work claim), work next / claim /
   start / show --full / audit / stubs / postmortem / submit / parity / review / block /
   external / reset-tu, batches ("do 5"), the vendor-SDK check (check_vendor_lib.py
   PRESENT/MISSING), the writing rules (no raw offset hacks, padded layouts, DWARF gated on
@@ -10,7 +10,7 @@ description: >-
   stubs over guesses, reconstruct includes, never invent a body), Apt / RenderWare 4 /
   rw::audio::core rules, the submit gates (compile gate, "faithfulness gate: FAIL",
   // FLAG PC-platform leaf, parity GREEN/YELLOW/RED) and the review policy
-  (trivial/standard/complex, one reviewer per batch, VERDICT capture). Load before
+  (trivial/standard/complex, reviewer model and effort, one reviewer per batch, VERDICT capture). Load before
   claiming, continuing or submitting a TU, or writing any code under b5-decomp/src.
 ---
 
