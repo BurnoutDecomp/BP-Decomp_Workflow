@@ -1,0 +1,62 @@
+name: Backfill Breaker Island ARTIST history
+
+on:
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: Optional full native SHAs to refresh, separated by spaces
+        type: string
+        required: false
+      publish:
+        description: Upload verified history to ByteMatch
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: bytematch-history
+
+jobs:
+  backfill:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      REFRESH: ${{ inputs.refresh }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: BurnoutDecomp/b5-decomp
+          ref: x360
+          path: b5-x360
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Replay native measurements
+        run: |
+          read -ra commits <<< "$REFRESH"
+          for sha in "${commits[@]}"; do
+            [[ "$sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          done
+          python -u tools/bytematch/history.py --out build/backfill/history.json --full "${commits[@]}"
+          if (( ${#commits[@]} )); then
+            python -m pip install grpcio-tools
+            for sha in "${commits[@]}"; do
+              python tools/bytematch/validate_objdiff.py "build/backfill/$sha.json"
+            done
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BREAKER_ISLAND_ARTIST_history
+          path: build/backfill/history.json
+          if-no-files-found: error
+      - name: Import verified history
+        if: inputs.publish
+        env:
+          BYTEMATCH_TOKEN: ${{ secrets.BYTEMATCH_TOKEN }}
+        run: |
+          read -ra commits <<< "$REFRESH"
+          python tools/bytematch/history.py --out build/backfill/history.json --upload --full "${commits[@]}"

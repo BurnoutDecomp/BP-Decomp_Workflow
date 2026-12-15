@@ -95,6 +95,29 @@ and SHA. Local export and validation never publish.
 
 ## History
 
+Run **Backfill Breaker Island ARTIST history** from the workflow repository's
+Actions page on main. The default run saves a downloadable history artifact.
+Enable **Upload verified history to ByteMatch** to add missing points with the
+repository secret `BYTEMATCH_TOKEN`. To correct existing full reports, specify
+only the full native SHAs requiring replacement, separated by spaces. The job
+checks those reports against the replay and validates each against objdiff's
+schema before uploading. The bulk history endpoint only adds absent commits.
+
+For a local replay with full history in both repositories, run
+
+```sh
+python tools/bytematch/history.py --out build/backfill/history.json
+```
+
+The replay walks first-parent changes to the Xbox 360 verification state. It
+uses the native commit timestamp, checks source blobs and record counts,
+and retains the newest valid measurement per SHA. It skips stale or incomplete
+snapshots and reports their IDs. The first ledger commit uses the immediate
+Resources folder repair at the same native SHA. The dashboard can show multiple
+imports per commit and interim snapshots generated ahead of verification.
+ByteMatch stores one point per verified commit. Each point uses the catalogue
+and link evidence for that measurement.
+
 `--history N` walks N first-parent state updates ending at the chosen revision
 (default 1), using each snapshot's own universe and records. Repeated native SHAs
 keep the newest snapshot. `history.json` uses the native commit message and
