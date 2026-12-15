@@ -24,9 +24,23 @@ jobs:
           path: workflow
           fetch-depth: 0
           persist-credentials: false
+      - name: Wait for the recorder to verify this push
+        working-directory: workflow
+        timeout-minutes: 20
+        run: |
+          while true; do
+            for revision in $(git log --first-parent --format=%H -S"$GITHUB_SHA" origin/main -- progress/bytematch/state.json); do
+              if [[ "$(git show "$revision:progress/bytematch/state.json" | jq -r .verified_commit)" == "$GITHUB_SHA" ]]; then
+                echo "LEDGER_REVISION=$revision" >> "$GITHUB_ENV"
+                exit 0
+              fi
+            done
+            sleep 30
+            git fetch --quiet origin main
+          done
       - name: Require verification at the triggering native commit
         run: |
-          python workflow/tools/bytematch/objdiff_report.py --native . --branch origin/x360 --expect "$GITHUB_SHA" --out export
+          python workflow/tools/bytematch/objdiff_report.py --native . --branch origin/x360 --expect "$GITHUB_SHA" --revision "$LEDGER_REVISION" --out export
           python -m pip install grpcio-tools
           python workflow/tools/bytematch/validate_objdiff.py export/report.json
       - uses: actions/upload-artifact@v4

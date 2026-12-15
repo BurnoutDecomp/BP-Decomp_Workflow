@@ -52,8 +52,9 @@ For Actions ingestion, [publish-objdiff.yml](publish-objdiff.yml) is an opt-in
 workflow for b5-decomp on x360. It expects read access to the workflow repository.
 Its push run produces `BREAKER_ISLAND_ARTIST_report` and passes the same JSON to
 [decmp/upload-action](https://github.com/decmp/upload-action) with OIDC isolated
-to the upload job. A push usually precedes ledger recording. Rerun the push job
-once main records that SHA, while it is still the verified snapshot. A manual
+to the upload job. A push usually precedes ledger recording. The job waits up to
+20 minutes for the matching state commit. If recording takes longer, rerun
+the original push job after main records that SHA. A manual
 dispatch requires the workflow on the repository default branch too. ByteMatch
 uses push runs for history. decmp derives identity from the Actions repository
 and SHA. Local export and validation never publish.
