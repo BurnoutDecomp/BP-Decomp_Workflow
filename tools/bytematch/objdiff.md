@@ -1,4 +1,4 @@
-# Verified ARTIST exports
+# Verified Breaker Island ARTIST exports
 
 From BP-Decomp_Workflow with full Git history in both checkouts, run
 
@@ -41,13 +41,16 @@ freshness. Individual unchanged object records can predate that state.
 ## Publishing
 
 Configure [ByteMatch](https://bytematch.dev/docs/getting-started) for
-BurnoutDecomp/b5-decomp, default branch x360, version ARTIST, category splitting
-disabled. For progress-branch ingestion, place `reports.json` and `report.json`
+BurnoutDecomp/b5-decomp, display name Burnout Paradise, default branch x360,
+version `BREAKER_ISLAND_ARTIST`, category splitting disabled. Use a distinct
+version ID per build to keep each build's history together. When multiple
+versions exist, label this one “Breaker Island ARTIST” under Versions.
+For progress-branch ingestion, place `reports.json` and `report.json`
 together at the progress branch root. The manifest identifies the native SHA.
 
 For Actions ingestion, [publish-objdiff.yml](publish-objdiff.yml) is an opt-in
 workflow for b5-decomp on x360. It expects read access to the workflow repository.
-Its push run produces ARTIST_report and passes the same JSON to
+Its push run produces `BREAKER_ISLAND_ARTIST_report` and passes the same JSON to
 [decmp/upload-action](https://github.com/decmp/upload-action) with OIDC isolated
 to the upload job. A push usually precedes ledger recording. Rerun the push job
 once main records that SHA, while it is still the verified snapshot. A manual
@@ -60,7 +63,7 @@ and SHA. Local export and validation never publish.
 `--history N` walks N first-parent state updates ending at the chosen revision
 (default 1), using each snapshot's own universe and records. Repeated native SHAs
 keep the newest snapshot. `history.json` uses the native commit message and
-committer timestamp. Import it under ARTIST using ByteMatch's
+committer timestamp. Import it under `BREAKER_ISLAND_ARTIST` using ByteMatch's
 [history upload](https://bytematch.dev/docs/migrating-from-decomp-dev).
 This adds measures only. Publish the latest full report first. Historical
 denominators can change as the catalogue evolves. Replay stops on incomplete

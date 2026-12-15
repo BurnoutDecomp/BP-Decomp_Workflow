@@ -13,7 +13,7 @@ import ledger
 
 CATEGORIES = {"game": "Game and middleware", "sdk": "XDK libraries and imports",
               "unnamed": "Unidentified"}
-VERSION = "ARTIST"
+VERSION = "BREAKER_ISLAND_ARTIST"
 
 
 def git(repo, *args):

@@ -1,5 +1,5 @@
 # Install in BurnoutDecomp/b5-decomp under .github/workflows/ on x360.
-name: Publish verified ARTIST report
+name: Publish verified Breaker Island ARTIST report
 on:
   push:
     branches: [x360]
@@ -31,7 +31,7 @@ jobs:
           python workflow/tools/bytematch/validate_objdiff.py export/report.json
       - uses: actions/upload-artifact@v4
         with:
-          name: ARTIST_report
+          name: BREAKER_ISLAND_ARTIST_report
           path: export/report.json
           if-no-files-found: error
   decmp:
@@ -46,10 +46,10 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
-          name: ARTIST_report
+          name: BREAKER_ISLAND_ARTIST_report
       - uses: decmp/upload-action@v1
         with:
           report: report.json
-          version: ARTIST
+          version: BREAKER_ISLAND_ARTIST
           name: Burnout Paradise
           platform: xbox360
