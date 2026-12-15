@@ -1824,6 +1824,52 @@ def test_measure_cannot_record_an_object_from_changed_inputs(monkeypatch, tmp_pa
     assert len(written) == 1 and written[0]["commit"] == head
 
 
+def test_reuse_verified_cache_across_worktrees(tmp_path, monkeypatch):
+    source, header = "src/input.cpp", "src/input.h"
+    local, donor, xdk = (tmp_path / d for d in ("local", "donor", "sdk"))
+    head, prior = "a" * 40, "b" * 40
+    inputs = {source: ("blob", "source"), header: ("blob", "header"),
+              "tools/build_x360.py": ("blob", "builder")}
+    current = BuildInputs(inputs)
+    old = dict(inputs)
+    monkeypatch.setattr(bytematch, "tree_entries", lambda tree, rev: old if rev == prior else inputs)
+    monkeypatch.setattr(bytematch, "compiler_version", lambda xdk: "test")
+    obj = bytematch.cache_dir(donor) / "objects" / "input.obj"
+    obj.parent.mkdir(parents=True)
+    obj.write_bytes(b"compiled")
+    cmd = ["cl", "/I" + str(donor / "src"), "/showIncludes", ledger.MATCH_ASSERT_LOCATIONS_FLAG, source]
+    entry = dict(object=str(obj), passed=True, command=cmd, includes=[header], build_commit=prior,
+                 build_toolchain=bytematch.toolchain(cmd, donor, xdk))
+    entry["build_object"] = bytematch.object_stamp(entry)
+    bytematch.save_index(donor, {source: entry})
+    def reuse():
+        return bytematch.reuse_verified(local, donor, xdk, head, current, [source])
+
+    reused = reuse()
+    assert reused[source]["command"] == cmd
+    assert bytematch.entry_toolchain(reused[source], local, xdk) == entry["build_toolchain"]
+    assert not list(bytematch.unverified_objects(local, xdk, head, current, reused, [source]))
+    assert bytematch.load_index(donor) == {source: entry}
+    old[header] = ("blob", "earlier")
+    assert not reuse()
+    old.update(inputs)
+    old["tools/build_x360.py"] = ("blob", "changed")
+    assert not reuse()
+    old.update(inputs)
+    entry["includes"].append("build/generated.inc")
+    bytematch.save_index(donor, {source: entry})
+    assert not reuse()
+    entry["includes"].pop()
+    bytematch.save_index(donor, {source: entry})
+    obj.write_bytes(b"now dirty")
+    assert not reuse()
+    assert list(bytematch.unverified_objects(local, xdk, head, current, reused, [source])) == [source]
+    del entry["build_commit"]
+    entry["build_object"] = bytematch.object_stamp(entry)
+    bytematch.save_index(donor, {source: entry})
+    assert not reuse()
+
+
 def test_record_round_trip_and_path_check(tmp_path):
     record = _record("src/Game/X.cpp", "c1", "b1", [{"symbol": "s", "name": "X::f", "artist": "82100000", "status": "exact", "score": 100.0}])
     path = ledger.write_record(record, tmp_path)

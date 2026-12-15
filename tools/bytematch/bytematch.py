@@ -424,6 +424,11 @@ def clean_build_head(tree):
     return git(tree, "rev-parse", "HEAD").strip()
 
 
+def entry_toolchain(entry, tree, xdk):
+    # Absolute /I options refer to the checkout where cl actually ran.
+    return toolchain(entry["command"], entry.get("build_tree", tree), xdk)
+
+
 def unverified_objects(tree, xdk, head, inputs, index, sources, *, allow_failed=False):
     snapshots = {head: inputs}
     builder_path = "tools/build_x360.py"
@@ -448,8 +453,29 @@ def unverified_objects(tree, xdk, head, inputs, index, sources, *, allow_failed=
         build = snapshots[commit]
         if (build is None or build.state(source, index) != inputs.state(source, index)
                 or build.blobs.get(builder_path) != inputs.blobs.get(builder_path)
-                or entry.get("build_toolchain") != toolchain(entry["command"], tree, xdk)):
+                or entry.get("build_toolchain") != entry_toolchain(entry, tree, xdk)):
             yield source
+
+
+def reuse_verified(tree, donor, xdk, head, inputs, sources):
+    """Borrow clean XDK objects by reference. Never import verdicts or change the donor."""
+    donor = donor.resolve()
+    cached = load_index(donor)
+    if not cached:
+        raise SystemExit(f"No native object cache in {donor}")
+    candidates = {}
+    for source in sources:
+        entry = cached.get(source)
+        if (entry and entry.get("passed") and "build_tree" not in entry
+                and "/showIncludes" in entry.get("command", ()) and entry.get("includes")
+                and Path(entry["object"]).is_relative_to(cache_dir(donor) / "objects")
+                # An ignored/generated input has no blob to compare across checkouts.
+                and None not in inputs.state(source, cached).values()):
+            candidates[source] = dict(entry, build_tree=str(donor))
+    # Resolve historical commits in the recipient repository. The donor's working
+    # files are irrelevant. Recording rechecks stamps before and after each compare.
+    invalid = set(unverified_objects(tree, xdk, head, inputs, candidates, candidates))
+    return {s: e for s, e in candidates.items() if s not in invalid}
 
 
 def require_landable(tree):
@@ -517,7 +543,7 @@ def measure(args):
             print(f"SKIP {source}: not compiled")
             continue
         record = {"schema": ledger.SCHEMA, "source": source, "commit": head, "blob": inputs.blobs.get(source),
-                  "toolchain": toolchain(entry["command"], tree, xdk), "measured": stamp, "tool": TOOL_VERSION,
+                  "toolchain": entry_toolchain(entry, tree, xdk), "measured": stamp, "tool": TOOL_VERSION,
                   "compiled": bool(entry["passed"]), "functions": []}
         if entry["passed"]:
             rows = next(compared)
@@ -565,6 +591,12 @@ def refresh(args):
     records = {r["source"]: r for r in ledger.load_records()}
 
     to_compile = list(unverified_objects(tree, xdk, head, inputs, index, sources)) if args.record else []
+    if to_compile and getattr(args, "reuse_from", None):
+        borrowed = reuse_verified(tree, Path(args.reuse_from), xdk, head, inputs, to_compile)
+        index.update(borrowed)
+        save_index(tree, index)
+        to_compile = [s for s in to_compile if s not in borrowed]
+        print(f"reused {len(borrowed)} verified objects from {args.reuse_from}", flush=True)
     unverified = set(to_compile)
     to_measure = []
     measuring = measure_fingerprint() if args.record else None
@@ -602,7 +634,7 @@ def refresh(args):
             ledger.record_path(source).unlink()
             print(f"removed record of deleted source {source}")
         state = {"verified_commit": head, "verified_at": ledger.now_iso(), "sources": len(sources),
-                 "toolchain": toolchain(next(iter(index.values()))["command"], tree, xdk) if index else None}
+                 "toolchain": entry_toolchain(next(iter(index.values())), tree, xdk) if index else None}
         ledger.STATE.write_text(json.dumps(state, indent=1, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
         print(f"state: every record verified at {head[:12]}")
 
@@ -1118,6 +1150,8 @@ def main(argv=None):
     r.add_argument("--jobs", type=int, default=8, help="parallel jobs for compilation and full comparisons")
     r.set_defaults(fn=refresh)
     rc = sub.add_parser("record", help="record at the pushed head, compare exact counts with HEAD, stage the ledger")
+    rc.add_argument("--reuse-from", metavar="TREE",
+                    help="borrow verified XDK objects from another local native checkout before recompiling")
     rc.add_argument("--pull", action="store_true", help="git pull --ff-only the native tree first")
     rc.add_argument("--universe", action="store_true",
                     help="rebuild the universe even when progress/source_aliases.json is unchanged")
