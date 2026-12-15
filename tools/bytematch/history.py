@@ -100,7 +100,7 @@ def replay(native, points, accepted, links, reader):
         result = exporter.report(universe, records, blobs, linked)
         stamp, message = exporter.git(native, "show", "-s", "--format=%cI%n%B", sha).decode().split("\n", 1)
         history.append((rev, dict(timestamp=stamp, commit_sha=sha, commit_message=message.strip(),
-                                  measures=result["measures"])))
+                                  measures=result["measures"]), result["categories"]))
         if index % 20 == 0 or index in (1, len(points)):
             print(f"{index}/{len(points)}: {sha[:12]} {result['measures']['matched_code_percent']:.2f}%", flush=True)
     return history
@@ -131,8 +131,8 @@ def collect(native, branch, tip, jobs):
         chunks = [pool.submit(replay_chunk, native, points[i:i + width], accepted, links)
                   for i in range(0, len(points), width)]
         for chunk in chunks:
-            for rev, row in chunk.result():
-                latest[row["commit_sha"]] = (rev, row)
+            for rev, row, categories in chunk.result():
+                latest[row["commit_sha"]] = (rev, row, categories)
     if not latest:
         raise ValueError("no complete history available")
     return latest
@@ -192,6 +192,8 @@ def main():
     parser.add_argument("--upload", action="store_true", help="upload an already generated history file")
     parser.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
     parser.add_argument("--full", nargs="*", default=[], help="native SHAs to refresh as full reports")
+    parser.add_argument("--with-categories", action="store_true",
+                        help="include each commit's original category measures for decmp")
     args = parser.parse_args()
     if args.upload:
         upload(args.out, args.full)
@@ -199,12 +201,17 @@ def main():
     tip = exporter.git(ledger.REPO, "rev-parse", "--verify", "--end-of-options",
                        args.revision + "^{commit}").decode().strip()
     latest = collect(args.native, args.branch, tip, args.jobs)
-    rows = sorted((row for _, row in latest.values()), key=lambda row: datetime.fromisoformat(row["timestamp"]))
+    rows = []
+    for _, row, categories in latest.values():
+        if args.with_categories:
+            row["categories"] = categories
+        rows.append(row)
+    rows.sort(key=lambda row: datetime.fromisoformat(row["timestamp"]))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     for sha in args.full:
         if not re.fullmatch("[0-9a-f]{40}", sha) or sha not in latest:
             parser.error(f"no verified recording for {sha}")
-        rev, row = latest[sha]
+        rev, row, _ = latest[sha]
         _, report = exporter.snapshot(rev, args.native, args.branch, expected=sha, history_tip=tip)
         if report["measures"] != row["measures"]:
             raise ValueError(f"{sha}: replay differs from full report")

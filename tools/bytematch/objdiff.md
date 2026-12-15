@@ -109,6 +109,13 @@ For a local replay with full history in both repositories, run
 python tools/bytematch/history.py --out build/backfill/history.json
 ```
 
+For decmp, add `--with-categories` to include the game, SDK and unidentified
+measures at each historical SHA. The maintenance workflow on b5-decomp's
+`x360-decmp-history` branch uses that export with GitHub OIDC. It sends
+historical report summaries with their original native timestamps and keeps
+unit uploads in the regular x360 push workflow. The ByteMatch upload token
+is specific to ByteMatch.
+
 The replay walks first-parent changes to the Xbox 360 verification state. It
 uses the native commit timestamp, checks source blobs and record counts,
 and retains the newest valid measurement per SHA. It skips stale or incomplete
