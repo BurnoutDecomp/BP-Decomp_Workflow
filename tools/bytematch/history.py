@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import tempfile
 from urllib.parse import urlencode
 
 import ledger
@@ -146,11 +147,15 @@ def upload(path, full):
 
     def post(endpoint, data, **params):
         query = urlencode(dict(version=exporter.VERSION, **params))
-        response = subprocess.run(
-            ["curl", "--silent", "--show-error", "--fail-with-body", "--max-time", "180",
-             "--header", "@-", "--header", "Content-Type: application/json",
-             "--data-binary", "@" + str(data), f"{base}/{endpoint}?{query}"],
-            input=f"Authorization: Bearer {token}\n".encode(), stdout=subprocess.PIPE)
+        with tempfile.TemporaryDirectory() as directory:
+            compressed = Path(directory) / "report.json.gz"
+            compressed.write_bytes(gzip.compress(data.read_bytes(), mtime=0))
+            response = subprocess.run(
+                ["curl", "--silent", "--show-error", "--fail-with-body", "--max-time", "180",
+                 "--header", "@-", "--header", "Content-Type: application/json",
+                 "--header", "Content-Encoding: gzip",
+                 "--data-binary", "@" + str(compressed), f"{base}/{endpoint}?{query}"],
+                input=f"Authorization: Bearer {token}\n".encode(), stdout=subprocess.PIPE)
         if response.returncode:
             raise RuntimeError(f"ByteMatch {endpoint} upload failed (curl {response.returncode})")
         return json.loads(response.stdout)
@@ -158,7 +163,11 @@ def upload(path, full):
     rows = json.loads(path.read_bytes())
     if not set(full).issubset(row["commit_sha"] for row in rows):
         raise ValueError("requested full report absent from history")
-    # Full reports first. The history endpoint only adds absent SHAs.
+    # History fills gaps independently. A failed full refresh can then be retried.
+    result = post("history", path)
+    if result["version"] != exporter.VERSION or result["added"] + result["skipped"] != len(rows):
+        raise ValueError("unexpected history upload response")
+    print(f"Added {result['added']} commits, {result['skipped']} already present")
     for row in rows:
         sha = row["commit_sha"]
         if not re.fullmatch("[0-9a-f]{40}", sha):
@@ -172,10 +181,6 @@ def upload(path, full):
             if exporter.VERSION not in result["stored"]:
                 raise ValueError(f"unexpected report upload response at {sha}")
             print(f"Refreshed full report for {sha}")
-    result = post("history", path)
-    if result["version"] != exporter.VERSION or result["added"] + result["skipped"] != len(rows):
-        raise ValueError("unexpected history upload response")
-    print(f"Added {result['added']} commits, {result['skipped']} already present")
 
 
 def main():

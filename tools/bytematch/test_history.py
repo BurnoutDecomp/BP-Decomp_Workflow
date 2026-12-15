@@ -1,3 +1,4 @@
+import gzip
 import io
 import json
 from pathlib import Path
@@ -36,6 +37,9 @@ def test_import_only_refreshes_requested_full_reports(tmp_path, monkeypatch):
     def send(command, input, stdout):
         assert "test-token" not in " ".join(command)
         assert input == b"Authorization: Bearer test-token\n"
+        assert "Content-Encoding: gzip" in command
+        data = Path(command[command.index("--data-binary") + 1][1:])
+        assert json.loads(gzip.decompress(data.read_bytes())) == (rows if not requests else rows[1])
         requests.append(command[-1])
         result = (dict(stored=[history.exporter.VERSION]) if "/reports?" in command[-1]
                   else dict(version=history.exporter.VERSION, added=1, skipped=1))
@@ -44,8 +48,8 @@ def test_import_only_refreshes_requested_full_reports(tmp_path, monkeypatch):
     monkeypatch.setattr(history.subprocess, "run", send)
     history.upload(path, ["b" * 40])
     assert len(requests) == 2
-    assert "commit=" + "b" * 40 in requests[0]
-    assert "A+%26+B" in requests[0] and "%2B01%3A00" in requests[0]
-    assert requests[1].endswith("/history?version=BREAKER_ISLAND_ARTIST")
+    assert "commit=" + "b" * 40 in requests[1]
+    assert "A+%26+B" in requests[1] and "%2B01%3A00" in requests[1]
+    assert requests[0].endswith("/history?version=BREAKER_ISLAND_ARTIST")
     with pytest.raises(ValueError, match="absent"):
         history.upload(path, ["c" * 40])
