@@ -27546,6 +27546,42 @@
       "file": "GameSource/Unity/BrnSoundUnity.cpp",
       "byte_match": true,
       "evidence": "AmbienceEffect subobject table 0x820B1F4C has this pointer at slot zero and class-specific GetController, AttachController, UpdateParams and GetTypeInfo in slots 1, 2, 6 and 11. Native COFF names the exact adjustor at slot zero. ARTIST subtracts four from this then branches at 0x826B96AC to the independently bound scalar AmbienceEffect deleting destructor 0x826B96B0. The linked native provider is src/GameSource/Unity/BrnSoundUnity.cpp, ??_EAmbienceEffect@Environment@Vehicles@BrnSound@@W3AAPAXI@Z at 0x8276C888 in BrnSoundUnity-0d5db300.obj."
+    },
+    "__int64,8>::GetLength": {
+      "symbol": "?GetLength@?$Array@_K$07@CgsContainers@@QBAIXZ",
+      "file": "GameSource/Unity/BrnGameStateUnity.cpp",
+      "x360_address": "0x8235C548",
+      "byte_match": true,
+      "evidence": "At 0x823A2F8C and 0x823A3000 GameStateModule::ProcessGameEvents passes the array at sp+0x5B0. The latter follows Append at 0x8235C428 on that same receiver. That CgsID specialization has eight unsigned 64-bit elements (DecFIGS CgsID.h:195). GetLength loads the count at +0x40 and checks for -1 against CgsArray.h line 336 (file 0x82005634, message 0x82005604). All three call and both literal relocations agree. Fresh XDK comparison of ?GetLength@?$Array@_K$07@CgsContainers@@QBAIXZ matches all 88 bytes outside relocations. The 48bbde797 map selects brngamestateunity-ba6ee822.obj at 0x82489E90."
+    },
+    "__int64,128>::GetLength": {
+      "symbol": "?GetLength@?$Array@_K$0IA@@CgsContainers@@QBAIXZ",
+      "file": "GameSource/Unity/BrnGameStateUnity.cpp",
+      "x360_address": "0x8235CD88",
+      "byte_match": true,
+      "evidence": "GameStateModule::RequestStreamingForVehicleSelection measures the selectable vehicle array at sp+0xE0 at 0x8238275C. GetListOfPlayerSelectableVehicles appends the CgsID elements using 0x8235CC68. The clipped 128-element specialization is the same unsigned 64-bit ID type as Append and FindFirstInstanceOf at 0x8235CDE0. GetLength loads the count at +0x400 and checks for -1 against CgsArray.h line 336 (file 0x82005634, message 0x82005604). All three call and both literal relocations agree. Fresh XDK comparison of ?GetLength@?$Array@_K$0IA@@CgsContainers@@QBAIXZ matches all 88 bytes outside relocations. The 48bbde797 map selects brngamestateunity-ba6ee822.obj at 0x8248A218."
+    },
+    "__int64,32>::GetLength": {
+      "symbol": "?GetLength@?$Array@_K$0CA@@CgsContainers@@QBAIXZ",
+      "file": "GameSource/Unity/BrnTrafficUnity.cpp",
+      "x360_address": "0x82709328",
+      "byte_match": true,
+      "evidence": "TrafficEntityModule::HandleExternalRequests measures the array in r28 at 0x8274BEA0 and 0x8274BED0 around FireKillZone at 0x8274BEC4. BrnKillzoneAction.h:35 gives maRegionIds as Array<CgsID,32>, and each element supplies the 64-bit kill zone ID. GetLength loads the count at +0x100 and checks for -1 against CgsArray.h line 336 (file 0x82005634, message 0x82005604). All three call and both literal relocations agree. Fresh XDK comparison of ?GetLength@?$Array@_K$0CA@@CgsContainers@@QBAIXZ matches all 88 bytes outside relocations. The 48bbde797 map selects brntrafficunity-e371b51c.obj at 0x827AC120."
+    },
+    "rw::core::filesys::DeviceDriver::`vector deleting destructor'": {
+      "symbol": "??_GDeviceDriver@filesys@core@rw@@UAAPAXI@Z",
+      "file": "GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "x360_address": "0x82661060",
+      "byte_match": true,
+      "evidence": "The ARTIST DeviceDriver deleting body restores its own vtable at 0x82661078, loading the very table whose first slot 0x8209FEA8 points back to it. The original export calls it a vector deleting destructor. The XDK emits the scalar deleting implementation, checking only flag bit zero before operator delete. The source constructor is in rwcore/filesys/devicedriver.cpp. Fresh XDK comparison of ??_GDeviceDriver@filesys@core@rw@@UAAPAXI@Z matches all 72 bytes outside relocations. The 48bbde797 map selects cgssystemunity-f5c4a63b.obj at 0x822DF160."
+    },
+    "int,8>::GetItem": {
+      "symbol": "CgsContainers::Array<unsigned int,8>::GetItem",
+      "file": "GameShared/GameClasses/Containers/CgsArray.h",
+      "x360_address": "0x827699F8",
+      "name_evidence": true,
+      "byte_match": true,
+      "evidence": "ARTIST GenerateStandardRouteRequest calls 0x827699F8 at 0x82791658 on the selected checkpoint's block-section ID array. DecFIGS BrnRouteRequestManager.cpp:324 declares this array as Array<uint32_t,8u>*. The helper checks the count at +0x20, cites CgsArray.h:556/557, and returns base + index*4 at 0x82769AF0/AF4. The assert lines distinguish the non-const overload from the sibling at 0x8276AB10, which uses 538/539. Restoring the DWARF local emits the non-const specialization in the native unity and makes both caller and callee exact. The 264-byte helper matches with zero unverified calls and five unmasked data checks pending in the comparator. The data operands in the instruction diff refer to StrStreamBase and StrStream vtables at 0x82000D00/08 and assertion buffer pointer/size at 0x82F32260/64. The old map linked only the const overload, so the new holder requires relinking."
     }
   },
   "sdk_entry_groups": {
@@ -48192,6 +48228,363 @@
       "symbol": "??$UnresolveMemberPointer@UVoiceSchema@Playback@CgsSound@@@Entity@Playback@CgsSound@@SAXPAPBUVoiceSchema@12@@Z",
       "tu": "src/GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp",
       "evidence": "ARTIST EntityFixer<VoiceSpec>::DoUnresolve 0x826AC748 passes &VoiceSpec::mpVoiceSchema (+8) by address at 0x826AC794. ARTIST 0x826A6BD4 loads 0x83008280, the exact VoiceSchema::SK_TYPE_NAME word set by Name::MakeHash at 0x82C6511C and stored at 0x82C65124, from the ~VoiceSchema~ literal at 0x820B9CB8. All assert strings and calls resolve in the linked CgsVoiceSpec.cpp object. The linked native provider is src/GameShared/GameClasses/Sound/Playback/CgsVoiceSpec.cpp, ??$UnresolveMemberPointer@UVoiceSchema@Playback@CgsSound@@@Entity@Playback@CgsSound@@SAXPAPBUVoiceSchema@12@@Z at 0x822C5E30 in CgsVoiceSpec-22e3b433.obj."
+    },
+    "0x8222F238": {
+      "exported_name": "sub_8222F238",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourInterpolate>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourInterpolate> at 0x8225F968 keeps the typed handle argument in r14, then passes it as this at branch 0x8225FE70, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BFA38 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239AA50 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222F2F0": {
+      "exported_name": "sub_8222F2F0",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourGameplayExternal>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourGameplayExternal> at 0x8225FEF8 keeps the typed handle argument in r14, then passes it as this at branch 0x82260400, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BBD08 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239AEA0 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222F3A8": {
+      "exported_name": "sub_8222F3A8",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourGameplayBumper>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourGameplayBumper> at 0x82257048 keeps the typed handle argument in r14, then passes it as this at branch 0x82257550, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823AA970 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239B238 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222F460": {
+      "exported_name": "sub_8222F460",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourGyroCam>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourGyroCam> at 0x82268B38 keeps the typed handle argument in r14, then passes it as this at branch 0x82269040, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BD8D8 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239A770 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222FB30": {
+      "exported_name": "sub_8222FB30",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourIceAnim>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourIceAnim> at 0x82268018 keeps the typed handle argument in r14, then passes it as this at branch 0x82268520, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BC298 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239A8E0 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222FD38": {
+      "exported_name": "sub_8222FD38",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourFixedCam>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourFixedCam> at 0x82262058 keeps the typed handle argument in r14, then passes it as this at branch 0x82262560, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BE988 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239B0C8 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222FDF0": {
+      "exported_name": "sub_8222FDF0",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourLooseAttachment>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourLooseAttachment> at 0x82261AC8 keeps the typed handle argument in r14, then passes it as this at branch 0x82261FD0, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BE3F8 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239ABC0 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222FEA8": {
+      "exported_name": "sub_8222FEA8",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourRoadRunner>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourRoadRunner> at 0x822580F8 keeps the typed handle argument in r14, then passes it as this at branch 0x82258600, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823B22D8 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239AC78 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x82230018": {
+      "exported_name": "sub_82230018",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourAftertouchCrash>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourAftertouchCrash> at 0x82260488 keeps the typed handle argument in r14, then passes it as this at branch 0x82260990, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BCDB8 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239A828 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x822300D0": {
+      "exported_name": "sub_822300D0",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourRotateAboutVehicle>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourRotateAboutVehicle> at 0x822625E8 keeps the typed handle argument in r14, then passes it as this at branch 0x82262AF0, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BEF18 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239A998 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x82230188": {
+      "exported_name": "sub_82230188",
+      "size": 184,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourAftertouchCam>::Prepare",
+      "tu": "src/GameSource/Director/Camera/BrnBehaviourManager.cpp",
+      "evidence": "ARTIST BehaviourManager::NewBehaviour<BehaviourAftertouchCam> at 0x822685A8 keeps the typed handle argument in r14, then passes it as this at branch 0x82268AB0, with the helper index in r4, helper pool in r5 and manager in r6. This is the call to lrHandle.Prepare in BrnBehaviourManager.h after the allocated helper is prepared. The callee rebinds the handle and checks IsAllocated at original header line 589 before caching the pool object. The native caller relocation and linked branch at 0x823BC828 select this same specialization. The 184-byte BrnDirectorUnity-d043c2d5.obj extent at 0x8239AD30 compares exact including all 8 checked branch relocations and 2 checked data relocations."
+    },
+    "0x8222DFD8": {
+      "exported_name": "sub_8222DFD8",
+      "size": 88,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourIceAnim>::Release",
+      "tu": "src/GameSource/Director/Arbitrator/States/BrnArbStateRaceIntro.cpp",
+      "evidence": "ARTIST ArbStateRaceIntro::Update allocated this +0x180 handle with NewBehaviour<BehaviourIceAnim> at 0x8226E6C0. On the completion path, r27 is assigned this +0x180 at 0x8226E764, supplies the getter for BehaviourIceAnim::HasFinishedOrFailed at 0x8226E80C-0x8226E810, and is passed as this to Release at 0x8226E824. DecFIGS BrnArbStateRaceIntro.h and the native declaration type mRaceIntroBehaviourHandle as BehaviourHandle<BehaviourIceAnim>. The native caller relocation and linked branch at 0x823C2D38 select this same specialization. The 88-byte BrnDirectorUnity-d043c2d5.obj extent at 0x82394D08 compares exact including all 1 checked branch relocations and 0 checked data relocations."
+    },
+    "0x8222E0E8": {
+      "exported_name": "sub_8222E0E8",
+      "size": 88,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourLooseAttachment>::Release",
+      "tu": "src/GameSource/Director/Arbitrator/States/BrnArbStateTakedown.cpp",
+      "evidence": "ARTIST ShutdownTakedownPlayer::Update passes this +0x40 in r26, formed at 0x8226D1CC, to the verified LooseAttachment helper-index specialization at 0x8226D1DC, then as this to Release at 0x8226D218. DecFIGS BrnArbStateTakedown.h and the native declaration type mLooseAttachment as BehaviourHandle<BehaviourLooseAttachment>. The native caller relocation and linked branch at 0x823C1E00, 0x823C20FC, 0x823C2220 select this same specialization. The 88-byte BrnDirectorUnity-d043c2d5.obj extent at 0x823952F8 compares exact including all 1 checked branch relocations and 0 checked data relocations."
+    },
+    "0x8222E4D0": {
+      "exported_name": "sub_8222E4D0",
+      "size": 88,
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourDebugFlyWorld>::Release",
+      "tu": "src/GameSource/Director/Arbitrator/BrnDirectorArbitrator.cpp",
+      "evidence": "ARTIST Arbitrator::Update's E_STATE_RELEASE case calls the OrbitPlayer release on this at 0x8226B5F4, then calls the target with this +0x14 at 0x8226B5FC. DecFIGS BrnDirectorArbitrator.h distinguishes mDebugCameraOrbitPlayer from mDebugCameraFlyWorld, and native BrnDirectorArbitrator.h:189 places the latter, BehaviourHandle<BehaviourDebugFlyWorld>, at +0x14. The native caller relocation and linked branch at 0x823C8320 select this same specialization. The 88-byte BrnDirectorUnity-d043c2d5.obj extent at 0x82395E60 compares exact including all 1 checked branch relocations and 0 checked data relocations."
+    },
+    "0x82C5BF40": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_EPSILON''",
+      "size": 52,
+      "evidence": "ARTIST CRT slot 0x82CD16C4 registers this 52-byte initializer. Its destination operand at 0x82C5BF5C addresses 0x82FB80B0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBE0C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C1E0 has the same KVF_EPSILON COFF relocation as the initializer to 0x83072DE0. This physics-unity copy is the epsilon vector read by Engine::Update. Its header cites the 0x82FB80B0 address. The retained call builds the float vector before the destination store. The declaration is in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:40. 0x82C5BF50 reads 34000000 at 0x8208F620 and linked 0x820D8068. 0x82C5BF54 calls CgsNumeric::CreateFloatVector at 0x8289CE20 and linked 0x823CEBB0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_EPSILON@CgsNumeric@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B648F8 via slot 0x82BD16A0. The full COFF extent compares exact.",
+      "exported_name": "sub_82C5BF40",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BF78": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_QUARTER''",
+      "size": 52,
+      "evidence": "ARTIST CRT slot 0x82CD16C8 registers this 52-byte initializer. Its destination operand at 0x82C5BF94 addresses 0x82FB80C0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CE89C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269ED4C has the same KVF_QUARTER COFF relocation as the initializer to 0x83072DF0. This physics-unity copy is the quarter vector read by Engine::Update. Its header cites the 0x82FB80C0 address. The retained call builds the float vector before the destination store. The declaration is in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:41. 0x82C5BF88 reads 3e800000 at 0x8208F834 and linked 0x82003890. 0x82C5BF8C calls CgsNumeric::CreateFloatVector at 0x8289CE20 and linked 0x823CEBB0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_QUARTER@CgsNumeric@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64930 via slot 0x82BD16A4. The full COFF extent compares exact.",
+      "exported_name": "sub_82C5BF78",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BD38": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KV_FALSE_TRUE_TRUE_TRUE''",
+      "size": 60,
+      "evidence": "This is the KV_FALSE_TRUE_TRUE_TRUE declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:30. The four argument registers r3-r6 at the call encode (00000000 FFFFFFFF FFFFFFFF FFFFFFFF) and the four-argument helper returns those lanes in v1. The call at 0x82C5BD54 selects CgsNumeric::CreateIntegerVector at 0x8289CDE0 and the native ?CreateIntegerVector@CgsNumeric@@YA?AU__vector4@@IIII@Z at 0x8227CBF0. The stvx128 at 0x82C5BD60 writes the complete vector to 0x82FB8100 and the relocated native store selects 0x83072E30. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A0 and the linked CRT slot 0x82BD167C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKV_FALSE_TRUE_TRUE_TRUE@CgsNumeric@@YAXXZ at 0x82B646F0 from brnphysicsunity2-64482b26.obj. The full 60-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BD38",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BD78": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KV_TRUE_FALSE_TRUE_TRUE''",
+      "size": 60,
+      "evidence": "This is the KV_TRUE_FALSE_TRUE_TRUE declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:31. The four argument registers r3-r6 at the call encode (FFFFFFFF 00000000 FFFFFFFF FFFFFFFF) and the four-argument helper returns those lanes in v1. The call at 0x82C5BD94 selects CgsNumeric::CreateIntegerVector at 0x8289CDE0 and the native ?CreateIntegerVector@CgsNumeric@@YA?AU__vector4@@IIII@Z at 0x8227CBF0. The stvx128 at 0x82C5BDA0 writes the complete vector to 0x82FB80D0 and the relocated native store selects 0x83072E00. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A4 and the linked CRT slot 0x82BD1680 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKV_TRUE_FALSE_TRUE_TRUE@CgsNumeric@@YAXXZ at 0x82B64730 from brnphysicsunity2-64482b26.obj. The full 60-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BD78",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BDB8": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_RADIANS_TO_DEGREES''",
+      "size": 52,
+      "evidence": "This is the KVF_RADIANS_TO_DEGREES declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:33. The load into f1 at 0x82C5BDC8 reads 42652EE1 from 0x8208F5F8 and native 0x820D8140. The scalar-splat helper returns (42652EE1 42652EE1 42652EE1 42652EE1). The call at 0x82C5BDCC selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BDD8 writes the complete vector to 0x82FB82D0 and the relocated native store selects 0x83072E50. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A8 and the linked CRT slot 0x82BD1684 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_RADIANS_TO_DEGREES@CgsNumeric@@YAXXZ at 0x82B64770 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BDB8",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BDF0": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_DEGREES_TO_RADIANS''",
+      "size": 52,
+      "evidence": "This is the KVF_DEGREES_TO_RADIANS declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:34. The load into f1 at 0x82C5BE00 reads 3C8EFA35 from 0x8208F5F4 and native 0x820D9F50. The scalar-splat helper returns (3C8EFA35 3C8EFA35 3C8EFA35 3C8EFA35). The call at 0x82C5BE04 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE10 writes the complete vector to 0x82FB8250 and the relocated native store selects 0x83072E40. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16AC and the linked CRT slot 0x82BD1688 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_DEGREES_TO_RADIANS@CgsNumeric@@YAXXZ at 0x82B647A8 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BE28": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_90''",
+      "size": 52,
+      "evidence": "This is the KVF_90 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:35. The load into f1 at 0x82C5BE38 reads 42B40000 from 0x82004F64 and native 0x82025AE0. The scalar-splat helper returns (42B40000 42B40000 42B40000 42B40000). The call at 0x82C5BE3C selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE48 writes the complete vector to 0x82FB80F0 and the relocated native store selects 0x83072E20. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B0 and the linked CRT slot 0x82BD168C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_90@CgsNumeric@@YAXXZ at 0x82B647E0 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BE28",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BE60": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_180''",
+      "size": 52,
+      "evidence": "This is the KVF_180 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:36. The load into f1 at 0x82C5BE70 reads 43340000 from 0x820025FC and native 0x820DCD98. The scalar-splat helper returns (43340000 43340000 43340000 43340000). The call at 0x82C5BE74 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE80 writes the complete vector to 0x82FB80E0 and the relocated native store selects 0x83072E10. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B4 and the linked CRT slot 0x82BD1690 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_180@CgsNumeric@@YAXXZ at 0x82B64818 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BE60",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BE98": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_270''",
+      "size": 52,
+      "evidence": "This is the KVF_270 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:37. The load into f1 at 0x82C5BEA8 reads 43870000 from 0x82058984 and native 0x82025AE8. The scalar-splat helper returns (43870000 43870000 43870000 43870000). The call at 0x82C5BEAC selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BEB8 writes the complete vector to 0x82FB9B50 and the relocated native store selects 0x83073810. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B8 and the linked CRT slot 0x82BD1694 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_270@CgsNumeric@@YAXXZ at 0x82B64850 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BE98",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BED0": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_PI''",
+      "size": 52,
+      "evidence": "This is the KVF_PI declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:38. The load into f1 at 0x82C5BEE0 reads 40490FDB from 0x8208F5FC and native 0x82025AEC. The scalar-splat helper returns (40490FDB 40490FDB 40490FDB 40490FDB). The call at 0x82C5BEE4 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BEF0 writes the complete vector to 0x82FB80A0 and the relocated native store selects 0x83072DD0. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16BC and the linked CRT slot 0x82BD1698 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_PI@CgsNumeric@@YAXXZ at 0x82B64888 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BED0",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5BF08": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_2PI''",
+      "size": 52,
+      "evidence": "This is the KVF_2PI declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:39. The load into f1 at 0x82C5BF18 reads 40C90FDB from 0x82001C94 and native 0x820D8294. The scalar-splat helper returns (40C90FDB 40C90FDB 40C90FDB 40C90FDB). The call at 0x82C5BF1C selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BF28 writes the complete vector to 0x82FB8090 and the relocated native store selects 0x83072DC0. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16C0 and the linked CRT slot 0x82BD169C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_2PI@CgsNumeric@@YAXXZ at 0x82B648C0 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
+      "exported_name": "sub_82C5BF08",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C47BB0": {
+      "symbol": "Attrib::`dynamic initializer for 'Attrib_RefSpec_singleton''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD0020 registers this initializer. The operand at 0x82C47BB4 passes the callback 0x82C748D8 to atexit at 0x82C09120. The linked native operand selects ??__FAttrib_RefSpec_singleton@Attrib@@YAXXZ at 0x82B6CCE0. Its callback passes the singleton at 0x82CDA348 to Attrib::ITypeHandler::~ITypeHandler at 0x828035F0. The singleton is the first entry of the type-handler table at 0x82CDA340 and all four slots of the Attrib_RefSpec_TypeHandler vtable match those linked at 0x82041118. The declaration and handler table are in src/GameSource/AttribSys/Generated/codegen.cpp:70-73. The complete 12-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__EAttrib_RefSpec_singleton@Attrib@@YAXXZ from codegen-80e7cda3.obj at 0x82B552B0 in CRT slot 0x82BD0430. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C47BB0",
+      "tu": "src/GameSource/AttribSys/Generated/codegen.cpp"
+    },
+    "0x82C5FDB0": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mInitialDefaultAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1B98 registers this initializer. The operand at 0x82C5FDB4 passes the callback 0x82C74F78 to atexit at 0x82C09120. The linked native operand selects ??__F?mInitialDefaultAllocator@Allocators@BrnResource@@0VDefaultLinearAllocator@2@A@@YAXXZ at 0x82B6E838. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C6EC. Its store operand at 0x82C74F84 refers to the same allocator used by BrnResource::Allocators::InitMemoryMap at 0x8266477C. The corresponding COFF reader at 0x827186EC and linked cleanup thunk both bind ?mInitialDefaultAllocator@Allocators@BrnResource@@0VDefaultLinearAllocator@2@A to 0x82E2DF4C. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:396. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mInitialDefaultAllocator@Allocators@BrnResource@@0VDefaultLinearAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F40 in CRT slot 0x82BD1880. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FDB0",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C5FE30": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mGlobalSystemAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BA4 registers this initializer. The operand at 0x82C5FE34 passes the callback 0x82C74F98 to atexit at 0x82C09120. The linked native operand selects ??__F?mGlobalSystemAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ at 0x82B6E7C0. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C7A4. Its store operand at 0x82C74FA4 refers to the same allocator used by BrnResource::Allocators::ConstructGlobalSystemMemory at 0x82666A50. The corresponding COFF reader at 0x82718CB8 and linked cleanup thunk both bind ?mGlobalSystemAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A to 0x82E2DFDC. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:695. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mGlobalSystemAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F50 in CRT slot 0x82BD1884. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FE30",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C5FEB0": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mGlobalDebugAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BB0 registers this initializer. The operand at 0x82C5FEB4 passes the callback 0x82C74EF0 to atexit at 0x82C09120. The linked native operand selects ??__F?mGlobalDebugAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ at 0x82B6E7D8. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C7DC. Its store operand at 0x82C74EFC refers to the same allocator used by BrnResource::Allocators::ConstructGlobalDebugMemory at 0x82666B54. The corresponding COFF reader at 0x82718DBC and linked cleanup thunk both bind ?mGlobalDebugAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A to 0x82E2DFEC. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:714. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mGlobalDebugAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F60 in CRT slot 0x82BD1888. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FEB0",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C5FF30": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mGlobalGraphicsAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BBC registers this initializer. The operand at 0x82C5FF34 passes the callback 0x82C74FC0 to atexit at 0x82C09120. The linked native operand selects ??__F?mGlobalGraphicsAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ at 0x82B6E7F0. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C814. Its store operand at 0x82C74FCC refers to the same allocator used by BrnResource::Allocators::ConstructGlobalGraphicsMemory at 0x82666C44. The corresponding COFF reader at 0x82718BE4 and linked cleanup thunk both bind ?mGlobalGraphicsAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A to 0x82E2E09C. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:571. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mGlobalGraphicsAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B66090 in CRT slot 0x82BD18AC. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FF30",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C5FFC0": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mRuntimeAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BCC registers this initializer. The operand at 0x82C5FFC4 passes the callback 0x82C74F20 to atexit at 0x82C09120. The linked native operand selects ??__F?mRuntimeAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ at 0x82B6E808. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C854. Its store operand at 0x82C74F2C refers to the same allocator used by BrnResource::Allocators::ConstructChildAllocators at 0x82666E28. The corresponding COFF reader at 0x82718FA8 and linked cleanup thunk both bind ?mRuntimeAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A to 0x82E2DF24. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:749. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mRuntimeAllocator@Allocators@BrnResource@@0VHeapResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F10 in CRT slot 0x82BD1874. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FFC0",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C5FFE0": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mEmbeddedTextureAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BD4 registers this initializer. The operand at 0x82C5FFE4 passes the callback 0x82C74F50 to atexit at 0x82C09120. The linked native operand selects ??__F?mEmbeddedTextureAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ at 0x82B6E820. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C870. Its store operand at 0x82C74F5C refers to the same allocator used by BrnResource::Allocators::ConstructChildAllocators at 0x82666F14. The corresponding COFF reader at 0x82719094 and linked cleanup thunk both bind ?mEmbeddedTextureAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A to 0x82E2DF34. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:768. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mEmbeddedTextureAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F20 in CRT slot 0x82BD1878. The full 12-byte initializer compares exact.",
+      "exported_name": "sub_82C5FFE0",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C4C0C0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'gRaceCarLogOutput''",
+      "size": 72,
+      "evidence": "ARTIST CRT slot 0x82CD04A0 registers this 72-byte initializer. Its destination operand at 0x82C4C0D4 addresses 0x82CDB63C, the same object independently referenced by BrnWorld::RaceCarBaseComponentStreamer::OnLoadComplete (0x822C0450) at 0x822C07AC. The linked reader from brnentitymoduleunity-8ab76639.obj at 0x82406624 has the same ?gRaceCarLogOutput@BrnWorld@@3ULogChannelOutput@Log@CgsDev@@A COFF relocation as the initializer to 0x82E2718C. The initializer stores the LogChannelOutput vtable at 0x82014B8C. Its Reset and Append slots select the same functions as the native table. OnLoadComplete streams the STRM diagnostic through this global. The declaration is in src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarBaseComponentStreamer.cpp:36. 0x82C4C0E8 reads separately attested CgsDev::Log::LogChannelOutput vtable at 0x82014B8C and linked 0x8201D710. 0x82C4C0DC calls CgsDev::StrStreamBase::Reset via the shared CgsContainers::BasePriorityQueue::Clear entry at 0x82815E58 and linked 0x821B67E0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EgRaceCarLogOutput@BrnWorld@@YAXXZ from brnentitymoduleunity-8ab76639.obj at 0x82B605C0 via slot 0x82BD12D4. The full COFF extent compares exact.",
+      "exported_name": "sub_82C4C0C0",
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp"
+    },
+    "0x82C748D8": {
+      "exported_name": "sub_82C748D8",
+      "tu": "src/GameSource/AttribSys/Generated/codegen.cpp",
+      "symbol": "Attrib::`dynamic atexit destructor for 'Attrib_RefSpec_singleton''",
+      "size": 12,
+      "evidence": "CRT slot 0x82CD0020 registers the initializer at 0x82C47BB0, which loads the callback at 0x82C47BB4 and tail-branches to atexit at 0x82C47BB8. Its matching native initializer at 0x82B552B0 registers the decorated callback. This destructor passes the singleton at 0x82CDA348 to Attrib::ITypeHandler::~ITypeHandler at 0x828035F0. The singleton points to the Attrib_RefSpec_TypeHandler vtable at 0x82000CEC whose Retain, Clone and Release slots agree with the linked singleton at 0x82BD5710 and vtable 0x82041118. codegen.cpp lines 70-73 declare the singleton and place it in kTypeHandlers. Decorated symbol ??__FAttrib_RefSpec_singleton@Attrib@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on codegen-80e7cda3.obj at 0x82B6CCE0."
+    },
+    "0x82C74AA0": {
+      "exported_name": "sub_82C74AA0",
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "symbol": "`dynamic atexit destructor for 'msPostFx''",
+      "size": 16,
+      "evidence": "The independently identified msPostFx initializer at 0x82C4F8D8 materializes 0x82C74AA0 at 0x82C4F8F4 and calls atexit at 0x82C4F8F8. Native initializer 0x82B619B8 registers the decorated callback. Both callback bodies use the same object as their initializer, ARTIST 0x82FAF0F0 and linked 0x8306DB20, and tail-call EA::Jobs::Job::~Job at ARTIST 0x82BCB1A8 and linked 0x828A0E68. Decorated symbol ??__FmsPostFx@@YAXXZ. XDK comparison is exact at 16 bytes. Native map and PE agree on brngraphicsunity-76932273.obj at 0x82B6E318."
+    },
+    "0x82C757B0": {
+      "exported_name": "sub_82C757B0",
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "symbol": "`dynamic atexit destructor for 'CgsSystem::HardwareInit::mJobManagerAllocator''",
+      "size": 64,
+      "evidence": "The independently identified mJobManagerAllocator initializer at 0x82C6F940 loads this callback at 0x82C6F978 and registers it with atexit at 0x82C6F97C. Native initializer 0x82B54E90 registers the decorated callback. Both callback bodies use the initializer's same allocator at ARTIST 0x82F34160 and linked 0x82BD50CC, call EA::Allocator::GeneralAllocator::~GeneralAllocator at ARTIST 0x82B511A8 and linked 0x82904B90, and install ICoreAllocator's base vtable at ARTIST 0x8200F5B4 and linked 0x8200BA50. The four vtable slots on each side point to the ICoreAllocator deleting destructor and three _purecall entries. Decorated symbol ??__F?mJobManagerAllocator@HardwareInit@CgsSystem@@0VHeapMallocCoreAllocator@CgsMemory@@A@@YAXXZ. XDK comparison is exact at 64 bytes. Native map and PE agree on cgssystemunity-f5c4a63b.obj at 0x82B6C9A0."
+    },
+    "0x82C75A30": {
+      "exported_name": "sub_82C75A30",
+      "tu": "src/SDKs/EATech/AptGlobals.cpp",
+      "symbol": "`dynamic atexit destructor for 'gAptActionInterpreter''",
+      "size": 12,
+      "evidence": "The initializer at 0x82C73888 loads this callback at 0x82C7388C and tail-branches to atexit at 0x82C73890. Its exact native counterpart at 0x82B6B758 registers the decorated callback. The callback materializes 0x8324E760, gAptActionInterpreter per AptGlobals.cpp line 109, then tail-branches to AptActionInterpreter::~AptActionInterpreter at 0x82AE3918. The linked callback supplies 0x830CB0A8 to the same destructor at 0x8286DCC8. Decorated symbol ??__FgAptActionInterpreter@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on aptglobals-930b5377.obj at 0x82B6F228."
+    },
+    "0x82C61FA8": {
+      "exported_name": "sub_82C61FA8",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_PanningAngle''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C61FB8 resolves to 'PanningAngle' at 0x820B8DA8 and 0x8205552C in the linked image. Branch 0x82C61FBC targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C61FC4 binds the static K_PanningAngle at 0x8300A6F0. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::ProcessUpdate at 0x826FC7C8 reads it at 0x826FC8AC in a unique aligned block of 234 instructions. Its linked counterpart at 0x827A06F0 has the matching COFF reference at 0x827A07D4 to the same 0x830C2A50. Decorated symbol ??__EK_PanningAngle@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1E88 and strict-link CRT slot 0x82BD19B8 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66A80."
+    },
+    "0x82C62218": {
+      "exported_name": "sub_82C62218",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_CutoffFreq''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C62228 resolves to 'CutoffFreq' at 0x820B8EE8 and 0x8205553C in the linked image. Branch 0x82C6222C targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C62234 binds the static K_CutoffFreq at 0x8300815C. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::ProcessUpdate at 0x826FC7C8 reads it at 0x826FCA2C in a unique aligned block of 234 instructions. Its linked counterpart at 0x827A06F0 has the matching COFF reference at 0x827A0954 to the same 0x830C090C. Decorated symbol ??__EK_CutoffFreq@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1EBC and strict-link CRT slot 0x82BD19E8 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66CC0."
+    },
+    "0x82C62248": {
+      "exported_name": "sub_82C62248",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_LoopSendName''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C62258 resolves to 'Send01' at 0x820AF630 and 0x82055360 in the linked image. Branch 0x82C6225C targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C62264 binds the static K_LoopSendName at 0x83005FD0. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::Attach at 0x826F14C0 reads it at 0x826F1E70 in a unique aligned block of 56 instructions. Its linked counterpart at 0x82796F88 has the matching COFF reference at 0x8279791C to the same 0x830BE920. Decorated symbol ??__EK_LoopSendName@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1EC0 and strict-link CRT slot 0x82BD19EC register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66CF0."
+    },
+    "0x82C62278": {
+      "exported_name": "sub_82C62278",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_ReverbSendName''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C62288 resolves to 'ReverbSend' at 0x820B719C and 0x82055354 in the linked image. Branch 0x82C6228C targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C62294 binds the static K_ReverbSendName at 0x83008174. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::ProcessUpdate at 0x826FC7C8 reads it at 0x826FCA14 in a unique aligned block of 234 instructions. Its linked counterpart at 0x827A06F0 has the matching COFF reference at 0x827A093C to the same 0x830C0920. Decorated symbol ??__EK_ReverbSendName@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1EC4 and strict-link CRT slot 0x82BD19F0 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66D20."
+    },
+    "0x82C622D8": {
+      "exported_name": "sub_82C622D8",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_LowShelfFreq''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C622E8 resolves to 'LowShelfFreq' at 0x820B8EF4 and 0x82055578 in the linked image. Branch 0x82C622EC targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C622F4 binds the static K_LowShelfFreq at 0x830060A0. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::ProcessUpdate at 0x826FC7C8 reads it at 0x826FC918 in a unique aligned block of 234 instructions. Its linked counterpart at 0x827A06F0 has the matching COFF reference at 0x827A0840 to the same 0x830BE940. Decorated symbol ??__EK_LowShelfFreq@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1ECC and strict-link CRT slot 0x82BD19F8 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66D80."
+    },
+    "0x82C623F8": {
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_PeakingQ''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C62408 resolves to 'PeakingQ' at 0x820B8F4C and 0x82055588 in the linked image. Branch 0x82C6240C targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C62414 binds the static K_PeakingQ at 0x82FFBDD4. The named reader BrnSound::Vehicles::Engines::DualGinsuEffect::ProcessUpdate at 0x826FC7C8 reads it at 0x826FC9F0 in a unique aligned block of 234 instructions. Its linked counterpart at 0x827A06F0 has the matching COFF reference at 0x827A0918 to the same 0x830BC828. Decorated symbol ??__EK_PeakingQ@Engines@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1EE4 and strict-link CRT slot 0x82BD1A10 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B66EA0."
+    },
+    "0x82C62B78": {
+      "exported_name": "sub_82C62B78",
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "symbol": "BrnSound::Vehicles::Environment::`dynamic initializer for 'K_MusicVoiceSpecName''",
+      "size": 48,
+      "evidence": "Literal operand 0x82C62B88 resolves to 'MusicVoiceSpec' at 0x820AF470 and 0x820F4D3C in the linked image. Branch 0x82C62B8C targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BDF0. Operand 0x82C62B94 binds the static K_MusicVoiceSpecName at 0x82FFBF70. The named reader BrnSound::Vehicles::Environment::CrashStreamEffect::UpdateParams at 0x826D0F20 reads it at 0x826D11C0 in a unique aligned block of 172 instructions. Its linked counterpart at 0x8277E5D0 has the matching COFF reference at 0x8277E870 to the same 0x830BC920. Decorated symbol ??__EK_MusicVoiceSpecName@Environment@Vehicles@BrnSound@@YAXXZ. ARTIST CRT slot 0x82CD1F9C and strict-link CRT slot 0x82BD1B20 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B67CE0."
+    },
+    "0x82C73888": {
+      "exported_name": "sub_82C73888",
+      "tu": "src/SDKs/EATech/AptGlobals.cpp",
+      "symbol": "`dynamic initializer for 'gAptActionInterpreter''",
+      "size": 12,
+      "evidence": "AptGlobals.cpp line 109 declares gAptActionInterpreter. The ARTIST initializer loads its independently identified callback at 0x82C7388C, then branches at 0x82C73890 to atexit (0x82C09120). The native COFF code uses ??__FgAptActionInterpreter@@YAXXZ and atexit relocations, which link to 0x82B6F228 and 0x829B3810. The callback's own operand and destructor identify gAptActionInterpreter at ARTIST 0x8324E760 and linked 0x830CB0A8 independently of the initializer's instruction shape. Decorated symbol ??__EgAptActionInterpreter@@YAXXZ. ARTIST CRT slot 0x82CD3BF4 and strict-link CRT slot 0x82BD2084 register the two bodies. XDK comparison is exact at 12 bytes. Native map and PE agree on aptglobals-930b5377.obj at 0x82B6B758."
+    },
+    "0x82C75960": {
+      "exported_name": "sub_82C75960",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "symbol": "`anonymous namespace'::`dynamic atexit destructor for 'gAptUpdateRenderMutex''",
+      "size": 12,
+      "evidence": "ARTIST callback registered at 0x82C737F8 by atexit call 0x82C737FC passes the mutex at 0x8324E7E0 to EA::Thread::Mutex::~Mutex at 0x82AD5078. AptRenderInitialize at 0x82AEDE90 independently materializes 0x8324E7E0 at 0x82AEDEAC before Mutex::Lock at 0x82AEDEB4. Native AptRenderInitialize at 0x8287BC70 binds gAptUpdateRenderMutex at 0x830CA7D0 at linked 0x8287BC8C before the Lock call at 0x8287BC94, confirming the same object as the native callback. AptInit.cpp lines 130 and 645 declare and use this specific mutex. Decorated symbol ??__FgAptUpdateRenderMutex@?A0xac9b4c75@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on bb_runtime.apt-1595d8e0.obj at 0x82B6F1A8. The cached object has a different SHA-256 from the pinned input, and both linked relocation targets were checked individually against the portable decorated map symbols and PE at 48bbde797."
+    },
+    "0x82C75970": {
+      "exported_name": "sub_82C75970",
+      "tu": "src/SDKs/EATech/AptGlobals.cpp",
+      "symbol": "`dynamic atexit destructor for 'gAptUnresolveMutex''",
+      "size": 12,
+      "evidence": "ARTIST callback registered at 0x82C73838 by atexit call 0x82C7383C supplies the mutex at 0x8324E728 to EA::Thread::Mutex::~Mutex at 0x82AD5078. AptRenderShutdown at 0x82B0C2F0 independently materializes 0x8324E728 at 0x82B0C340 before Mutex::Lock at 0x82B0C348. Native AptRenderShutdown at 0x82891D00 binds gAptUnresolveMutex at 0x830CAC50 at linked 0x82891D8C before the Lock call at 0x82891D94, confirming the same object as the native callback. AptGlobals.cpp line 370 declares this mutex. Decorated symbol ??__FgAptUnresolveMutex@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on aptglobals-930b5377.obj at 0x82B6F290."
+    },
+    "0x82289878": {
+      "symbol": "?Alloc@IInternalAllocator@BrnParticle@@UAAPAXIABUTagValuePair@EA@@@Z",
+      "tu": "src/GameSource/Effects/Particles/ParticleModule_InternalAllocator.cpp",
+      "exported_name": "sub_82289878",
+      "size": 12,
+      "evidence": "ParticleModule::Prepare installs the secondary IAllocator table at 0x82011E00. This first slot forwards to HeapMalloc::Malloc with alignment 16 and the heap at this+4, followed by Free adjustor 0x82289898. The primary three-argument Alloc at 0x82289810 instead loads this+8. The tagged overload is the distinct secondary-base implementation. Fresh XDK comparison of ?Alloc@IInternalAllocator@BrnParticle@@UAAPAXIABUTagValuePair@EA@@@Z matches all 12 bytes outside relocations. The 48bbde797 map selects particlemodule_internalallocator-18993f0e.obj at 0x82321AE8."
+    },
+    "0x8241C2B8": {
+      "symbol": "?Prepare@FlaptIconComponent@BrnGui@@UAAXPBUMovieClipRef@BrnFlapt@@@Z",
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "exported_name": "sub_8241C2B8",
+      "size": 8,
+      "evidence": "The FlaptIconComponent vtable slot at 0x8207163C between Construct and the FileRef overload dispatches the resolved MovieClipRef override. It adds 4 to this then tail-calls BrnFlaptComponent::Prepare at 0x8240E740, with no state-hash reset. The sibling 0x8241C250 takes the name and FileRef and is separately paired. Fresh XDK comparison of ?Prepare@FlaptIconComponent@BrnGui@@UAAXPBUMovieClipRef@BrnFlapt@@@Z matches all 8 bytes outside relocations. The 48bbde797 map selects brnguicomponentunity-0200de0e.obj at 0x82518118."
+    },
+    "0x825BDB88": {
+      "symbol": "??0physicsvehiclehandling@Gen@Attrib@@QAA@ABV012@@Z",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "exported_name": "sub_825BDB88",
+      "size": 168,
+      "evidence": "At 0x8262E06C VehiclePhysics::SetAttributes copy-constructs its by-value SetupAttribs argument from the object just constructed by 0x825BDAE0. It passes the result to 0x825F4CD8. VehicleManager does the same at 0x82616CB8. The unchecked base copy call at 0x825BDB98 targets 0x82802E60 between Instance(Collection*,void*) and GetClass. The Attrib instance copy declaration at attribinstance.cpp:37 and the generated physicsvehiclehandling.h copy constructor corroborate it. Fresh XDK comparison of ??0physicsvehiclehandling@Gen@Attrib@@QAA@ABV012@@Z matches all 168 bytes outside relocations. The 48bbde797 map selects brnphysicsunity2-64482b26.obj at 0x8267ED08."
+    },
+    "0x8268E120": {
+      "symbol": "??D?$Handle@UContent@Playback@CgsSound@@@Playback@CgsSound@@QAAAAUContent@12@XZ",
+      "tu": "src/GameShared/GameClasses/Sound/Playback/CgsFactory.cpp",
+      "exported_name": "sub_8268E120",
+      "size": 88,
+      "evidence": "Slot::Update passes this+8 at 0x82693BAC to dereference its mhContent handle (CgsVoice.h:473) and puts the result in r7 for the virtual update at slot +8. The mpObject assertion at 0x8268E140 names CgsHandle.h:305, selecting operator* rather than operator->. All three calls and both diagnostic strings agree. Fresh XDK comparison of ??D?$Handle@UContent@Playback@CgsSound@@@Playback@CgsSound@@QAAAAUContent@12@XZ matches all 88 bytes outside relocations. The 48bbde797 map selects cgsfactory-5b159b64.obj at 0x822C3A20."
     }
   },
   "native_leaf_functions": {
@@ -51502,6 +51895,461 @@
       "size": 32,
       "evidence": "ARTIST CRT slot 0x82CD3120 registers the 32-byte initializer. ARTIST loads the matching scalar 41000000 via lvxl immediately after 0x82C70814 materializes the address 0x820FEC58. Data operand 0x82C70824 names KV_LION_EMITTER_RADIUS at 0x83123740. The independently named cParticleRender::Render references that same address at 0x82914888 and its linked COFF relocation binds the same 0x830CF540 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with lion_unity-80dd0480.obj at 0x82B6BAA0 and CRT slot 0x82BD20B8. Instruction words and relocation operands match.",
       "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp"
+    },
+    "0x82C5BFB0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DOWNSHIFT_FACTOR''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16CC registers this 40-byte initializer. Its destination operand at 0x82C5BFC8 addresses 0x82FB8B90, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CDC88. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269E124 has the same KF_DOWNSHIFT_FACTOR COFF relocation as the initializer to 0x83072F30. The destination is the factor in the downshift gear control path. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:53. 0x82C5BFB8 reads 42480000 at 0x820138DC and linked 0x820D9F54. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKF_DOWNSHIFT_FACTOR@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64968 via slot 0x82BD16A8. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16CC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C0D8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_CURRENT_GEAR_CHANGE_TIME''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16E4 registers this 40-byte initializer. Its destination operand at 0x82C5C0F0 addresses 0x82FB8420, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CB2DC. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269B6D8 has the same KVF_MAX_CURRENT_GEAR_CHANGE_TIME COFF relocation as the initializer to 0x83072EB0. Engine::Update caps the current gear change timer with this vector. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:61. 0x82C5C0E0 reads 41200000 at 0x82004A20 and linked 0x82003B10. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MAX_CURRENT_GEAR_CHANGE_TIME@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64A90 via slot 0x82BD16C0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16E4",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C100": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_UPDATEENGINE_STOP_GAS''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16E8 registers this 40-byte initializer. Its destination operand at 0x82C5C118 addresses 0x82FB8AA0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBDF4. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C214 has the same KVF_UPDATEENGINE_STOP_GAS COFF relocation as the initializer to 0x83072EF0. The reader uses this 0.1 threshold on the stop-gas path, independently of the brake-lock and reverse-gas thresholds. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:62. 0x82C5C108 reads 3dcccccd at 0x82004014 and linked 0x82018724. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_UPDATEENGINE_STOP_GAS@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64AB8 via slot 0x82BD16C4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16E8",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C128": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_UPDATEENGINE_BRAKING_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16EC registers this 40-byte initializer. Its destination operand at 0x82C5C140 addresses 0x82FB83D0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBE3C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C240 has the same KVF_UPDATEENGINE_BRAKING_THRESHOLD COFF relocation as the initializer to 0x83072E60. Engine::Update uses the loaded 0.95 threshold in its braking control. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:63. 0x82C5C130 reads 3f733333 at 0x82004FDC and linked 0x82041788. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_UPDATEENGINE_BRAKING_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64AE0 via slot 0x82BD16C8. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16EC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C178": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_UPDATEENGINE_HANDBRAKE_MAX_SPEED''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16F4 registers this 40-byte initializer. Its destination operand at 0x82C5C190 addresses 0x82FB90B0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBE24. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C228 has the same KVF_UPDATEENGINE_HANDBRAKE_MAX_SPEED COFF relocation as the initializer to 0x83072F70. Engine::Update uses the 5.0 vector in the handbrake speed test. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:65. 0x82C5C180 reads 40a00000 at 0x8200426C and linked 0x82018728. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_UPDATEENGINE_HANDBRAKE_MAX_SPEED@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64B30 via slot 0x82BD16D0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16F4",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C1A0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD16F8 registers this 40-byte initializer. Its destination operand at 0x82C5C1B8 addresses 0x82FB83E0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CC77C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269CC18 has the same KVF_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD COFF relocation as the initializer to 0x83072E70. The store splats 8.0 and feeds the independently named reciprocal initializer and first-gear lock test. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:66. 0x82C5C1A8 reads 41000000 at 0x82004C88 and linked 0x820D81A0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64B58 via slot 0x82BD16D4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16F8",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C208": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_STEERING_LOCK_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1700 registers this 40-byte initializer. Its destination operand at 0x82C5C220 addresses 0x82FB8860, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CC99C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269CE0C has the same KVF_STEERING_LOCK_THRESHOLD COFF relocation as the initializer to 0x83072EE0. Engine::Update tests steering against the loaded 0.2 vector. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:69. 0x82C5C210 reads 3e4ccccd at 0x82004744 and linked 0x82003D30. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_STEERING_LOCK_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64BC0 via slot 0x82BD16DC. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1700",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C230": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BRAKE_LOCK_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1704 registers this 40-byte initializer. Its destination operand at 0x82C5C248 addresses 0x82FB9130, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CC984. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269CDF4 has the same KVF_BRAKE_LOCK_THRESHOLD COFF relocation as the initializer to 0x83072FA0. The reader uses this 0.1 threshold for brake locking, independently of the stop-gas and reverse-gas thresholds. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:70. 0x82C5C238 reads 3dcccccd at 0x82004014 and linked 0x82018724. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_BRAKE_LOCK_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64BE8 via slot 0x82BD16E0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1704",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C258": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURN_CLUTCH_IF_NOT_GOING_FORWARDS''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1708 registers this 40-byte initializer. Its destination operand at 0x82C5C270 addresses 0x82FB8B70, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CCA0C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269CE7C has the same KVF_BURN_CLUTCH_IF_NOT_GOING_FORWARDS COFF relocation as the initializer to 0x83072F20. The reader selects this 0.9 fallback instead of the speed-dependent clutch burn expression. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:71. 0x82C5C260 reads 3f666666 at 0x82005450 and linked 0x820D7F64. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_BURN_CLUTCH_IF_NOT_GOING_FORWARDS@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64C10 via slot 0x82BD16E4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1708",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C280": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_REVERSING_POWER_THROUGH_THESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD170C registers this 40-byte initializer. Its destination operand at 0x82C5C298 addresses 0x82FB9340, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CE7A8. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269EC68 has the same KVF_REVERSING_POWER_THROUGH_THESHOLD COFF relocation as the initializer to 0x830733A0. Engine::Update uses the -5.0 vector in its reverse-speed test. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:72. 0x82C5C288 reads c0a00000 at 0x82094774 and linked 0x820DC91C. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_REVERSING_POWER_THROUGH_THESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64C38 via slot 0x82BD16E8. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD170C",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C2A8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_START_REVERSING_BRAKE_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1710 registers this 40-byte initializer. Its destination operand at 0x82C5C2C0 addresses 0x82FB8410, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CE828. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269EC7C has the same KVF_START_REVERSING_BRAKE_THRESHOLD COFF relocation as the initializer to 0x83072E90. Engine::Update uses the 0.6 brake threshold when considering the transition to reverse. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:73. 0x82C5C2B0 reads 3f19999a at 0x82004D00 and linked 0x8204191C. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_START_REVERSING_BRAKE_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64C60 via slot 0x82BD16EC. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1710",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C2D0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_START_REVERSING_GASBRAKE_THRESHOLD''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1714 registers this 40-byte initializer. Its destination operand at 0x82C5C2E8 addresses 0x82FB8400, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CE7D0. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269EC44 has the same KVF_START_REVERSING_GASBRAKE_THRESHOLD COFF relocation as the initializer to 0x83072E80. The reader uses this 0.1 threshold for the reverse-gas/brake decision, independently of the other 0.1 thresholds. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:74. 0x82C5C2D8 reads 3dcccccd at 0x82004014 and linked 0x82018724. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_START_REVERSING_GASBRAKE_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64C88 via slot 0x82BD16F0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1714",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5C1C8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_RECIP_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD16FC registers this 64-byte initializer. Its destination operand at 0x82C5C1EC addresses 0x82FB92E0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CC9E8. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269CE58 has the same KVF_RECIP_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD COFF relocation as the initializer to 0x83073390. The initializer computes the reciprocal of the already identified 8.0 vector splat. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:68. 0x82C5C1D0 reads separately attested KVF_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD at 0x82FB83E0 and linked 0x83072E70. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_RECIP_LOW_SPEED_FIRST_GEAR_LOCK_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64B80 via slot 0x82BD16D8. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16FC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E710": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'K_DEFAULT_GRAVITY''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD19A8 registers this 64-byte initializer. Its destination operand at 0x82C5E740 addresses 0x82FB93F0, the same object independently referenced by BrnPhysics::Props::PropManager::ReadUpdatedBodies (0x82632918) at 0x82632AD4. The linked reader from brnphysicsunity2-64482b26.obj at 0x826EEA44 has the same ?K_DEFAULT_GRAVITY@Props@BrnPhysics@@3VVector3@vpu@math@rw@@B COFF relocation as the initializer to 0x83073490. The vector is (0, -9.8, 0), read in the unregistered-prop free-fall path. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:302. 0x82C5E71C reads 00000000 at 0x82001CC0 and linked 0x82003000. 0x82C5E72C reads c11ccccd at 0x82013FC8 and linked 0x820E4A50. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_DEFAULT_GRAVITY@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65868 via slot 0x82BD17E0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19A8",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E750": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_PROP_PADDING''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD19AC registers this 40-byte initializer. Its destination operand at 0x82C5E768 addresses 0x82FB94F0, the same object independently referenced by BrnPhysics::Props::PropManager::DoPartWorldContactGeneration (0x82611B70) at 0x82611E2C. The linked reader from brnphysicsunity2-64482b26.obj at 0x826D9DDC has the same ?KVF_MAX_PROP_PADDING@Props@BrnPhysics@@3VVecFloat@vpu@math@rw@@B COFF relocation as the initializer to 0x83073570. The 0.3 vector caps contact-generation padding. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:345. 0x82C5E758 reads 3e99999a at 0x82004740 and linked 0x8202D88C. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MAX_PROP_PADDING@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B659F0 via slot 0x82BD1800. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19AC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E7F0": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'K_PROP_EXTRA_COM_OFFSET''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD19BC registers this 64-byte initializer. Its destination operand at 0x82C5E820 addresses 0x82FB93C0, the same object independently referenced by BrnPhysics::Props::PropManager::AddPropToSim (0x826274D8) at 0x82627718. The linked reader from brnphysicsunity2-64482b26.obj at 0x826DB43C has the same ?K_PROP_EXTRA_COM_OFFSET@Props@BrnPhysics@@3VVector3@vpu@math@rw@@B COFF relocation as the initializer to 0x83073460. The vector is (0, 0, -0.2), passed to the centre-of-mass transform. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:305. 0x82C5E7FC reads 00000000 at 0x82001CC0 and linked 0x82003000. 0x82C5E80C reads be4ccccd at 0x82020A84 and linked 0x820719F4. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_PROP_EXTRA_COM_OFFSET@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B658A8 via slot 0x82BD17E4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19BC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E8E8": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_PROP_SPEED_MPS''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD19D4 registers this 40-byte initializer. Its destination operand at 0x82C5E900 addresses 0x82FB9470, the same object independently referenced by BrnPhysics::Props::PropManager::ApplyPropRaceCarCollisionImpulse (0x825E3560) at 0x825E35D4. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B6110 has the same ?KVF_MAX_PROP_SPEED_MPS@Props@BrnPhysics@@3VVecFloat@vpu@math@rw@@A COFF relocation as the initializer to 0x83073500. The contact response clamps prop speed using this 10 m/s vector. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:392. 0x82C5E8F0 reads 41200000 at 0x82004A20 and linked 0x82003B10. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MAX_PROP_SPEED_MPS@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65B08 via slot 0x82BD181C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19D4",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E910": {
+      "symbol": "BrnPhysics::Props::`anonymous namespace'::`dynamic initializer for 'KVF_ROTATION_FACTOR''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD19D8 registers this 40-byte initializer. Its destination operand at 0x82C5E928 addresses 0x82FB9480, the same object independently referenced by BrnPhysics::Props::PropManager::HandleContactWithLeanProp (0x8260FB60) at 0x8260FEB0. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B6534 has the same KVF_ROTATION_FACTOR COFF relocation as the initializer to 0x83073440. HandleContactWithLeanProp multiplies by the loaded 0.07 factor before clamping the lean angle. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:2161. 0x82C5E918 reads 3d8f5c29 at 0x8200D528 and linked 0x82022710. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_ROTATION_FACTOR@?A0xe8c9c1df@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65B30 via slot 0x82BD1820. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19D8",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E938": {
+      "symbol": "BrnPhysics::Props::`anonymous namespace'::`dynamic initializer for 'KVF_MAX_ROTATION''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD19DC registers this 40-byte initializer. Its destination operand at 0x82C5E950 addresses 0x82FB9410, the same object independently referenced by BrnPhysics::Props::PropManager::HandleContactWithLeanProp (0x8260FB60) at 0x8260FED4. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B6564 has the same KVF_MAX_ROTATION COFF relocation as the initializer to 0x83073420. HandleContactWithLeanProp takes the vector minimum with the loaded 0.05 before applying rotation. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:2162. 0x82C5E940 reads 3d4ccccd at 0x820047C8 and linked 0x82003CBC. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MAX_ROTATION@?A0xe8c9c1df@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65B58 via slot 0x82BD1824. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19DC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5E960": {
+      "symbol": "BrnPhysics::Props::`anonymous namespace'::`dynamic initializer for 'KVF_PENETRATION_RESOLUTION_FACTOR''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD19E0 registers this 40-byte initializer. Its destination operand at 0x82C5E978 addresses 0x82FB9430, the same object independently referenced by BrnPhysics::Props::PropManager::HandleContactWithLeanProp (0x8260FB60) at 0x8260FCE4. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B63D4 has the same KVF_PENETRATION_RESOLUTION_FACTOR COFF relocation as the initializer to 0x83073430. HandleContactWithLeanProp uses the 0.5 vector to scale penetration depth at 0x8260FCF8, separate from the momentum vector. The declaration is in src/GameSource/Physics/PropManager/BrnPropManager.cpp:2163. 0x82C5E968 reads 3f000000 at 0x82001DA0 and linked 0x82003888. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_PENETRATION_RESOLUTION_FACTOR@?A0xe8c9c1df@Props@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65B80 via slot 0x82BD1828. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD19E0",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D430": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_DOUBLE_BOUNCE_DAMP''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD18A4 registers this 40-byte initializer. Its destination operand at 0x82C5D448 addresses 0x82FB82F0, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::ApplyCarCarImpulse (0x82624C08) at 0x82624E54. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B134C has the same KVF_DOUBLE_BOUNCE_DAMP COFF relocation as the initializer to 0x83073830. ApplyCarCarImpulse uses the 30.0 splat to scale its secondary impulse. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject.cpp:38. 0x82C5D438 reads 41f00000 at 0x82004F5C and linked 0x820D98F8. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_DOUBLE_BOUNCE_DAMP@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64F60 via slot 0x82BD1730. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD18A4",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D980": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_SKINNING_CLAMP_MARGIN''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD1920 registers this 64-byte initializer. Its destination operand at 0x82C5D9B0 addresses 0x82FB9550, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::UpdateSkinningOffsets (0x825DFA90) at 0x825DFAA4. The linked reader from brnphysicsunity2-64482b26.obj at 0x826B1380 has the same KVF_SKINNING_CLAMP_MARGIN COFF relocation as the initializer to 0x830738D0. UpdateSkinningOffsets subtracts and adds this (0.1, 0, 0) vector to the clamp bounds. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp:192. 0x82C5D98C reads 3dcccccd at 0x82004014 and linked 0x82018724. 0x82C5D998 reads 00000000 at 0x82001CC0 and linked 0x82003000. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_SKINNING_CLAMP_MARGIN@?A0xe8c9c1df@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B651A8 via slot 0x82BD1754. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1920",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D9C0": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MAX_TWIST_ANGLE''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1924 registers this 40-byte initializer. Its destination operand at 0x82C5D9D8 addresses 0x82FB9740, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::UpdateWheels (0x826254C0) at 0x826255DC. The linked reader from brnphysicsunity2-64482b26.obj at 0x826EC348 has the same KVF_MAX_TWIST_ANGLE COFF relocation as the initializer to 0x83073790. UpdateWheels multiplies a sampled random vector by the loaded 1.57 angle. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp:1669. 0x82C5D9C8 reads 3fc8f5c3 at 0x8209D73C and linked 0x820E4A40. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MAX_TWIST_ANGLE@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B651E8 via slot 0x82BD1758. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1924",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D9E8": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MIN_SPEED_FOR_WHEEL_DETACH''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1928 registers this 40-byte initializer. Its destination operand at 0x82C5DA00 addresses 0x82FB9530, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::UpdateWheels (0x826254C0) at 0x82625600. The linked reader from brnphysicsunity2-64482b26.obj at 0x826EC33C has the same KVF_MIN_SPEED_FOR_WHEEL_DETACH COFF relocation as the initializer to 0x830735C0. UpdateWheels compares speed against the loaded 8.9408 before detaching wheels. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp:1670. 0x82C5D9F0 reads 410f0d84 at 0x8209D740 and linked 0x820D7E20. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_MIN_SPEED_FOR_WHEEL_DETACH@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65210 via slot 0x82BD175C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1928",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5DDF0": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'kvfMass''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1984 registers this 40-byte initializer. Its destination operand at 0x82C5DE08 addresses 0x82FB9610, the same object independently referenced by BrnPhysics::Deformation::PhysicalWheel::AddToSim (0x8260C7B8) at 0x8260C804. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269B0F0 has the same kvfMass COFF relocation as the initializer to 0x83073700. AddToSim uses the 10.0 vector for the wheel mass. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnPhysicalWheel.cpp:393. 0x82C5DDF8 reads 41200000 at 0x82004A20 and linked 0x82003B10. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkvfMass@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64650 via slot 0x82BD166C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1984",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5DE18": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'kvfOneOverTwelve''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1988 registers this 40-byte initializer. Its destination operand at 0x82C5DE30 addresses 0x82FB9640, the same object independently referenced by BrnPhysics::Deformation::PhysicalWheel::AddToSim (0x8260C7B8) at 0x8260C8D0. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269B148 has the same kvfOneOverTwelve COFF relocation as the initializer to 0x83073740. AddToSim uses the 1/12 vector in the inertia calculation. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnPhysicalWheel.cpp:394. 0x82C5DE20 reads 3daaaaab at 0x82094724 and linked 0x820D80E4. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkvfOneOverTwelve@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64678 via slot 0x82BD1670. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1988",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5DE40": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'kvfOneOverFour''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD198C registers this 40-byte initializer. Its destination operand at 0x82C5DE58 addresses 0x82FB9510, the same object independently referenced by BrnPhysics::Deformation::PhysicalWheel::AddToSim (0x8260C7B8) at 0x8260C8A0. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269B0D8 has the same kvfOneOverFour COFF relocation as the initializer to 0x830735A0. AddToSim uses the 0.25 vector in the inertia calculation. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnPhysicalWheel.cpp:395. 0x82C5DE48 reads 3e800000 at 0x8208F834 and linked 0x82003890. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkvfOneOverFour@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B646A0 via slot 0x82BD1674. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD198C",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5DE68": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'kvfInnerRadiusProportion''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1990 registers this 40-byte initializer. Its destination operand at 0x82C5DE80 addresses 0x82FB9710, the same object independently referenced by BrnPhysics::Deformation::PhysicalWheel::AddToSim (0x8260C7B8) at 0x8260C7D8. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269B0A0 has the same kvfInnerRadiusProportion COFF relocation as the initializer to 0x83073770. AddToSim scales the wheel radius by this 0.98 vector. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnPhysicalWheel.cpp:396. 0x82C5DE70 reads 3f7ae148 at 0x82020A90 and linked 0x8204FA48. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkvfInnerRadiusProportion@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B646C8 via slot 0x82BD1678. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1990",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C4AED0": {
+      "symbol": "BrnParticle::Native::`anonymous namespace'::`dynamic initializer for 'kTrailHeightAdjustment''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD0338 registers this 64-byte initializer. Its destination operand at 0x82C4AF00 addresses 0x82FAC1E0, the same object independently referenced by BrnParticle::Native::TrailEmitter::AddTrailSegment (0x8227A9E0) at 0x8227AA18. The linked reader from brneffectsunity-0027f642.obj at 0x823CEDE0 has the same kTrailHeightAdjustment COFF relocation as the initializer to 0x8306C270. AddTrailSegment adds the 0.03 Y component before writing the trail vertex. The declaration is in src/GameSource/Effects/Particles/Native/BrnTrailSystem.cpp:57. 0x82C4AEDC reads 00000000 at 0x82001CC0 and linked 0x82003000. 0x82C4AEEC reads 3cf5c28f at 0x8200E00C and linked 0x820627D4. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkTrailHeightAdjustment@?A0xfc26b036@Native@BrnParticle@@YAXXZ from brneffectsunity-0027f642.obj at 0x82B5FF70 via slot 0x82BD1280. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0338",
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp"
+    },
+    "0x82C4C058": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_CAR_SELECT_DROP_WORLD_RIGHT''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD0498 registers this 64-byte initializer. Its destination operand at 0x82C4C088 addresses 0x82FAD4E0, the same object independently referenced by BrnWorld::PlaceOnTrackManager::GetValuesForCarSelect (0x822D3470) at 0x822D368C. The linked reader from brnentitymoduleunity-8ab76639.obj at 0x8241C41C has the same K_CAR_SELECT_DROP_WORLD_RIGHT COFF relocation as the initializer to 0x8306C3F0. GetValuesForCarSelect uses this (1, 0, 0) vector as the right axis for the cross product with the reset normal. The declaration is in src/GameSource/World/BrnPlaceOnTrackManager.cpp:84. 0x82C4C064 reads 3f800000 at 0x82001C98 and linked 0x82000F44. 0x82C4C070 reads 00000000 at 0x82001CC0 and linked 0x82003000. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_CAR_SELECT_DROP_WORLD_RIGHT@BrnWorld@@YAXXZ from brnentitymoduleunity-8ab76639.obj at 0x82B60580 via slot 0x82BD12D0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0498",
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp"
+    },
+    "0x82C53A10": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'K_MAP_LONG_DISPLAY_RECT''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD0D24 registers this 60-byte initializer. Its destination operand at 0x82C53A3C addresses 0x82FB4340, the same object independently referenced by BrnGui::OnlineSelectRoute::CalculateZoomFactor (0x8248F398) at 0x8248F484. The linked reader from brnguionlinescreenunity-200fa162.obj at 0x8258329C has the same K_MAP_LONG_DISPLAY_RECT COFF relocation as the initializer to 0x83071620. CalculateZoomFactor consumes the (591, 411) rectangle in the long-display branch. The declaration is in src/GameSource/Gui/Flow/Screen/States/BrnOnlineSelectRoute.cpp:83. 0x82C53A1C reads 4413c000 at 0x82054384 and linked 0x820A280C. 0x82C53A28 reads 43cd8000 at 0x820638D8 and linked 0x820B01EC. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_MAP_LONG_DISPLAY_RECT@?A0xda3f7369@BrnGui@@YAXXZ from brnguionlinescreenunity-200fa162.obj at 0x82B630E8 via slot 0x82BD14F4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0D24",
+      "tu": "src/GameSource/Unity/BrnGuiOnlineScreenUnity.cpp"
+    },
+    "0x82C5B808": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_RESET_ON_WATER_HEIGHT''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1624 registers this 40-byte initializer. Its destination operand at 0x82C5B820 addresses 0x82FB92D0, the same object independently referenced by BrnPhysics::Vehicle::PhysicalTrafficManager::CheckForTrafficHittingWater (0x8261DDF0) at 0x8261DF64. The linked reader from brnphysicsunity2-64482b26.obj at 0x826F237C has the same ?KVF_RESET_ON_WATER_HEIGHT@Vehicle@BrnPhysics@@3VVecFloat@vpu@math@rw@@B COFF relocation as the initializer to 0x83072FE0. CheckForTrafficHittingWater subtracts the 0.25 height threshold in the vehicle reset test. The declaration is in src/GameSource/Physics/VehicleManager/BrnVehicleManager.cpp:2992. 0x82C5B810 reads 3e800000 at 0x8208F834 and linked 0x82003890. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_RESET_ON_WATER_HEIGHT@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64628 via slot 0x82BD1668. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1624",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C4C180": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_WORLD_Y_AXIS''",
+      "size": 28,
+      "evidence": "ARTIST CRT slot 0x82CD04AC registers this 28-byte initializer. Its destination operand at 0x82C4C190 addresses 0x82FAD920, the same object independently referenced by BrnWorld::CrashPlayManager::UpdateTrafficStomp (0x822F9020) at 0x822F9118. The linked reader from brnentitymoduleunity-8ab76639.obj at 0x82431588 has the same K_WORLD_Y_AXIS COFF relocation as the initializer to 0x8306C5B0. CRT initializes the traffic-stomp direction bias by copying the full (0,1,0,0) rw::math Y-axis vector. The declaration is in src/GameSource/World/EntityModules/RaceCarEntityModule/CrashPlay/BrnCrashPlayManager.cpp:103. 0x82C4C184 loads ?gJVector@detail@vpu@math@rw@@3U__vector4@@B with bits 000000003f8000000000000000000000 from 0x82181510 and linked 0x82133820. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_WORLD_Y_AXIS@BrnWorld@@YAXXZ from brnentitymoduleunity-8ab76639.obj at 0x82B60688 via slot 0x82BD12E0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD04AC",
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp"
+    },
+    "0x82C4B3D8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KV_DISTRICT_MAP_WORLD_ORIGIN''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD03B0 registers this 60-byte initializer. Its destination operand at 0x82C4B404 addresses 0x82FAD520, the same object independently referenced by BrnWorld::RaceCarEntityModule::Prepare (0x82303E78) at 0x82303F98. The linked reader from brnentitymoduleunity-8ab76639.obj at 0x824351C8 has the same KV_DISTRICT_MAP_WORLD_ORIGIN COFF relocation as the initializer to 0x8306C510. RaceCarEntityModule::Prepare passes this exact vector operand into Construct for its district map. The original source address distinguishes this copy from the scoring and stunt maps. The declaration is in src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule.cpp:125. 0x82C4B3E4 reads c5838000 at 0x8200D4EC and linked 0x820719E4. 0x82C4B3F0 reads c5706000 at 0x8200D4E8 and linked 0x820719E0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV_DISTRICT_MAP_WORLD_ORIGIN@BrnWorld@@YAXXZ from brnentitymoduleunity-8ab76639.obj at 0x82B60148 via slot 0x82BD12AC. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD03B0",
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp"
+    },
+    "0x82C4B418": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KV_DISTRICT_MAP_WORLD_SIZE''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD03B4 registers this 60-byte initializer. Its destination operand at 0x82C4B444 addresses 0x82FAD8E0, the same object independently referenced by BrnWorld::RaceCarEntityModule::Prepare (0x82303E78) at 0x82303F88. The linked reader from brnentitymoduleunity-8ab76639.obj at 0x824351B8 has the same KV_DISTRICT_MAP_WORLD_SIZE COFF relocation as the initializer to 0x8306C410. RaceCarEntityModule::Prepare passes this exact vector operand into Construct for its district map. The original source address distinguishes this copy from the scoring and stunt maps. The declaration is in src/GameSource/World/EntityModules/RaceCarEntityModule/BrnRaceCarEntityModule.cpp:126. 0x82C4B424 reads 46013800 at 0x8200D4F4 and linked 0x820719EC. 0x82C4B430 reads 45bea800 at 0x8200D4F0 and linked 0x820719E8. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV_DISTRICT_MAP_WORLD_SIZE@BrnWorld@@YAXXZ from brnentitymoduleunity-8ab76639.obj at 0x82B60188 via slot 0x82BD12B0. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD03B4",
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp"
+    },
+    "0x82C4C2E0": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'KV2_DISTRICT_MAP_WORLD_ORIGIN''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD04CC registers this 60-byte initializer. Its destination operand at 0x82C4C30C addresses 0x82FADAA0, the same object independently referenced by BrnGameState::StreetManager::SetupParRivals (0x8233F560) at 0x8233F5D0. The linked reader from brngamestatescoringandmodesunity-5d3f6b44.obj at 0x82469124 has the same KV2_DISTRICT_MAP_WORLD_ORIGIN COFF relocation as the initializer to 0x8306C650. StreetManager::SetupParRivals passes this vector into its district map setup. The original source address distinguishes this copy from other district maps. The declaration is in src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp:2855. 0x82C4C2EC reads c5838000 at 0x8200D4EC and linked 0x820719E4. 0x82C4C2F8 reads c5706000 at 0x8200D4E8 and linked 0x820719E0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV2_DISTRICT_MAP_WORLD_ORIGIN@?A0xc07ac5e5@@YAXXZ from brngamestatescoringandmodesunity-5d3f6b44.obj at 0x82B60850 via slot 0x82BD130C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD04CC",
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp"
+    },
+    "0x82C4C320": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'KV2_DISTRICT_MAP_WORLD_SIZE''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD04D0 registers this 60-byte initializer. Its destination operand at 0x82C4C34C addresses 0x82FADD60, the same object independently referenced by BrnGameState::StreetManager::SetupParRivals (0x8233F560) at 0x8233F5C4. The linked reader from brngamestatescoringandmodesunity-5d3f6b44.obj at 0x82469118 has the same KV2_DISTRICT_MAP_WORLD_SIZE COFF relocation as the initializer to 0x8306C660. StreetManager::SetupParRivals passes this vector into its district map setup. The original source address distinguishes this copy from other district maps. The declaration is in src/GameSource/GameState/StreetData/BrnGameStateStreetManager.cpp:2856. 0x82C4C32C reads 46013800 at 0x8200D4F4 and linked 0x820719EC. 0x82C4C338 reads 45bea800 at 0x8200D4F0 and linked 0x820719E8. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV2_DISTRICT_MAP_WORLD_SIZE@?A0xc07ac5e5@@YAXXZ from brngamestatescoringandmodesunity-5d3f6b44.obj at 0x82B60890 via slot 0x82BD1310. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD04D0",
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp"
+    },
+    "0x82C4D730": {
+      "symbol": "BrnGameState::`dynamic initializer for 'KF_DRIVE_THRU_JUST_ARMED_BOUND''",
+      "size": 32,
+      "evidence": "ARTIST CRT slot 0x82CD0678 registers this 32-byte initializer. Its destination operand at 0x82C4D748 addresses 0x82FADEC8, the same object independently referenced by BrnGameState::DriveThruManager::HandleDriveThru (0x8239B010) at 0x8239B698. The linked reader from brngamestateunity-ba6ee822.obj at 0x824C3AF8 has the same KF_DRIVE_THRU_JUST_ARMED_BOUND COFF relocation as the initializer to 0x8306C740. The initializer subtracts the 1.0 slo-mo deactivation time from the closed-message time. HandleDriveThru compares its timer against the result. The declaration is in src/GameSource/GameState/Offences/BrnDriveThruManager.cpp:64. 0x82C4D73C reads 3f800000 at 0x82001C98 and linked 0x82000F44. 0x82C4D734 loads KF_DRIVE_THRU_CLOSED_MESSAGE_TIME with bits 40066666 from 0x82CDBD90 and linked 0x82E276C4. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKF_DRIVE_THRU_JUST_ARMED_BOUND@BrnGameState@@YAXXZ from brngamestateunity-ba6ee822.obj at 0x82B60AB0 via slot 0x82BD133C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0678",
+      "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp"
+    },
+    "0x82C4D820": {
+      "symbol": "BrnGameState::`anonymous namespace'::`dynamic initializer for 'KF_LEADER_SPLIT_SPEED''",
+      "size": 32,
+      "evidence": "ARTIST CRT slot 0x82CD0694 registers this 32-byte initializer. Its destination operand at 0x82C4D838 addresses 0x82FADF1C, the same object independently referenced by BrnGameState::HUDMessageLogic::GenerateLeaderMessages (0x82394110) at 0x823941F0. The linked reader from brngamestateunity-ba6ee822.obj at 0x824AFB28 has the same KF_LEADER_SPLIT_SPEED COFF relocation as the initializer to 0x8306C7A0. The initializer converts 160 mph to m/s. GenerateLeaderMessages divides the distance separation by this value. The declaration is in src/GameSource/GameState/ModeManager/Hud/BrnHUDMessageLogic.cpp:75. 0x82C4D82C reads 43200000 at 0x82020A70 and linked 0x8207BF90. 0x82C4D824 loads ?KF_MPH_TO_MPS@CgsCore@@3MB with bits 3ee4e26d from 0x82F31928 and linked 0x82BD22D0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKF_LEADER_SPLIT_SPEED@?A0xa9be167e@BrnGameState@@YAXXZ from brngamestateunity-ba6ee822.obj at 0x82B60C20 via slot 0x82BD1360. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0694",
+      "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp"
+    },
+    "0x82C4D6B0": {
+      "symbol": "BrnGameState::`dynamic initializer for 'K_INVITE_MANAGER_PREPARE_INVITE_TEXT_POS''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD0670 registers this 60-byte initializer. Its destination operand at 0x82C4D6DC addresses 0x82FADF00, the same object independently referenced by BrnGameState::GameStateInviteManager::Update (0x8239AE10) at 0x8239AEB0. The linked reader from brngamestateunity-ba6ee822.obj at 0x824ABCB0 has the same K_INVITE_MANAGER_PREPARE_INVITE_TEXT_POS COFF relocation as the initializer to 0x8306C700. GameStateInviteManager::Update uses the (614.8, 64.0) position for the prepare-invite debug text. Both source floats match, distinguishing the other invite-debug position. The declaration is in src/GameSource/GameState/InviteManager/BrnGameStateInviteManager.cpp:76. 0x82C4D6B8 loads KF_INVITE_MANAGER_PREPARE_INVITE_POS_X with bits 4419b33342800000 from 0x82CDBA38 and linked 0x8207BD3C. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_INVITE_MANAGER_PREPARE_INVITE_TEXT_POS@BrnGameState@@YAXXZ from brngamestateunity-ba6ee822.obj at 0x82B60A30 via slot 0x82BD1334. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0670",
+      "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp"
+    },
+    "0x82C587E8": {
+      "symbol": "BrnNetwork::`dynamic initializer for 'K_TRAFFIC_DIVERGED_TEXT_POS''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD12BC registers this 60-byte initializer. Its destination operand at 0x82C58814 addresses 0x82FB6D00, the same object independently referenced by BrnNetwork::TrafficManager::Update (0x8256D548) at 0x8256D6DC. The linked reader from brnnetworkmanagerunity-4593a042.obj at 0x8264352C has the same K_TRAFFIC_DIVERGED_TEXT_POS COFF relocation as the initializer to 0x83072860. TrafficManager::Update supplies this position to the diverged debug text. The two loaded float words distinguish the other traffic debug messages. The declaration is in src/GameSource/Network/Managers/BrnNetworkTrafficManager.cpp:74. 0x82C587F0 loads KF_TRAFFIC_DIVERGED_TEXT_POS_X with bits 437b4ccd431e0000 from 0x82F29990 and linked 0x820C7200. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_TRAFFIC_DIVERGED_TEXT_POS@BrnNetwork@@YAXXZ from brnnetworkmanagerunity-4593a042.obj at 0x82B64160 via slot 0x82BD15EC. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD12BC",
+      "tu": "src/GameSource/Unity/BrnNetworkManagerUnity.cpp"
+    },
+    "0x82C58868": {
+      "symbol": "BrnNetwork::`dynamic initializer for 'K_TRAFFIC_RESTART_PENDING_TEXT_POS''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD12C4 registers this 60-byte initializer. Its destination operand at 0x82C58894 addresses 0x82FB6C10, the same object independently referenced by BrnNetwork::TrafficManager::Update (0x8256D548) at 0x8256D820. The linked reader from brnnetworkmanagerunity-4593a042.obj at 0x826436BC has the same K_TRAFFIC_RESTART_PENDING_TEXT_POS COFF relocation as the initializer to 0x83072800. TrafficManager::Update supplies this position to the restart-pending debug text. The two loaded float words distinguish the other traffic debug messages. The declaration is in src/GameSource/Network/Managers/BrnNetworkTrafficManager.cpp:88. 0x82C58870 loads KF_TRAFFIC_RESTART_PENDING_TEXT_POS_X with bits 4406366743050000 from 0x82F299A8 and linked 0x820C7268. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_TRAFFIC_RESTART_PENDING_TEXT_POS@BrnNetwork@@YAXXZ from brnnetworkmanagerunity-4593a042.obj at 0x82B641E0 via slot 0x82BD15F4. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD12C4",
+      "tu": "src/GameSource/Unity/BrnNetworkManagerUnity.cpp"
+    },
+    "0x82C5B030": {
+      "symbol": "BrnPhysics::`dynamic initializer for 'kvfSixty''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1574 registers this 40-byte initializer. Its destination operand at 0x82C5B048 addresses 0x82FB9AF0, the same object independently referenced by BrnPhysics::ExternalPhysicsBody::DampPitchYawRoll (0x825BE210) at 0x825BE274. The linked reader from brnphysicsunity-6b62872f.obj at 0x826731C4 has the same kvfSixty COFF relocation as the initializer to 0x830729F0. DampPitchYawRoll scales the exponent using the 60 Hz splat, and the 0x82FB9AF0 operand is documented by the declaration. The declaration is in src/GameSource/Physics/PhysicsUtilities/ExternalPhysicsBody.cpp:54. 0x82C5B038 reads 42700000 at 0x82092BC4 and linked 0x820380E8. XDK .CRT$XCU and link 48bbde7971a2 register ??__EkvfSixty@BrnPhysics@@YAXXZ from brnphysicsunity-6b62872f.obj at 0x82B644D8 via slot 0x82BD1644. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1574",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity.cpp"
+    },
+    "0x82C5D700": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KV3P_CAR_SELECT_COMPRESSION_SCRATCH_RATIO''",
+      "size": 64,
+      "evidence": "ARTIST CRT slot 0x82CD18EC registers this 64-byte initializer. Its destination operand at 0x82C5D730 addresses 0x82FB9DB0, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::GetInitialCompressionScalesAndLimits (0x825DF6F8) at 0x825DF72C. The linked reader from brnphysicsunity2-64482b26.obj at 0x826902FC has the same KV3P_CAR_SELECT_COMPRESSION_SCRATCH_RATIO COFF relocation as the initializer to 0x830738C0. GetInitialCompressionScalesAndLimits selects (0.8, 0.7, 0.8, 0.75) for reset type 1. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Lifecycle.cpp:120. 0x82C5D704 reads 3f4ccccd at 0x8208F9C8 and linked 0x8204FA44. 0x82C5D714 reads 3f333333 at 0x82004C68 and linked 0x820D9F7C. 0x82C5D720 reads 3f400000 at 0x82004018 and linked 0x820038FC. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV3P_CAR_SELECT_COMPRESSION_SCRATCH_RATIO@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65288 via slot 0x82BD1768. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD18EC",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D740": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KV3P_EVENT_COMPRESSION_SCRATCH_RATIO''",
+      "size": 56,
+      "evidence": "ARTIST CRT slot 0x82CD18F0 registers this 56-byte initializer. Its destination operand at 0x82C5D768 addresses 0x82FB9540, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::GetInitialCompressionScalesAndLimits (0x825DF6F8) at 0x825DF738. The linked reader from brnphysicsunity2-64482b26.obj at 0x826902E8 has the same KV3P_EVENT_COMPRESSION_SCRATCH_RATIO COFF relocation as the initializer to 0x830735D0. GetInitialCompressionScalesAndLimits selects (1, 1, 1, 0.8) for reset type 0. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Lifecycle.cpp:119. 0x82C5D744 reads 3f800000 at 0x82001C98 and linked 0x82000F44. 0x82C5D758 reads 3f4ccccd at 0x8208F9C8 and linked 0x8204FA44. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV3P_EVENT_COMPRESSION_SCRATCH_RATIO@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65250 via slot 0x82BD1764. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD18F0",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D778": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KV3P_DEFAULT_COMPRESSION_SCRATCH_RATIO''",
+      "size": 48,
+      "evidence": "ARTIST CRT slot 0x82CD18F4 registers this 48-byte initializer. Its destination operand at 0x82C5D78C addresses 0x82FB9760, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::GetInitialCompressionScalesAndLimits (0x825DF6F8) at 0x825DF720. The linked reader from brnphysicsunity2-64482b26.obj at 0x82690308 has the same KV3P_DEFAULT_COMPRESSION_SCRATCH_RATIO COFF relocation as the initializer to 0x830737A0. GetInitialCompressionScalesAndLimits selects the zero vector on the default reset branch. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Lifecycle.cpp:121. 0x82C5D77C reads 00000000 at 0x82001CC0 and linked 0x82003000. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKV3P_DEFAULT_COMPRESSION_SCRATCH_RATIO@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B652C8 via slot 0x82BD176C. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD18F4",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5D818": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_DRIVE_TIME_DEFORMATION''",
+      "size": 40,
+      "evidence": "ARTIST CRT slot 0x82CD1900 registers this 40-byte initializer. Its destination operand at 0x82C5D830 addresses 0x82FB9520, the same object independently referenced by BrnPhysics::Deformation::DeformableObject::ApplySensorImpulse (0x826078B0) at 0x826079EC. The linked reader from brnphysicsunity2-64482b26.obj at 0x8268F70C has the same KVF_DRIVE_TIME_DEFORMATION COFF relocation as the initializer to 0x83073650. ApplySensorImpulse sets allowed compression and maximum absorption using the 0.2 driving vector. The declaration is in src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject_Update.cpp:149. 0x82C5D820 reads 3e4ccccd at 0x82004744 and linked 0x82003D30. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_DRIVE_TIME_DEFORMATION@?A0xe8c9c1df@Deformation@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B65180 via slot 0x82BD1750. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD1900",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C5FFB0": {
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mGlobalResourceAllocator''",
+      "size": 12,
+      "evidence": "ARTIST CRT slot 0x82CD1BC8 registers this initializer. The operand at 0x82C5FFB4 passes the callback 0x82C74F08 to atexit at 0x82C09120. The linked native operand selects ??__F?mGlobalResourceAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ at 0x82B6E7A8. The cleanup thunk restores the four-slot EA::Allocator::ICoreAllocator vtable 0x8200F5B4 on 0x82F2C848. Its store operand at 0x82C74F14 refers to the same allocator used by BrnResource::Allocators::ConstructGlobalResourceMemory at 0x82666D34. The corresponding COFF reader at 0x82718EB4 and linked cleanup thunk both bind ?mGlobalResourceAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A to 0x82E2DF40. The named initialization use is in src/GameSource/Resource/BrnResourceAllocator.cpp:736. The complete 20-byte callback instructions agree with their linked native provider after verifying the data or call operands. Link 48bbde7971a2 has ??__E?mGlobalResourceAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ from brnresourceunity-57a951fd.obj at 0x82B65F30 in CRT slot 0x82BD187C. The full 12-byte initializer compares exact.",
+      "crt_slot": "0x82CD1BC8",
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp"
+    },
+    "0x82C54D20": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'K_CRASHNAV_LONG_DISPLAY_RECT''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD0EC0 registers this 60-byte initializer. Its destination operand at 0x82C54D4C addresses 0x82FB4AC0, the same object independently referenced by BrnGui::CrashNavMap::CalculateEventZoomFactor (0x824BF4B0) at 0x824BF6D4. The linked reader from brnguiscreenunity-255077d3.obj at 0x825A7E30 has the same K_CRASHNAV_LONG_DISPLAY_RECT COFF relocation as the initializer to 0x830718B0. CalculateEventZoomFactor calculates the width and height in vectors then compares height > width with vcmpgtfp. at 0x824BF684. The comparison result is extracted at 0x824BF6B4 and the zero case takes the branch at 0x824BF6C0, selecting the long rectangle at 0x824BF6D4. The declaration is in src/GameSource/Gui/Flow/Screen/States/BrnCrashNavMap.cpp:2192. 0x82C54D2C reads 441f8000 at 0x8206B494 and linked 0x820B6F4C. 0x82C54D38 reads 43aee666 at 0x8206B490 and linked 0x820B6F48. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_CRASHNAV_LONG_DISPLAY_RECT@?A0x828e756d@BrnGui@@YAXXZ from brnguiscreenunity-255077d3.obj at 0x82B63458 via slot 0x82BD1540. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0EC0",
+      "tu": "src/GameSource/Unity/BrnGuiScreenUnity.cpp"
+    },
+    "0x82C54D60": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'K_CRASHNAV_TALL_DISPLAY_RECT''",
+      "size": 60,
+      "evidence": "ARTIST CRT slot 0x82CD0EC4 registers this 60-byte initializer. Its destination operand at 0x82C54D8C addresses 0x82FB4D10, the same object independently referenced by BrnGui::CrashNavMap::CalculateEventZoomFactor (0x824BF4B0) at 0x824BF6C8. The linked reader from brnguiscreenunity-255077d3.obj at 0x825A7E24 has the same K_CRASHNAV_TALL_DISPLAY_RECT COFF relocation as the initializer to 0x830718A0. CalculateEventZoomFactor compares height > width with vcmpgtfp. at 0x824BF684 and extracts the comparison result at 0x824BF6B4. A true comparison falls through the branch at 0x824BF6C0 and selects the tall rectangle at 0x824BF6C8. The declaration is in src/GameSource/Gui/Flow/Screen/States/BrnCrashNavMap.cpp:2193. 0x82C54D6C reads 441f8000 at 0x8206B494 and linked 0x820B6F4C. 0x82C54D78 reads 43aee666 at 0x8206B490 and linked 0x820B6F48. XDK .CRT$XCU and link 48bbde7971a2 register ??__EK_CRASHNAV_TALL_DISPLAY_RECT@?A0x828e756d@BrnGui@@YAXXZ from brnguiscreenunity-255077d3.obj at 0x82B63498 via slot 0x82BD1544. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD0EC4",
+      "tu": "src/GameSource/Unity/BrnGuiScreenUnity.cpp"
+    },
+    "0x82C5C088": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TWO_FLY_WHEEL_IDLE_VELOCITY''",
+      "size": 76,
+      "evidence": "ARTIST CRT slot 0x82CD16E0 registers this 76-byte initializer. Its destination operand at 0x82C5C0C4 addresses 0x82FB9360, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBE54. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C294 has the same KVF_TWO_FLY_WHEEL_IDLE_VELOCITY COFF relocation as the initializer to 0x830733C0. The constructor doubles the flywheel idle velocity filled by the separately paired 0x82C5C050. The declaration is in src/GameSource/Physics/VehicleManager/VehiclePhysics/Engine.cpp:60. 0x82C5C098 reads 40000000 at 0x82001D9C and linked 0x820038D4. 0x82C5C094 reads separately attested KVF_FLY_WHEEL_IDLE_VELOCITY at 0x82FB9B10 and linked 0x830737F0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_TWO_FLY_WHEEL_IDLE_VELOCITY@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64A40 via slot 0x82BD16BC. The full COFF extent compares exact.",
+      "crt_slot": "0x82CD16E0",
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+    },
+    "0x82C66360": {
+      "crt_slot": "0x82CD2354",
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfParam_MinLaneChangeDist_MinCosOncomingAngle_Z_W''",
+      "size": 64,
+      "evidence": "Read-only operand 0x82C66364 at 0x820BA5C0 and linked 0x82004F70 both contain 42480000. Read-only operand 0x82C66370 at 0x8200D514 and linked 0x820FE034 both contain 3f350481. Read-only operand 0x82C6637C at 0x82001CC0 and linked 0x82003000 both contain 00000000. Operand 0x82C66390 binds the static kfParam_MinLaneChangeDist_MinCosOncomingAngle_Z_W at 0x8300CBB0. The named reader BrnTraffic::TrafficEntityModule::UpdateParams_HandleLaneChanges at 0x82725880 reads it at 0x82725A08 in a unique aligned block of 237 instructions. Its linked counterpart at 0x827BCB40 has the matching COFF reference at 0x827BCCC8 to the same 0x830C4B50. Decorated symbol ??__EkfParam_MinLaneChangeDist_MinCosOncomingAngle_Z_W@?A0x98c9211a@BrnTraffic@@YAXXZ. ARTIST CRT slot 0x82CD2354 and strict-link CRT slot 0x82BD1C6C register the two bodies. XDK comparison is exact at 64 bytes. Native map and PE agree on brntrafficunity-e371b51c.obj at 0x82B68948.",
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp"
+    },
+    "0x82C663A0": {
+      "crt_slot": "0x82CD2358",
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'K_SIDE_STUCK_BOUNDING_BOX_ADD''",
+      "size": 72,
+      "evidence": "Read-only operand 0x82C663AC at 0x82004744 and linked 0x82003D30 both contain 3e4ccccd. Read-only operand 0x82C663B8 at 0x820047C8 and linked 0x820FE018 both contain 3d4ccccd. Read-only operand 0x82C663C4 at 0x82001CC0 and linked 0x82003000 both contain 00000000. Operand 0x82C663D8 binds the static K_SIDE_STUCK_BOUNDING_BOX_ADD at 0x8300CBD0. The named reader BrnTraffic::TrafficEntityModule::ProcessContactPoint at 0x82720C68 reads it at 0x82720DD4 in a unique aligned block of 96 instructions. Its linked counterpart at 0x827B5018 has the matching COFF reference at 0x827B5184 to the same 0x830C4B60. Decorated symbol ??__EK_SIDE_STUCK_BOUNDING_BOX_ADD@?A0x98c9211a@BrnTraffic@@YAXXZ. ARTIST CRT slot 0x82CD2358 and strict-link CRT slot 0x82BD1C7C register the two bodies. XDK comparison is exact at 72 bytes. Native map and PE agree on brntrafficunity-e371b51c.obj at 0x82B68A20.",
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp"
+    },
+    "0x82C669B8": {
+      "crt_slot": "0x82CD23C8",
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CONTACT_FRONT_BACK''",
+      "size": 40,
+      "evidence": "Read-only operand 0x82C669C0 at 0x82004018 and linked 0x820038FC both contain 3f400000. Operand 0x82C669D0 binds the static KF_CONTACT_FRONT_BACK at 0x8300CCF0. The named reader BrnTraffic::TrafficEntityModule::ProcessContactPoint at 0x82720C68 reads it at 0x82720E40 in a unique aligned block of 96 instructions. Its linked counterpart at 0x827B5018 has the matching COFF reference at 0x827B51F0 to the same 0x830C4B90. Decorated symbol ??__EKF_CONTACT_FRONT_BACK@?A0x98c9211a@BrnTraffic@@YAXXZ. ARTIST CRT slot 0x82CD23C8 and strict-link CRT slot 0x82BD1C74 register the two bodies. XDK comparison is exact at 40 bytes. Native map and PE agree on brntrafficunity-e371b51c.obj at 0x82B689D0.",
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp"
+    },
+    "0x82C66A08": {
+      "crt_slot": "0x82CD23D0",
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CONTACT_DISCARD_SIDE''",
+      "size": 40,
+      "evidence": "Read-only operand 0x82C66A10 at 0x82004018 and linked 0x820038FC both contain 3f400000. Operand 0x82C66A20 binds the static KF_CONTACT_DISCARD_SIDE at 0x8300CC10. The named reader BrnTraffic::TrafficEntityModule::ProcessContactPoint at 0x82720C68 reads it at 0x82720E10 in a unique aligned block of 96 instructions. Its linked counterpart at 0x827B5018 has the matching COFF reference at 0x827B51C0 to the same 0x830C4B70. Decorated symbol ??__EKF_CONTACT_DISCARD_SIDE@?A0x98c9211a@BrnTraffic@@YAXXZ. ARTIST CRT slot 0x82CD23D0 and strict-link CRT slot 0x82BD1C78 register the two bodies. XDK comparison is exact at 40 bytes. Native map and PE agree on brntrafficunity-e371b51c.obj at 0x82B689F8.",
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp"
+    },
+    "0x82C68580": {
+      "crt_slot": "0x82CD263C",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_DEFAULT_OUT_OF_RANGE_SPEED''",
+      "size": 32,
+      "evidence": "Operand 0x82C68584 binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C6858C at 0x82004A18 and linked 0x8202D870 both contain 42a00000. Operand 0x82C68598 binds the static KF_DEFAULT_OUT_OF_RANGE_SPEED at 0x8300D7FC. The named reader BrnAI::AICar::Construct at 0x82792620 reads it at 0x827926C0 in a unique aligned block of 57 instructions. Its linked counterpart at 0x82818BF8 has the matching COFF reference at 0x82818CB0 to the same 0x830C750C. Decorated symbol ??__EKF_DEFAULT_OUT_OF_RANGE_SPEED@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD263C and strict-link CRT slot 0x82BD1CB8 register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68CA0.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C68620": {
+      "crt_slot": "0x82CD2650",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ROAD_RAGE_SPEED_UP_FACTOR''",
+      "size": 32,
+      "evidence": "Operand 0x82C68624 binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C6862C at 0x820C4158 and linked 0x82106C7C both contain 42700000. Operand 0x82C68638 binds the static KF_ROAD_RAGE_SPEED_UP_FACTOR at 0x8300D724. The named reader BrnAI::AICar::CalcRoadRageSpeed at 0x8276F8A0 reads it at 0x8276FA34 in a unique aligned block of 33 instructions. Its linked counterpart at 0x828182A0 has the matching COFF reference at 0x82818400 to the same 0x830C7474. Decorated symbol ??__EKF_ROAD_RAGE_SPEED_UP_FACTOR@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD2650 and strict-link CRT slot 0x82BD1CCC register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68D40.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C687A0": {
+      "crt_slot": "0x82CD2680",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MIN_SPEED_FOR_WRONG_WAY''",
+      "size": 32,
+      "evidence": "Operand 0x82C687A4 binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C687AC at 0x82004D0C and linked 0x82003D98 both contain 42200000. Operand 0x82C687B8 binds the static KF_MIN_SPEED_FOR_WRONG_WAY at 0x8300D814. The named reader BrnAI::AICar::UpdateRaceDistance at 0x8278AEB8 reads it at 0x8278B048 in a unique aligned block of 114 instructions. Its linked counterpart at 0x828185A0 has the matching COFF reference at 0x82818730 to the same 0x830C7514. Decorated symbol ??__EKF_MIN_SPEED_FOR_WRONG_WAY@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD2680 and strict-link CRT slot 0x82BD1CFC register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68EC0.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C68878": {
+      "crt_slot": "0x82CD269C",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BRAKING_START_DIFF''",
+      "size": 32,
+      "evidence": "Operand 0x82C6887C binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C68884 at 0x820C4890 and linked 0x82106FAC both contain 41a00000. Operand 0x82C68890 binds the static KF_BRAKING_START_DIFF at 0x8300D96C. The named reader BrnAI::AIDriver::AttemptToDriveAtDesiredSpeed at 0x827706D8 reads it at 0x827707B4 in a unique aligned block of 42 instructions. Its linked counterpart at 0x82807440 has the matching COFF reference at 0x82807518 to the same 0x830C7564. Decorated symbol ??__EKF_BRAKING_START_DIFF@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD269C and strict-link CRT slot 0x82BD1D18 register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68F98.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C68898": {
+      "crt_slot": "0x82CD26A0",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BRAKING_MAX_DIFF''",
+      "size": 32,
+      "evidence": "Operand 0x82C6889C binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C688A4 at 0x82004D0C and linked 0x82003D98 both contain 42200000. Operand 0x82C688B0 binds the static KF_BRAKING_MAX_DIFF at 0x8300DB0C. The named reader BrnAI::AIDriver::AttemptToDriveAtDesiredSpeed at 0x827706D8 reads it at 0x827707AC in a unique aligned block of 42 instructions. Its linked counterpart at 0x82807440 has the matching COFF reference at 0x82807510 to the same 0x830C75A4. Decorated symbol ??__EKF_BRAKING_MAX_DIFF@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD26A0 and strict-link CRT slot 0x82BD1D1C register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68FB8.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C688B8": {
+      "crt_slot": "0x82CD26A4",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ACCELERATION_MAX_DIFF''",
+      "size": 32,
+      "evidence": "Operand 0x82C688BC binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C688C4 at 0x820C4890 and linked 0x82106FAC both contain 41a00000. Operand 0x82C688D0 binds the static KF_ACCELERATION_MAX_DIFF at 0x8300D9A8. The named reader BrnAI::AIDriver::AttemptToDriveAtDesiredSpeed at 0x827706D8 reads it at 0x82770770 in a unique aligned block of 42 instructions. Its linked counterpart at 0x82807440 has the matching COFF reference at 0x828074D4 to the same 0x830C7584. Decorated symbol ??__EKF_ACCELERATION_MAX_DIFF@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD26A4 and strict-link CRT slot 0x82BD1D20 register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B68FD8.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C689F8": {
+      "crt_slot": "0x82CD26C0",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLOW_TURN_SPEED''",
+      "size": 32,
+      "evidence": "Operand 0x82C689FC binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C68A04 at 0x820C4890 and linked 0x82106FAC both contain 41a00000. Operand 0x82C68A10 binds the static KF_SLOW_TURN_SPEED at 0x8300D718. The named reader BrnAI::AIDriver::DoSlowTurn at 0x8277CA88 reads it at 0x8277CB50 in a unique aligned block of 16 instructions. Its linked counterpart at 0x82807D50 has the matching COFF reference at 0x82807E54 to the same 0x830C7464. Decorated symbol ??__EKF_SLOW_TURN_SPEED@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD26C0 and strict-link CRT slot 0x82BD1D3C register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B690E8.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C68A88": {
+      "crt_slot": "0x82CD26CC",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_NO_BOOST_SPEED''",
+      "size": 32,
+      "evidence": "Operand 0x82C68A8C binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Read-only operand 0x82C68A94 at 0x82004D0C and linked 0x82003D98 both contain 42200000. Operand 0x82C68AA0 binds the static KF_NO_BOOST_SPEED at 0x8300D81C. The named reader BrnAI::AIDriver::CheckForBoosting at 0x827705E0 reads it at 0x82770670 in a unique aligned block of 18 instructions. Its linked counterpart at 0x827FA878 has the matching COFF reference at 0x827FA8F8 to the same 0x830C751C. Decorated symbol ??__EKF_NO_BOOST_SPEED@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD26CC and strict-link CRT slot 0x82BD1D48 register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B69160.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C69148": {
+      "crt_slot": "0x82CD276C",
+      "symbol": "BrnAI::`dynamic initializer for 'K_DRIFT_TEXT_POSITION''",
+      "size": 60,
+      "evidence": "Read-only operand 0x82C69154 at 0x8200889C and linked 0x821073DC both contain 43c80000. Read-only operand 0x82C69160 at 0x820C478C and linked 0x82107444 both contain 43fa0000. Operand 0x82C69174 binds the static BrnAI::K_DRIFT_TEXT_POSITION at 0x8300D760. The named reader BrnAI::AIDebugComponent::RenderHUD at 0x8277E448 reads it at 0x8277E46C in a unique aligned block of 48 instructions. Its linked counterpart at 0x8281AB20 has the matching COFF reference at 0x8281AB44 to the same 0x830C74B0. Decorated symbol ??__EK_DRIFT_TEXT_POSITION@BrnAI@@YAXXZ. ARTIST CRT slot 0x82CD276C and strict-link CRT slot 0x82BD1DEC register the two bodies. XDK comparison is exact at 60 bytes. Native map and PE agree on brnworldaiunity-ef823752.obj at 0x82B69858.",
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp"
+    },
+    "0x82C6D160": {
+      "crt_slot": "0x82CD2C50",
+      "symbol": "CgsCore::`dynamic initializer for 'KVF_MPH_TO_MPS''",
+      "size": 32,
+      "evidence": "Operand 0x82C6D164 binds the static CgsCore::KF_MPH_TO_MPS at 0x82F31928. The named reader BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388AC0 has an exact XDK body and reads it at 0x82388B90. Its linked counterpart at 0x824AF0D8 has the matching COFF reference at 0x824AF1A8 to the same 0x82BD22D0. Operand 0x82C6D174 binds the static CgsCore::KVF_MPH_TO_MPS at 0x83017FE0. The named reader BrnPhysics::Vehicle::VehicleAttribs::SetupAttribs at 0x825F4CD8 reads it at 0x825F5178 in a unique aligned block of 511 instructions. Its linked counterpart at 0x826CA3F0 has the matching COFF reference at 0x826CA890 to the same 0x82E7DD30. Decorated symbol ??__EKVF_MPH_TO_MPS@CgsCore@@YAXXZ. ARTIST CRT slot 0x82CD2C50 and strict-link CRT slot 0x82BD0060 register the two bodies. XDK comparison is exact at 32 bytes. Native map and PE agree on cgscoreconstants-2cf566df.obj at 0x82B52AD0.",
+      "tu": "src/GameShared/GameClasses/Core/CgsCoreConstants.cpp"
     }
   },
   "sdk_archive_splits": {
