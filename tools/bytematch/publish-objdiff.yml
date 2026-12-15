@@ -50,6 +50,8 @@ jobs:
           if-no-files-found: error
   decmp:
     needs: export
+    # ByteMatch only ingests successful runs. Keep a decmp outage independent.
+    continue-on-error: true
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -61,9 +63,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: BREAKER_ISLAND_ARTIST_report
-      - uses: decmp/upload-action@v1
-        with:
-          report: report.json
-          version: BREAKER_ISLAND_ARTIST
-          name: Burnout Paradise
-          platform: xbox360
+      - name: Upload to decmp.dev
+        env:
+          DECMP_REPORT: report.json
+          DECMP_VERSION: BREAKER_ISLAND_ARTIST
+          DECMP_NAME: Burnout Paradise
+          DECMP_PLATFORM: xbox360
+        run: |
+          curl -fsSL --retry 3 https://api.decmp.dev/action/v1.1.0.mjs -o "$RUNNER_TEMP/decmp.mjs"
+          echo "10fb0039a067b4ffe67510959356a691efa6efbb0aae16450c04f8c64da0a5f8  $RUNNER_TEMP/decmp.mjs" | sha256sum -c
+          node "$RUNNER_TEMP/decmp.mjs"

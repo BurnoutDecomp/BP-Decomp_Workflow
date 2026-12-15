@@ -51,8 +51,10 @@ together at the progress branch root. The manifest identifies the native SHA.
 For Actions ingestion, [publish-objdiff.yml](publish-objdiff.yml) is an opt-in
 workflow for b5-decomp on x360. It expects read access to the workflow repository.
 Its push run produces `BREAKER_ISLAND_ARTIST_report` and passes the same JSON to
-[decmp/upload-action](https://github.com/decmp/upload-action) with OIDC isolated
-to the upload job. A push usually precedes ledger recording. The job waits up to
+the [pinned decmp script](https://github.com/decmp/upload-action#or-as-a-script-without-the-action)
+with OIDC isolated to the upload job. Check that job separately because ByteMatch
+requires a successful run even when decmp is unavailable. A push usually
+precedes ledger recording. The job waits up to
 20 minutes for the matching state commit. If recording takes longer, rerun
 the original push job after main records that SHA. A manual
 dispatch requires the workflow on the repository default branch too. ByteMatch
