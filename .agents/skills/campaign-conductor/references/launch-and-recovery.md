@@ -85,6 +85,7 @@ in a catalog or an example grants no permission to delegate.
 Codex effort `max` or `ultra` requires an explicit request by name. Any mode that starts its own
 agents must also respect delegation permissions and the cap. Keep each provider's work on its
 own platform. TU reviews also follow the [review policy](../../reconstruct-tu/references/review-policy.md).
+For native X360 work, see [byte-matching examples and trial criteria](../../byte-match/SKILL.md#choosing-models-for-a-byte-matching-campaign).
 
 ## Agents from other providers
 

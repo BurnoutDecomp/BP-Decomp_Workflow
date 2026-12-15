@@ -217,6 +217,30 @@ unnamed or a recorded fold, is counted as unverified, not wrong. Read the
   maintainer asking for it ([`x360-toolchain`](../x360-toolchain/SKILL.md) explains why).
 - Never use the PC build (`build exe`, `tools/build/`) or its compile gate for native code.
 
+## Choosing models for a byte-matching campaign
+
+For an authorized campaign, use [Models and effort](../campaign-conductor/references/launch-and-recovery.md#models-and-effort)
+to choose a starting point for each lane.
+
+- **Inventory and triage.** Script repeatable checks. Use a low-cost model for bounded reads.
+  Escalate when attribution depends on ambiguous symbols or overloaded names.
+- **Routine matching.** Give most independent functions to a coding model that has passed
+  similar reviews at moderate effort. Try cheaper settings on single-file candidates using
+  the strict loop below. Watch for early stops and extra review corrections.
+- **Difficult matches.** After checking declarations and helpers, try more effort for register
+  allocation, scheduling or inlining. If attempts stall, give a stronger model the dossier,
+  remaining diff and failed hypotheses. Moderate effort may suffice on the stronger model.
+- **Shared types, ABI changes and independent review.** Start with a stronger reviewer or
+  implementer when a wrong layout could affect many consumers or masked relocations could
+  hide an error even in an exact match.
+
+When comparing settings, rotate them across similarly difficult batches with the same gates.
+Count newly exact functions and bytes that survive review and integration, counting duplicate
+providers only once. Include zero-gain rounds, retries and review time. Track regressions and
+fidelity corrections separately. Compare time and quota per accepted result. If estimating
+credit cost, include cached input from repeated assembly and tool output. Keep dated results
+in the campaign notes so the next round can revisit the choice.
+
 ## Guardrails and small-model workflow
 
 Mechanical checks enforce source fidelity before code is committed or pushed, allowing smaller
