@@ -1,0 +1,55 @@
+# Install in BurnoutDecomp/b5-decomp under .github/workflows/ on x360.
+name: Publish verified ARTIST report
+on:
+  push:
+    branches: [x360]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    if: github.repository == 'BurnoutDecomp/b5-decomp' && github.ref == 'refs/heads/x360'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: BurnoutDecomp/BP-Decomp_Workflow
+          ref: main
+          path: workflow
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require verification at the triggering native commit
+        run: |
+          python workflow/tools/bytematch/objdiff_report.py --native . --branch origin/x360 --expect "$GITHUB_SHA" --out export
+          python -m pip install grpcio-tools
+          python workflow/tools/bytematch/validate_objdiff.py export/report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ARTIST_report
+          path: export/report.json
+          if-no-files-found: error
+  decmp:
+    needs: export
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: ARTIST_report
+      - uses: decmp/upload-action@v1
+        with:
+          report: report.json
+          version: ARTIST
+          name: Burnout Paradise
+          platform: xbox360
