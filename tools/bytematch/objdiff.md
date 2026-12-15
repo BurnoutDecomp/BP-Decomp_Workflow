@@ -22,21 +22,22 @@ freshness. Individual unchanged object records can predate that state.
 
 ## Reading the numbers
 
-* The whole report covers the catalogue. The game category measures reconstruction.
-  SDK and unidentified entries contribute to the denominator only. The existing
-  dashboard also credits supplied SDK code in its all-code figure.
+* The whole report counts exact source matches and XDK-supplied code, as the
+  dashboard does. The game category measures reconstruction. Unidentified code
+  contributes to the denominator only.
 * Source blobs must agree at the measured SHA. Failed objects, changed or deleted
-  sources, obsolete lengths, unpaired rows, missing functions and nonmatches earn
-  zero. The best current copy wins. Same-start aliases count once. Conflicting
+  sources, obsolete lengths, unpaired rows and missing functions earn zero.
+  The best current copy wins. Same-start aliases count once. Conflicting
   extents or categories abort export. Distinct starts keep their full sizes.
   Each scope unions its own ranges, so adding units can double-count overlaps.
 * Units use catalogue TU homes, with provider fallback and synthetic groups for
   unresolved homes, libraries and unknowns. A unique source path is included
   where available. Unit totals count report groups. Virtual addresses are in
   item metadata. Section offsets are unknown.
-* The item fuzzy field is a binary exact indicator (100 or 0) used by service
-  clients. Aggregate fuzzy, data and completion fields are zero placeholders.
-  No sections are synthesized.
+* The dashboard's similarity meter and the report's overall fuzzy percentage
+  both cover game and middleware only. Current nonmatches contribute their
+  measured instruction similarity weighted by bytes. Shared ranges use the
+  highest score once per byte. Data and completion fields stay zero.
 
 ## Publishing
 

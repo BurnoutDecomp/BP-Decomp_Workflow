@@ -38,10 +38,11 @@ jobs:
             sleep 30
             git fetch --quiet origin main
           done
-      - name: Require verification at the triggering native commit
+      - name: Check dashboard accounting and the triggering native commit
         run: |
+          python -m pip install pytest grpcio-tools
+          python -m pytest -q workflow/tools/bytematch/test_objdiff_report.py
           python workflow/tools/bytematch/objdiff_report.py --native . --branch origin/x360 --expect "$GITHUB_SHA" --revision "$LEDGER_REVISION" --out export
-          python -m pip install grpcio-tools
           python workflow/tools/bytematch/validate_objdiff.py export/report.json
       - uses: actions/upload-artifact@v4
         with:

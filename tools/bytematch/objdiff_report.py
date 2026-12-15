@@ -55,7 +55,37 @@ def snapshot(revision, native, branch):
     return sha, report(universe, records, blobs)
 
 
-def measures(items, units):
+def similarity(items):
+    """Weight by bytes, counting each overlapping byte at its best score once."""
+    events = []
+    for item in items:
+        start = int(item["metadata"]["virtual_address"])
+        events.append((start, 1, item["fuzzy_match_percent"]))
+        events.append((start + int(item["size"]), -1, item["fuzzy_match_percent"]))
+    active = defaultdict(int)
+    weighted = previous = 0
+    for address, delta, score in sorted(events):
+        if active:
+            weighted += (address - previous) * max(active)
+        active[score] += delta
+        if not active[score]:
+            del active[score]
+        previous = address
+    return weighted
+
+
+def measures(total, matched, functions, exact, units, fuzzy):
+    """Map dashboard counts to objdiff v2, whose byte counts are uint64 strings."""
+    return dict(total_code=str(total), matched_code=str(matched),
+                matched_code_percent=100 * matched / total if total else 0,
+                total_functions=functions, matched_functions=exact,
+                matched_functions_percent=100 * exact / functions if functions else 0,
+                total_units=units, complete_units=0, complete_code="0", complete_data="0",
+                total_data="0", matched_data="0", fuzzy_match_percent=fuzzy,
+                matched_data_percent=0, complete_code_percent=0, complete_data_percent=0)
+
+
+def group_measures(items, units):
     # Union independently at each scope: overlapping functions retain their real sizes.
     def coverage(rows):
         ranges = ((int(f["metadata"]["virtual_address"]), int(f["size"])) for f in rows)
@@ -63,13 +93,8 @@ def measures(items, units):
 
     exact = [f for f in items if f["fuzzy_match_percent"] == 100]
     total, matched = coverage(items), coverage(exact)
-    return dict(total_code=str(total), matched_code=str(matched),
-                matched_code_percent=100 * matched / total if total else 0,
-                total_functions=len(items), matched_functions=len(exact),
-                matched_functions_percent=100 * len(exact) / len(items) if items else 0,
-                total_units=units, complete_units=0, complete_code="0", complete_data="0",
-                total_data="0", matched_data="0", fuzzy_match_percent=0,
-                matched_data_percent=0, complete_code_percent=0, complete_data_percent=0)
+    return measures(total, matched, len(items), len(exact), units,
+                    similarity(items) / total if total else 0)
 
 
 def report(universe, records, blobs):
@@ -83,16 +108,20 @@ def report(universe, records, blobs):
             raise ValueError(f"conflicting aliases at {address}")
     stale = ledger.staleness(records, blobs)
     current = [r for r in records if r.get("compiled") and stale[r["source"]] == "current"]
-    best = ledger.best_verdicts(current, {a: row[1] for a, row in functions.items()})
+    summary = ledger.build_summary(dict(universe, functions=list(functions.values())), current,
+                                   head_blobs=blobs)
     groups = {key: defaultdict(list) for key in CATEGORIES}
     sources = defaultdict(set)
     providers = universe.get("meta", {}).get("providers", {})
-    for address, size, name, category, area, tu in sorted(functions.values()):
-        source = None
-        exact = False
+    for address, name, size, status, score, source_index, stale_extent, *_ in sorted(summary["functions"]):
+        category, area, tu = functions[address][3:]
+        # The console's SDK providers count as matches in the whole-image ring.
+        if status in ("exact", "sdk"):
+            score = 100
+        elif stale_extent or status != "nonmatching" or not 0 <= score < 100:
+            score = 0
         if category == "game":
-            measurement, provider, valid = best.get(address, ({}, None, False))
-            exact = valid and measurement["status"] == "exact"
+            provider = summary["sources"][source_index] if source_index >= 0 else None
             home = tu and "src/" + tu.removeprefix("src/")
             source = home if home in blobs else provider
             unit = tu or source or "Unassigned"
@@ -103,12 +132,12 @@ def report(universe, records, blobs):
         else:
             unit = "Unidentified"
         groups[category][unit].append(dict(
-            name=name or f"sub_{address}", size=str(size), fuzzy_match_percent=100 if exact else 0,
+            name=name or f"sub_{address}", size=str(size), fuzzy_match_percent=score,
             metadata=dict(virtual_address=str(int(address, 16)))))
 
     units = []
     categories = []
-    all_items = []
+    totals = summary["totals"]
     for category, label in CATEGORIES.items():
         items = []
         start = len(units)
@@ -117,11 +146,25 @@ def report(universe, records, blobs):
             if category == "game" and len(sources[unit]) == 1:
                 metadata["source_path"] = next(iter(sources[unit]))
             units.append(dict(name=category + "/" + unit, metadata=metadata,
-                              sections=[], functions=rows, measures=measures(rows, 1)))
+                              sections=[], functions=rows, measures=group_measures(rows, 1)))
             items.extend(rows)
-        categories.append(dict(id=category, name=label, measures=measures(items, len(units) - start)))
-        all_items.extend(items)
-    return dict(version=2, measures=measures(all_items, len(units)), units=units, categories=categories)
+        group = group_measures(items, len(units) - start)
+        bucket = totals[category]
+        if group["total_functions"] != bucket["functions"]:
+            raise ValueError(f"{category} function count disagrees with the dashboard")
+        # The ledger sums game extents. Only overlapping catalogues need the
+        # interval-weighted fallback used for objdiff's additional groupings.
+        if category == "game" and bucket["bytes"] and int(group["total_code"]) == bucket["bytes"]:
+            group["fuzzy_match_percent"] = 100 * bucket["fuzzy_bytes"] / bucket["bytes"]
+        categories.append(dict(id=category, name=label, measures=group))
+    whole = totals["all"]
+    if sum(u["measures"]["matched_functions"] for u in units) != whole["matched"]:
+        raise ValueError("matched function count disagrees with the dashboard")
+    # The dashboard's similarity meter always describes our source alone.
+    game = next(c["measures"] for c in categories if c["id"] == "game")
+    overall = measures(whole["bytes"], whole["matched_bytes"], whole["functions"],
+                       whole["matched"], len(units), game["fuzzy_match_percent"])
+    return dict(version=2, measures=overall, units=units, categories=categories)
 
 
 def main():
