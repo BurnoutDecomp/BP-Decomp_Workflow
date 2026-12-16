@@ -119,6 +119,8 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
                 functions.setdefault(address, {"unlisted": True})["identity"] = (
                     proof["symbol"], proof["size"], proof.get("tu"), proof.get("sdk_provider"),
                 )
+                if proof.get("object_local"):
+                    functions[address]["local_identity"] = proof
         for kind in ("sdk_leaf", "native_leaf"):
             for address, proof in registry.get(f"{kind}_functions", {}).items():
                 if "previous_size" in proof:
@@ -248,7 +250,8 @@ class Artist:
         self.names = {}          # address -> name
         self.folded_names = {}   # verified call targets sharing a linked body
         self.identified_tus = {}  # optional ledger placement for recovered identities
-        self.local_objects = {}  # CRT initializer address -> sole attested native object
+        self.local_objects = {}  # CRT initializer or callback -> sole attested native object
+        self._local_crt = {}
         self.identified_addresses = set()
         self.unnamed = set()
         self.ida_size = {}
@@ -258,6 +261,7 @@ class Artist:
         self._exception_extents = None
         self._trimmed = {}
         identities = {}
+        local_identities = {}
         leaves = {}
         entry_groups = {}
         archive_splits = {}
@@ -268,6 +272,8 @@ class Artist:
             address = int(text, 16)
             if "identity" in row:
                 identities[address] = row["identity"]
+                if "local_identity" in row:
+                    local_identities[address] = row["local_identity"]
             if "sdk_leaf" in row:
                 leaves[address] = ("sdk_leaf", row["sdk_leaf"])
             elif "native_leaf" in row:
@@ -308,8 +314,15 @@ class Artist:
                     self.identified_tus[address] = tu
                 if sdk_provider is not None:
                     self.sdk_leaves[address] = sdk_provider
+                if address in local_identities:
+                    self._bind_crt_object(address, local_identities[address], sdk_provider is None)
         if leaves:
             self._include_leaves(leaves)
+        # A registered destructor can precede its initializer in the export or the
+        # evidence file. Check its owner after admitting all disjoint extents.
+        for address, proof in self._local_crt.items():
+            if "atexit_site" in proof:
+                self._check_local_callback(address, proof)
         if entry_groups:
             self._split_sdk_entry_groups(entry_groups)
         if archive_splits:
@@ -349,6 +362,39 @@ class Artist:
         """A registration for a header static identifies only one TU's copy."""
         owner = self.local_objects.get(address)
         return owner is None or Path(path).name.casefold() == owner
+
+    def _bind_crt_object(self, address, proof, native):
+        source = proof.get("tu")
+        if (not native or not isinstance(source, str)
+                or not source.startswith(("src/", "vendor/")) or not source.endswith((".cpp", ".c"))
+                or "\\" in source or any(p in ("", ".", "..") for p in source.split("/"))
+                or ("crt_slot" in proof) == ("atexit_site" in proof)):
+            raise ValueError(f"object_local requires a native CRT witness and source path at {address:08X}")
+        if "crt_slot" in proof and not self.is_crt_initializer(address, int(proof["crt_slot"], 16)):
+            raise ValueError(f"object_local registration does not point to {address:08X}")
+        # build_x360.py and the Wine compiler key objects by the entire source path.
+        suffix = hashlib.sha256(source.lower().encode()).hexdigest()[:8]
+        self.local_objects[address] = f"{Path(source).stem}-{suffix}.obj".casefold()
+        self._local_crt[address] = proof
+
+    def _check_local_callback(self, address, proof):
+        """Check lis/addi r3, optional stores and a tail branch to atexit."""
+        from compare import branch_target
+
+        caller = int(proof["caller"], 16)
+        site = int(proof["atexit_site"], 16)
+        high, low = int(proof["refhi_site"], 16), int(proof["reflo_site"], 16)
+        if (self.local_objects.get(caller) != self.local_objects[address]
+                or self.identified_tus[caller] != proof["tu"]
+                or "crt_slot" not in self._local_crt[caller]
+                or site != caller + self.size(caller)[0] - 4 or high + 4 != low or low >= site):
+            raise ValueError(f"object_local callback {address:08X} lacks a registered caller in its TU")
+        self._check_leaf_address({caller: self.size(caller)[0]}, address, address, proof)
+        words = [w for w, in struct.iter_unpack(">I", self.bytes(low, site + 4 - low))]
+        if ((words[0] >> 21) & 31 != 3 or any(w >> 26 != 36 for w in words[1:-1])
+                or words[-1] & 0xFC000003 != 0x48000000
+                or self.name_at(branch_target(words[-1], site, 0x03FFFFFC)) != "atexit"):
+            raise ValueError(f"object_local callback {address:08X} is not passed to atexit")
 
     def for_source(self, addresses, source):
         """Resolve local initializers before reading constants or starting a worker session."""
@@ -648,14 +694,7 @@ class Artist:
         self.unnamed.discard(address)
         self.leaf_extents[address] = (size, "crt_leaf" if "crt_slot" in proof else kind)
         if proof.get("object_local"):
-            source = proof.get("tu", "")
-            if (kind != "native_leaf" or "crt_slot" not in proof or not isinstance(source, str)
-                    or not source.startswith(("src/", "vendor/")) or not source.endswith((".cpp", ".c"))
-                    or "\\" in source or ".." in source.split("/")):
-                raise ValueError(f"object_local requires a native CRT slot and source path at {address:08X}")
-            # build_x360.py and the Wine compiler key objects by the entire source path.
-            suffix = hashlib.sha256(source.lower().encode()).hexdigest()[:8]
-            self.local_objects[address] = f"{Path(source).stem}-{suffix}.obj".casefold()
+            self._bind_crt_object(address, proof, kind == "native_leaf")
         if kind == "native_leaf":
             self.identified_addresses.add(address)
         if kind == "sdk_leaf":

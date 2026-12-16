@@ -762,6 +762,100 @@ def test_local_crt_initializer_does_not_pair_in_another_object(monkeypatch, tmp_
         Artist(pack=pack, read=read)
 
 
+def test_identified_crt_copy_is_bound_to_registration_and_source(tmp_path):
+    import hashlib
+
+    start, slot = artist.TEXT_START, artist.CRT_INITIALIZERS_START
+    address = f"0x{start:08X}"
+    source = "src/a/Unity.cpp"
+    export = f"sub_{start:08X}"
+    pack_path = tmp_path / "artist.json.gz"
+    pack = {address: {"name": export, "n": 2}}
+    pack_path.write_bytes(gzip.compress(json.dumps({"functions": pack}).encode()))
+    aliases = tmp_path / "aliases.json"
+    proof = dict(symbol="InitializeValue", size=8, exported_name=export,
+                 tu=source, crt_slot=hex(slot), object_local=True)
+
+    def read(addr, size):
+        if addr == PDATA_START:
+            return b""
+        if addr == slot:
+            return struct.pack(">I", start)
+        return struct.pack(">II", 0x38600000, BLR)[:size]
+
+    def load(**changes):
+        aliases.write_text(json.dumps({"identified_functions": {address: proof | changes}}))
+        return Artist(pack=load_pack(pack_path, aliases_path=aliases), read=read)
+
+    art = load()
+    assert art.name_at(start) == "InitializeValue"
+    assert art.size(start)[0] == 8
+    assert art.identified_tus[start] == source
+    for path, status in [(source, "exact"), ("src/b/Unity.cpp", "unpaired")]:
+        suffix = hashlib.sha256(path.lower().encode()).hexdigest()[:8]
+        obj = tmp_path / f"Unity-{suffix}.obj"
+        obj.write_bytes(make_object([("InitializeValue", [0x38600000, BLR], [])]))
+        row, = bytematch.measure_object(obj, art)
+        assert row["status"] == status
+    assert not load(size=4).local_objects
+    assert not load(exported_name="Other").local_objects
+    for invalid in (dict(crt_slot=hex(slot + 4)), dict(tu="src/../Unity.cpp"),
+                    dict(tu=None), dict(sdk_provider={"lib": "example.lib"})):
+        with pytest.raises(ValueError, match="object_local"):
+            load(**invalid)
+
+
+@pytest.mark.parametrize("exported", [True, False])
+def test_local_crt_callback_requires_r3_and_atexit_in_same_owner(tmp_path, exported):
+    init = artist.TEXT_START
+    callback, atexit = init + 0x20, init + 0x40
+    slot = artist.CRT_INITIALIZERS_START
+    source = "src/a/Unity.cpp"
+    pack = {hex(init): {"name": "sub_init", "n": 4}, hex(atexit): {"name": "atexit", "n": 1}}
+    if exported:
+        pack[hex(callback)] = {"name": "sub_callback", "n": 1}
+    path = tmp_path / "artist.json.gz"
+    path.write_bytes(gzip.compress(json.dumps({"functions": pack}).encode()))
+    init_proof = dict(exported_name="sub_init", symbol="Init", size=16, tu=source,
+                      object_local=True, crt_slot=hex(slot))
+    proof = dict(symbol="Destroy", size=4, tu=source, object_local=True, caller=hex(init),
+                 refhi_site=hex(init), reflo_site=hex(init + 4), atexit_site=hex(init + 12))
+    if exported:
+        proof["exported_name"] = "sub_callback"
+    aliases = tmp_path / "aliases.json"
+    words = [0x3D200000 | ((callback + 0x8000) >> 16), 0x38690000 | (callback & 0xFFFF),
+             0x914B0000, 0x48000000 | (atexit - init - 12)]
+
+    def read(addr, size):
+        if addr == PDATA_START:
+            return b""
+        if addr == slot:
+            return struct.pack(">I", init)
+        if init <= addr < init + 16:
+            return struct.pack(">4I", *words)[addr-init:addr-init+size]
+        return struct.pack(">I", BLR) * (size // 4)
+
+    def load(**changes):
+        claims = {"identified_functions": {hex(init): init_proof}, "native_leaf_functions": {}}
+        claims["identified_functions" if exported else "native_leaf_functions"][hex(callback)] = proof | changes
+        aliases.write_text(json.dumps(claims))
+        return Artist(pack=load_pack(path, aliases_path=aliases), read=read)
+
+    art = load()
+    assert art.name_at(callback) == "Destroy"
+    assert art.local_objects[callback] == art.local_objects[init]
+    assert not art.accepts_object(callback, "other.obj")
+    for bad in (dict(tu="src/b/Unity.cpp"), dict(atexit_site=hex(init + 8)),
+                dict(atexit_site=hex(init + 16)), dict(reflo_site=hex(init + 8))):
+        with pytest.raises(ValueError):
+            load(**bad)
+    for index, replacement in [(1, words[1] ^ 0x00200000), (2, 0x38600000), (3, 0x48000000)]:
+        old, words[index] = words[index], replacement
+        with pytest.raises(ValueError):
+            load()
+        words[index] = old
+
+
 def test_native_crt_identity_requires_its_registration_and_complete_body(monkeypatch):
     leaf, slot = artist.TEXT_START, artist.CRT_INITIALIZERS_START
     monkeypatch.setattr(artist, "CRT_INITIALIZERS_END", slot + 8)

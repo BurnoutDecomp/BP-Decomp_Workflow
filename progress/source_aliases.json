@@ -27582,6 +27582,18 @@
       "name_evidence": true,
       "byte_match": true,
       "evidence": "ARTIST GenerateStandardRouteRequest calls 0x827699F8 at 0x82791658 on the selected checkpoint's block-section ID array. DecFIGS BrnRouteRequestManager.cpp:324 declares this array as Array<uint32_t,8u>*. The helper checks the count at +0x20, cites CgsArray.h:556/557, and returns base + index*4 at 0x82769AF0/AF4. The assert lines distinguish the non-const overload from the sibling at 0x8276AB10, which uses 538/539. Restoring the DWARF local emits the non-const specialization in the native unity and makes both caller and callee exact. The 264-byte helper matches with zero unverified calls and five unmasked data checks pending in the comparator. The data operands in the instruction diff refer to StrStreamBase and StrStream vtables at 0x82000D00/08 and assertion buffer pointer/size at 0x82F32260/64. The old map linked only the const overload, so the new holder requires relinking."
+    },
+    "BrnGraphics::WorldTexturedVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<BrnGraphics::WorldTexturedVertex>::Construct",
+      "x360_address": "0x8228DE30",
+      "name_evidence": true,
+      "evidence": "ARTIST Im3dTexPlusLighting::Construct @0x82294F90 targets 0x8228DE30 at 0x82294FD8. Its explicitly typed DecFIGS call names ImRenderer<BrnGraphics::WorldTexturedVertex>::Construct. The target fills the vertex format with words 0x1A23A6, 0x2A23B9 and 0x2C23A5 for the fields at offsets 0, 16 and 28 of that vertex. The native provider is the typed explicit instantiation in CgsIm3dTexPlusLighting.cpp."
+    },
+    "BrnGraphics::SkidVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<BrnGraphics::SkidVertex>::Construct",
+      "x360_address": "0x8228E1D8",
+      "name_evidence": true,
+      "evidence": "ARTIST Im3dSkidsRenderer::Construct @0x82295150 targets 0x8228E1D8 at 0x82295198. Its explicitly typed DecFIGS call names ImRenderer<BrnGraphics::SkidVertex>::Construct. The target fills the vertex format with words 0x2A23B9 and 0x1A23A6 at offsets 0 and 12 of that vertex. The native provider is the typed explicit instantiation in BrnSkidVertex.cpp."
     }
   },
   "sdk_entry_groups": {
@@ -46214,13 +46226,6 @@
       "call_site": "0x8227152C",
       "evidence": "DWARF lists ValidityAccount::Print among MomentHardStop::Update's calls: after the 'Hardstop: Camera A failed' log line the update passes the failed camera's validity account (the handle's GetCamera() + 0x138) and the DebugLog (the 0x4FC member of the shared info) to it (0x8227152C and 0x82271588). x360's Print(DebugLog&) (BrnCameraValidityAccount.cpp, now the signed liFlag >= 0 loop test as ARTIST compares at 0x8223E750 / 0x8223E980) compares exact against it: cmpaddr.py 100.0, calls_wrong=0, data_wrong=0."
     },
-    "0x82C6F7B8": {
-      "exported_name": null,
-      "symbol": "CgsSceneManager::`dynamic initializer for 'KA_LOOSE_OCTREE_CHILD_OFFSETS''",
-      "size": 0,
-      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
-      "evidence": "ARTIST _cinit registers this initializer at 0x82CD2F9C (the table word holds 0x82C6F7B8, between 0x82C6F790 and 0x82C6F870). It builds four Vector3 rows on the stack from -0.25f (0x8200D56C), 0.0f (0x82001CC0) and 0.25f (0x82003F40) with zero w words and stores them with four stvx128 at 0x83085A70..0x83085AA0, the array DWARF declares as `Vector3 KA_LOOSE_OCTREE_CHILD_OFFSETS[4]` at CgsLooseOctree.cpp:62 (no `extern`: internal linkage, non-const). Its readers are LooseOctree::PrepareRecursive (0x828BB424) and SplitAndPropogateRecursive (0x828BBD90), which load 0x83085A70. The native initializer of the array in GameShared/GameClasses/SceneManager/SpatialPartitionModule/SpatialPartitions/CgsLooseOctree.cpp (compiled in CgsSceneManagerUnity.cpp) compares exact across the full 180-byte ARTIST extent."
-    },
     "0x82B1B410": {
       "exported_name": "sub_82B1B410",
       "symbol": "_LobbyApiPingServerCb",
@@ -48613,6 +48618,211 @@
       "symbol": "CgsSound::Playback::`dynamic initializer for 'K_NULL_NAME''",
       "size": 48,
       "evidence": "Literal operand 0x82C64F30 resolves to '' at 0x820046A7 and 0x82003928 in the linked image. Branch 0x82C64F34 targets CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273C020. Operand 0x82C64F3C binds the static CgsSound::Playback::K_NULL_NAME at 0x830082A8. The named reader BrnGui::PostTitleScreenLoad::Update at 0x8247E2B8 has an exact XDK body and reads it at 0x8247E488. Its linked counterpart at 0x8256CE38 has the matching COFF reference at 0x8256D008 to the same 0x830C093C. CgsCommon.cpp:33 defines K_NULL_NAME with this empty string. The same data operand also appears in the exact native BrnSound::Logic::MusicEffect::Attach. Decorated symbol ??__EK_NULL_NAME@Playback@CgsSound@@YAXXZ. ARTIST CRT slot 0x82CD2188 and strict-link CRT slot 0x82BD1BF0 register the two bodies. XDK comparison is exact at 48 bytes. Native map and PE agree on brnsoundunity-0d5db300.obj at 0x82B684D8."
+    },
+    "0x82C60168": {
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnResource::VehicleList::Destruct reads link-local storage 0x82FFB248 at 0x82677CD8 in ARTIST and 0x830B3E70 at 0x8272B0B0 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The initializer references this same storage at 0x82C60170 and 0x82B66118. The ARTIST initializer loads 0x82C75020 at 0x82C60178 and tail-branches to atexit at 0x82C6019C. Its linked counterpart loads 0x82B6E8C0 at 0x82B66120 and tail-branches to atexit at 0x82B66144. The callback begins with the address pair for the same storage, completed at 0x82C75024 and 0x82B6E8C4. ARTIST CRT slot 0x82CD1BF0 and strict-link CRT slot 0x82BD18B0 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 56-byte COFF body for ??__ENULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66110 in brnsharedclassesunity-a0f397ab.obj.",
+      "exported_name": "sub_82C60168",
+      "crt_slot": "0x82CD1BF0",
+      "object_local": true
+    },
+    "0x82C61238": {
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/RWAC/CgsContentLoader.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact CgsSound::Playback::ContentLoader<CgsResource::AlignedBinaryFileResource>::Unload reads link-local storage 0x830086CC at 0x826AA838 in ARTIST and 0x82EDDF38 at 0x822C65E8 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The initializer references this same storage at 0x82C61240 and 0x82B54C10. The ARTIST initializer loads 0x82C751A8 at 0x82C61248 and tail-branches to atexit at 0x82C6126C. Its linked counterpart loads 0x82B6C8C0 at 0x82B54C18 and tail-branches to atexit at 0x82B54C3C. The callback begins with the address pair for the same storage, completed at 0x82C751AC and 0x82B6C8C4. ARTIST CRT slot 0x82CD1D1C and strict-link CRT slot 0x82BD03A4 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 56-byte COFF body for ??__ENULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B54C08 in cgscontentloader-74d3b419.obj.",
+      "exported_name": "sub_82C61238",
+      "crt_slot": "0x82CD1D1C",
+      "object_local": true
+    },
+    "0x82C65DB0": {
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnTraffic::TrafficCarStreamer::GetGraphicsSpec reads link-local storage 0x8300CF98 at 0x8271D5C8 in ARTIST and 0x830C5420 at 0x827C4250 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The initializer references this same storage at 0x82C65DB8 and 0x82B688A0. The ARTIST initializer loads 0x82C751E8 at 0x82C65DC0 and tail-branches to atexit at 0x82C65DE4. Its linked counterpart loads 0x82B6E988 at 0x82B688A8 and tail-branches to atexit at 0x82B688CC. The callback begins with the address pair for the same storage, completed at 0x82C751EC and 0x82B6E98C. ARTIST CRT slot 0x82CD22D0 and strict-link CRT slot 0x82BD1C50 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 56-byte COFF body for ??__ENULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B68898 in brntrafficunity-e371b51c.obj.",
+      "exported_name": "sub_82C65DB0",
+      "crt_slot": "0x82CD22D0",
+      "object_local": true
+    },
+    "0x82C67170": {
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnTraffic::TrafficCarStreamer::Construct reads link-local storage 0x8300D438 at 0x827539F8 in ARTIST and 0x830C54E0 at 0x827E3030 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The initializer references this same storage at 0x82C67178 and 0x82B68C10. The ARTIST initializer loads 0x82C75228 at 0x82C67180 and tail-branches to atexit at 0x82C671A4. Its linked counterpart loads 0x82B6E9C8 at 0x82B68C18 and tail-branches to atexit at 0x82B68C3C. The callback begins with the address pair for the same storage, completed at 0x82C7522C and 0x82B6E9CC. ARTIST CRT slot 0x82CD2474 and strict-link CRT slot 0x82BD1C9C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 56-byte COFF body for ??__ENULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B68C08 in brntrafficunity2-b1330751.obj.",
+      "exported_name": "sub_82C67170",
+      "crt_slot": "0x82CD2474",
+      "object_local": true
+    },
+    "0x82C75228": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnTraffic::TrafficCarStreamer::Construct reads link-local storage 0x8300D438 at 0x827539F8 in ARTIST and 0x830C54E0 at 0x827E3030 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The ARTIST initializer loads 0x82C75228 at 0x82C67180 and tail-branches to atexit at 0x82C671A4. Its linked counterpart loads 0x82B6E9C8 at 0x82B68C18 and tail-branches to atexit at 0x82B68C3C. The callback begins with the address pair for the same storage, completed at 0x82C7522C and 0x82B6E9CC. The 60-byte COFF body for ??__FNULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6E9C8 in brntrafficunity2-b1330751.obj.",
+      "exported_name": "sub_82C75228",
+      "object_local": true,
+      "caller": "0x82C67170",
+      "refhi_site": "0x82C6717C",
+      "reflo_site": "0x82C67180",
+      "atexit_site": "0x82C671A4"
+    },
+    "0x82C75A68": {
+      "symbol": "Snd9::`dynamic atexit destructor for 'gAemsStandardSamplePlayerFactory''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/include/snd/aems/sndaems.cpp",
+      "evidence": "The exact SNDAEMSI_restore independently binds gAemsStandardSamplePlayerFactory at 0x82B71614 in ARTIST (storage 0x82F87E60) and 0x828BCE0C in the link (0x82E36F70). sndaems.cpp:591 and :1094-1096 define and use the object. The callback restores the IAemsSamplePlayerFactory vtable at 0x820AB168 and native 0x820F05C4 to the same object. COFF's three slots select _purecall, _purecall and the IAemsSamplePlayerFactory deleting destructor, via the weak vector-to-scalar deleting destructor alias. All three raw table entries bind those names in both images. The ARTIST initializer materializes the callback 0x82C75A68 at 0x82C73B74 before the atexit tail branch at 0x82C73B78. The native init materializes 0x82B6F3A8 at 0x82B6B96C before the corresponding atexit branch at 0x82B6B970. The 20-byte COFF body for ??__FgAemsStandardSamplePlayerFactory@Snd9@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6F3A8 in sndaems-119e2328.obj.",
+      "exported_name": "sub_82C75A68"
+    },
+    "0x82C497F8": {
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "object_local": true,
+      "exported_name": "sub_82C497F8",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "crt_slot": "0x82CD01E8",
+      "evidence": "CgsResourcePtr.h:177 defines a TU-local const BaseResourcePtr. BrnEffects::ActiveRaceCarData::ExtractTags at 0x8229B6C0 reads this copy via 0x8229B6DC and its native NULLResourcePtr relocation at 0x823E47BC. The initializer at ARTIST 0x82C497F8 (CRT 0x82CD01E8) uses 0x82FACBA8 at 0x82C49800. Its linked copy in brneffectsunity-0027f642.obj at 0x82B5F4A0 (CRT 0x82BD1220, 2d2415ad8a66) uses 0x8306C310. At 0x82C49808 and 0x82B5F4B0 respectively, r3 receives 0x82C74960 and 0x82B6E1E0. The tail branches at 0x82C4982C and 0x82B5F4D4 reach atexit (0x82C09120 and 0x829B3880). The registered 56-byte COFF body matches exactly."
+    },
+    "0x82C554D0": {
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "object_local": true,
+      "exported_name": "sub_82C554D0",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "crt_slot": "0x82CD0F68",
+      "evidence": "CgsResourcePtr.h:177 defines a TU-local const BaseResourcePtr. BrnGui::EffectsArbitrator::Construct at 0x825175A0 reads this copy via 0x825175BC and its native NULLResourcePtr relocation at 0x8260BABC. The initializer at ARTIST 0x82C554D0 (CRT 0x82CD0F68) uses 0x82FB55B0 at 0x82C554D8. Its linked copy in brnguiunity-a7e3f395.obj at 0x82B637C8 (CRT 0x82BD1580, 2d2415ad8a66) uses 0x83071AB0. At 0x82C554E0 and 0x82B637D8 respectively, r3 receives 0x82C74CF0 and 0x82B6E5D8. The tail branches at 0x82C55504 and 0x82B637FC reach atexit (0x82C09120 and 0x829B3880). The registered 56-byte COFF body matches exactly."
+    },
+    "0x82C74CF0": {
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "object_local": true,
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "caller": "0x82C554D0",
+      "refhi_site": "0x82C554DC",
+      "reflo_site": "0x82C554E0",
+      "atexit_site": "0x82C55504",
+      "evidence": "CgsResourcePtr.h:177 defines a TU-local const BaseResourcePtr. BrnGui::EffectsArbitrator::Construct at 0x825175A0 reads this copy via 0x825175BC and its native NULLResourcePtr relocation at 0x8260BABC. The initializer at ARTIST 0x82C554D0 (CRT 0x82CD0F68) uses 0x82FB55B0 at 0x82C554D8. Its linked copy in brnguiunity-a7e3f395.obj at 0x82B637C8 (CRT 0x82BD1580, 2d2415ad8a66) uses 0x83071AB0. At 0x82C554E0 and 0x82B637D8 respectively, r3 receives 0x82C74CF0 and 0x82B6E5D8. The tail branches at 0x82C55504 and 0x82B637FC reach atexit (0x82C09120 and 0x829B3880). The independently matching 60-byte destructor loads the same object at 0x82C74CF4 and 0x82B6E5DC. The return at 0x82C74D28 precedes a zero alignment word.",
+      "exported_name": "sub_82C74CF0"
+    },
+    "0x82C620F8": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_SimplePanningAzimuth''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:102 defines the Name K_SimplePanningAzimuth with the documented ARTIST storage address. DecFIGS BrnDualGinsuEffect.cpp declaration row 175 corroborates the type and spelling. This is the single CRT initializer that hashes the distinct SimplePanningAzimuth literal and writes the result to that address. The ARTIST literal operand at 0x82C62108 reads 'SimplePanningAzimuth' at 0x820B8E1C and the native operand at 0x82B66C50 reads the same bytes at 0x82055690. The branch at 0x82C6210C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62114 selects 0x83008188. The linked COFF operand 0x82B66C5C selects K_SimplePanningAzimuth at 0x830C0924. ARTIST CRT slot 0x82CD1EA4 and strict-link CRT slot 0x82BD19D4 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_SimplePanningAzimuth@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66C40 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C620F8",
+      "crt_slot": "0x82CD1EA4"
+    },
+    "0x82C62128": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_SimplePanningRadius''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:103 defines the Name K_SimplePanningRadius with the documented ARTIST storage address. DecFIGS BrnDualGinsuEffect.cpp declaration row 178 corroborates the type and spelling. This is the single CRT initializer that hashes the distinct SimplePanningRadius literal and writes the result to that address. The ARTIST literal operand at 0x82C62138 reads 'SimplePanningRadius' at 0x820B8E34 and the native operand at 0x82B66C80 reads the same bytes at 0x8205567C. The branch at 0x82C6213C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62144 selects 0x83005F2C. The linked COFF operand 0x82B66C8C selects K_SimplePanningRadius at 0x830BE908. ARTIST CRT slot 0x82CD1EA8 and strict-link CRT slot 0x82BD19D8 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_SimplePanningRadius@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66C70 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62128",
+      "crt_slot": "0x82CD1EA8"
+    },
+    "0x82C62158": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_SimplePanningCentreLevel''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:104 defines the Name K_SimplePanningCentreLevel with the documented ARTIST storage address. DecFIGS BrnDualGinsuEffect.cpp declaration row 181 corroborates the type and spelling. This is the single CRT initializer that hashes the distinct SimplePanningCentreLevel literal and writes the result to that address. The ARTIST literal operand at 0x82C62168 reads 'SimplePanningCentreLevel' at 0x820B8E48 and the native operand at 0x82B66CB0 reads the same bytes at 0x82055660. The branch at 0x82C6216C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62174 selects 0x8300602C. The linked COFF operand 0x82B66CBC selects K_SimplePanningCentreLevel at 0x830BE92C. ARTIST CRT slot 0x82CD1EAC and strict-link CRT slot 0x82BD19DC register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_SimplePanningCentreLevel@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66CA0 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62158",
+      "crt_slot": "0x82CD1EAC"
+    },
+    "0x82C62188": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_SimplePanningMainLevel''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:105 defines the Name K_SimplePanningMainLevel with the documented ARTIST storage address. DecFIGS BrnDualGinsuEffect.cpp declaration row 184 corroborates the type and spelling. This is the single CRT initializer that hashes the distinct SimplePanningMainLevel literal and writes the result to that address. The ARTIST literal operand at 0x82C62198 reads 'SimplePanningMainLevel' at 0x820B8E64 and the native operand at 0x82B66CE0 reads the same bytes at 0x82055648. The branch at 0x82C6219C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C621A4 selects 0x82FFDF18. The linked COFF operand 0x82B66CEC selects K_SimplePanningMainLevel at 0x830BE8CC. ARTIST CRT slot 0x82CD1EB0 and strict-link CRT slot 0x82BD19E0 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_SimplePanningMainLevel@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66CD0 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62188",
+      "crt_slot": "0x82CD1EB0"
+    },
+    "0x82C621B8": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_SimplePanningLfeLevel''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:106 defines the Name K_SimplePanningLfeLevel with the documented ARTIST storage address. DecFIGS BrnDualGinsuEffect.cpp declaration row 187 corroborates the type and spelling. This is the single CRT initializer that hashes the distinct SimplePanningLfeLevel literal and writes the result to that address. The ARTIST literal operand at 0x82C621C8 reads 'SimplePanningLfeLevel' at 0x820B8E7C and the native operand at 0x82B66D10 reads the same bytes at 0x82055630. The branch at 0x82C621CC calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C621D4 selects 0x83008338. The linked COFF operand 0x82B66D1C selects K_SimplePanningLfeLevel at 0x830C096C. ARTIST CRT slot 0x82CD1EB4 and strict-link CRT slot 0x82BD19E4 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_SimplePanningLfeLevel@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66D00 in brnsoundunity-0d5db300.obj.",
+      "exported_name": null,
+      "crt_slot": "0x82CD1EB4"
+    },
+    "0x82C62C08": {
+      "symbol": "BrnSound::Vehicles::Environment::`dynamic initializer for 'K_ParamReverbTime''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnReverbEffect.cpp:202 defines the Name K_ParamReverbTime with the distinct ParamReverbTime literal. DecFIGS BrnReverbEffect.cpp:36 corroborates the declaration, and the reconstructed declaration block records the corresponding ARTIST storage. This is the only CRT writer for that literal and object. The ARTIST literal operand at 0x82C62C18 reads 'ParamReverbTime' at 0x820B91DC and the native operand at 0x82B67E30 reads the same bytes at 0x82055620. The branch at 0x82C62C1C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62C24 selects 0x83008668. The linked COFF operand 0x82B67E3C selects K_ParamReverbTime at 0x830C0A38. ARTIST CRT slot 0x82CD1FB0 and strict-link CRT slot 0x82BD1B3C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_ParamReverbTime@Environment@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B67E20 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62C08",
+      "crt_slot": "0x82CD1FB0"
+    },
+    "0x82C62C38": {
+      "symbol": "BrnSound::Vehicles::Environment::`dynamic initializer for 'K_ParamReverbSpaceSize''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnReverbEffect.cpp:203 defines the Name K_ParamReverbSpaceSize with the distinct ParamReverbSpaceSize literal. DecFIGS BrnReverbEffect.cpp:37 corroborates the declaration, and the reconstructed declaration block records the corresponding ARTIST storage. This is the only CRT writer for that literal and object. The ARTIST literal operand at 0x82C62C48 reads 'ParamReverbSpaceSize' at 0x820B91EC and the native operand at 0x82B67E60 reads the same bytes at 0x82055608. The branch at 0x82C62C4C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62C54 selects 0x83008600. The linked COFF operand 0x82B67E6C selects K_ParamReverbSpaceSize at 0x830C09FC. ARTIST CRT slot 0x82CD1FB4 and strict-link CRT slot 0x82BD1B40 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_ParamReverbSpaceSize@Environment@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B67E50 in brnsoundunity-0d5db300.obj.",
+      "exported_name": null,
+      "crt_slot": "0x82CD1FB4"
+    },
+    "0x82C62C68": {
+      "symbol": "BrnSound::Vehicles::Environment::`dynamic initializer for 'K_ParamReverbBrightness''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnReverbEffect.cpp:204 defines the Name K_ParamReverbBrightness with the distinct ParamReverbBrightness literal. DecFIGS BrnReverbEffect.cpp:38 corroborates the declaration, and the reconstructed declaration block records the corresponding ARTIST storage. This is the only CRT writer for that literal and object. The ARTIST literal operand at 0x82C62C78 reads 'ParamReverbBrightness' at 0x820B9204 and the native operand at 0x82B67E90 reads the same bytes at 0x820555F0. The branch at 0x82C62C7C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62C84 selects 0x830082DC. The linked COFF operand 0x82B67E9C selects K_ParamReverbBrightness at 0x830C0958. ARTIST CRT slot 0x82CD1FB8 and strict-link CRT slot 0x82BD1B44 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_ParamReverbBrightness@Environment@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B67E80 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62C68",
+      "crt_slot": "0x82CD1FB8"
+    },
+    "0x82C622A8": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_VoiceSpecName''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnDualGinsuEffect.cpp:111 defines the Name. DualGinsuEffect::Attach reads its storage at 0x826F1AAC in ARTIST and at 0x8279771C in the native link for its voice-spec lookup. The ARTIST literal operand at 0x82C622B8 reads 'LoopVoiceSpec' at 0x820B599C and the native operand at 0x82B66DD0 reads the same bytes at 0x820FB06C. The branch at 0x82C622BC calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C622C4 selects 0x83008078. The linked COFF operand 0x82B66DDC selects K_VoiceSpecName at 0x830BE954. ARTIST CRT slot 0x82CD1EC8 and strict-link CRT slot 0x82BD19F4 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_VoiceSpecName@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B66DC0 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C622A8",
+      "crt_slot": "0x82CD1EC8"
+    },
+    "0x82C62BA8": {
+      "symbol": "BrnSound::Vehicles::Environment::`dynamic initializer for 'K_CrashStreamVoiceSpecName''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnCrashStreamEffect.cpp:42 defines the Name. CrashStreamEffect::UpdateParams reads its storage at 0x826D11CC in ARTIST and at 0x8277EA54 in the native link for its voice-spec lookup. The ARTIST literal operand at 0x82C62BB8 reads 'CrashStreamVoiceSpec' at 0x820B9188 and the native operand at 0x82B67D90 reads the same bytes at 0x820FDC04. The branch at 0x82C62BBC calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C62BC4 selects 0x8300C69C. The linked COFF operand 0x82B67D9C selects K_CrashStreamVoiceSpecName at 0x830C2A54. ARTIST CRT slot 0x82CD1FA0 and strict-link CRT slot 0x82BD1B24 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EK_CrashStreamVoiceSpecName@Environment@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B67D80 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C62BA8",
+      "crt_slot": "0x82CD1FA0"
+    },
+    "0x82C654D8": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skInternalSubmixFeature''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsGenericRwacFactory.cpp:181 defines skInternalSubmixFeature. ARTIST GenericRwacFactory::SetupConf reads the same storage at 0x826D8DE4 before GetFeatureImplementation. The native GenericRwacFactory::SetupConfig COFF reference at 0x82757EBC selects the corresponding named object. The ARTIST literal operand at 0x82C654E8 reads '~InternalSubmixFeature~' at 0x820B9ED0 and the native operand at 0x82B685D8 reads the same bytes at 0x820FDEE8. The branch at 0x82C654EC calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C654F4 selects 0x83006024. The linked COFF operand 0x82B685E4 selects skInternalSubmixFeature at 0x830C0A70. ARTIST CRT slot 0x82CD2208 and strict-link CRT slot 0x82BD1C08 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EskInternalSubmixFeature@?A0x5dea49b0@Playback@CgsSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B685C8 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C654D8",
+      "crt_slot": "0x82CD2208"
+    },
+    "0x82C65508": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skInternalSendFeature''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsGenericRwacFactory.cpp:182 defines skInternalSendFeature. ARTIST GenericRwacFactory::SetupConf reads the same storage at 0x826D9970 before GetFeatureImplementation. The native GenericRwacFactory::SetupConfig COFF reference at 0x8275861C selects the corresponding named object. The ARTIST literal operand at 0x82C65518 reads '~InternalSendFeature~' at 0x820B9EE8 and the native operand at 0x82B68608 reads the same bytes at 0x820FDF00. The branch at 0x82C6551C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C65524 selects 0x830084DC. The linked COFF operand 0x82B68614 selects skInternalSendFeature at 0x830BE91C. ARTIST CRT slot 0x82CD220C and strict-link CRT slot 0x82BD1C0C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EskInternalSendFeature@?A0x5dea49b0@Playback@CgsSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B685F8 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C65508",
+      "crt_slot": "0x82CD220C"
+    },
+    "0x82C65538": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skInternalDacFeature''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsGenericRwacFactory.cpp:183 defines skInternalDacFeature. ARTIST GenericRwacFactory::SetupConf reads the same storage at 0x826D9874 before GetFeatureImplementation. The native GenericRwacFactory::SetupConfig COFF reference at 0x82758520 selects the corresponding named object. The ARTIST literal operand at 0x82C65548 reads '~InternalDacFeature~' at 0x820B9F00 and the native operand at 0x82B68638 reads the same bytes at 0x820FDF18. The branch at 0x82C6554C calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C65554 selects 0x83008094. The linked COFF operand 0x82B68644 selects skInternalDacFeature at 0x830C092C. ARTIST CRT slot 0x82CD2210 and strict-link CRT slot 0x82BD1C10 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__EskInternalDacFeature@?A0x5dea49b0@Playback@CgsSound@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B68628 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C65538",
+      "crt_slot": "0x82CD2210"
+    },
+    "0x82C65720": {
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacContentSlot::SK_SLOT_CLASSNAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsGenericRwacWaveContent.cpp:29 defines the class Name consumed by GenericRwacContentSlotFactory. The factory's ARTIST CRT entry at 0x82C65750 loads this hash at 0x82C65774 before putting it in the factory's +4 field. The pinned factory at 0x82B686B8 loads native SK_SLOT_CLASSNAME at 0x82B686DC and stores it in the same field. The ARTIST literal operand at 0x82C65730 reads '~GenericRwacContentSlot~' at 0x820BA074 and the native operand at 0x82B68698 reads the same bytes at 0x820FDF50. The branch at 0x82C65734 calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C6573C selects 0x82FFBD98. The linked COFF operand 0x82B686A4 selects CgsSound::Playback::GenericRwacContentSlot::SK_SLOT_CLASSNAME at 0x830BC810. ARTIST CRT slot 0x82CD2238 and strict-link CRT slot 0x82BD1C18 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__E?SK_SLOT_CLASSNAME@GenericRwacContentSlot@Playback@CgsSound@@2VName@23@B@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B68688 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C65720",
+      "crt_slot": "0x82CD2238"
+    },
+    "0x82C65AF0": {
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Plugins::GinsuSlot::SK_SLOT_CLASSNAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "GinsuPlayer.cpp:939 defines the Name, and DecFIGS CgsGinsuSlot.cpp declares its type. The ARTIST GinsuSlotFactory CRT entry at 0x82C65B20 consumes this hash at 0x82C65B44 and stores it at +4 in the factory object, just as the linked initializer from the same source does using the paired native hash storage at instruction 0x82B68834. The ARTIST literal operand at 0x82C65B00 reads '~GinsuSlot~' at 0x820BA1C4 and the native operand at 0x82B687F0 reads the same bytes at 0x820FE004. The branch at 0x82C65B04 calls CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273BF70. The store destination operand 0x82C65B0C selects 0x830082F4. The linked COFF operand 0x82B687FC selects CgsSound::Playback::Plugins::GinsuSlot::SK_SLOT_CLASSNAME at 0x830C0960. ARTIST CRT slot 0x82CD2288 and strict-link CRT slot 0x82BD1C34 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 48-byte COFF body for ??__E?SK_SLOT_CLASSNAME@GinsuSlot@Plugins@Playback@CgsSound@@2VName@34@B@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B687E0 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C65AF0",
+      "crt_slot": "0x82CD2288"
     }
   },
   "native_leaf_functions": {
@@ -52445,6 +52655,106 @@
       "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
       "crt_slot": "0x82CD1740",
       "evidence": "ARTIST slot 0x82CD1740 registers 0x82C5C4B0. RaceCarPhysics.cpp:311 defines the (0,1,0) roll and yaw reference vector. Input at 0x82C5C4BC resolves to 0x82001CC0 and linked 0x82003000, both 00000000. Input at 0x82C5C4CC resolves to 0x82001C98 and linked 0x82000F44, both 3F800000. Destination KV_AFTERTOUCH_WORLD_UP at 0x82C5C4E0 resolves to 0x82FB9050 and linked 0x83072FD0. Independent BrnPhysics::Vehicle::RaceCarPhysics::UpdateAftertouch reader at 0x8262F2F0 uses this slot, as does its brnphysicsunity2-64482b26.obj relocation at 0x826AB698. The 64-byte COFF initializer ??__EKV_AFTERTOUCH_WORLD_UP@Vehicle@BrnPhysics@@YAXXZ matches exactly. Link 09da56c6c selects brnphysicsunity2-64482b26.obj at 0x82B64E10 via CRT slot 0x82BD1704."
+    },
+    "0x82C75020": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnResource::VehicleList::Destruct reads link-local storage 0x82FFB248 at 0x82677CD8 in ARTIST and 0x830B3E70 at 0x8272B0B0 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The ARTIST initializer loads 0x82C75020 at 0x82C60178 and tail-branches to atexit at 0x82C6019C. Its linked counterpart loads 0x82B6E8C0 at 0x82B66120 and tail-branches to atexit at 0x82B66144. The callback begins with the address pair for the same storage, completed at 0x82C75024 and 0x82B6E8C4. The callback has no IDA or unwind extent. Its terminal blr at 0x82C75058 is followed by zero alignment at 0x82C7505C and a fresh body at 0x82C75060. The 60-byte COFF body for ??__FNULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6E8C0 in brnsharedclassesunity-a0f397ab.obj.",
+      "object_local": true,
+      "caller": "0x82C60168",
+      "refhi_site": "0x82C60174",
+      "reflo_site": "0x82C60178",
+      "atexit_site": "0x82C6019C"
+    },
+    "0x82C751A8": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/RWAC/CgsContentLoader.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact CgsSound::Playback::ContentLoader<CgsResource::AlignedBinaryFileResource>::Unload reads link-local storage 0x830086CC at 0x826AA838 in ARTIST and 0x82EDDF38 at 0x822C65E8 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The ARTIST initializer loads 0x82C751A8 at 0x82C61248 and tail-branches to atexit at 0x82C6126C. Its linked counterpart loads 0x82B6C8C0 at 0x82B54C18 and tail-branches to atexit at 0x82B54C3C. The callback begins with the address pair for the same storage, completed at 0x82C751AC and 0x82B6C8C4. The callback has no IDA or unwind extent. Its terminal blr at 0x82C751E0 is followed by zero alignment at 0x82C751E4 and a fresh body at 0x82C751E8. The 60-byte COFF body for ??__FNULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6C8C0 in cgscontentloader-74d3b419.obj.",
+      "object_local": true,
+      "caller": "0x82C61238",
+      "refhi_site": "0x82C61244",
+      "reflo_site": "0x82C61248",
+      "atexit_site": "0x82C6126C"
+    },
+    "0x82C751E8": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "evidence": "The BaseResourcePtr constant is declared in CgsResourcePtr.h:177. The exact BrnTraffic::TrafficCarStreamer::GetGraphicsSpec reads link-local storage 0x8300CF98 at 0x8271D5C8 in ARTIST and 0x830C5420 at 0x827C4250 in the linked image. Its native COFF operand refers to this TU's NULLResourcePtr. The ARTIST initializer loads 0x82C751E8 at 0x82C65DC0 and tail-branches to atexit at 0x82C65DE4. Its linked counterpart loads 0x82B6E988 at 0x82B688A8 and tail-branches to atexit at 0x82B688CC. The callback begins with the address pair for the same storage, completed at 0x82C751EC and 0x82B6E98C. The callback has no IDA or unwind extent. Its terminal blr at 0x82C75220 is followed by zero alignment at 0x82C75224 and a fresh body at 0x82C75228. The 60-byte COFF body for ??__FNULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6E988 in brntrafficunity-e371b51c.obj.",
+      "object_local": true,
+      "caller": "0x82C65DB0",
+      "refhi_site": "0x82C65DBC",
+      "reflo_site": "0x82C65DC0",
+      "atexit_site": "0x82C65DE4"
+    },
+    "0x82C62D48": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::World::EmitterEffect::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnEmitterEffect.cpp:56 defines EmitterEffect::sTypeInfo. ARTIST 0x82C62D4C and native 0x82B67EC4 load the object (0x82F2F81C and 0x82E2F8B8 respectively), then tail-branch to the same ClassTypeInfo<CgsSound::Logic::EffectObject>::AddToClassTypeInfoArray. The exact named GetTypeInfo reads that same object at 0x8268666C and 0x827370E4. The exact GetTypeName and CreateObject are independent consumers with the same linked operand at 0x827370D4 and 0x8278D074. ARTIST CRT slot 0x82CD1FD0 and strict-link CRT slot 0x82BD1B4C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 12-byte COFF body for ??__E?sTypeInfo@EmitterEffect@World@Logic@BrnSound@@2U?$ClassTypeInfo@UEffectObject@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B67EC0 in brnsoundunity-0d5db300.obj.",
+      "crt_slot": "0x82CD1FD0"
+    },
+    "0x82C6F7B8": {
+      "symbol": "CgsSceneManager::`dynamic initializer for 'KA_LOOSE_OCTREE_CHILD_OFFSETS''",
+      "size": 180,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "evidence": "CgsLooseOctree.cpp defines KA_LOOSE_OCTREE_CHILD_OFFSETS as four Vector3 offsets for child placement. ARTIST literal operands at 0x82C6F7CC, 0x82C6F7E4 and 0x82C6F7FC and their corresponding native references load the exact IEEE-754 words BE800000, 00000000 and 3E800000. ARTIST writes the four-vector array at 0x83085A70 from operand 0x82C6F82C. The equivalent relocation 0x82B53FB4 in the linked initializer writes 0x82EDDA30. The indexed PrepareRecursive uses the same base at 0x828BB424 in ARTIST and 0x822A6B10 in the native link to scale child centres by the node size. This reader's local block aligns uniquely in both versions. ARTIST CRT slot 0x82CD2F9C and strict-link CRT slot 0x82BD024C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 180-byte COFF body for ??__EKA_LOOSE_OCTREE_CHILD_OFFSETS@CgsSceneManager@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B53F40 in cgsscenemanagerunity-5152b3e8.obj.",
+      "crt_slot": "0x82CD2F9C"
+    },
+    "0x82C6CE40": {
+      "symbol": "CgsCore::`dynamic initializer for 'K_V3D_ZERO''",
+      "size": 56,
+      "tu": "src/GameShared/GameClasses/Core/CgsCoreConstants.cpp",
+      "evidence": "CgsCoreConstants.cpp:4 constructs CgsCore::K_V3D_ZERO from 0.0f. The ARTIST instruction at 0x82C6CE48 loads the literal 00000000 from 0x82001CC0 and the linked operand loads the same word from 0x82003000. ARTIST calculates its output address 0x83018100 at 0x82C6CE68, and the native COFF relocation at 0x82B52B10 selects K_V3D_ZERO at 0x82E7DD50. BrnAboveCarRenderer.cpp:804 assigns that vector to mv3OriginalWorldSpacePosition. ARTIST AboveCarRenderer::RenderBankingScores reads its operand at 0x8245C284. The same named linked reader has the K_V3D_ZERO COFF reference at 0x82558C10 to 0x82E7DD50. ARTIST CRT slot 0x82CD2C0C and strict-link CRT slot 0x82BD0058 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 56-byte COFF body for ??__EK_V3D_ZERO@CgsCore@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B52AE8 in cgscoreconstants-2cf566df.obj.",
+      "crt_slot": "0x82CD2C0C"
+    },
+    "0x82C6D0C0": {
+      "symbol": "CgsCore::`dynamic initializer for 'KF_MPS_TO_MPH''",
+      "size": 32,
+      "tu": "src/GameShared/GameClasses/Core/CgsCoreConstants.cpp",
+      "evidence": "CgsCoreConstants.cpp:15 defines 1.0f / CgsCore::KF_MPH_TO_MPS. ARTIST loads 3F800000 from 0x82001C98 then 3EE4E26D from 0x82F31928, and the same operands are at 0x82000F44 and 0x82BD22D0 in the native image. The exact KVF_MPH_TO_MPS initializer at 0x82C6D160 and 0x82B52B40 independently consumes the same conversion. The divide's result is stored at 0x830180B0 (0x82C6D0D8), native 0x82E7DD40 (0x82B52B38). The named reader BrnAI::ResetOnTrackDebugComponent::RenderHUD loads that output at 0x82778928 and native 0x82813158 to scale GetResetSpeed(), as shown in BrnResetOnTrackDebugComponent.cpp:276. ARTIST CRT slot 0x82CD2C3C and strict-link CRT slot 0x82BD005C register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 32-byte COFF body for ??__EKF_MPS_TO_MPH@CgsCore@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B52B20 in cgscoreconstants-2cf566df.obj.",
+      "crt_slot": "0x82CD2C3C"
+    },
+    "0x82C73B70": {
+      "symbol": "Snd9::`dynamic initializer for 'gAemsStandardSamplePlayerFactory''",
+      "size": 12,
+      "tu": "src/SDKs/EATech/include/snd/aems/sndaems.cpp",
+      "evidence": "The ARTIST initializer materializes the callback 0x82C75A68 at 0x82C73B74 before the atexit tail branch at 0x82C73B78. The native init materializes 0x82B6F3A8 at 0x82B6B96C before the corresponding atexit branch at 0x82B6B970. The exact SNDAEMSI_restore independently binds gAemsStandardSamplePlayerFactory at 0x82B71614 in ARTIST (storage 0x82F87E60) and 0x828BCE0C in the link (0x82E36F70). sndaems.cpp:591 and :1094-1096 define and use the object. The callback restores the IAemsSamplePlayerFactory vtable at 0x820AB168 and native 0x820F05C4 to the same object. COFF's three slots select _purecall, _purecall and the IAemsSamplePlayerFactory deleting destructor, via the weak vector-to-scalar deleting destructor alias. All three raw table entries bind those names in both images. ARTIST CRT slot 0x82CD3C28 and strict-link CRT slot 0x82BD20A0 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 12-byte COFF body for ??__EgAemsStandardSamplePlayerFactory@Snd9@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6B968 in sndaems-119e2328.obj.",
+      "crt_slot": "0x82CD3C28"
+    },
+    "0x82C74960": {
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "object_local": true,
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "caller": "0x82C497F8",
+      "refhi_site": "0x82C49804",
+      "reflo_site": "0x82C49808",
+      "atexit_site": "0x82C4982C",
+      "evidence": "CgsResourcePtr.h:177 defines a TU-local const BaseResourcePtr. BrnEffects::ActiveRaceCarData::ExtractTags at 0x8229B6C0 reads this copy via 0x8229B6DC and its native NULLResourcePtr relocation at 0x823E47BC. The initializer at ARTIST 0x82C497F8 (CRT 0x82CD01E8) uses 0x82FACBA8 at 0x82C49800. Its linked copy in brneffectsunity-0027f642.obj at 0x82B5F4A0 (CRT 0x82BD1220, 2d2415ad8a66) uses 0x8306C310. At 0x82C49808 and 0x82B5F4B0 respectively, r3 receives 0x82C74960 and 0x82B6E1E0. The tail branches at 0x82C4982C and 0x82B5F4D4 reach atexit (0x82C09120 and 0x829B3880). The independently matching 60-byte destructor loads the same object at 0x82C74964 and 0x82B6E1E4. The return at 0x82C74998 precedes a zero alignment word."
+    },
+    "0x82C6AA08": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'K_DEFAULT_JUNKYARD_KEY_LIGHT_DIRECTION''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "BrnEnvironmentManager.cpp:47 defines K_DEFAULT_JUNKYARD_KEY_LIGHT_DIRECTION using the corresponding DWARF-declared type. The independent named reader EnvironmentManager::EnableJunkyardLightingSetup references its storage at 0x827B1028 in ARTIST and at 0x8282F24C in the COFF-backed linked reader. The ARTIST literal operand at 0x82C6AA14 reads 00000000 at 0x82001CC0 and the native operand at 0x82B69DCC reads the same bytes at 0x82003000. The ARTIST literal operand at 0x82C6AA24 reads BF7D2F1B at 0x820CBDB0 and the native operand at 0x82B69DDC reads the same bytes at 0x8210DB64. The store destination operand 0x82C6AA38 selects 0x8300F410. The linked COFF operand 0x82B69DF0 selects K_DEFAULT_JUNKYARD_KEY_LIGHT_DIRECTION at 0x830C88E0. ARTIST CRT slot 0x82CD2980 and strict-link CRT slot 0x82BD1E54 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 64-byte COFF body for ??__EK_DEFAULT_JUNKYARD_KEY_LIGHT_DIRECTION@?A0x46deb414@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B69DC0 in brnworldunity-1ea6eeec.obj.",
+      "crt_slot": "0x82CD2980"
+    },
+    "0x82C6AFC8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_VECFLOAT_ONE_OVER_ZEROPOINTSEVENFIVE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "BrnShadowMap.cpp:1603 defines K_VECFLOAT_ONE_OVER_ZEROPOINTSEVENFIVE using the corresponding DWARF-declared type. The independent named reader ShadowMap::ComputeBoundingBoxMatrix references its storage at 0x827D95E0 in ARTIST and at 0x8285AB70 in the COFF-backed linked reader. The ARTIST literal operand at 0x82C6AFD0 reads 3FAAAAAB at 0x82058310 and the native operand at 0x82B6A560 reads the same bytes at 0x820A5FE8. The store destination operand 0x82C6AFE0 selects 0x8300F5C0. The linked COFF operand 0x82B6A570 selects K_VECFLOAT_ONE_OVER_ZEROPOINTSEVENFIVE at 0x830C88B0. ARTIST CRT slot 0x82CD29EC and strict-link CRT slot 0x82BD1EA8 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 40-byte COFF body for ??__EK_VECFLOAT_ONE_OVER_ZEROPOINTSEVENFIVE@BrnWorld@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6A558 in brnworldunity-1ea6eeec.obj.",
+      "crt_slot": "0x82CD29EC"
+    },
+    "0x82C6B3A0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_MINUS_VERY_SMALL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "BrnShadowMap.cpp:1632 defines K_MINUS_VERY_SMALL using the corresponding DWARF-declared type. The independent named reader ShadowMap::ComputeOptimalViewVolume references its storage at 0x827D8C9C in ARTIST and at 0x82857710 in the COFF-backed linked reader. The ARTIST literal operand at 0x82C6B3A8 reads BC23D70A at 0x8201FDB8 and the native operand at 0x82B6A5B0 reads the same bytes at 0x820701C8. The store destination operand 0x82C6B3B8 selects 0x8300E9A0. The linked COFF operand 0x82B6A5C0 selects K_MINUS_VERY_SMALL at 0x830C7750. ARTIST CRT slot 0x82CD2A10 and strict-link CRT slot 0x82BD1EB0 register the two bodies. The native object has a .CRT$XCU relocation to this initializer. The 40-byte COFF body for ??__EK_MINUS_VERY_SMALL@BrnWorld@@YAXXZ compares exact and agrees with the 2d2415ad8a66 PE and map at 0x82B6A5A8 in brnworldunity-1ea6eeec.obj.",
+      "crt_slot": "0x82CD2A10"
     }
   },
   "sdk_archive_splits": {
