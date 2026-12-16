@@ -789,7 +789,8 @@
         "BrnGui::DistrictMarkerComponent::Update": "src/GameSource/Gui/Flow/HUD/Components/BrnDistrictMarker.cpp",
         "CgsDev::DebugComponent::RenderHUD": "src/GameShared/GameClasses/Development/DebugSystem/Core/CgsDebugComponent.cpp",
         "CgsResource::DebugDatabaseInterface::DebugDatabaseInterface": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
-        "CgsResource::DebugDatabaseInterface::~DebugDatabaseInterface": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp"
+        "CgsResource::DebugDatabaseInterface::~DebugDatabaseInterface": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
+        "BrnTrigger::BoxRegion::Construct": "src/SharedClasses/Trigger/BrnRegion.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -847,7 +848,8 @@
         "BrnGui::DistrictMarkerComponent::Update": "Called by BrnGui::RaceMainHudState::UpdateRunning at 0x8247FE68. DWARF BrnDistrictMarker.h:97 declares `void Update()` for DistrictMarkerComponent, defined at BrnDistrictMarker.cpp:2 with no locals; the DecFIGS PS3 body 0x39C13C (`._ZN6BrnGui23DistrictMarkerComponent6UpdateEv`) is a bare blr. Our body is an empty 4-byte blr with no relocations, identical to the fold body 0x8284CB38. ARTIST RaceMainHudState::UpdateRunning 0x8247E898 calls 0x8284CB38 at 0x8247FE68 with r3 = this + 0xFFC (mDistrictMarker) as the first statement of the mbDistrictMarker block; FBurnMainHudState::UpdateRunning 0x8247B660 makes the same call in its marker refresh.",
         "CgsDev::DebugComponent::RenderHUD": "Called by BrnReplays::DebugComponent::RenderHUD at 0x8265A85C. ARTIST RenderHUD calls 0x8284CB38 at 0x8265A85C with r3 = this and r4 = the Debug2DImmediateRender before it tests mbShowHud (this+0x20) and measures the window; DecFIGS BrnReplayDebugComponent.cpp:97 lists RenderHUD(Debug2DImmediateRender* lpRenderer) of the replay component, whose base CgsDev::DebugComponent::RenderHUD (CgsDebugComponent.cpp:321) is the empty virtual body (a bare blr) the linker folded with the other 4-byte copies.",
         "CgsResource::DebugDatabaseInterface::DebugDatabaseInterface": "DWARF CgsDebugDatabaseInterface.h:48 / .cpp:38 and _compile/CgsSystemUnity.cpp:276: an empty constructor of an empty struct. The fold body is the shared `blr`. GameDataModule::PrepareFreeburnChallengeList 0x8266C088 calls 0x8284CB38 at 0x8266C324 and PrepareVehicleList 0x8266C410 at 0x8266C6B4, each right where DWARF declares `DebugDatabaseInterface lInterface` (BrnGameDataModule.cpp:709 / :847), with r3 = the local's address; our source calls the constructor by its own name from exactly these two sites.",
-        "CgsResource::DebugDatabaseInterface::~DebugDatabaseInterface": "DWARF CgsDebugDatabaseInterface.h:50 / .cpp:52 and _compile/CgsSystemUnity.cpp:280: an empty destructor. The same two functions call 0x8284CB38 again at 0x8266C348 (challenge) and 0x8266C818 (vehicle) at the end of lInterface's scope, before the ResourcePtr's own destructor; our source calls the destructor by its own name from exactly these two sites."
+        "CgsResource::DebugDatabaseInterface::~DebugDatabaseInterface": "DWARF CgsDebugDatabaseInterface.h:50 / .cpp:52 and _compile/CgsSystemUnity.cpp:280: an empty destructor. The same two functions call 0x8284CB38 again at 0x8266C348 (challenge) and 0x8266C818 (vehicle) at the end of lInterface's scope, before the ResourcePtr's own destructor; our source calls the destructor by its own name from exactly these two sites.",
+        "BrnTrigger::BoxRegion::Construct": "ARTIST DriveThruManager::Construct at 0x8236E2E8 passes its mBoxRegionCache (this+0x8F0, see DriveThruManager's existing offset assertion) at 0x8236E348 and calls the shared 4-byte blr at 0x8236E380. No other arguments are set up. DecFIGS BrnRegion.cpp:48 defines the empty no-argument overload of BrnTrigger::BoxRegion::Construct and BrnRegion.h:86 declares it. Native BrnRegion.cpp emits the same 4-byte blr, with no relocations. The restored caller is exact with this fold registered."
       },
       "alias_evidence": {
         "Attrib::Attribute::~Attribute": "The original stack result travels through Attrib::Instance::Get and Attribute::GetLength in eight independent generated array-count accessors. The typed XDK destructor has no relocations and emits the same single blr. DecFIGS attribsys.h:227 declares the destructor for the four-pointer borrowed Attribute."
@@ -2128,6 +2130,20 @@
       "call_evidence": {
         "BrnGui::ProfileManager::HandleWarningOption": "ARTIST 0x824EF880 is one 4-byte tail branch to ProfileManager::ReportTaskCompleted (0x82513EC0). DWARF (_compile/BrnGuiUnity.cpp:12797 and :12826) declares two distinct members with empty variable hints: HandleWarningOption(uint32_t) (BrnGuiProfile.cpp:1079, the mpOptionFunc callback) and CheckDiskSpaceResult(ESaveLoadTaskResult) (BrnGuiProfile.cpp:261, the mpTaskResultFunc callback). Both reduce to `ReportTaskCompleted();` and compile to the same 4-byte branch, so the linker folded them. ARTIST loads the one address for both roles: ProfileManager::CheckDiskSpace 0x82523CA0 (lis/addi at 0x82523D10/0x82523D1C) stores it as the task-result callback, and ShowAutosaveEnabledMessage 0x824F8D70 (0x824F8D80/0x824F8D88) and ShowAutosaveDisabledMessage 0x824F8E00 (0x824F8E10/0x824F8E18) store the same address as the option callback, where our source (and DWARF's member list) names HandleWarningOption. D7 condition met: ARTIST loads the shared address where our source names the folded member."
       }
+    },
+    "0x829170E8": {
+      "exported_name": "CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData",
+      "aliases": [
+        "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData"
+      ],
+      "evidence": "The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetSpatialMapPointer at 0x8291703C reaches 0x829170E8; its corresponding COFF operand is at 0x8231197C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream at 0x8291706C reaches 0x829170E8; its corresponding COFF operand is at 0x823119AC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestNearest at 0x8291709C reaches 0x829170E8; its corresponding COFF operand is at 0x823119DC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestDoubleSided at 0x829170CC reaches 0x829170E8; its corresponding COFF operand is at 0x82311A0C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetSpatialMapPointer at 0x82916F8C reaches 0x829170E8; its corresponding COFF operand is at 0x82311174 in the linked image. Both declared symbols CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData and CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData are folded into one entry in ARTIST and in the native link. "
+    },
+    "0x82AE5ED8": {
+      "exported_name": "AptFloat::DeleteThis",
+      "aliases": [
+        "AptFloat::ForceDelete"
+      ],
+      "evidence": "The exact AptFloat::AptFloat loads AptFloat::`vftable' at 0x82AE5EB8 (0x821456BC) and at 0x82871BA8 (0x821168E4) in the native link. The +0x20 COFF slot selects the same type member, pointing to 0x82AE5ED8 in ARTIST and 0x8287D490 in the linked image. The exact AptFloat::AptFloat loads AptFloat::`vftable' at 0x82AE5EB8 (0x821456BC) and at 0x82871BA8 (0x821168E4) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x82AE5ED8 in ARTIST and 0x8287D490 in the linked image. Both declared symbols AptFloat::DeleteThis and AptFloat::ForceDelete are folded into one entry in ARTIST and in the native link. The branch at 0x82AE5ED8 targets AptFloat::Destroy at 0x82AD7748; its linked target is 0x82871D60."
     }
   },
   "xdk_functions": {
@@ -46712,12 +46728,6 @@
       "call_site": "0x8285F49C",
       "evidence": "The const overload of the Model input buffer's GetLoadRequests (DWARF CgsModelModuleIO.h:151 const GuiEventQueueSmall * GetLoadRequests() const). ARTIST 0x8284E0A0 tests IOBuffer read-lock bit 4 and streams 'Not locked for reading' at CgsModelModuleIO.h:198 (0x8284E130, header path string), then returns this + 0x8014. The non-const overload 0x824F7490 (write-lock, h:214) is already named and exact. ModelModule::Update 0x8285F360 calls it at 0x8285F49C and passes the result to GuiResourceModuleIO::InputBuffer::AddResourceRequests."
     },
-    "0x8268DBC0": {
-      "exported_name": null,
-      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoGetTypeName",
-      "size": 0,
-      "evidence": "Export hole (leaf, no unwind extent). Slot 0 of the fixer vtable 0x820AD690 (the constructor 0x82C65140 stores it and links the fixer into spHead 0x82FFB9DC); slot 0 of IEntityFixer is DoGetTypeName (DWARF CgsDataStructures.h:264). The body loads the Name global 0x83008280, written by the dynamic initializer at 0x82C65124 as MakeHash of '~VoiceSchema~' (literal 0x820B9CB8): VoiceSchema::SK_TYPE_NAME. Our EntityFixer<VoiceSchema>::DoGetTypeName (CgsDataStructures.cpp) compares exact against this address (16 B)."
-    },
     "0x8268DBD0": {
       "exported_name": "sub_8268DBD0",
       "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSpec>::DoGetTypeName",
@@ -46886,13 +46896,6 @@
       "call_site": "0x82342CFC",
       "evidence": "DWARF BrnScoringSystem.h:3351 / :3356 lists ScoringSystem::AddPlayer(RoadRulesRecvData::NetworkPlayerID lNetworkPlayerID, GameStateModuleIO::EPlayerTeam leTeam) with locals lePlayerIndex and leCheckPlayerIndex (an EPlayerScoringIndex iterator, the BrnGameStateSharedEnums.h:155 postfix-++ check fires at 0x8231E3C8). ARTIST 0x8231E340 calls the no-argument AddPlayer 0x8231E288 at 0x8231E358, asserts 'lNetworkPlayerID != maCarData[leCheckPlayerIndex].GetNetworkPlayerID()' (BrnScoringSystem.h:3260, 0x8231E3A4 li r5,0xcbc) across the eight slots, then stores the team (+0x503C), the round-start team (+0x5040) and the network id (+0x5048) through maCarData[lePlayerIndex]. Our overload compares exact against it as a 200 B body (compare() with the explicit size: exact, 100.0, calls_checked 9, strings_checked 4). Callers: ModeManager::PrepareForMode 0x82342CFC and GameStateModule::ProcessGameEvents 0x823A2374 (both bl)."
     },
-    "0x82846638": {
-      "exported_name": null,
-      "symbol": "CgsResource::HudMessageListResourceType::FixUp",
-      "size": 0,
-      "tu": "src/GameShared/GameClasses/Gui/CgsGuiHudMessageUnity.cpp",
-      "evidence": "HudMessageListResourceType::FixUp (DWARF CgsGuiHudMessageListType.cpp:114, virtual FixUp(void*, const Resource&)). ARTIST 0x82846638 is the 12-byte tail call `mr r3,r4 ; lwz r4,0(r5) ; b 0x82846580` into CgsGui::GuiHudMessageListResource::FixUp, the same shape as its sibling HudMessageResourceType::FixUp 0x828465D8 (exact). The vtable of the type (0x820A0F00: GetTypeID 0x828465D0, 0x82846698, 0x82C296C8, FixDown 0x82846648, FixUp 0x82846638) holds it at +16, next to the named FixDown. The gui tree defines it as a single call to the list resource's FixUp with the rw::Resource's load base."
-    },
     "0x8290A648": {
       "exported_name": "sub_8290A648",
       "symbol": "cParticleRandomSeed::Build",
@@ -46933,13 +46936,6 @@
       "size": 188,
       "tu": "src/GameSource/GameState/ModeManager/Scoring/BrnScoringSystem_Lookup.cpp",
       "evidence": "DWARF BrnScoringSystem.h:1073 declares the non-const `CarData* GetCarDataFromPlayerScoringIndex(EPlayerScoringIndex)` (the named 0x82310E30, assert line 0xB35 = 2869) and :1077 the const twin `const CarData* GetCarDataFromPlayerScoringIndex(EPlayerScoringIndex) const`. 0x82310EF0 is the same 188-byte body with its own streamed assert at line 0xB3E (2878, 'lePlayerScoringIndex=' then the index), the range test cmpwi 0 / cmpwi 8 and the result `this + index * 0x158 + 0x4F00`. It is called from a const member (SetupOnlineStartingGrid 0x82337600 reaches it through the const ScoringSystem)."
-    },
-    "0x828172D8": {
-      "exported_name": null,
-      "symbol": "CgsDev::PerfMonCpu::SetNumIterationsTaken",
-      "size": 0,
-      "tu": "src/GameShared/GameClasses/Development/PerfMon/Cpu/CgsPerfMonCpu.cpp",
-      "evidence": "DWARF CgsPerfMonCpu.h declares the static void SetNumIterationsTaken(int32_t) and BrnGameModule::GameMain (BrnGameModule.cpp:1902) calls it with miNumSimFramesRequired. ARTIST 0x823CB5C0 calls 0x828172D8 with that count in r3 (the lwz r3,0(r27) at 0x823CB5BC), and the 12-byte body is lis r11 / stw r3,-0x7110(r11) / blr, a store of the argument into the global at 0x83018EF0 = PerfMonCpu::miNumIterations. GameMain compares exact (0x823CB498, 700 B) with our SetNumIterationsTaken at that call."
     },
     "0x82473918": {
       "exported_name": "sub_82473918",
@@ -48912,6 +48908,52 @@
       "size": 164,
       "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
       "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:311 declares the mutable VehicleInputInterface getter. ARTIST CleanUpCrashedVehiclePhysics 0x82720960 calls it at 0x82720A5C with lpOutput, then uses the returned pointer to enqueue the typed RemoveTrafficEvent. CrashVehicleForSympatheticCrashState calls it to queue SetTrafficCrashing, and SendEmergencyCrashEvents calls at 0x82747EF0. At this address ARTIST checks the buffer write lock, emits the BrnTrafficEntityModuleIO.h:315 stream assertion, and returns this+16, the embedded VehicleInputInterface. The independent const getter at 0x827A0378 checks the read lock instead. The native mutable getter matches the 164-byte ARTIST body, assertion string and path, and direct call relocations."
+    },
+    "0x82849358": {
+      "symbol": "CgsGui::AptCallbackMemory::FreeSize",
+      "size": 4,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "evidence": "The address materialization in the exact CgsGui::AptAux::ConstructApt at 0x8285EF68 reaches 0x82849358; its corresponding COFF operand is at 0x822273C0 in the linked image. The branch at 0x82849358 targets CgsGui::AptCallbackMemory::Free at 0x828492A8; its linked target is 0x822189E0. The complete 4-byte COFF body for ?FreeSize@AptCallbackMemory@CgsGui@@YAXPAXI@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82218B70 in cgsguiunity-b5c33ce3.obj.",
+      "exported_name": "sub_82849358"
+    },
+    "0x82C61F48": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'K_DefaultSendName''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS BrnDualGinsuEffect.cpp:70 declares K_DefaultSendName as the file-scope Name. BrnEnginesNames.h:16 defines its existing unity copy. The exact DualGinsuExhaustEffect::Attach and BoostEffect::Attach independently identify the same Name storage. The scalar KU_SEND01 companion in the rebuilt BoostEffect is an additional reconstruction copy of the value. K_LoopSendName has its separate ARTIST storage, 0x83005FD0. Only the canonical DefaultSendName provider receives credit. The ARTIST operand at 0x82C61F58 maps to 0x820AF630 and the linked operand at 0x82B66D20 maps to 0x820553C0, bearing `string'. An exact body also reads the same data in BrnSound::Vehicles::Environment::AmbienceEffect::UpdateParams at 0x8269B670 and linked 0x8274E3D8 and BrnSound::Logic::MusicStream::Queue at 0x8269CBF0 and linked 0x82750F38. The operand at 0x82C61F5C selects CgsSound::Playback::Name::MakeHash at 0x82689A50, linked at 0x8273C350. The ARTIST operand at 0x82C61F64 maps to 0x8300A6E4 and the linked operand at 0x82B66D2C maps to 0x830C2DC8, bearing K_DefaultSendName. An exact body also reads the same data in BrnSound::Vehicles::Engines::DualGinsuExhaustEffect::Attach at 0x826F276C and linked 0x82798754 and BrnSound::Vehicles::Engines::BoostEffect::Attach at 0x826F2974 and linked 0x827989E4. ARTIST CRT slot 0x82CD1E80 and linked 0x82BD198C register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 48-byte COFF body for ??__EK_DefaultSendName@Engines@Vehicles@BrnSound@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B66D10 in brnsoundunity-0d5db300.obj.",
+      "exported_name": "sub_82C61F48",
+      "crt_slot": "0x82CD1E80"
+    },
+    "0x82C4AFD8": {
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "CgsResourcePtr.h declares the header-local BaseResourcePtr constant. The same storage 0x82FAD94C and linked 0x8306C748 is read by the exact RaceCarStreamer::OnGraphicsUnloading, OnPhysicsUnloading and OnWheelGraphicsUnloading at ARTIST 0x822B75C8, 0x822B7678 and 0x822B77C8, and at native 0x82405CE8, 0x82405D98 and 0x82405E48, in this very linked object. The ARTIST and native initializers pass their matching callbacks to the atexit tail branch, and the callbacks access the same file-local storage as the initializers. The World unity copy has separate storage and a different registered initializer. ARTIST CRT slot 0x82CD0350 and linked 0x82BD1294 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 56-byte COFF body for ??__ENULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B60508 in brnentitymoduleunity-8ab76639.obj.",
+      "exported_name": "sub_82C4AFD8",
+      "crt_slot": "0x82CD0350",
+      "object_local": true
+    },
+    "0x822CA288": {
+      "symbol": "CgsResource::ResourcePtr<BrnParticle::VFXPropCollection>::operator->",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "The established caller BrnWorld::PropEntityModule::RenderPropAndCoronas contains a uniquely aligned 17-instruction region at 0x822DC078..0x822DC0BC with a direct branch to 0x822CA288 at 0x822DC098. Its native COFF operand at 0x8240DA78 selects the same called function, at linked 0x823FB6E8. The operand at 0x822CA2B0 installs CgsDev::StrStreamBase::`vftable' at 0x82000D00; the native COFF operand at 0x823FB710 selects its table at 0x82000D20. All 2 slots bind through named targets or exact target bodies in both images. The operand at 0x822CA2BC selects CgsDev::Assert::giMessageBufferSize at 0x82F32264, linked at 0x82BD2C80. The same relocation-bound data pair is independently witnessed by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF548 and linked 0x821B01D8 and CgsAttribSys::AttribSysIO::AttribSysRequestInterface<512>::RegisterVault at 0x82256470 and linked 0x822D28B0. The operand at 0x822CA2C4 selects CgsDev::Assert::gpcMessageBuffer at 0x82F32260, linked at 0x82BD2C7C. The same relocation-bound data pair is independently witnessed by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and linked 0x821B01E0 and CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF5CC and linked 0x821B025C. The operand at 0x822CA2DC installs CgsDev::StrStream::`vftable' at 0x82000D08; the native COFF operand at 0x823FB73C selects its table at 0x82000D38. All 2 slots bind through named targets or exact target bodies in both images. The operand at 0x822CA30C selects CgsDev::Assert::gpcMessageBuffer at 0x82F32260, linked at 0x82BD2C7C. The same relocation-bound data pair is independently witnessed by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and linked 0x821B01E0 and CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF5CC and linked 0x821B025C. The branch at 0x822CA28C targets __savegprlr_28 at 0x82C08EE8; its linked target is 0x829B3618. The branch at 0x822CA2A4 targets CgsDev::Assert::BeginAssert at 0x82817548; its linked target is 0x821BBE68. The branch at 0x822CA2C8 targets CgsContainers::BasePriorityQueue::Clear at 0x82815E58; its linked target is 0x821B9908. The data operand reads identical literal 'Can not instance resource pointer - it has no main memory resource\\n' at 0x820072A0 and linked 0x82004120. The data operand reads identical literal 'd:\\\\p4\\\\b5_main\\\\burnout\\\\main\\\\code\\\\gameshared\\\\gameclasses\\\\system\\\\resource\\\\CgsResourcePtr.h' at 0x8201AE48 and linked 0x82016E78. The branch at 0x822CA314 targets CgsDev::Assert::FireAssert at 0x82820810; its linked target is 0x821C41C8. The branch at 0x822CA318 targets CgsDev::Assert::EndAssert at 0x82817558; its linked target is 0x821BBE78. The branch at 0x822CA324 targets __restgprlr_28 at 0x82C08F38; its linked target is 0x829B3668. The complete 160-byte COFF body for ??C?$ResourcePtr@VVFXPropCollection@BrnParticle@@@CgsResource@@QAAPAVVFXPropCollection@BrnParticle@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x823FB6E8 in brnentitymoduleunity-8ab76639.obj.",
+      "exported_name": "sub_822CA288"
+    },
+    "0x82C69348": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLAM_AHEADNESS''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/RacingLine/BrnAISteeringFan.cpp:70 defines KF_SLAM_AHEADNESS. The ARTIST operand at 0x82C69358 and linked operand at 0x82B69E98 read the same payload from 0x820C8C38 and 0x8210BB18 (+0x0=3FF0C15236000000). The operand at 0x82C6935C selects cos at 0x82C096A0, linked at 0x829B4080. The initialized storage at operand 0x82C69368 is 0x8300D6F8. The native COFF destination at 0x82B69EA8 is KF_SLAM_AHEADNESS at 0x830C77F0. The same typed data is consumed by BrnAI::SteeringFan::FindNeabyAIInTraffic at 0x82787C84 in ARTIST and at 0x82814058 in the pinned native link. ARTIST CRT slot 0x82CD2794 and linked 0x82BD1E0C register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 52-byte COFF body for ??__EKF_SLAM_AHEADNESS@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69E88 in brnworldaiunity-ef823752.obj.",
+      "exported_name": "sub_82C69348",
+      "crt_slot": "0x82CD2794"
+    },
+    "0x822A3628": {
+      "symbol": "BrnWorld::RaceCarEntityModule::GetGlobalRaceCar",
+      "size": 188,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "exported_name": "sub_822A3628",
+      "evidence": "The original direct call at 0x822A4A84 in GetPersistentDamageCarCount passes this and the EGlobalRaceCarIndex loop counter and lands at 0x822A3628. DecFIGS BrnRaceCarEntityModule.h:1119 declares the const overload, and its GetPersistentDamageCarCount DWARF requires a const RaceCar pointer returned by this overload. ARTIST's callee at 0x822A3628 has a range assertion at BrnRaceCarEntityModule.h:1122, while the named mutable overload at 0x822A3568 asserts at :1114. The restored native call relocates to ?GetGlobalRaceCar@RaceCarEntityModule@BrnWorld@@QBAPBVRaceCar@2@W4EGlobalRaceCarIndex@@@Z, which compares exact against the full 188-byte pdata extent at 0x822A3628 and remains distinct from the existing mutable overload."
     }
   },
   "native_leaf_functions": {
@@ -53307,6 +53349,835 @@
       "caller": "0x82892378",
       "call_site": "0x828923E4",
       "evidence": "DecFIGS CgsSyncTimeBase.cpp:213 names this method, with liPlayerIndex at line 215. ARTIST SyncTimeClient::Update calls it at 0x828923E4 with its receive-slot out pointer in r4. The leaf scans seven 0x38-byte SyncTimeMessage records from manager+0x1A4, checking the valid bit at manager+0x1BD, and stores the first valid slot or NULL through r4. It returns bool. The body ends with blr at 0x8287D134 and the next function begins at 0x8287D138. The pinned 2d2415ad8a66 linked COFF and PE map this method to 0x8225DD70. Its complete 80-byte body has no relocations and compares exact to ARTIST. The native leaf loader checks the caller branch and the lack of overlap with known extents."
+    },
+    "0x8268DBC0": {
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoGetTypeName",
+      "size": 16,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/CgsDataStructures.cpp",
+      "evidence": "The exact CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sVoiceSchemaFixer'' loads CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::`vftable' at 0x82C65140 (0x820AD690) and at 0x82B56348 (0x820330B8) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x8268DBC0 in ARTIST and 0x822C36A8 in the linked image. The operand at 0x8268DBC4 selects CgsSound::Playback::VoiceSchema::SK_TYPE_NAME at 0x83008280, linked at 0x82EDE0A4. The same relocation-bound data pair is independently witnessed by `dynamic initializer for 'CgsSound::Playback::VoiceSchema::SK_TYPE_NAME'' at 0x82C65124 and linked 0x82B564C4 and CgsSound::Playback::EntityFixer<CgsSound::Playback::VoiceSchema>::DoFixUp at 0x826921D0 and linked 0x822C5590. This fills the zero-size placeholder. The separately identified initializer at 0x82C65108 hashes the literal '~VoiceSchema~' and stores its result in this exact VoiceSchema::SK_TYPE_NAME data word. The complete 16-byte COFF body for ?DoGetTypeName@?$EntityFixer@UVoiceSchema@Playback@CgsSound@@@Playback@CgsSound@@UBA?AVName@23@XZ compares exact and agrees with the 25ea260ef5fa PE and map at 0x822C36A8 in cgsdatastructures-b5b1bd83.obj.",
+      "vtable_slots": [
+        "0x820AD690"
+      ]
+    },
+    "0x828CBA20": {
+      "symbol": "CgsSceneManager::Zone::FixUp",
+      "size": 200,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "evidence": "The direct branch in the exact CgsSceneManager::ZoneList::FixUp at 0x828D0614 reaches 0x828CBA20; its corresponding COFF operand is at 0x822B6F4C in the linked image.  The complete 200-byte COFF body for ?FixUp@Zone@CgsSceneManager@@QAAXPAX@Z compares exact and agrees with the 25ea260ef5fa PE and map at 0x822B21F0 in cgsscenemanagerunity-5152b3e8.obj.",
+      "caller": "0x828D05B8",
+      "call_site": "0x828D0614"
+    },
+    "0x82675618": {
+      "symbol": "BrnPhysics::Props::PropPhysicsResourceType::GetTypeID",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads BrnPhysics::Props::PropPhysicsResourceType::`vftable' at 0x8266981C (0x820A1898) and at 0x8271D624 (0x8203EFFC) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x82675618 in ARTIST and 0x82727278 in the linked image. The complete 12-byte COFF body for ?GetTypeID@PropPhysicsResourceType@Props@BrnPhysics@@UBAIXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82727278 in brnsharedclassesunity-a0f397ab.obj.",
+      "vtable_slots": [
+        "0x820A1898"
+      ]
+    },
+    "0x826759B8": {
+      "symbol": "CgsResource::PlayerCarColoursResourceType::GetTypeID",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::PlayerCarColoursResourceType::`vftable' at 0x82669CFC (0x820A1B44) and at 0x8271DB04 (0x8203F334) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x826759B8 in ARTIST and 0x82727BE0 in the linked image. The complete 12-byte COFF body for ?GetTypeID@PlayerCarColoursResourceType@CgsResource@@UBAIXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82727BE0 in brnsharedclassesunity-a0f397ab.obj.",
+      "vtable_slots": [
+        "0x820A1B44"
+      ]
+    },
+    "0x82676B98": {
+      "symbol": "BrnProgression::ProfileUpgradeResourceType::GetTypeID",
+      "size": 12,
+      "tu": "src/GameSource/Resource/BrnGameDataNativeTypeIDs.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads BrnProgression::ProfileUpgradeResourceType::`vftable' at 0x82669D64 (0x820A1B78) and at 0x8271DB6C (0x820E7BF8) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x82676B98 in ARTIST and 0x8235DC98 in the linked image. The complete 12-byte COFF body for ?GetTypeID@ProfileUpgradeResourceType@BrnProgression@@UBAIXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8235DC98 in brngamedatanativetypeids-fa8f84dc.obj.",
+      "vtable_slots": [
+        "0x820A1B78"
+      ]
+    },
+    "0x826E4CA0": {
+      "symbol": "BrnSound::Vehicles::Deformation::DeformationEffect::ProcessUpdate",
+      "size": 8,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Deformation::DeformationEffect::DeformationEffect loads BrnSound::Vehicles::Deformation::DeformationEffect::`vftable' at 0x826CF700 (0x820B3E10) and at 0x8278BC18 (0x820FB3C4) in the native link. The +0x1C COFF slot selects the same type member, pointing to 0x826E4CA0 in ARTIST and 0x8279A4B8 in the linked image. The branch at 0x826E4CA4 targets CgsSound::Logic::VoiceWrapper::Update at 0x826DC5E0; its linked target is 0x82791480. The complete 8-byte COFF body for ?ProcessUpdate@DeformationEffect@Deformation@Vehicles@BrnSound@@UAAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8279A4B8 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B3E2C"
+      ]
+    },
+    "0x826E5530": {
+      "symbol": "BrnSound::Vehicles::Wheels::InAirEffect::SetupLoadData",
+      "size": 24,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Wheels::InAirEffect::~InAirEffect loads BrnSound::Vehicles::Wheels::InAirEffect::`vftable' at 0x826E54A0 (0x820B5C44) and at 0x8279AAF8 (0x820FC7FC) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x826E5530 in ARTIST and 0x8278C178 in the linked image. The exact BrnSound::Vehicles::Wheels::JunkyardInAirEffect::JunkyardInAirEffect loads BrnSound::Vehicles::Wheels::JunkyardInAirEffect::`vftable' at 0x826F4224 (0x820B7310) and at 0x827A1DD4 (0x820FD22C) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x826E5530 in ARTIST and 0x8278C178 in the linked image. The exact BrnSound::Vehicles::Wheels::TrafficInAir::CreateObject loads BrnSound::Vehicles::Wheels::TrafficInAir::`vftable' at 0x826FDCAC (0x820B7350) and at 0x827A435C (0x820FD1EC) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x826E5530 in ARTIST and 0x8278C178 in the linked image. The data operand reads identical literal 'sound\\\\aems\\\\InAir.bundle' at 0x820B5C84 and linked 0x820FAF84. The branch at 0x826E5544 targets BrnSound::Logic::IResourceRequester::LoadAsset at 0x826E2348; its linked target is 0x827888E0. The complete 24-byte COFF body for ?SetupLoadData@InAirEffect@Wheels@Vehicles@BrnSound@@UAAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8278C178 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B5C54",
+        "0x820B7320",
+        "0x820B7360"
+      ]
+    },
+    "0x82768390": {
+      "symbol": "BrnAI::RouteMapDebugComponent::Back100SectionsCallback",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "The address materialization in the exact BrnAI::RouteMapDebugComponent::OnActivate at 0x82780108 reaches 0x82768390; its corresponding COFF operand is at 0x8280F220 in the linked image. The complete 16-byte COFF body for ?Back100SectionsCallback@RouteMapDebugComponent@BrnAI@@CAXPAX@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x827FD588 in brnworldaiunity-ef823752.obj.",
+      "caller": "0x8277FE50",
+      "refhi_site": "0x82780100",
+      "reflo_site": "0x82780108"
+    },
+    "0x827DD330": {
+      "symbol": "CgsAttribSys::AttribSysGarbageCollector::ReleaseData",
+      "size": 16,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "evidence": "The exact CgsAttribSys::AttribSysModule::AttribSysModule loads CgsAttribSys::AttribSysGarbageCollector::`vftable' at 0x827DEA24 (0x820CEA34) and at 0x82338804 (0x82049FDC) in the native link. The +0x4 COFF slot selects the same type member, pointing to 0x827DD330 in ARTIST and 0x822C8C60 in the linked image. The complete 16-byte COFF body for ?ReleaseData@AttribSysGarbageCollector@CgsAttribSys@@UAAXE_KPAXI@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x822C8C60 in cgsattribsysunity-8b078fe1.obj.",
+      "vtable_slots": [
+        "0x820CEA38"
+      ]
+    },
+    "0x827DE108": {
+      "symbol": "CgsNetwork::ReadyMessage::GetName",
+      "size": 12,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "The exact CgsNetwork::StartTimeManager::StartTimeManager loads CgsNetwork::ReadyMessage::`vftable' at 0x827E1438 (0x820CF4B4) and at 0x82278968 (0x82023970) in the native link. The +0xC COFF slot selects the same type member, pointing to 0x827DE108 in ARTIST and 0x8226CC28 in the linked image. The data operand reads identical literal 'Ready Message' at 0x820CF4C8 and linked 0x82023984. The complete 12-byte COFF body for ?GetName@ReadyMessage@CgsNetwork@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8226CC28 in cgsnetworkunity-f1b00c17.obj.",
+      "vtable_slots": [
+        "0x820CF4C0"
+      ]
+    },
+    "0x827DF870": {
+      "symbol": "BrnPhysics::Vehicle::DebugComponent::GetName",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "The exact BrnPhysics::Vehicle::VehicleManager::VehicleManager loads BrnPhysics::Vehicle::DebugComponent::`vftable' at 0x827E4E80 (0x820CF988) and at 0x82854248 (0x8210F24C) in the native link. The +0xC COFF slot selects the same type member, pointing to 0x827DF870 in ARTIST and 0x8268E468 in the linked image. The data operand reads identical literal 'Handling' at 0x820CF9A8 and linked 0x820DA924. The complete 12-byte COFF body for ?GetName@DebugComponent@Vehicle@BrnPhysics@@MBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8268E468 in brnphysicsunity2-64482b26.obj.",
+      "vtable_slots": [
+        "0x820CF994"
+      ]
+    },
+    "0x827DFCE0": {
+      "symbol": "BrnNetwork::HullSyncMessage::GetName",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnNetworkMessageUnity.cpp",
+      "evidence": "The exact BrnNetwork::TrafficManager::TrafficManager loads BrnNetwork::HullSyncMessage::`vftable' at 0x827E2B68 (0x820CFC74) and at 0x8263ADC8 (0x820CA310) in the native link. The +0xC COFF slot selects the same type member, pointing to 0x827DFCE0 in ARTIST and 0x826511D0 in the linked image. The data operand reads identical literal 'Hull Sync Message' at 0x820CFC88 and linked 0x820CEDA0. The complete 12-byte COFF body for ?GetName@HullSyncMessage@BrnNetwork@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x826511D0 in brnnetworkmessageunity-26a5eef1.obj.",
+      "vtable_slots": [
+        "0x820CFC80"
+      ]
+    },
+    "0x827E0978": {
+      "symbol": "CgsResource::DebugComponent::GetName",
+      "size": 12,
+      "tu": "src/GameSource/Main/BrnMainX360.cpp",
+      "evidence": "The exact CgsResource::DebugComponent::DebugComponent loads CgsResource::DebugComponent::`vftable' at 0x827E08E8 (0x820D0014) and at 0x82338A20 (0x8204A57C) in the native link. The +0xC COFF slot selects the same type member, pointing to 0x827E0978 in ARTIST and 0x82338AB0 in the linked image. The data operand reads identical literal 'Resource' at 0x8203895C and linked 0x8204A59C. The complete 12-byte COFF body for ?GetName@DebugComponent@CgsResource@@MBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82338AB0 in brnmainx360-9a3a4c27.obj.",
+      "vtable_slots": [
+        "0x820D0020"
+      ]
+    },
+    "0x82815EC8": {
+      "symbol": "CgsDev::SimpleStrStream::Append",
+      "size": 48,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "The exact CgsDev::SimpleStrStream::SimpleStrStream loads CgsDev::SimpleStrStream::`vftable' at 0x8229F63C (0x82014B00) and at 0x822D744C (0x82036C64) in the native link. The +0x4 COFF slot selects the same type member, pointing to 0x82815EC8 in ARTIST and 0x821B9978 in the linked image. The branch at 0x82815EF4 targets strncat at 0x82C0CB20; its linked target is 0x829B4158. The complete 48-byte COFF body for ?Append@SimpleStrStream@CgsDev@@MAAXPBD@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x821B9978 in cgsdevelopmentunity-632d6bfe.obj.",
+      "vtable_slots": [
+        "0x82014B04"
+      ]
+    },
+    "0x82834E58": {
+      "symbol": "CgsResource::FontResourceType::GetImportCount",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/Fonts/CgsFontUnity.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::FontResourceType::`vftable' at 0x826685DC (0x820A0F60) and at 0x8271C3E4 (0x8203EBD0) in the native link. The +0x1C COFF slot selects the same type member, pointing to 0x82834E58 in ARTIST and 0x821D84E0 in the linked image. The complete 8-byte COFF body for ?GetImportCount@FontResourceType@CgsResource@@UBAIPBX@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x821D84E0 in cgsfontunity-d891c295.obj.",
+      "vtable_slots": [
+        "0x820A0F7C"
+      ]
+    },
+    "0x82835CD0": {
+      "symbol": "CgsResource::FontResourceType::FixUp",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/Fonts/CgsFontUnity.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::FontResourceType::`vftable' at 0x826685DC (0x820A0F60) and at 0x8271C3E4 (0x8203EBD0) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x82835CD0 in ARTIST and 0x821D98C8 in the linked image. The branch at 0x82835CD4 targets CgsResource::FontResourceType::FixUp at 0x82835AF0; its linked target is 0x821D96E8. The complete 8-byte COFF body for ?FixUp@FontResourceType@CgsResource@@UBAXPAXABUResource@rw@@@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x821D98C8 in cgsfontunity-d891c295.obj.",
+      "vtable_slots": [
+        "0x820A0F70"
+      ]
+    },
+    "0x82882758": {
+      "symbol": "CgsNetwork::HeadsetStatusMessage::PackOrUnpack",
+      "size": 16,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "The exact CgsNetwork::VoIPManager::GetConnectionMask loads CgsNetwork::HeadsetStatusMessage::`vftable' at 0x82893728 (0x820CE480) and at 0x822747A8 (0x820214F8) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x82882758 in ARTIST and 0x82271378 in the linked image. The branch at 0x82882764 targets CgsNetwork::Message::PackOrUnpack at 0x82881078; its linked target is 0x8226F8B0. The complete 16-byte COFF body for ?PackOrUnpack@HeadsetStatusMessage@CgsNetwork@@UAAEXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82271378 in cgsnetworkunity-f1b00c17.obj.",
+      "vtable_slots": [
+        "0x820CE490"
+      ]
+    },
+    "0x828A7D50": {
+      "symbol": "CgsResource::RwColourCubeResourceType::GetTypeID",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/RenderWare/CgsRwColourCubeResourceType.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::RwColourCubeResourceType::`vftable' at 0x82668F34 (0x820A1460) and at 0x8271CD3C (0x8203EF04) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x828A7D50 in ARTIST and 0x82289638 in the linked image. The complete 8-byte COFF body for ?GetTypeID@RwColourCubeResourceType@CgsResource@@UBAIXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82289638 in cgsrwcolourcuberesourcetype-32e28def.obj.",
+      "vtable_slots": [
+        "0x820A1460"
+      ]
+    },
+    "0x828A8110": {
+      "symbol": "CgsResource::RwShaderProgramBufferResourceType::GetTypeID",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/RenderWare/x360/materialstates/CgsRwShaderProgramBufferResourceTypeX360.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::RwShaderProgramBufferResourceType::`vftable' at 0x826681CC (0x820A0D80) and at 0x8271BFD4 (0x8203F518) in the native link. The +0x0 COFF slot selects the same type member, pointing to 0x828A8110 in ARTIST and 0x8228B0F0 in the linked image. The complete 8-byte COFF body for ?GetTypeID@RwShaderProgramBufferResourceType@CgsResource@@UBAIXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8228B0F0 in cgsrwshaderprogrambufferresourcetypex360-204f6f3d.obj.",
+      "vtable_slots": [
+        "0x820A0D80"
+      ]
+    },
+    "0x828C9810": {
+      "symbol": "CgsSceneManager::LooseOctree::AddEntityToGraph",
+      "size": 4,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "evidence": "The exact CgsSceneManager::LooseOctree::LooseOctree loads CgsSceneManager::LooseOctree::`vftable' at 0x828C972C (0x820F5C78) and at 0x822B0324 (0x8202F4D8) in the native link. The +0x38 COFF slot selects the same type member, pointing to 0x828C9810 in ARTIST and 0x822B0E80 in the linked image. The branch at 0x828C9810 targets CgsSceneManager::LooseOctree::AddEntityInternal at 0x828BB648; its linked target is 0x822A6F98. The complete 4-byte COFF body for ?AddEntityToGraph@LooseOctree@CgsSceneManager@@UAAXG@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x822B0E80 in cgsscenemanagerunity-5152b3e8.obj.",
+      "vtable_slots": [
+        "0x820F5CB0"
+      ]
+    },
+    "0x82ADCF50": {
+      "symbol": "AptValueWithHash::RegisterReferences",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The exact AptValueWithHash::AptValueWithHash loads AptValueWithHash::`vftable' at 0x82AEFEC0 (0x82145960) and at 0x8287C660 (0x82116B10) in the native link. The +0x34 COFF slot selects the same type member, pointing to 0x82ADCF50 in ARTIST and 0x82872D40 in the linked image. The exact AptObject::~AptObject loads AptValueWithHash::`vftable' at 0x82AF00E8 (0x821459D8) and at 0x8287D8F0 (0x82116B10) in the native link. The +0x34 COFF slot selects the same type member, pointing to 0x82ADCF50 in ARTIST and 0x82872D40 in the linked image. The exact AptNativeFunction::AptNativeFunction loads AptNativeFunction::`vftable' at 0x82AF01B0 (0x82145A14) and at 0x8287DAE0 (0x82116BD4) in the native link. The +0x34 COFF slot selects the same type member, pointing to 0x82ADCF50 in ARTIST and 0x82872D40 in the linked image. The branch at 0x82ADCF58 targets AptNativeHash::RegisterReferences at 0x82ADA3C0; its linked target is 0x8286FD70. The complete 12-byte COFF body for ?RegisterReferences@AptValueWithHash@@UAAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82872D40 in bb_runtime.apt-1595d8e0.obj.",
+      "vtable_slots": [
+        "0x82145994",
+        "0x82145A0C",
+        "0x82145A48",
+        "0x82145ACC",
+        "0x82145B08",
+        "0x82145B44",
+        "0x82145BBC",
+        "0x82145BF8",
+        "0x82145E4C",
+        "0x82145E88",
+        "0x82145F78"
+      ]
+    },
+    "0x82B20C28": {
+      "symbol": "LobbyLoginGetStatus",
+      "size": 40,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "The direct branch in the exact CgsNetwork::ServerInterfaceConnection::GetLoginStatus at 0x82876F50 reaches 0x82B20C28; its corresponding COFF operand is at 0x822568F8 in the linked image. The direct branch in the exact CgsNetwork::ServerInterfaceConnection::Update at 0x828863D8 reaches 0x82B20C28; its corresponding COFF operand is at 0x82269738 in the linked image. The complete 40-byte COFF body for LobbyLoginGetStatus compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82921400 in lobbylogin-44e8c115.obj.",
+      "caller": "0x82876F18",
+      "call_site": "0x82876F50"
+    },
+    "0x82B24070": {
+      "symbol": "LobbyFindUserDestroy",
+      "size": 16,
+      "tu": "vendor/dirtysdk/src/x360/lobbyfinduser.cpp",
+      "evidence": "The direct branch in the exact CgsNetwork::ServerInterfacePlayerInfo::Release at 0x82878C38 reaches 0x82B24070; its corresponding COFF operand is at 0x82259220 in the linked image. The direct branch in the exact CgsNetwork::ServerInterfacePlayerInfo::OnEvent at 0x828886B0 reaches 0x82B24070; its corresponding COFF operand is at 0x8226B3F0 in the linked image. The branch at 0x82B2407C targets DirtyMemFree at 0x82885888; its linked target is 0x822560D0. The complete 16-byte COFF body for LobbyFindUserDestroy compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8291F058 in lobbyfinduser-fb091757.obj.",
+      "caller": "0x82878BF0",
+      "call_site": "0x82878C38"
+    },
+    "0x82B52138": {
+      "symbol": "RealmcIface::MemcardInterfaceImpl::SetMessageState",
+      "size": 8,
+      "tu": "src/SDKs/Realmc/RealmcMemcardInterfaceImpl.cpp",
+      "evidence": "The exact RealmcIface::MemcardInterfaceImpl::MemcardInterfaceImpl loads RealmcIface::MemcardInterfaceImpl::`vftable' at 0x82B522F8 (0x821485DC) and at 0x828E9778 (0x82123C50) in the native link. The +0x18 COFF slot selects the same type member, pointing to 0x82B52138 in ARTIST and 0x828E95B8 in the linked image. The branch at 0x82B5213C targets RealmcCore::MemcardState::SetMessage at 0x82C44EB8; its linked target is 0x828E3CD0. The complete 8-byte COFF body for ?SetMessageState@MemcardInterfaceImpl@RealmcIface@@UAAXHH@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x828E95B8 in realmcmemcardinterfaceimpl-a79245ba.obj.",
+      "vtable_slots": [
+        "0x821485F4"
+      ]
+    },
+    "0x82B58960": {
+      "symbol": "duck_malloc",
+      "size": 4,
+      "tu": "src/SDKs/EATech/include/Common/vp6/vp6_duck_mem.cpp",
+      "evidence": "The direct branch in the exact VP6_AllocateFragmentInfo at 0x82B58B1C reaches 0x82B58960; its corresponding COFF operand is at 0x828A7844 in the linked image. The direct branch in the exact VP6_AllocateFragmentInfo at 0x82B58B4C reaches 0x82B58960; its corresponding COFF operand is at 0x828A7874 in the linked image. The direct branch in the exact VP6_AllocateFragmentInfo at 0x82B58B7C reaches 0x82B58960; its corresponding COFF operand is at 0x828A78A4 in the linked image. The direct branch in the exact VP6_AllocateFragmentInfo at 0x82B58BA4 reaches 0x82B58960; its corresponding COFF operand is at 0x828A78CC in the linked image. The branch at 0x82B58960 targets vp6::Alloc at 0x82B58670; its linked target is 0x828C38D8. The complete 4-byte COFF body for duck_malloc compares exact and agrees with the d3a6a9d57b0a PE and map at 0x828A6920 in vp6_duck_mem-7254efbf.obj.",
+      "caller": "0x82B58AC8",
+      "call_site": "0x82B58B1C"
+    },
+    "0x82BEED98": {
+      "symbol": "getS",
+      "size": 84,
+      "tu": "vendor/lua/src/lauxlib.c",
+      "evidence": "The address materialization in the exact luaL_loadbuffer at 0x82BEED78 reaches 0x82BEED98; its corresponding COFF operand is at 0x8293C210 in the linked image. The complete 84-byte COFF body for getS compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8293C230 in lauxlib-5790b3fd.obj.",
+      "caller": "0x82BEED40",
+      "refhi_site": "0x82BEED74",
+      "reflo_site": "0x82BEED78"
+    },
+    "0x82C68C68": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MINIMUM_SLOW_CLIP''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MINIMUM_SLOW_CLIP from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68C6C maps to 0x82F31928 and the linked operand at 0x82B697E4 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68C74 maps to 0x82004A18 and the linked operand at 0x82B697EC maps to 0x8202D870, bearing __real@42a00000. An exact body also reads the same data in BrnDirector::Camera::BehaviourBystanderCam::Parameters::Construct at 0x821F9AAC and linked 0x82368614 and BrnDirector::Camera::BehaviourGameplayExternal::Prepare at 0x822407D0 and linked 0x82392118. The ARTIST operand at 0x82C68C80 maps to 0x8300D720 and the linked operand at 0x82B697F8 maps to 0x830C77EC, bearing KF_MINIMUM_SLOW_CLIP. An exact body also reads the same data in BrnAI::AIAggression::UpdateAggressionStateClipOffBehind at 0x82770C14 and linked 0x827FB324. ARTIST CRT slot 0x82CD2708 and linked 0x82BD1D84 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MINIMUM_SLOW_CLIP@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B697E0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2708"
+    },
+    "0x82C68C88": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_DEFAULT_NON_SPEED_MATCH_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_DEFAULT_NON_SPEED_MATCH_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68C8C maps to 0x82F31928 and the linked operand at 0x82B69804 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68C94 maps to 0x82004A18 and the linked operand at 0x82B6980C maps to 0x8202D870, bearing __real@42a00000. An exact body also reads the same data in BrnDirector::Camera::BehaviourBystanderCam::Parameters::Construct at 0x821F9AAC and linked 0x82368614 and BrnDirector::Camera::BehaviourGameplayExternal::Prepare at 0x822407D0 and linked 0x82392118. The ARTIST operand at 0x82C68CA0 maps to 0x8300DC64 and the linked operand at 0x82B69818 maps to 0x830C79F4, bearing KF_DEFAULT_NON_SPEED_MATCH_SPEED. An exact body also reads the same data in BrnAI::AIDriver::SetAICar at 0x8279649C and linked 0x8282645C. ARTIST CRT slot 0x82CD270C and linked 0x82BD1D88 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_DEFAULT_NON_SPEED_MATCH_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69800 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD270C"
+    },
+    "0x82C68CC8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_RELATIVE_SLOW_OVERTAKING_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_RELATIVE_SLOW_OVERTAKING_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68CCC maps to 0x82F31928 and the linked operand at 0x82B69844 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68CD4 maps to 0x820C488C and the linked operand at 0x82B6984C maps to 0x82107114, bearing KF_PRE_AGGRESSION_DELAY. An exact body also reads the same data in BrnAI::AIAggression::UpdateAggressionStateOvertakeFast at 0x8278B4C0 and linked 0x8280A570. The ARTIST operand at 0x82C68CE0 maps to 0x8300D758 and the linked operand at 0x82B69858 maps to 0x830C782C, bearing KF_RELATIVE_SLOW_OVERTAKING_SPEED. An exact body also reads the same data in BrnAI::AIAggression::SetSlowOvertakingSpeed at 0x8277DB9C and linked 0x82809E34. ARTIST CRT slot 0x82CD2714 and linked 0x82BD1D90 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_RELATIVE_SLOW_OVERTAKING_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69840 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2714"
+    },
+    "0x82C68CE8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_MAX_OVERTAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MAX_MAX_OVERTAKE_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68CEC maps to 0x82F31928 and the linked operand at 0x82B69864 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68CF4 maps to 0x82022E60 and the linked operand at 0x82B6986C maps to 0x82075390, bearing __real@433e0000. An exact body also reads the same data in BrnGui::InstantResultsState::RenderDebug at 0x824BB080 and linked 0x825ABBD0. The ARTIST operand at 0x82C68D00 maps to 0x8300D7A0 and the linked operand at 0x82B69878 maps to 0x830C7858, bearing KF_MAX_MAX_OVERTAKE_SPEED. An exact body also reads the same data in BrnAI::AIAggression::GetMaxOvertakeSpeed at 0x8277165C and linked 0x8280964C. ARTIST CRT slot 0x82CD2718 and linked 0x82BD1D94 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MAX_MAX_OVERTAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69860 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2718"
+    },
+    "0x82C68D08": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_MIN_OVERTAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MAX_MIN_OVERTAKE_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68D0C maps to 0x82F31928 and the linked operand at 0x82B69884 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68D14 and linked operand at 0x82B6988C read the same payload from 0x820C482C and 0x82075468 (+0x0=43200000). The ARTIST operand at 0x82C68D20 maps to 0x8300D970 and the linked operand at 0x82B69898 maps to 0x830C78E8, bearing KF_MAX_MIN_OVERTAKE_SPEED. An exact body also reads the same data in BrnAI::AIAggression::GetMaxOvertakeSpeed at 0x82771660 and linked 0x82809650. ARTIST CRT slot 0x82CD271C and linked 0x82BD1D98 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MAX_MIN_OVERTAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69880 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD271C"
+    },
+    "0x82C68D28": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_MAX_MARKED_MAN_OVERTAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MAX_MAX_MARKED_MAN_OVERTAKE_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68D2C maps to 0x82F31928 and the linked operand at 0x82B698A4 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68D34 maps to 0x820C4318 and the linked operand at 0x82B698AC maps to 0x82107304, bearing KF_TOO_CLOSE_TO_BUZZ. An exact body also reads the same data in BrnAI::BuzzBy::AICarCanBuzz at 0x82767068 and linked 0x827FBBF0. The ARTIST operand at 0x82C68D40 maps to 0x8300D714 and the linked operand at 0x82B698B8 maps to 0x830C77E0, bearing BrnAI::KF_MAX_MAX_MARKED_MAN_OVERTAKE_SPEED. An exact body also reads the same data in BrnAI::AIAggression::GetMaxOvertakeSpeed at 0x82771644 and linked 0x82809634. ARTIST CRT slot 0x82CD2720 and linked 0x82BD1D9C register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MAX_MAX_MARKED_MAN_OVERTAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B698A0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2720"
+    },
+    "0x82C68D48": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_MIN_MARKED_MAN_OVERTAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MAX_MIN_MARKED_MAN_OVERTAKE_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68D4C maps to 0x82F31928 and the linked operand at 0x82B698C4 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68D54 and linked operand at 0x82B698CC read the same payload from 0x820C482C and 0x82075468 (+0x0=43200000). The ARTIST operand at 0x82C68D60 maps to 0x8300D6F0 and the linked operand at 0x82B698D8 maps to 0x830C77C4, bearing BrnAI::KF_MAX_MIN_MARKED_MAN_OVERTAKE_SPEED. An exact body also reads the same data in BrnAI::AIAggression::GetMaxOvertakeSpeed at 0x82771648 and linked 0x82809638. ARTIST CRT slot 0x82CD2724 and linked 0x82BD1DA0 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MAX_MIN_MARKED_MAN_OVERTAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B698C0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2724"
+    },
+    "0x82C68D68": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MIN_OVERTAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_MIN_OVERTAKE_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68D6C maps to 0x82F31928 and the linked operand at 0x82B698E4 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68D74 and linked operand at 0x82B698EC read the same payload from 0x82004A28 and 0x82058A94 (+0x0=42F00000). The ARTIST operand at 0x82C68D80 maps to 0x8300D71C and the linked operand at 0x82B698F8 maps to 0x830C77E8, bearing KF_MIN_OVERTAKE_SPEED. An exact body also reads the same data in BrnAI::AIAggression::SetSlowOvertakingSpeed at 0x8277DB80 and linked 0x82809E18. ARTIST CRT slot 0x82CD2728 and linked 0x82BD1DA4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MIN_OVERTAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B698E0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2728"
+    },
+    "0x82C68D88": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_EXCESS_SPEED_ALLOWED_FOR_SLOW_OVERTAKE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_EXCESS_SPEED_ALLOWED_FOR_SLOW_OVERTAKE from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68D8C maps to 0x82F31928 and the linked operand at 0x82B69904 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68D94 maps to 0x820C4890 and the linked operand at 0x82B6990C maps to 0x8210736C, bearing BrnAI::AIDebugComponent::KF_STATE_TABLE_SPACING_Y. An exact body also reads the same data in BrnAI::AIDebugComponent::StateTableDrawEntry at 0x82767404 and linked 0x827FC69C and BrnAI::AIAggression::AcrossSeparationTooBig at 0x8277DE58 and linked 0x82819E20. The ARTIST operand at 0x82C68DA0 maps to 0x8300D778 and the linked operand at 0x82B69918 maps to 0x830C7848, bearing KF_EXCESS_SPEED_ALLOWED_FOR_SLOW_OVERTAKE. An exact body also reads the same data in BrnAI::AIAggression::SetSlowOvertakingSpeed at 0x8277DB90 and linked 0x82809E28. ARTIST CRT slot 0x82CD272C and linked 0x82BD1DA8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_EXCESS_SPEED_ALLOWED_FOR_SLOW_OVERTAKE@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69900 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD272C"
+    },
+    "0x82C68DC8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AGGRESSION_MIN_TARGET_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAIAggression.cpp defines KF_AGGRESSION_MIN_TARGET_SPEED from the MPH conversion and preserves its typed use site. The ARTIST operand at 0x82C68DCC maps to 0x82F31928 and the linked operand at 0x82B69944 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C68DD4 maps to 0x82004D0C and the linked operand at 0x82B6994C maps to 0x82003D98, bearing __real@42200000. An exact body also reads the same data in CgsDev::Assert::Manager::DrawLines at 0x8281FF2C and linked 0x821C392C and CgsDev::Assert::Manager::DisplayCallstack at 0x82820150 and linked 0x821C3B08. The ARTIST operand at 0x82C68DE0 maps to 0x8300D9A0 and the linked operand at 0x82B69958 maps to 0x830C7900, bearing KF_AGGRESSION_MIN_TARGET_SPEED. An exact body also reads the same data in BrnAI::AIAggression::CarIsTooSlow at 0x82766990 and linked 0x827FB0A0. ARTIST CRT slot 0x82CD2734 and linked 0x82BD1DB0 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_AGGRESSION_MIN_TARGET_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69940 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2734"
+    },
+    "0x82C692F0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_GUESSED_MAX_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAISteeringFan.cpp:42 defines KF_GUESSED_MAX_SPEED from the MPH conversion. The ARTIST operand at 0x82C692F4 maps to 0x82F31928 and the linked operand at 0x82B69E34 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C692FC maps to 0x820C3FAC and the linked operand at 0x82B69E3C maps to 0x82107068, bearing KF_BLOCKED_ROUTE_RETRY_DISTANCE. An exact body also reads the same data in BrnAI::AICar::CheckForFreeRoamSwapToPursuit at 0x8276EE7C and linked 0x8280670C and BrnAI::ResetOnTrackDebugComponent::Update at 0x82786858 and linked 0x8281D8C8. The ARTIST operand at 0x82C69308 maps to 0x8300D78C and the linked operand at 0x82B69E48 maps to 0x830C7854, bearing KF_GUESSED_MAX_SPEED. An exact body also reads the same data in BrnAI::SteeringFan::CalculateFanAngle at 0x82768CF8 and linked 0x82815600. ARTIST CRT slot 0x82CD2788 and linked 0x82BD1E00 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_GUESSED_MAX_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69E30 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2788"
+    },
+    "0x82C69470": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_DEFAULT_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnRaceBalancingManager.cpp:441 defines KF_DEFAULT_SPEED from the MPH conversion. The ARTIST operand at 0x82C69474 maps to 0x82F31928 and the linked operand at 0x82B69FB4 maps to 0x82BD22D0, bearing CgsCore::KF_MPH_TO_MPS. An exact body also reads the same data in `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' at 0x82C4C10C and linked 0x82B60AAC and BrnGameState::TakedownManager::UpdatePlayerResetStatus at 0x82388B90 and linked 0x824AF748. The ARTIST operand at 0x82C6947C maps to 0x820C4158 and the linked operand at 0x82B69FBC maps to 0x8210703C, bearing KF_FRAMES_TO_RECALC_ROUTE. An exact body also reads the same data in BrnAI::ResetOnTrackDebugComponent::ResetPlayerCarOnTrackCallback at 0x827868C8 and linked 0x8281D938 and BrnAI::`dynamic initializer for 'KF_ROAD_RAGE_SPEED_UP_FACTOR'' at 0x82C6862C and linked 0x82B691EC. The ARTIST operand at 0x82C69488 maps to 0x8300D7F8 and the linked operand at 0x82B69FC8 maps to 0x830C7824, bearing BrnAI::KF_DEFAULT_SPEED. An exact body also reads the same data in BrnAI::RaceBalancingManager::ComputeParSpeed at 0x82789FAC and linked 0x8281E3CC. ARTIST CRT slot 0x82CD279C and linked 0x82BD1E14 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_DEFAULT_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69FB0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD279C"
+    },
+    "0x82C749A0": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "CgsResourcePtr.h declares the header-local BaseResourcePtr constant. The same storage 0x82FAD94C and linked 0x8306C748 is read by the exact RaceCarStreamer::OnGraphicsUnloading, OnPhysicsUnloading and OnWheelGraphicsUnloading at ARTIST 0x822B75C8, 0x822B7678 and 0x822B77C8, and at native 0x82405CE8, 0x82405D98 and 0x82405E48, in this very linked object. The ARTIST and native initializers pass their matching callbacks to the atexit tail branch, and the callbacks access the same file-local storage as the initializers. The World unity copy has separate storage and a different registered initializer. The complete 60-byte COFF body for ??__FNULLResourcePtr@CgsResource@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B6E678 in brnentitymoduleunity-8ab76639.obj.",
+      "object_local": true,
+      "caller": "0x82C4AFD8",
+      "refhi_site": "0x82C4AFE4",
+      "reflo_site": "0x82C4AFE8",
+      "atexit_site": "0x82C4B00C"
+    },
+    "0x82682C18": {
+      "symbol": "BrnSound::Logic::BrnEffectControl::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::PhysicsControl::~PhysicsControl loads BrnSound::Logic::BrnEffectControl::`vftable' at 0x82698F84 (0x820AEA38) and at 0x8274A9DC (0x820F4600) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x82682C18 in ARTIST and 0x82732A18 in the linked image. The operand at 0x82682C1C selects BrnSound::Logic::BrnEffectControl::sTypeInfo at 0x82F2E80C, linked at 0x82E2EE44. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::BrnEffectControl::GetTypeInfo at 0x82682C0C and linked 0x82732A0C and `dynamic initializer for 'BrnSound::Logic::BrnEffectControl::sTypeInfo'' at 0x82C61B7C and linked 0x82B66ADC. Both image descriptors have object ID 0xffffffff and type name 'BrnEffectControl'. The complete 16-byte COFF body for ?GetTypeName@BrnEffectControl@Logic@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82732A18 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820AEA68"
+      ]
+    },
+    "0x826840D8": {
+      "symbol": "BrnSound::Logic::Traffic::Traffic3DControl::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::Traffic::Traffic3DControl::CreateObject loads BrnSound::Logic::Traffic::Traffic3DControl::`vftable' at 0x826E2F90 (0x820B3A60) and at 0x8277B780 (0x820F7810) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x826840D8 in ARTIST and 0x82734458 in the linked image. The operand at 0x826840DC selects BrnSound::Logic::Traffic::Traffic3DControl::sTypeInfo at 0x82F2E8AC, linked at 0x82E2EEE4. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::Traffic::Traffic3DControl::GetTypeName at 0x826840EC and linked 0x8273446C and BrnSound::Logic::Traffic::Traffic3DControl::CreateObject at 0x826E2F60 and linked 0x8277B750. Both image descriptors have object ID 0x30010 and type name 'Traffic3DControl'. The complete 12-byte COFF body for ?GetTypeInfo@Traffic3DControl@Traffic@Logic@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectControl@Logic@CgsSound@@@3CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82734458 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B3A8C"
+      ]
+    },
+    "0x826841C8": {
+      "symbol": "BrnSound::Logic::Traffic::TrafficStateManager::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::Traffic::TrafficStateManager::TrafficStateManager loads BrnSound::Logic::Traffic::TrafficStateManager::`vftable' at 0x826FC268 (0x820B7FB4) and at 0x827A0688 (0x820FD030) in the native link. The +0x4 COFF slot selects the same type member, pointing to 0x826841C8 in ARTIST and 0x82734658 in the linked image. The operand at 0x826841CC selects BrnSound::Logic::Traffic::TrafficStateManager::sTypeInfo at 0x82F2E900, linked at 0x82E2EF38. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::Traffic::TrafficStateManager::GetTypeName at 0x826841DC and linked 0x8273466C and BrnSound::Logic::Traffic::TrafficStateManager::CreateObject at 0x8270121C and linked 0x827A087C. Both image descriptors have object ID 0x3 and type name 'TrafficStateManager'. The complete 12-byte COFF body for ?GetTypeInfo@TrafficStateManager@Traffic@Logic@BrnSound@@UBAPAU?$ClassTypeInfo@VStateManager@Logic@CgsSound@@@3CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82734658 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B7FB8"
+      ]
+    },
+    "0x826845A0": {
+      "symbol": "BrnSound::Vehicles::Engines::EngineControl::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::EngineControl::EngineControl loads BrnSound::Vehicles::Engines::EngineControl::`vftable' at 0x826B2ACC (0x820B1914) and at 0x82765A8C (0x820F7A1C) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x826845A0 in ARTIST and 0x82734E40 in the linked image. The operand at 0x826845A4 selects BrnSound::Vehicles::Engines::EngineControl::sTypeInfo at 0x82F2F588, linked at 0x82E2F770. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Engines::EngineControl::GetTypeName at 0x826845B4 and linked 0x82734E54 and BrnSound::Vehicles::Engines::EngineControl::CreateObject at 0x826CC44C and linked 0x8277B8C4. Both image descriptors have object ID 0x10040 and type name 'EngineControl'. The complete 12-byte COFF body for ?GetTypeInfo@EngineControl@Engines@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectControl@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82734E40 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B1940"
+      ]
+    },
+    "0x826849A0": {
+      "symbol": "BrnSound::Vehicles::Engines::HybridEngineControl::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::HybridEngineControl::CreateObject loads BrnSound::Vehicles::Engines::HybridEngineControl::`vftable' at 0x826CC784 (0x820B196C) and at 0x8278A55C (0x820F9790) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x826849A0 in ARTIST and 0x82735220 in the linked image. The operand at 0x826849A4 selects BrnSound::Vehicles::Engines::HybridEngineControl::sTypeInfo at 0x82F2F5B8, linked at 0x82E2F790. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Engines::HybridEngineControl::GetTypeInfo at 0x82684994 and linked 0x82735214 and BrnSound::Vehicles::Engines::HybridEngineControl::CreateObject at 0x826CC750 and linked 0x8278A528. Both image descriptors have object ID 0x10060 and type name 'HybridEngineControl'. The complete 16-byte COFF body for ?GetTypeName@HybridEngineControl@Engines@Vehicles@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82735220 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B199C"
+      ]
+    },
+    "0x82684E48": {
+      "symbol": "BrnSound::Vehicles::Engines::DualGinsuEffect::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::DualGinsuEffect::DualGinsuEffect loads BrnSound::Vehicles::Engines::DualGinsuEffect::`vftable' at 0x826C89C8 (0x820B36B8) and at 0x8278A610 (0x820FB1B8) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x82684E48 in ARTIST and 0x827356E8 in the linked image. The operand at 0x82684E4C selects BrnSound::Vehicles::Engines::DualGinsuEffect::sTypeInfo at 0x82F2F5E8, linked at 0x82E2F7D0. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Engines::DualGinsuEffect::GetTypeName at 0x82684E5C and linked 0x827356FC and BrnSound::Vehicles::Engines::DualGinsuEffect::CreateObject at 0x826CE39C and linked 0x827973FC. Both image descriptors have object ID 0x10000 and type name 'DualGinsuEffect'. The complete 12-byte COFF body for ?GetTypeInfo@DualGinsuEffect@Engines@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectObject@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x827356E8 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B36E4"
+      ]
+    },
+    "0x826850E0": {
+      "symbol": "BrnSound::Vehicles::Engines::LoopModelEffect::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::LoopModelEffect::CreateObject loads BrnSound::Vehicles::Engines::LoopModelEffect::`vftable' at 0x826B4160 (0x820B12FC) and at 0x82767F88 (0x820F7BB4) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x826850E0 in ARTIST and 0x82735980 in the linked image. The operand at 0x826850E4 selects BrnSound::Vehicles::Engines::LoopModelEffect::sTypeInfo at 0x82F2F618, linked at 0x82E2F800. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Engines::LoopModelEffect::GetTypeName at 0x826850F4 and linked 0x82735994 and BrnSound::Vehicles::Engines::LoopModelEffect::CreateObject at 0x826B410C and linked 0x82767F34. Both image descriptors have object ID 0x10020 and type name 'LoopModelEffect'. The complete 12-byte COFF body for ?GetTypeInfo@LoopModelEffect@Engines@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectObject@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82735980 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B1328"
+      ]
+    },
+    "0x82685320": {
+      "symbol": "BrnSound::Vehicles::Engines::TurboEffect::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Engines::TurboEffect::~TurboEffect loads BrnSound::Vehicles::Engines::TurboEffect::`vftable' at 0x826CF110 (0x820B3D5C) and at 0x8278B280 (0x820FB310) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x82685320 in ARTIST and 0x82735BC0 in the linked image. The operand at 0x82685324 selects BrnSound::Vehicles::Engines::TurboEffect::sTypeInfo at 0x82F2F648, linked at 0x82E2F830. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Engines::TurboEffect::GetTypeInfo at 0x82685314 and linked 0x82735BB4 and `dynamic initializer for 'BrnSound::Vehicles::Engines::TurboEffect::sTypeInfo'' at 0x82C62574 and linked 0x82B6795C. Both image descriptors have object ID 0x100b0 and type name 'TurboEffect'. The complete 16-byte COFF body for ?GetTypeName@TurboEffect@Engines@Vehicles@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82735BC0 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B3D8C"
+      ]
+    },
+    "0x82685880": {
+      "symbol": "BrnSound::Vehicles::RightSide3dControl::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::RightSide3dControl::CreateObject loads BrnSound::Vehicles::RightSide3dControl::`vftable' at 0x826F3CC8 (0x820B5C00) and at 0x8277D850 (0x820F7DF0) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x82685880 in ARTIST and 0x82736240 in the linked image. The operand at 0x82685884 selects BrnSound::Vehicles::RightSide3dControl::sTypeInfo at 0x82F2F6D0, linked at 0x82E2F8B8. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::RightSide3dControl::GetTypeName at 0x82685894 and linked 0x82736254 and BrnSound::Vehicles::RightSide3dControl::CreateObject at 0x826F3C98 and linked 0x8277D820. Both image descriptors have object ID 0x10090 and type name 'RightSide3dControl'. The complete 12-byte COFF body for ?GetTypeInfo@RightSide3dControl@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectControl@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82736240 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B5C2C"
+      ]
+    },
+    "0x82685A90": {
+      "symbol": "BrnSound::Vehicles::Wheels::JunkyardInAirEffect::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Wheels::JunkyardInAirEffect::JunkyardInAirEffect loads BrnSound::Vehicles::Wheels::JunkyardInAirEffect::`vftable' at 0x826F4224 (0x820B7310) and at 0x827A1DD4 (0x820FD22C) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x82685A90 in ARTIST and 0x82736728 in the linked image. The operand at 0x82685A94 selects BrnSound::Vehicles::Wheels::JunkyardInAirEffect::sTypeInfo at 0x82F2F700, linked at 0x82E2F908. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Wheels::JunkyardInAirEffect::GetTypeName at 0x82685AA4 and linked 0x8273673C and BrnSound::Vehicles::Wheels::JunkyardInAirEffect::CreateObject at 0x826FDB8C and linked 0x827A43DC. Both image descriptors have object ID 0x60 and type name 'JunkyardInAirEffect'. The complete 12-byte COFF body for ?GetTypeInfo@JunkyardInAirEffect@Wheels@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectObject@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82736728 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B733C"
+      ]
+    },
+    "0x826860C8": {
+      "symbol": "BrnSound::Vehicles::Environment::AmbienceControl::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Environment::AmbienceControl::CreateObject loads BrnSound::Vehicles::Environment::AmbienceControl::`vftable' at 0x826D0BD8 (0x820B1F04) and at 0x8276CF10 (0x820F7FF8) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x826860C8 in ARTIST and 0x82736DB8 in the linked image. The operand at 0x826860CC selects BrnSound::Vehicles::Environment::AmbienceControl::sTypeInfo at 0x82F2F798, linked at 0x82E2F978. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Environment::AmbienceControl::GetTypeName at 0x826860DC and linked 0x82736DCC and BrnSound::Vehicles::Environment::AmbienceControl::CreateObject at 0x826D0B84 and linked 0x8276CEBC. Both image descriptors have object ID 0x10100 and type name 'AmbienceControl'. The complete 12-byte COFF body for ?GetTypeInfo@AmbienceControl@Environment@Vehicles@BrnSound@@UBAPAU?$ClassTypeInfo@UEffectControl@Logic@CgsSound@@@Logic@CgsSound@@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82736DB8 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B1F30"
+      ]
+    },
+    "0x826862A0": {
+      "symbol": "BrnSound::Vehicles::Environment::CrashStreamEffect::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Vehicles::Environment::CrashStreamEffect::CrashStreamEffect loads BrnSound::Vehicles::Environment::CrashStreamEffect::`vftable' at 0x826B9CFC (0x820B2058) and at 0x8277E9F4 (0x820F9800) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x826862A0 in ARTIST and 0x82736E70 in the linked image. The operand at 0x826862A4 selects BrnSound::Vehicles::Environment::CrashStreamEffect::sTypeInfo at 0x82F2F7C8, linked at 0x82E2F998. The same relocation-bound data pair is independently witnessed by BrnSound::Vehicles::Environment::CrashStreamEffect::GetTypeInfo at 0x82686294 and linked 0x82736E64 and BrnSound::Vehicles::Environment::CrashStreamEffect::CreateObject at 0x826B9E64 and linked 0x8277EEB4. Both image descriptors have object ID 0x10060 and type name 'CrashStreamEffect'. The complete 16-byte COFF body for ?GetTypeName@CrashStreamEffect@Environment@Vehicles@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82736E70 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B2088"
+      ]
+    },
+    "0x82686848": {
+      "symbol": "BrnSound::Logic::HUDEffect::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::HUDEffect::~HUDEffect loads BrnSound::Logic::HUDEffect::`vftable' at 0x826E1BE4 (0x820B5858) and at 0x8278DBAC (0x820FB69C) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x82686848 in ARTIST and 0x82737930 in the linked image. The operand at 0x8268684C selects BrnSound::Logic::HUDEffect::sTypeInfo at 0x82F2F88C, linked at 0x82E2FA58. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::HUDEffect::GetTypeInfo at 0x8268683C and linked 0x82737924 and BrnSound::Logic::HUDEffect::CreateObject at 0x826E71D4 and linked 0x827A2234. Both image descriptors have object ID 0x10 and type name 'HUDEffect'. The complete 16-byte COFF body for ?GetTypeName@HUDEffect@Logic@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82737930 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B5888"
+      ]
+    },
+    "0x82687ED8": {
+      "symbol": "BrnSound::Logic::SubmixesEffect::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::SubmixesEffect::CreateObject loads BrnSound::Logic::SubmixesEffect::`vftable' at 0x826D2CD0 (0x820B2530) and at 0x82780958 (0x820F85C4) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x82687ED8 in ARTIST and 0x82738FC8 in the linked image. The operand at 0x82687EDC selects BrnSound::Logic::SubmixesEffect::sTypeInfo at 0x82F2F8DC, linked at 0x82E2FAA8. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::SubmixesEffect::GetTypeInfo at 0x82687ECC and linked 0x82738FBC and BrnSound::Logic::SubmixesEffect::CreateObject at 0x826D2C7C and linked 0x82780904. Both image descriptors have object ID 0x40 and type name 'SubmixesEffect'. The complete 16-byte COFF body for ?GetTypeName@SubmixesEffect@Logic@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82738FC8 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B2560"
+      ]
+    },
+    "0x82688068": {
+      "symbol": "BrnSound::Logic::Collision::CollisionEffect::GetTypeName",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::Collision::CollisionEffect::CollisionEffect loads BrnSound::Logic::Collision::CollisionEffect::`vftable' at 0x826AFD58 (0x820B135C) and at 0x82781078 (0x820F9B9C) in the native link. The +0x30 COFF slot selects the same type member, pointing to 0x82688068 in ARTIST and 0x82739350 in the linked image. The operand at 0x8268806C selects BrnSound::Logic::Collision::CollisionEffect::sTypeInfo at 0x82F2F91C, linked at 0x82E2FAD8. The same relocation-bound data pair is independently witnessed by BrnSound::Logic::Collision::CollisionEffect::GetTypeInfo at 0x8268805C and linked 0x82739344 and BrnSound::Logic::Collision::CollisionEffect::CreateObject at 0x826BCEFC and linked 0x82781194. Both image descriptors have object ID 0x50000 and type name 'CollisionEffect'. The complete 16-byte COFF body for ?GetTypeName@CollisionEffect@Collision@Logic@BrnSound@@UBAPBDXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82739350 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820B138C"
+      ]
+    },
+    "0x8268CE88": {
+      "symbol": "CgsSound::Logic::EffectObject::GetTypeInfo",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::BrnEffectObject::CreateObject loads CgsSound::Logic::EffectObject::`vftable' at 0x826AF5B0 (0x820AE954) and at 0x82761D40 (0x820F451C) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x8268CE88 in ARTIST and 0x827477B8 in the linked image. The operand at 0x8268CE8C selects CgsSound::Logic::EffectObject::sTypeInfo at 0x82F2FA60, linked at 0x82E2FBCC. The same relocation-bound data pair is independently witnessed by CgsSound::Logic::EffectObject::GetTypeName at 0x8268CE9C and linked 0x82742484 and `dynamic initializer for 'CgsSound::Logic::EffectObject::sTypeInfo'' at 0x82C65B5C and linked 0x82B68C8C. Both image descriptors have object ID 0xffffffff and type name 'EffectObject'. The complete 12-byte COFF body for ?GetTypeInfo@EffectObject@Logic@CgsSound@@UBAPAU?$ClassTypeInfo@UEffectObject@Logic@CgsSound@@@23@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x827477B8 in brnsoundunity-0d5db300.obj.",
+      "vtable_slots": [
+        "0x820AE980"
+      ]
+    },
+    "0x826A4E08": {
+      "symbol": "CgsSound::Logic::Cgs3dEffectControl::Cgs3dEffectControl",
+      "size": 136,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The direct branch in the exact CgsSound::Logic::Cgs3dEffectControl::CreateObject at 0x826C3E24 reaches 0x826A4E08; its corresponding COFF operand is at 0x8275C0DC in the linked image. The direct branch in the exact CgsSound::Logic::Cgs3dEffectControl::CreateObject at 0x826C3E48 reaches 0x826A4E08; its corresponding COFF operand is at 0x8275C100 in the linked image. The operand at 0x826A4E18 installs CgsSound::Logic::Cgs3dEffectControl::`vftable' at 0x820B0674; the native COFF operand at 0x8275BFA0 selects its table at 0x820F6AF4. All 15 slots bind through named targets or exact target bodies in both images. The data operand reads identical literal 00000000 at 0x82001CC0 and linked 0x82003000. The data operand reads identical literal 40000000 at 0x82001D9C and linked 0x820038D4. The data operand reads identical literal 3f000000 at 0x82001DA0 and linked 0x82003888. The complete 136-byte COFF body for ??0Cgs3dEffectControl@Logic@CgsSound@@QAA@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8275BF90 in brnsoundunity-0d5db300.obj.",
+      "caller": "0x826C3DF0",
+      "call_site": "0x826C3E24"
+    },
+    "0x828172D8": {
+      "symbol": "CgsDev::PerfMonCpu::SetNumIterationsTaken",
+      "size": 12,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "The direct branch in the exact BrnGame::BrnGameModule::GameMain at 0x823CB5C0 reaches 0x828172D8; its corresponding COFF operand is at 0x824DC3D8 in the linked image. The operand at 0x828172DC selects CgsDev::PerfMonCpu::miNumIterations at 0x83018EF0, linked at 0x82E7ECBC. The same relocation-bound data pair is independently witnessed by CgsDev::PerfMonCpu::Construct at 0x82824C00 and linked 0x821C8C40. The complete 12-byte COFF body for ?SetNumIterationsTaken@PerfMonCpu@CgsDev@@SAXH@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x821BBB70 in cgsdevelopmentunity-632d6bfe.obj.",
+      "caller": "0x823CB498",
+      "call_site": "0x823CB5C0"
+    },
+    "0x82831FF0": {
+      "symbol": "CgsDev::DebugComponent::UnregisterFunction",
+      "size": 20,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "The direct branch in the exact BrnDirector::Camera::DebugMenuSerialiser::Serialise at 0x8224F3A8 reaches 0x82831FF0; its corresponding COFF operand is at 0x823B0AE0 in the linked image. The direct branch in the exact BrnDirector::Camera::DebugMenuSerialiser::Serialise at 0x8224F4AC reaches 0x82831FF0; its corresponding COFF operand is at 0x823B0BE4 in the linked image. The direct branch in the exact BrnNetwork::LiveRevengeDebugComponent::RemovePlayer at 0x82585114 reaches 0x82831FF0; its corresponding COFF operand is at 0x8265B32C in the linked image. The direct branch in the exact BrnNetwork::LiveRevengeDebugComponent::RemovePlayer at 0x82585128 reaches 0x82831FF0; its corresponding COFF operand is at 0x8265B340 in the linked image. The operand at 0x82831FF4 selects CgsDev::DebugManager::mpInstance at 0x83018EF4, linked at 0x82E7ECA4. The same relocation-bound data pair is independently witnessed by CgsDev::Internal::DebugInternal::GetUI at 0x82815F0C and linked 0x821B99AC and CgsDev::DebugUI::Window::ScaleColour at 0x828160B4 and linked 0x821B9B74. The branch at 0x82832000 targets CgsDev::DebugUI::FunctionManager::UnregisterFunction at 0x82830AA8; its linked target is 0x821D3908. The complete 20-byte COFF body for ?UnregisterFunction@DebugComponent@CgsDev@@QAAXP6AXPAX@Z0@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x821D44A0 in cgsdevelopmentunity-632d6bfe.obj.",
+      "caller": "0x8224F218",
+      "call_site": "0x8224F3A8"
+    },
+    "0x82846638": {
+      "symbol": "CgsResource::HudMessageListResourceType::FixUp",
+      "size": 12,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiHudMessageUnity.cpp",
+      "evidence": "The exact BrnResource::GameDataModule::RegisterResourceTypes loads CgsResource::HudMessageListResourceType::`vftable' at 0x8266850C (0x820A0F00) and at 0x8271C314 (0x820E7AD8) in the native link. The +0x10 COFF slot selects the same type member, pointing to 0x82846638 in ARTIST and 0x82205F60 in the linked image.  The branch at 0x82846640 targets CgsGui::GuiHudMessageListResource::FixUp at 0x82846580; its linked target is 0x82205F08. The complete 12-byte COFF body for ?FixUp@HudMessageListResourceType@CgsResource@@UBAXPAXABUResource@rw@@@Z compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82205F60 in cgsguihudmessageunity-53d0216c.obj.",
+      "vtable_slots": [
+        "0x820A0F10"
+      ]
+    },
+    "0x82C75AB0": {
+      "symbol": "`rw::DefaultSystemAllocatorInitializer::DefaultSystemAllocatorInitializer'::`2'::`dynamic atexit destructor for 's_systemAllocator''",
+      "size": 20,
+      "tu": "vendor/renderware/src/rw/DefaultSystemAllocatorInitializer.cpp",
+      "evidence": "The address materialization in the exact rw::DefaultSystemAllocatorInitializer::DefaultSystemAllocatorInitializer at 0x82BBD1A0 reaches 0x82C75AB0; its corresponding COFF operand is at 0x8295EC50 in the linked image. The operand at 0x82C75AB8 installs EA::Allocator::ICoreAllocator::`vftable' at 0x8200F5B4; the native COFF operand at 0x82B6FA40 selects its table at 0x8200BA50. All 4 slots bind through named targets or exact target bodies in both images. The operand at 0x82C75ABC selects `rw::DefaultSystemAllocatorInitializer::DefaultSystemAllocatorInitializer'::`2'::s_systemAllocator at 0x8327F064, linked at 0x830D4D5C. The same relocation-bound data pair is independently witnessed by rw::DefaultSystemAllocatorInitializer::DefaultSystemAllocatorInitializer at 0x82BBD188 and linked 0x8295EC38. The complete 20-byte COFF body for ??__Fs_systemAllocator@?1???0DefaultSystemAllocatorInitializer@rw@@QAA@XZ@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B6FA38 in defaultsystemallocatorinitializer-9be92995.obj.",
+      "caller": "0x82BBD160",
+      "refhi_site": "0x82BBD19C",
+      "reflo_site": "0x82BBD1A0"
+    },
+    "0x829170E8": {
+      "symbol": "CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData",
+      "size": 12,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "evidence": "The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetSpatialMapPointer at 0x8291703C reaches 0x829170E8; its corresponding COFF operand is at 0x8231197C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream at 0x8291706C reaches 0x829170E8; its corresponding COFF operand is at 0x823119AC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestNearest at 0x8291709C reaches 0x829170E8; its corresponding COFF operand is at 0x823119DC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestDoubleSided at 0x829170CC reaches 0x829170E8; its corresponding COFF operand is at 0x82311A0C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetSpatialMapPointer at 0x82916F8C reaches 0x829170E8; its corresponding COFF operand is at 0x82311174 in the linked image. Both declared symbols CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData and CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData are folded into one entry in ARTIST and in the native link.  The complete 12-byte COFF body for ?GetData@LineWithPolySoupStreamJobDesc@CgsCollision@CgsSceneManager@@ABAPBUData@123@XZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82311A28 in polygonsouptesterjob-476cb138.obj.",
+      "caller": "0x82917028",
+      "call_site": "0x8291703C"
+    },
+    "0x82AE5ED8": {
+      "symbol": "AptFloat::DeleteThis",
+      "size": 4,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The exact AptFloat::AptFloat loads AptFloat::`vftable' at 0x82AE5EB8 (0x821456BC) and at 0x82871BA8 (0x821168E4) in the native link. The +0x20 COFF slot selects the same type member, pointing to 0x82AE5ED8 in ARTIST and 0x8287D490 in the linked image. The exact AptFloat::AptFloat loads AptFloat::`vftable' at 0x82AE5EB8 (0x821456BC) and at 0x82871BA8 (0x821168E4) in the native link. The +0x2C COFF slot selects the same type member, pointing to 0x82AE5ED8 in ARTIST and 0x8287D490 in the linked image. Both declared symbols AptFloat::DeleteThis and AptFloat::ForceDelete are folded into one entry in ARTIST and in the native link. The branch at 0x82AE5ED8 targets AptFloat::Destroy at 0x82AD7748; its linked target is 0x82871D60. The complete 4-byte COFF body for ?DeleteThis@AptFloat@@MAAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x8287D490 in bb_runtime.apt-1595d8e0.obj.",
+      "vtable_slots": [
+        "0x821456DC",
+        "0x821456E8"
+      ]
+    },
+    "0x828783A8": {
+      "symbol": "CgsNetwork::ServerInterfaceGames::IsLocalPlayerLeavingGame",
+      "size": 20,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "The established caller BrnNetwork::BrnNetworkManager::PlayerManagerEventCallback contains a uniquely aligned 17-instruction region at 0x82599974..0x825999B8 with a direct branch to 0x828783A8 at 0x82599994. Its native COFF operand at 0x8266CEEC selects the same called function, at linked 0x82258AC8. BrnNetworkManager.cpp passes this flag into the PlayerRemoved event, and CgsServerInterfaceGames.cpp defines it as meCurrentAction == E_ACTION_LEAVE_GAME. The complete 20-byte COFF body for ?IsLocalPlayerLeavingGame@ServerInterfaceGames@CgsNetwork@@QBA_NXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82258AC8 in cgsnetworkunity-f1b00c17.obj.",
+      "caller": "0x82599430",
+      "call_site": "0x82599994"
+    },
+    "0x82C4D800": {
+      "symbol": "`dynamic initializer for 'BrnGameState::TakedownManager::KF_MIN_TAKEDOWN_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp",
+      "evidence": "BrnTakedownManager.cpp:84 defines the TakedownManager::KF_MIN_TAKEDOWN_SPEED from 50 mph and the shared conversion. The constant is consumed while screening a queued takedown against the current speed. The operand at 0x82C4D804 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x820138DC and linked 0x82004F70 contains 42480000 in both images. The initialized storage at operand 0x82C4D818 is 0x82FADECC. The native COFF destination at 0x82B61098 is BrnGameState::TakedownManager::KF_MIN_TAKEDOWN_SPEED at 0x8306C928. The same typed data is consumed by BrnGameState::TakedownManager::ProcessQueuedTakedowns at 0x82399BE0 in ARTIST and at 0x824C6704 in the pinned native link. ARTIST CRT slot 0x82CD0690 and linked 0x82BD1358 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__E?KF_MIN_TAKEDOWN_SPEED@TakedownManager@BrnGameState@@2MB@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B61080 in brngamestateunity-ba6ee822.obj.",
+      "crt_slot": "0x82CD0690"
+    },
+    "0x82C5AF68": {
+      "symbol": "CgsGeometric::`dynamic initializer for 'K_TRIANGLE_NORMAL_TOLERANCE''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Geometric/Primitives/CgsTriangle4.cpp",
+      "evidence": "src/GameShared/GameClasses/Geometric/Primitives/CgsTriangle4.cpp:35 defines K_TRIANGLE_NORMAL_TOLERANCE. The literal at 0x82013F90 and linked 0x82006DB4 contains 3A83126F in both images. The initialized storage at operand 0x82C5AF80 is 0x82FB9EE0. The native COFF destination at 0x82B53050 is CgsGeometric::K_TRIANGLE_NORMAL_TOLERANCE at 0x82E9B390. The same typed data is consumed by CgsGeometric::Triangle4::AOSTriangle::IsValid at 0x825BD3E4 in ARTIST and at 0x821E6788 in the pinned native link. ARTIST CRT slot 0x82CD1560 and linked 0x82BD0070 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EK_TRIANGLE_NORMAL_TOLERANCE@CgsGeometric@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B53038 in cgstriangle4-068f9f4c.obj.",
+      "crt_slot": "0x82CD1560"
+    },
+    "0x82C6B378": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_VERY_SMALL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "src/GameSource/World/ShadowMap/BrnShadowMap.cpp:1631 defines K_VERY_SMALL. The literal at 0x82002138 and linked 0x820186C8 contains 3C23D70A in both images. The initialized storage at operand 0x82C6B390 is 0x8300F990. The native COFF destination at 0x82B6A9C8 is K_VERY_SMALL at 0x830C8DE0. The same typed data is consumed by BrnWorld::ShadowMap::ComputeOptimalViewVolume at 0x827D8C7C in ARTIST and at 0x82857B20 in the pinned native link. ARTIST CRT slot 0x82CD2A0C and linked 0x82BD1EAC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EK_VERY_SMALL@BrnWorld@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B6A9B0 in brnworldunity-1ea6eeec.obj.",
+      "crt_slot": "0x82CD2A0C"
+    },
+    "0x82C5D4A8": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_BOUNCE_BOOST_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject.cpp:34 defines KVF_BOUNCE_BOOST_SCALE. The literal at 0x8200C6B8 and linked 0x820E4BF0 contains 40333333 in both images. The initialized storage at operand 0x82C5D4C0 is 0x82FB8210. The native COFF destination at 0x82B65378 is KVF_BOUNCE_BOOST_SCALE at 0x83073C30. The same typed data is consumed by BrnPhysics::Deformation::DeformableObject::ApplyCarCarImpulse at 0x82624EF4 in ARTIST and at 0x826B1420 in the pinned native link. ARTIST CRT slot 0x82CD18B0 and linked 0x82BD1720 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_BOUNCE_BOOST_SCALE@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65360 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD18B0"
+    },
+    "0x82C5D548": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_BOUNCE_CLAMP_MIN''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformableObject.cpp:36 defines KVF_BOUNCE_CLAMP_MIN. The literal at 0x82004018 and linked 0x820038FC contains 3F400000 in both images. The initialized storage at operand 0x82C5D560 is 0x82FB7F70. The native COFF destination at 0x82B653C8 is KVF_BOUNCE_CLAMP_MIN at 0x83073930. The same typed data is consumed by BrnPhysics::Deformation::DeformableObject::ApplyCarCarImpulse at 0x82624F44 in ARTIST and at 0x826B1474 in the pinned native link. ARTIST CRT slot 0x82CD18C0 and linked 0x82BD1728 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_BOUNCE_CLAMP_MIN@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B653B0 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD18C0"
+    },
+    "0x82C5B720": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MIN_IMPULSE_FOR_DETACHMENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:59 defines KVF_MIN_IMPULSE_FOR_DETACHMENT. The literal at 0x8200A034 and linked 0x8206E2E4 contains 43FA0000 in both images. The initialized storage at operand 0x82C5B738 is 0x82FB9670. The native COFF destination at 0x82B65A98 is BrnPhysics::Deformation::KVF_MIN_IMPULSE_FOR_DETACHMENT at 0x83073AE0. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C19A4 in ARTIST and at 0x826B42A0 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1798 in ARTIST and at 0x826B47B4 in the pinned native link. ARTIST CRT slot 0x82CD1610 and linked 0x82BD17A4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MIN_IMPULSE_FOR_DETACHMENT@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65A80 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD1610"
+    },
+    "0x82C5B748": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MAX_IMPULSE_FOR_DETACHMENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:60 defines KVF_MAX_IMPULSE_FOR_DETACHMENT. The ARTIST operand at 0x82C5B750 and linked operand at 0x82B65AB0 read the same payload from 0x82019638 and 0x820D8128 (+0x0=459C4000). The initialized storage at operand 0x82C5B760 is 0x82FB9730. The native COFF destination at 0x82B65AC0 is BrnPhysics::Deformation::KVF_MAX_IMPULSE_FOR_DETACHMENT at 0x83073B00. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C19B8 in ARTIST and at 0x826B42B0 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1760 in ARTIST and at 0x826B4780 in the pinned native link. ARTIST CRT slot 0x82CD1614 and linked 0x82BD17A8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_IMPULSE_FOR_DETACHMENT@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65AA8 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD1614"
+    },
+    "0x82C5B770": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:61 defines KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH. The ARTIST operand at 0x82C5B778 and linked operand at 0x82B65AD8 read the same payload from 0x82020A6C and 0x820E4C04 (+0x0=44960000). The initialized storage at operand 0x82C5B788 is 0x82FB9630. The native COFF destination at 0x82B65AE8 is BrnPhysics::Deformation::KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH at 0x83073980. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C1998 in ARTIST and at 0x826B4298 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1754 in ARTIST and at 0x826B4774 in the pinned native link. ARTIST CRT slot 0x82CD1618 and linked 0x82BD17AC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65AD0 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD1618"
+    },
+    "0x82C5E830": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_LINEAR_ACCELERATION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/PropManager/BrnPropManager.cpp:312 defines KVF_MAX_LINEAR_ACCELERATION. The operand at 0x82C5E838 selects `BrnPhysics::Vehicle::VehicleManagerDebugComponent::RenderCarDiagram'::`2'::KF_WHEEL_REAR at 0x82004F5C vs linked 0x820D99E8. The exact BrnPhysics::Deformation::`dynamic initializer for 'KVF_DOUBLE_BOUNCE_DAMP'' references that same input at 0x82C5D438 and linked 0x82B65408. The initialized storage at operand 0x82C5E848 is 0x82FB94B0. The native COFF destination at 0x82B65DE0 is BrnPhysics::Props::KVF_MAX_LINEAR_ACCELERATION at 0x830738C0. The same typed data is consumed by BrnPhysics::Props::PropManager::ClampAcceleration at 0x82627F6C in ARTIST and at 0x826EECF4 in the pinned native link. ARTIST CRT slot 0x82CD19C0 and linked 0x82BD17EC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_LINEAR_ACCELERATION@Props@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65DC8 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD19C0"
+    },
+    "0x82C5E858": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_ANGULAR_ACCELERATION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/PropManager/BrnPropManager.cpp:314 defines KVF_MAX_ANGULAR_ACCELERATION. The ARTIST operand at 0x82C5E860 and linked operand at 0x82B65DF8 read the same payload from 0x82004A18 and 0x820D99EC (+0x0=42A00000). The initialized storage at operand 0x82C5E870 is 0x82FB9490. The native COFF destination at 0x82B65E08 is BrnPhysics::Props::KVF_MAX_ANGULAR_ACCELERATION at 0x830738A0. The same typed data is consumed by BrnPhysics::Props::PropManager::ClampAcceleration at 0x82628020 in ARTIST and at 0x826EEE2C in the pinned native link. ARTIST CRT slot 0x82CD19C4 and linked 0x82BD17F0 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_ANGULAR_ACCELERATION@Props@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65DF0 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD19C4"
+    },
+    "0x82C5E8C0": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_LEAN_PROP_WORLD_PENETRATION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/PropManager/BrnPropManager.cpp:357 defines KVF_MAX_LEAN_PROP_WORLD_PENETRATION. The operand at 0x82C5E8C8 selects KF_UNIT_NORMAL_TOLERANCE at 0x82002138 vs linked 0x820D8034. The exact BrnPhysics::Vehicle::VehicleManagerDebugComponent::OnActivate references that same input at 0x825B5EBC and linked 0x82681CF4. The initialized storage at operand 0x82C5E8D8 is 0x82FB93B0. The native COFF destination at 0x82B65ED0 is BrnPhysics::Props::KVF_MAX_LEAN_PROP_WORLD_PENETRATION at 0x83073780. The same typed data is consumed by BrnPhysics::Props::PropManager::SetupAndValidatePropContact at 0x826285AC in ARTIST and at 0x826EE628 in the pinned native link. ARTIST CRT slot 0x82CD19D0 and linked 0x82BD1804 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_LEAN_PROP_WORLD_PENETRATION@Props@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65EB8 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD19D0"
+    },
+    "0x82C5E7A0": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_LEAN_PROP_MIN_LERP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "src/GameSource/Physics/PropManager/BrnPropManager.cpp:381 defines KVF_LEAN_PROP_MIN_LERP. The operand at 0x82C5E7A8 selects KF_UNIT_NORMAL_TOLERANCE at 0x82002138 vs linked 0x820D8034. The exact BrnPhysics::Vehicle::VehicleManagerDebugComponent::OnActivate references that same input at 0x825B5EBC and linked 0x82681CF4. The initialized storage at operand 0x82C5E7B8 is 0x82FB9F30. The native COFF destination at 0x82B65F20 is BrnPhysics::Props::KVF_LEAN_PROP_MIN_LERP at 0x83073CD0. The same typed data is consumed by BrnPhysics::Props::PropManager::UpdateJointedProps at 0x82631960 in ARTIST and at 0x826DC478 in the pinned native link. ARTIST CRT slot 0x82CD19B4 and linked 0x82BD180C register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_LEAN_PROP_MIN_LERP@Props@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65F08 in brnphysicsunity2-64482b26.obj.",
+      "crt_slot": "0x82CD19B4"
+    },
+    "0x82C685E0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAXIMUM_PERSONALITY_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:60 defines KF_MAXIMUM_PERSONALITY_SPEED. The operand at 0x82C685E4 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C685EC and linked operand at 0x82B691AC read the same payload from 0x8207B114 and 0x8210BB0C (+0x0=43700000). The initialized storage at operand 0x82C685F8 is 0x8300D740. The native COFF destination at 0x82B691B8 is KF_MAXIMUM_PERSONALITY_SPEED at 0x830C7810. The same typed data is consumed by BrnAI::AICar::CalcPersonalitySpeed at 0x8276F888 in ARTIST and at 0x8281883C in the pinned native link. ARTIST CRT slot 0x82CD2648 and linked 0x82BD1CC4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MAXIMUM_PERSONALITY_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B691A0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2648"
+    },
+    "0x82C68600": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ROAD_RAGE_SLOW_DOWN_FACTOR''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:64 defines KF_ROAD_RAGE_SLOW_DOWN_FACTOR. The operand at 0x82C68604 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6860C selects KF_FRAMES_TO_RECALC_ROUTE at 0x820C4158 vs linked 0x8210703C. The exact BrnAI::ResetOnTrackDebugComponent::ResetPlayerCarOnTrackCallback references that same input at 0x827868C8 and linked 0x8281D938. The initialized storage at operand 0x82C68618 is 0x8300D83C. The native COFF destination at 0x82B691D8 is KF_ROAD_RAGE_SLOW_DOWN_FACTOR at 0x830C78B4. The same typed data is consumed by BrnAI::AICar::CalcRoadRageSpeed at 0x8276F9E0 in ARTIST and at 0x82818964 in the pinned native link and BrnAI::AICar::CalcRoadRageSpeed at 0x8276FA1C in ARTIST and at 0x82818964 in the pinned native link. ARTIST CRT slot 0x82CD264C and linked 0x82BD1CC8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_ROAD_RAGE_SLOW_DOWN_FACTOR@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B691C0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD264C"
+    },
+    "0x82C68640": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ROAD_RAGE_CLIP_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:66 defines KF_ROAD_RAGE_CLIP_SPEED. The operand at 0x82C68644 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C6864C and linked operand at 0x82B6920C read the same payload from 0x82004A28 and 0x82058A94 (+0x0=42F00000). The initialized storage at operand 0x82C68658 is 0x8300D810. The native COFF destination at 0x82B69218 is KF_ROAD_RAGE_CLIP_SPEED at 0x830C7890. The same typed data is consumed by BrnAI::AICar::CalcRoadRageSpeed at 0x8276F9B4 in ARTIST and at 0x828189E4 in the pinned native link. ARTIST CRT slot 0x82CD2654 and linked 0x82BD1CD0 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_ROAD_RAGE_CLIP_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69200 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2654"
+    },
+    "0x82C686A0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AI_ROLLING_START_SPEED_DIFFERENCE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:70 defines KF_AI_ROLLING_START_SPEED_DIFFERENCE. The operand at 0x82C686A4 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C686AC selects KF_PLAYER_SLOW_SPEED_AGGRESSIVE_TIME at 0x820C4250 vs linked 0x82107134. The exact BrnAI::AIDriver::UpdatePlayerTimers references that same input at 0x827703A8 and linked 0x82807FA8. The initialized storage at operand 0x82C686B8 is 0x8300D968. The native COFF destination at 0x82B69278 is KF_AI_ROLLING_START_SPEED_DIFFERENCE at 0x830C78E0. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x82796148 in ARTIST and at 0x828237E8 in the pinned native link. ARTIST CRT slot 0x82CD2660 and linked 0x82BD1CDC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_AI_ROLLING_START_SPEED_DIFFERENCE@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69260 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2660"
+    },
+    "0x82C686C0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AI_ROLLING_START_MAX_SPEED_ROAD_RAGE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:71 defines KF_AI_ROLLING_START_MAX_SPEED_ROAD_RAGE. The operand at 0x82C686C4 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x8200A038 and linked 0x820596B4 contains 42AA0000 in both images. The initialized storage at operand 0x82C686D8 is 0x8300D7D4. The native COFF destination at 0x82B69298 is KF_AI_ROLLING_START_MAX_SPEED_ROAD_RAGE at 0x830C7868. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x82796134 in ARTIST and at 0x828237D4 in the pinned native link. ARTIST CRT slot 0x82CD2664 and linked 0x82BD1CE0 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_AI_ROLLING_START_MAX_SPEED_ROAD_RAGE@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69280 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2664"
+    },
+    "0x82C686E0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AI_ROLLING_START_MAX_DIFFERENCE_ROAD_RAGE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:72 defines KF_AI_ROLLING_START_MAX_DIFFERENCE_ROAD_RAGE. The operand at 0x82C686E4 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C686EC and linked operand at 0x82B692AC read the same payload from 0x820C41C0 and 0x821070A4 (+0x0=40800000). The initialized storage at operand 0x82C686F8 is 0x8300DC08. The native COFF destination at 0x82B692B8 is KF_AI_ROLLING_START_MAX_DIFFERENCE_ROAD_RAGE at 0x830C79C4. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x82796118 in ARTIST and at 0x828237CC in the pinned native link. ARTIST CRT slot 0x82CD2668 and linked 0x82BD1CE4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_AI_ROLLING_START_MAX_DIFFERENCE_ROAD_RAGE@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B692A0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2668"
+    },
+    "0x82C68720": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FREE_ROAM_HIGH_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:88 defines KF_FREE_ROAM_HIGH_SPEED. The operand at 0x82C68724 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6872C selects KF_BLOCKED_ROUTE_RETRY_DISTANCE at 0x820C3FAC vs linked 0x82107068. The exact BrnAI::AICar::CheckForFreeRoamSwapToPursuit references that same input at 0x8276EE7C and linked 0x8280670C. The initialized storage at operand 0x82C68738 is 0x8300DC3C. The native COFF destination at 0x82B692F8 is KF_FREE_ROAM_HIGH_SPEED at 0x830C79F0. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x82796220 in ARTIST and at 0x828238C8 in the pinned native link. ARTIST CRT slot 0x82CD2670 and linked 0x82BD1CEC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_FREE_ROAM_HIGH_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B692E0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2670"
+    },
+    "0x82C68760": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FREE_ROAM_CATCH_UP_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:90 defines KF_FREE_ROAM_CATCH_UP_SPEED. The operand at 0x82C68764 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6876C selects BrnAI::AIDebugComponent::KF_STATE_TABLE_SPACING_Y at 0x820C4890 vs linked 0x8210736C. The exact BrnAI::AIDebugComponent::StateTableDrawEntry references that same input at 0x82767404 and linked 0x827FC69C. The initialized storage at operand 0x82C68778 is 0x8300D97C. The native COFF destination at 0x82B69338 is KF_FREE_ROAM_CATCH_UP_SPEED at 0x830C78F0. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x827961D0 in ARTIST and at 0x8282386C in the pinned native link. ARTIST CRT slot 0x82CD2678 and linked 0x82BD1CF4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_FREE_ROAM_CATCH_UP_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69320 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2678"
+    },
+    "0x82C68780": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FREE_ROAM_SLOW_DOWN_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAICar.cpp:91 defines KF_FREE_ROAM_SLOW_DOWN_SPEED. The operand at 0x82C68784 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6878C selects KF_PRE_AGGRESSION_DELAY at 0x820C488C vs linked 0x82107114. The exact BrnAI::AIAggression::UpdateAggressionStateOvertakeFast references that same input at 0x8278B4C0 and linked 0x8280A570. The initialized storage at operand 0x82C68798 is 0x8300D700. The native COFF destination at 0x82B69358 is KF_FREE_ROAM_SLOW_DOWN_SPEED at 0x830C77D0. The same typed data is consumed by BrnAI::AICar::CalcDesiredSpeed at 0x82796204 in ARTIST and at 0x828238A8 in the pinned native link. ARTIST CRT slot 0x82CD267C and linked 0x82BD1CF8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_FREE_ROAM_SLOW_DOWN_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69340 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD267C"
+    },
+    "0x82C687E0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BOOST_TO_CLOSE_SPEED_GAP''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:72 defines KF_BOOST_TO_CLOSE_SPEED_GAP. The operand at 0x82C687E4 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C687EC selects KF_PRE_AGGRESSION_DELAY at 0x820C488C vs linked 0x82107114. The exact BrnAI::AIAggression::UpdateAggressionStateOvertakeFast references that same input at 0x8278B4C0 and linked 0x8280A570. The initialized storage at operand 0x82C687F8 is 0x8300DB20. The native COFF destination at 0x82B693B8 is KF_BOOST_TO_CLOSE_SPEED_GAP at 0x830C7928. The same typed data is consumed by BrnAI::AIDriver::CheckForBoosting at 0x82770638 in ARTIST and at 0x827FAE70 in the pinned native link. ARTIST CRT slot 0x82CD2688 and linked 0x82BD1D04 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_BOOST_TO_CLOSE_SPEED_GAP@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B693A0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2688"
+    },
+    "0x82C68800": {
+      "symbol": "BrnAI::`dynamic initializer for 'K_PROXIMITY_SPEED_REDUCTION''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:76 defines K_PROXIMITY_SPEED_REDUCTION. The operand at 0x82C68804 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6880C selects KF_MIN_ALTERNATIVE_ROUTE_TIME at 0x820C4150 vs linked 0x82107034. The exact BrnAI::RouteMapDebugComponent::OnActivate references that same input at 0x82780078 and linked 0x8280F190. The initialized storage at operand 0x82C68818 is 0x8300DC34. The native COFF destination at 0x82B693D8 is K_PROXIMITY_SPEED_REDUCTION at 0x830C79E8. The same typed data is consumed by BrnAI::AIDriver::ProximitySpeed at 0x82770884 in ARTIST and at 0x827FA688 in the pinned native link. ARTIST CRT slot 0x82CD268C and linked 0x82BD1D08 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EK_PROXIMITY_SPEED_REDUCTION@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B693C0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD268C"
+    },
+    "0x82C688D8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BOOST_UP_TO_DESIRED_SPEED_OFFSET''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:111 defines KF_BOOST_UP_TO_DESIRED_SPEED_OFFSET. The operand at 0x82C688DC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C688E4 and linked operand at 0x82B694A4 read the same payload from 0x820C4244 and 0x82107128 (+0x0=42480000). The initialized storage at operand 0x82C688F0 is 0x8300DB24. The native COFF destination at 0x82B694B0 is KF_BOOST_UP_TO_DESIRED_SPEED_OFFSET at 0x830C792C. The same typed data is consumed by BrnAI::AIDriver::CheckForBoosting at 0x82770690 in ARTIST and at 0x827FAED0 in the pinned native link. ARTIST CRT slot 0x82CD26A8 and linked 0x82BD1D24 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_BOOST_UP_TO_DESIRED_SPEED_OFFSET@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69498 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26A8"
+    },
+    "0x82C689B8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_QUICKTURN_SLOWNESS_DROPOUT''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:124 defines KF_QUICKTURN_SLOWNESS_DROPOUT. The operand at 0x82C689BC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C689C4 selects KF_MIN_ALTERNATIVE_ROUTE_TIME at 0x820C4150 vs linked 0x82107034. The exact BrnAI::RouteMapDebugComponent::OnActivate references that same input at 0x82780078 and linked 0x8280F190. The initialized storage at operand 0x82C689D0 is 0x8300D6FC. The native COFF destination at 0x82B69560 is KF_QUICKTURN_SLOWNESS_DROPOUT at 0x830C77CC. The same typed data is consumed by BrnAI::AIDriver::UpdateQuickTurn at 0x8278B200 in ARTIST and at 0x82819A8C in the pinned native link. ARTIST CRT slot 0x82CD26B8 and linked 0x82BD1D34 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_QUICKTURN_SLOWNESS_DROPOUT@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69548 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26B8"
+    },
+    "0x82C689D8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_QUICKTURN_SLOWNESS_DROPIN''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:125 defines KF_QUICKTURN_SLOWNESS_DROPIN. The operand at 0x82C689DC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C689E4 selects KF_AI_VULNERABILITY_RADIUS_BEHIND at 0x820C3FA8 vs linked 0x82107024. The exact BrnAI::AIDriver::IsInvulnerable references that same input at 0x827657C0 and linked 0x827F9FB0. The initialized storage at operand 0x82C689F0 is 0x8300D960. The native COFF destination at 0x82B69580 is KF_QUICKTURN_SLOWNESS_DROPIN at 0x830C78C8. The same typed data is consumed by BrnAI::AIDriver::Determine180Turn at 0x8277C80C in ARTIST and at 0x82819930 in the pinned native link. ARTIST CRT slot 0x82CD26BC and linked 0x82BD1D38 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_QUICKTURN_SLOWNESS_DROPIN@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69568 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26BC"
+    },
+    "0x82C68A68": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_STOP_BRAKE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:141 defines KF_STOP_BRAKE_SPEED. The operand at 0x82C68A6C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C68A74 selects KF_PRE_AGGRESSION_DELAY at 0x820C488C vs linked 0x82107114. The exact BrnAI::AIAggression::UpdateAggressionStateOvertakeFast references that same input at 0x8278B4C0 and linked 0x8280A570. The initialized storage at operand 0x82C68A80 is 0x8300D984. The native COFF destination at 0x82B695F8 is KF_STOP_BRAKE_SPEED at 0x830C78F8. The same typed data is consumed by BrnAI::AIDriver::CalculateCarControls at 0x82799984 in ARTIST and at 0x82827698 in the pinned native link. ARTIST CRT slot 0x82CD26C8 and linked 0x82BD1D44 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_STOP_BRAKE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B695E0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26C8"
+    },
+    "0x82C68AA8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ALWAYS_BOOST_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:144 defines KF_ALWAYS_BOOST_SPEED. The operand at 0x82C68AAC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x820C436C and linked 0x820596B0 contains 43020000 in both images. The initialized storage at operand 0x82C68AC0 is 0x8300D750. The native COFF destination at 0x82B69638 is KF_ALWAYS_BOOST_SPEED at 0x830C7820. The same typed data is consumed by BrnAI::AIDriver::CheckForBoosting at 0x82770680 in ARTIST and at 0x827FAEC0 in the pinned native link. ARTIST CRT slot 0x82CD26D0 and linked 0x82BD1D4C register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_ALWAYS_BOOST_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69620 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26D0"
+    },
+    "0x82C68AC8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FORCED_BOOST_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:145 defines KF_FORCED_BOOST_SPEED. The operand at 0x82C68ACC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C68AD4 and linked operand at 0x82B6964C read the same payload from 0x82006530 and 0x8210778C (+0x0=43160000). The initialized storage at operand 0x82C68AE0 is 0x8300D7A4. The native COFF destination at 0x82B69658 is KF_FORCED_BOOST_SPEED at 0x830C785C. The same typed data is consumed by BrnAI::AIDriver::CheckForBoosting at 0x8277060C in ARTIST and at 0x827FAE5C in the pinned native link. ARTIST CRT slot 0x82CD26D4 and linked 0x82BD1D50 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_FORCED_BOOST_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69640 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26D4"
+    },
+    "0x82C68AE8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BEHIND_SHUNT_MARKED_MAN_MIN_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:151 defines KF_BEHIND_SHUNT_MARKED_MAN_MIN_SPEED. The operand at 0x82C68AEC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C68AF4 selects KF_FAST_MOVE_TOWARDS_MATCHING at 0x820C42C0 vs linked 0x82107194. The exact BrnAI::`dynamic initializer for 'KF_MINIMUM_SLOW_FALL_BACK_SPEED_PURSUIT'' references that same input at 0x82C68C14 and linked 0x82B6978C. The initialized storage at operand 0x82C68B00 is 0x8300D774. The native COFF destination at 0x82B69678 is KF_BEHIND_SHUNT_MARKED_MAN_MIN_SPEED at 0x830C7844. The same typed data is consumed by BrnAI::AIDriver::ChooseAggressiveSteeringFan at 0x82766290 in ARTIST and at 0x827FAB88 in the pinned native link. ARTIST CRT slot 0x82CD26D8 and linked 0x82BD1D54 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_BEHIND_SHUNT_MARKED_MAN_MIN_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69660 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26D8"
+    },
+    "0x82C68B08": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BEHIND_SHUNT_MIN_SPEED_DIFFERENCE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIDriver.cpp:152 defines KF_BEHIND_SHUNT_MIN_SPEED_DIFFERENCE. The operand at 0x82C68B0C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C68B14 selects KF_MIN_ALTERNATIVE_ROUTE_TIME at 0x820C4150 vs linked 0x82107034. The exact BrnAI::RouteMapDebugComponent::OnActivate references that same input at 0x82780078 and linked 0x8280F190. The initialized storage at operand 0x82C68B20 is 0x8300D934. The native COFF destination at 0x82B69698 is KF_BEHIND_SHUNT_MIN_SPEED_DIFFERENCE at 0x830C78BC. The same typed data is consumed by BrnAI::AIDriver::ChooseAggressiveSteeringFan at 0x8276623C in ARTIST and at 0x827FAB4C in the pinned native link. ARTIST CRT slot 0x82CD26DC and linked 0x82BD1D58 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_BEHIND_SHUNT_MIN_SPEED_DIFFERENCE@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69680 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26DC"
+    },
+    "0x82C68B48": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_DROP_BACK_RAPIDLY''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIAggression.cpp:100 defines KF_DROP_BACK_RAPIDLY. The operand at 0x82C68B4C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x82004D0C and linked 0x82003D98 contains 42200000 in both images. The initialized storage at operand 0x82C68B60 is 0x8300D784. The native COFF destination at 0x82B696D8 is KF_DROP_BACK_RAPIDLY at 0x830C784C. The same typed data is consumed by BrnAI::AIAggression::GetSpeedMatchSpeed at 0x8277E1B8 in ARTIST and at 0x82809A48 in the pinned native link. ARTIST CRT slot 0x82CD26E4 and linked 0x82BD1D60 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_DROP_BACK_RAPIDLY@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B696C0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD26E4"
+    },
+    "0x82C68E28": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MIN_AGGRESSIVE_SPEED_IN_MARKED_MAN''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIAggression.cpp:141 defines KF_MIN_AGGRESSIVE_SPEED_IN_MARKED_MAN. The operand at 0x82C68E2C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x82001CC0 and linked 0x82003000 contains 00000000 in both images. The initialized storage at operand 0x82C68E40 is 0x8300D6E8. The native COFF destination at 0x82B699B8 is KF_MIN_AGGRESSIVE_SPEED_IN_MARKED_MAN at 0x830C77C0. The same typed data is consumed by BrnAI::AIAggression::GetSpeedMatchSpeed at 0x8277E3AC in ARTIST and at 0x82809C18 in the pinned native link. ARTIST CRT slot 0x82CD2740 and linked 0x82BD1DBC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MIN_AGGRESSIVE_SPEED_IN_MARKED_MAN@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B699A0 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2740"
+    },
+    "0x82C68E88": {
+      "symbol": "BrnAI::`dynamic initializer for 'K_SPEED_MATCH_MAX_SPEED_UP''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIAggression.cpp:153 defines K_SPEED_MATCH_MAX_SPEED_UP. The operand at 0x82C68E8C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C68E94 selects KF_AI_VULNERABILITY_RADIUS_BEHIND at 0x820C3FA8 vs linked 0x82107024. The exact BrnAI::AIDriver::IsInvulnerable references that same input at 0x827657C0 and linked 0x827F9FB0. The initialized storage at operand 0x82C68EA0 is 0x8300D830. The native COFF destination at 0x82B69A18 is K_SPEED_MATCH_MAX_SPEED_UP at 0x830C78B0. The same typed data is consumed by BrnAI::AIAggression::GetSpeedMatchSpeed at 0x8277E36C in ARTIST and at 0x82809BB0 in the pinned native link. ARTIST CRT slot 0x82CD274C and linked 0x82BD1DC8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EK_SPEED_MATCH_MAX_SPEED_UP@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69A00 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD274C"
+    },
+    "0x82C68EA8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MARKED_MAN_ALWAYS_ATTACK_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIAggression.cpp:183 defines KF_MARKED_MAN_ALWAYS_ATTACK_SPEED. The operand at 0x82C68EAC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C68EB4 selects KF_FAST_MOVE_TOWARDS_MATCHING at 0x820C42C0 vs linked 0x82107194. The exact BrnAI::`dynamic initializer for 'KF_MINIMUM_SLOW_FALL_BACK_SPEED_PURSUIT'' references that same input at 0x82C68C14 and linked 0x82B6978C. The initialized storage at operand 0x82C68EC0 is 0x8300D974. The native COFF destination at 0x82B69A38 is KF_MARKED_MAN_ALWAYS_ATTACK_SPEED at 0x830C78EC. The same typed data is consumed by BrnAI::AIAggression::DecideToAttack at 0x82770CA0 in ARTIST and at 0x82809088 in the pinned native link. ARTIST CRT slot 0x82CD2750 and linked 0x82BD1DCC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MARKED_MAN_ALWAYS_ATTACK_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69A20 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2750"
+    },
+    "0x82C68EC8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FASTER_THAN_PLAYER''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIBuzzBy.cpp:44 defines KF_FASTER_THAN_PLAYER. The operand at 0x82C68ECC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C68ED4 and linked operand at 0x82B69A84 read the same payload from 0x820C4870 and 0x82004F78 (+0x0=41C80000). The initialized storage at operand 0x82C68EE0 is 0x8300D7F4. The native COFF destination at 0x82B69A90 is KF_FASTER_THAN_PLAYER at 0x830C7888. The same typed data is consumed by BrnAI::BuzzBy::MaintainAheadOrBehind at 0x82766D78 in ARTIST and at 0x8280AB7C in the pinned native link and BrnAI::BuzzBy::ChooseAheadOrBehind at 0x827719E8 in ARTIST and at 0x8280ACA0 in the pinned native link. ARTIST CRT slot 0x82CD2754 and linked 0x82BD1DD4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_FASTER_THAN_PLAYER@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69A78 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2754"
+    },
+    "0x82C68EE8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ON_COMING_RESET_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIBuzzBy.cpp:45 defines KF_ON_COMING_RESET_SPEED. The operand at 0x82C68EEC selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The literal at 0x82004A18 and linked 0x8202D870 contains 42A00000 in both images. The initialized storage at operand 0x82C68F00 is 0x8300DBEC. The native COFF destination at 0x82B69AB0 is KF_ON_COMING_RESET_SPEED at 0x830C79BC. The same typed data is consumed by BrnAI::BuzzBy::MaintainAheadOrBehind at 0x82766D58 in ARTIST and at 0x8280AB54 in the pinned native link and BrnAI::BuzzBy::ChooseAheadOrBehind at 0x827719B4 in ARTIST and at 0x8280AD1C in the pinned native link. ARTIST CRT slot 0x82CD2758 and linked 0x82BD1DD8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_ON_COMING_RESET_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69A98 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2758"
+    },
+    "0x82C68F08": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MIN_SPEED_FOR_BUZZING''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/BrnAIBuzzBy.cpp:48 defines KF_MIN_SPEED_FOR_BUZZING. The operand at 0x82C68F0C selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The ARTIST operand at 0x82C68F14 and linked operand at 0x82B69AC4 read the same payload from 0x820C42D4 and 0x821071A8 (+0x0=40F00000). The initialized storage at operand 0x82C68F20 is 0x8300D938. The native COFF destination at 0x82B69AD0 is KF_MIN_SPEED_FOR_BUZZING at 0x830C78C0. The same typed data is consumed by BrnAI::BuzzBy::IsPlayerBuzzable at 0x82771A5C in ARTIST and at 0x8280AD94 in the pinned native link. ARTIST CRT slot 0x82CD275C and linked 0x82BD1DDC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_MIN_SPEED_FOR_BUZZING@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69AB8 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD275C"
+    },
+    "0x82C69310": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLAM_FROM_BEHIND_RELATIVE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/RacingLine/BrnAISteeringFan.cpp:45 defines KF_SLAM_FROM_BEHIND_RELATIVE_SPEED. The operand at 0x82C69314 selects CgsCore::KF_MPH_TO_MPS at 0x82F31928 vs linked 0x82BD22D0. The exact `dynamic initializer for 'BrnWorld::BoostStrategy::KF_ONCOMING_MINSPEED'' references that same input at 0x82C4C10C and linked 0x82B60AAC. The operand at 0x82C6931C selects KF_MIN_ALTERNATIVE_ROUTE_TIME at 0x820C4150 vs linked 0x82107034. The exact BrnAI::RouteMapDebugComponent::OnActivate references that same input at 0x82780078 and linked 0x8280F190. The initialized storage at operand 0x82C69328 is 0x8300D75C. The native COFF destination at 0x82B69E68 is KF_SLAM_FROM_BEHIND_RELATIVE_SPEED at 0x830C7840. The same typed data is consumed by BrnAI::SteeringFan::FindNeabyAIInTraffic at 0x82787C88 in ARTIST and at 0x8281405C in the pinned native link. ARTIST CRT slot 0x82CD278C and linked 0x82BD1E04 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 32-byte COFF body for ??__EKF_SLAM_FROM_BEHIND_RELATIVE_SPEED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69E50 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD278C"
+    },
+    "0x82C69330": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_TRAFFIC_IMPACT_TIME_SQUARED''",
+      "size": 24,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "src/GameSource/World/AI/RacingLine/BrnAISteeringFan.cpp:62 defines KF_TRAFFIC_IMPACT_TIME_SQUARED. Input KF_TRAFFIC_IMPACT_TIME is the 4.0f word at 0x82F302C8 and linked 0x82E2FFA4. The pair of initialized float words at those addresses is 408000003F733333 in both images. BrnAISteeringFan.cpp:61-62 defines the input and the product, and ARTIST's operand 0x827876E8 loads the input independently when converting collision time to the risk factor. The initialized storage at operand 0x82C69340 is 0x8300DB00. The native COFF destination at 0x82B69E80 is KF_TRAFFIC_IMPACT_TIME_SQUARED at 0x830C7908. The same typed data is consumed by BrnAI::SteeringFan::IncludeConstantBearing at 0x827876C4 in ARTIST and at 0x828152EC in the pinned native link. ARTIST CRT slot 0x82CD2790 and linked 0x82BD1E08 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 24-byte COFF body for ??__EKF_TRAFFIC_IMPACT_TIME_SQUARED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69E70 in brnworldaiunity-ef823752.obj.",
+      "crt_slot": "0x82CD2790"
     }
   },
   "sdk_archive_splits": {
