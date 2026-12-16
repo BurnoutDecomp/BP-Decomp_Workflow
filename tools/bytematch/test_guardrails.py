@@ -848,3 +848,51 @@ def test_a_neighbour_lines_citation_is_not_a_literals_own():
     rules = {v.line: v.rule for v in lint.lint_file_diff("src/Foo.cpp", code, {1, 2}, evidence=evidence)}
     assert 1 not in rules
     assert rules.get(2) == "uncited_float_constant"
+
+
+# --------------------------------------------------------------------------- dossier.py batch
+def test_a_batch_dossier_compiles_and_loads_the_image_once(monkeypatch, tmp_path):
+    import bytematch
+
+    made, compiles, calls = [], [], []
+
+    class FakeArtist:
+        def __init__(self):
+            made.append(self)
+
+        def preload(self):
+            return self
+
+    def fake_compile(tree, xdk, sources, jobs=8, batch=150):
+        compiles.append((list(sources), bytematch.CACHE))
+        return {sources[0]: {"passed": True, "object": "unit.obj"}}
+
+    def fake_build(name, tree, **kw):
+        calls.append((name, kw))
+        return {"name": name}
+
+    monkeypatch.setattr(dossier.artist_mod, "Artist", FakeArtist)
+    monkeypatch.setattr(bytematch, "compile_sources", fake_compile)
+    monkeypatch.setattr(bytematch, "CACHE", bytematch.CACHE)
+    monkeypatch.setattr(dossier, "build_dossier", fake_build)
+
+    out = list(dossier.build_dossiers(["A", "B", "C"], tmp_path, source="src/U.cpp", compile_first=True,
+                                      xdk=tmp_path, cache=tmp_path / "private"))
+    assert out[0] == (None, {"passed": True, "object": "unit.obj"})
+    assert [n for n, _ in out[1:]] == ["A", "B", "C"]
+    assert len(made) == 1 and len(compiles) == 1
+    assert compiles[0] == (["src/U.cpp"], (tmp_path / "private").resolve())
+    # Every dossier shares the one image, index and object cache.
+    assert all(kw["artist"] is made[0] for _, kw in calls)
+    assert len({id(kw["index"]) for _, kw in calls}) == 1
+    assert len({id(kw["objects"]) for _, kw in calls}) == 1
+
+
+def test_a_batch_dossier_refuses_a_failed_compile(monkeypatch, tmp_path):
+    import bytematch
+
+    monkeypatch.setattr(dossier.artist_mod, "Artist", lambda: type("A", (), {"preload": lambda s: s})())
+    monkeypatch.setattr(bytematch, "compile_sources",
+                        lambda *a, **k: {"src/U.cpp": {"passed": False, "errors": "C2065"}})
+    with pytest.raises(SystemExit, match="C2065"):
+        next(dossier.build_dossiers(["A"], tmp_path, source="src/U.cpp", compile_first=True, xdk=tmp_path))

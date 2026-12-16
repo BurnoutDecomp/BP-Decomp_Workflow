@@ -111,6 +111,12 @@ unnamed or a recorded fold, is counted as unverified, not wrong. Read the
    - Why first: it replaces most separate reads, is faster and cheaper, and puts the evidence in
      front of you before you edit.
    - Read further only for what it does not answer.
+   - **Several functions of one source: one call.** `work match dossier A B C --source S --compile
+     --out DIR [--measure] [--cache-dir PRIVATE]` compiles the source once, loads the image once,
+     writes `DIR/<address>.md` per function and prints one line each (address, verdict, score,
+     name); `--measure` adds the object's exact gains and losses against the committed record.
+     A parallel worker passes its own `--cache-dir` so it never touches the shared compile cache.
+     Open only the dossiers worth working on: the summary lines keep the rest out of your context.
    Then read the console. The assembly is authoritative: `.ida-exports/BURNOUT_X360_ARTIST.XEX/0x<addr>.json`
    (a local input), or `python tools/re/ppcdis.py <addr>` when the export has a hole. Pseudocode
    is a hint; signatures and calling conventions come from the asm ([`console-evidence`](../console-evidence/SKILL.md)).
@@ -315,6 +321,7 @@ models to work safely on bounded `.cpp`-only slices:
 | `work match show NAME` | a function's verdict, record, commit and details (`calls_wrong`, `data_wrong`) |
 | `work match diff NAME [--source S] [--compile] [--diagnose]` | our instructions beside ARTIST's, optionally with automated pattern diagnostics |
 | `work match dossier NAME [--source S] [--compile] [--micro-brief]` | pre-assembled brief: DWARF locals/calls, decoded constants/asserts, unity TU, annotated diff |
+| `work match dossier A B ... --source S --compile --out DIR [--measure] [--cache-dir D]` | the same for many functions of one source: one compile, one `.md` each, one summary line each, optional gains/losses against the record, optional private cache |
 | `work match lint [--staged \| --diff [BASE] \| --files ...] [--profile standard\|strict]` | mechanical fidelity, DWARF-local (D20), directive, assert and `.lane-scope` linter |
 | `work match check [SRC...] [--header H] [--changed] [--lint] [--strict-verify]` | regression, unity/header dependent, global symbol-survival and SDK-reimplementation gate |
 | `work match try NAME [--begin] [--max-attempts 5] [--escalate REASON] [--save-patch DIR]` | bounded small-model iteration loop with single-file edit radius, strict lint and byte-exact auto-revert (`--begin` before editing sets the revert point) |

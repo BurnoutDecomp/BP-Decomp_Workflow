@@ -112,6 +112,13 @@ One per lane ([template](references/brief-templates.md#lane-brief)):
 - The log path, the commit trailer (the model that will run the lane), who commits parent files
   (by default the conductor), and the subagent allowance (by default none).
 
+**A byte-match campaign** runs faster as many short waves than as long lanes: one unity file per
+worker, 20-30 minute rounds, a fresh worker per wave, the batch dossier in a private cache, and
+the conductor alone gating, reviewing (one reviewer agent per batch), committing and recording
+([worker brief](references/brief-templates.md#byte-match-worker-brief)). That shape, from GPT-6.3
+Astra's 2026-12-16 run, made about twice the exact functions per worker-hour of 60-100 minute
+lanes reading the long common brief.
+
 ## 5. Launch with bounded concurrency
 
 - **A worker pool, never a list:** at most the maintainer's cap of agents alive at once, each

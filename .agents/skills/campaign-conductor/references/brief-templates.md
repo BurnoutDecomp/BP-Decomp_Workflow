@@ -265,3 +265,70 @@ in a subsystem you did not touch, is VOID: report it, never cite it.
 <who commits mount lines; lanes add them locally with a CRLF-preserving Python edit, before the
 first call site reaches the tree, and report the exact line>
 ```
+
+## Byte-match worker brief
+
+`<campaign dir>/COMMON.md`, for a high-throughput byte-match campaign: many short-lived workers,
+one unity file each, the conductor doing every durable step. Adapted from the brief GPT-6.3 Astra
+wrote for its 2026-12-16 run (7 GPT-6.2 Sol workers and a reviewer per batch: about 85 exact
+functions an hour from code changes, against about 40 an hour for the long-lane setup of
+2026-12-14). Keep it this short: the rules live in AGENTS.md and the skills it names, not here.
+
+The conductor prepares, before the first wave:
+- `<campaign dir>/owners.json`: unity file to its `.cpp` / `.c` members, one owner per member;
+- `<campaign dir>/queues/<unity stem>.tsv`: address, best score, our/target size, method,
+  members, from `work match next` and the records, with known dead ends removed;
+- a fetched tree with the XDK verified, and the committed ledger as the baseline.
+
+```markdown
+# <CAMPAIGN> <date>: byte-match workers
+Maintainer: "<the goal, verbatim>" with <N> workers. Start at native <x360 sha>, workflow <main sha>.
+All platform, cap and quality rules remain.
+
+**You only match.** One worktree (`b5-x360`) for edits. No commits, staging, resets, pushes,
+fetches, recording, game runs, worktrees, copies of trees or subagents. The conductor fetched both
+repositories, verified the XDK and the ownership baseline, and does durable work, review, gates,
+trailers, link and ledger. Do not touch <files another lane or the maintainer has dirty>.
+
+**Read** AGENTS.md, the native tree's AGENTS.md, `campaign-lane`, `console-evidence`,
+`x360-toolchain` and `byte-match`. Use only the local source and reference materials supplied.
+No forced emission, invented variables, codegen tricks or comparator changes. No SDK
+replacements. Preserve every exact function; restore only your own failed edits, precisely.
+
+**Rounds of about 20-30 minutes**, moving through several candidate families. First checkpoint
+after 5-10 minutes. Do not stop early on one difficult group: move to the next family. If your
+area runs out, ask for a new one. Do not push. I will tell you when to freeze. No broad header
+edits without coordinating.
+
+**Ownership.** You exclusively own the existing `.cpp` / `.c` members of your unity
+(`<campaign dir>/owners.json`); skip a member with several owners unless coordinated. No
+unity-list changes, no scope overlap. Confirm `git log` / `git status` before editing.
+
+**Queue:** `<campaign dir>/queues/<stem>.tsv`. Do not retry a known failure without fresh
+evidence.
+
+**Per function:** start with the batch dossier from the workflow root,
+`work match dossier <ADDR>... --source <member> --compile --out <campaign dir>/<lane>/<tag>
+--cache-dir <campaign dir>/<lane>/cache --measure` (tags such as `before`, `trial1`): one
+compile in your private cache, one `.md` per address, one summary line each and the object's
+gains and losses against the committed record. Never run a raw build or change a shared cache.
+In a unity, find the real member with `rg`, then check DWARF / LegacySrc and ARTIST's actual
+instructions. Keep only source-faithful gains. When stable, measure your whole unity, plus
+affected standalone sources where feasible. The conductor gates everything and verifies the
+final map.
+
+**Log** per-function evidence and setbacks, briefly, in `<campaign dir>/<lane>/LOG.md`. Keep
+probes private and delete their build outputs.
+
+**Handoff** (your last message, three lines plus links): retained paths and addresses, exact
+delta against the committed ledger, fidelity caveats. Tell the conductor as soon as each gain is
+stable, and if another lane is needed.
+
+## Lanes
+- <lane> (<model, effort>, <one-line focus>): <unity stem>. Start with <families or functions>.
+```
+
+The conductor, per batch: collect the workers' changed paths, run `work match lint` and
+`work match check` over them, have one reviewer agent read the batch against the fidelity rules,
+commit with the trailers `work trailer` prints, link, then record once (`work match refresh
+--record`). Start fresh workers for the next wave rather than extending a long one.

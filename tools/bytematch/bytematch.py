@@ -1279,13 +1279,19 @@ def main(argv=None):
 
     def _forward_dossier(ns):
         import dossier as dossier_mod
-        argv_ = [ns.name]
+        argv_ = list(ns.name)
         if ns.tree:
             argv_ += ["--tree", ns.tree]
         if ns.xdk:
             argv_ += ["--xdk", ns.xdk]
         if ns.source:
             argv_ += ["--source", ns.source]
+        if ns.out:
+            argv_ += ["--out", str(ns.out)]
+        if ns.cache_dir:
+            argv_ += ["--cache-dir", str(ns.cache_dir)]
+        if ns.measure:
+            argv_.append("--measure")
         if ns.compile:
             argv_.append("--compile")
         if ns.ps3_lineinfo:
@@ -1299,8 +1305,11 @@ def main(argv=None):
         return dossier_mod.main(argv_)
 
     ds = sub.add_parser("dossier", help="pre-assembled function brief (DWARF, constants, asserts, diff)")
-    ds.add_argument("name")
+    ds.add_argument("name", nargs="+", help="one or more ARTIST names or 8-hex addresses of one source")
     ds.add_argument("--source")
+    ds.add_argument("--out", type=Path, help="batch: one <address>.md per function, one summary line each")
+    ds.add_argument("--cache-dir", type=Path, help="batch: a private compile cache for a parallel worker")
+    ds.add_argument("--measure", action="store_true", help="batch: the object's gains and losses vs the record")
     ds.add_argument("--compile", action="store_true")
     ds.add_argument("--ps3-lineinfo", type=Path)
     ds.add_argument("--dwarf-dir", type=Path)

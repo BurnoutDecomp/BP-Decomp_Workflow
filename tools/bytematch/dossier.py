@@ -454,11 +454,19 @@ def build_dossier(
     dwarf_dir: Path | None = None,
     ps3_lineinfo: Path | None = None,
     include_micro_brief: bool = False,
+    artist: "artist_mod.Artist | None" = None,
+    index: dict | None = None,
+    objects: dict | None = None,
 ) -> dict:
-    """Assemble the complete structured dossier dictionary for one ARTIST function."""
+    """Assemble the complete structured dossier dictionary for one ARTIST function.
+
+    ``artist``, ``index`` and ``objects`` let a batch (``build_dossiers``) load the image,
+    compile the source and read its object once for many functions: ``index`` is a compile
+    index already holding ``source``, and ``objects`` maps object paths to read objects.
+    """
     import bytematch
 
-    artist = artist_mod.Artist()
+    artist = artist if artist is not None else artist_mod.Artist()
     want = artist_mod.normal_name(name_query)
     addresses = artist.by_name.get(want) or (
         [int(name_query, 16)] if re.fullmatch(r"(0x)?[0-9a-fA-F]{8}", name_query) else []
@@ -479,7 +487,9 @@ def build_dossier(
                 source = record["source"]
                 break
 
-    index = bytematch.load_index(tree)
+    preset_index = index is not None
+    if index is None:
+        index = bytematch.load_index(tree)
     unity_tus = dwarf.find_unity_tu(source, tree, index=index) if source else []
     dwarf_entries = dwarf.lookup_function(
         name, source_rel=source, unity_tu=(unity_tus[0] if unity_tus else None), dwarf_root=dwarf_dir
@@ -503,12 +513,17 @@ def build_dossier(
 
     if source:
         compile_target = source
-        if compile_first:
+        if compile_first and not preset_index:
             xdk_path = xdk or bytematch.need_xdk(argparse.Namespace(xdk=None))
             index = bytematch.compile_sources(tree, xdk_path, [compile_target], jobs=1)
         entry = index.get(compile_target)
         if entry and entry.get("passed") and Path(entry["object"]).is_file():
-            obj = coff.read_object(entry["object"])
+            if objects is None:
+                obj = coff.read_object(entry["object"])
+            else:
+                obj = objects.get(entry["object"])
+                if obj is None:
+                    obj = objects[entry["object"]] = coff.read_object(entry["object"])
             fns = [f for f in obj.functions() if artist_mod.normal_name(artist_mod.demangle(f.symbol)) == artist_mod.normal_name(name)]
             if fns:
                 best = None
@@ -592,6 +607,46 @@ def build_dossier(
         "diff": diff_lines,
         "micro_brief": SMALL_MODEL_MICRO_BRIEF if include_micro_brief else None,
     }
+
+
+def build_dossiers(names: list[str], tree: Path, *, source: str, compile_first: bool = False,
+                   xdk: Path | None = None, cache: Path | None = None, **kwargs):
+    """Yield (name, dossier) for many functions of one source, compiling it at most once.
+
+    The image is loaded once, the source compiled once (into ``cache`` when given, so parallel
+    workers never share a compile cache) and its object read once. Returns the compile index
+    entry first, as ``(None, entry)``, so a caller can measure the same object.
+    """
+    import bytematch
+
+    if cache is not None:
+        bytematch.CACHE = Path(cache).resolve()
+    artist = artist_mod.Artist().preload()
+    if compile_first:
+        xdk_path = xdk or bytematch.need_xdk(argparse.Namespace(xdk=None))
+        index = bytematch.compile_sources(tree, xdk_path, [source], jobs=1)
+    else:
+        index = bytematch.load_index(tree)
+    entry = index.get(source)
+    if not entry or not entry.get("passed"):
+        raise SystemExit(f"{source}: no passing compile in {bytematch.cache_dir(tree)}"
+                         + (f"\n{entry.get('errors')}" if entry else ""))
+    yield None, entry
+    objects: dict = {}
+    for name in names:
+        yield name, build_dossier(name, tree, source=source, artist=artist, index=index,
+                                  objects=objects, **kwargs)
+
+
+def measure_against_record(source: str, object_path: str) -> tuple[list[str], list[str]]:
+    """Exact ARTIST addresses this object gains and loses against the committed record."""
+    import bytematch
+
+    rows = bytematch.measure_object(object_path, artist_mod.Artist().preload())
+    record = json.loads(ledger.record_path(source).read_bytes()) if ledger.record_path(source).is_file() else {}
+    before = {r["artist"] for r in record.get("functions", ()) if r.get("status") == "exact"}
+    after = {r["artist"] for r in rows if r.get("status") == "exact"}
+    return sorted(after - before), sorted(before - after)
 
 
 def render_dossier_markdown(data: dict) -> str:
@@ -685,8 +740,14 @@ def render_dossier_markdown(data: dict) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(prog="work match dossier", description=__doc__.splitlines()[0])
-    ap.add_argument("name", help="ARTIST function name or 8-hex address")
+    ap.add_argument("name", nargs="+", help="ARTIST function names or 8-hex addresses (several need --source and --out)")
     ap.add_argument("--source", help="native source file (default: from committed record)")
+    ap.add_argument("--out", type=Path,
+                    help="write one <address>.md per function here and print one summary line each")
+    ap.add_argument("--cache-dir", type=Path,
+                    help="private compile cache (a parallel worker's own), instead of the tree's shared one")
+    ap.add_argument("--measure", action="store_true",
+                    help="with --out: also print the object's exact gains and losses against the committed record")
     ap.add_argument("--compile", action="store_true", help="recompile the source first")
     ap.add_argument("--ps3-lineinfo", type=Path, help="optional extracted PS3 lineinfo JSON")
     ap.add_argument("--dwarf-dir", type=Path)
@@ -699,8 +760,30 @@ def main(argv=None) -> int:
     import bytematch
     tree = bytematch.need_tree(args)
     xdk = bytematch.find_xdk(args.xdk) if args.xdk else None
+    if args.out or len(args.name) > 1 or args.cache_dir or args.measure:
+        if not (args.out and args.source):
+            ap.error("several functions, --cache-dir or --measure need --source and --out")
+        if args.cache_dir and not args.compile:
+            ap.error("--cache-dir starts empty: add --compile")
+        args.out.mkdir(parents=True, exist_ok=True)
+        batch = build_dossiers(
+            args.name, tree, source=args.source, compile_first=args.compile, xdk=xdk, cache=args.cache_dir,
+            dwarf_dir=args.dwarf_dir, ps3_lineinfo=args.ps3_lineinfo, include_micro_brief=args.micro_brief,
+        )
+        _, entry = next(batch)
+        if args.measure:
+            gained, lost = measure_against_record(args.source, entry["object"])
+            print(f"{args.source}: gained {len(gained)} {gained}, lost {len(lost)} {lost}", flush=True)
+        for _, data in batch:
+            stem = data["artist"][2:]
+            (args.out / f"{stem}.md").write_text(render_dossier_markdown(data), encoding="utf-8")
+            if args.json:
+                (args.out / f"{stem}.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+            v = data["verdict"]
+            print(f"{stem} {v['status']} {v['score']} {data['name']}", flush=True)
+        return 0
     data = build_dossier(
-        args.name, tree,
+        args.name[0], tree,
         source=args.source, compile_first=args.compile, xdk=xdk,
         dwarf_dir=args.dwarf_dir, ps3_lineinfo=args.ps3_lineinfo,
         include_micro_brief=args.micro_brief,
