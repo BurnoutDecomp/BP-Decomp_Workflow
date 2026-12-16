@@ -718,6 +718,50 @@ def test_crt_catalogue_recovers_local_retry_and_known_tail_branches(monkeypatch)
     assert art.leaf_extents == {base: (8, "crt_leaf"), base + 8: (16, "crt_leaf")}
 
 
+def test_local_crt_initializer_does_not_pair_in_another_object(monkeypatch, tmp_path):
+    # Header statics have identical decorated initializer names across TUs. Even
+    # the complete instruction sequence can be identical outside relocations.
+    import hashlib
+    leaf, slot = artist.TEXT_START, artist.CRT_INITIALIZERS_START
+    monkeypatch.setattr(artist, "CRT_INITIALIZERS_END", slot + 8)
+    monkeypatch.setattr(artist, "PRIMARY_TEXT_END", leaf + 16)
+    pointers = struct.pack(">II", leaf, leaf + 8)
+    code = struct.pack(">4I", 0x38600000, BLR, 0x38600000, BLR)
+
+    def read(address, size):
+        if address == PDATA_START:
+            return b""
+        base, data = (slot, pointers) if address >= slot else (leaf, code)
+        return data[address-base:address-base+size]
+
+    pack = {}
+    paths = []
+    for i, source in enumerate(("src/a/Unity.cpp", "src/b/Unity.cpp", "src/c/Unity.cpp")):
+        suffix = hashlib.sha256(source.lower().encode()).hexdigest()[:8]
+        path = tmp_path / f"Unity-{suffix}.obj"
+        path.write_bytes(make_object([("InitializeValue", [0x38600000, BLR], [])]))
+        paths.append(path)
+        if i < 2:
+            proof = dict(symbol="InitializeValue", size=8, crt_slot=hex(slot + 4*i),
+                         tu=source, object_local=True)
+            pack[f"0x{leaf + 8*i:08X}"] = {"unlisted": True, "native_leaf": proof}
+    art = Artist(pack=pack, read=read)
+    candidates = art.by_name["InitializeValue"]
+    assert art.for_source(candidates, "src/b/Unity.cpp") == [leaf + 8]
+    assert art.for_source(candidates, "src/c/Unity.cpp") == []
+    for i in range(2):
+        row, = bytematch.measure_object(paths[i], art)
+        assert row["status"] == "exact" and row["artist"] == f"{leaf + 8*i:08X}"
+    row, = bytematch.measure_object(paths[2], art)
+    assert row["status"] == "unpaired"
+    paths[1].write_bytes(make_object([("InitializeValue", [0x38600001, BLR], [])]))
+    row, = bytematch.measure_object(paths[1], art)
+    assert row["status"] == "nonmatching" and row["artist"] == f"{leaf + 8:08X}"
+    del proof["tu"]
+    with pytest.raises(ValueError, match="object_local"):
+        Artist(pack=pack, read=read)
+
+
 def test_native_crt_identity_requires_its_registration_and_complete_body(monkeypatch):
     leaf, slot = artist.TEXT_START, artist.CRT_INITIALIZERS_START
     monkeypatch.setattr(artist, "CRT_INITIALIZERS_END", slot + 8)

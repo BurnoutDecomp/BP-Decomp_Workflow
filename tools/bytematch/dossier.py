@@ -466,6 +466,9 @@ def build_dossier(
     if not addresses:
         raise SystemExit(f"{name_query}: no ARTIST function by that name")
 
+    addresses = artist.for_source(addresses, source)
+    if not addresses:
+        raise SystemExit(f"{source} is not the registered owner of {name_query}")
     address = addresses[0]
     name = artist.name_at(address) or name_query
     size, size_origin = artist.size(address)
@@ -511,6 +514,8 @@ def build_dossier(
                 best = None
                 for fn in fns:
                     for addr_cand in addresses:
+                        if not artist.accepts_object(addr_cand, entry["object"]):
+                            continue
                         sz_c, _ = artist.size(addr_cand)
                         if not sz_c:
                             continue

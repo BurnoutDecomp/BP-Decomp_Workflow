@@ -300,6 +300,8 @@ def measure_object(path, artist):
         trials = []
         for fn in fns:
             for address in candidates:
+                if not artist.accepts_object(address, path):
+                    continue
                 size, _ = artist.size(address)
                 if size:
                     result = compare(fn, obj, artist, address, size)
@@ -918,6 +920,9 @@ def diff(args):
     entry = index[source]
     if not entry["passed"]:
         raise SystemExit("compile failed:\n" + "\n".join(entry.get("errors", [])))
+    addresses = [a for a in addresses if artist.accepts_object(a, entry["object"])]
+    if not addresses:
+        raise SystemExit(f"{source} is not the registered owner of {name}")
     obj = read_object(entry["object"])
     fns = [f for f in obj.functions() if normal_name(demangle(f.symbol)) == normal_name(name)]
     if not fns:

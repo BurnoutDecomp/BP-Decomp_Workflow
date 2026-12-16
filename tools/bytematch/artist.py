@@ -14,6 +14,7 @@ from bisect import bisect_right
 import ctypes
 from dataclasses import dataclass
 import gzip
+import hashlib
 from itertools import accumulate
 import json
 import os
@@ -247,6 +248,7 @@ class Artist:
         self.names = {}          # address -> name
         self.folded_names = {}   # verified call targets sharing a linked body
         self.identified_tus = {}  # optional ledger placement for recovered identities
+        self.local_objects = {}  # CRT initializer address -> sole attested native object
         self.identified_addresses = set()
         self.unnamed = set()
         self.ida_size = {}
@@ -342,6 +344,18 @@ class Artist:
             import x360rd  # noqa: E402  (local input: the ARTIST image)
             self._read = x360rd.rd
         return self._read
+
+    def accepts_object(self, address, path):
+        """A registration for a header static identifies only one TU's copy."""
+        owner = self.local_objects.get(address)
+        return owner is None or Path(path).name.casefold() == owner
+
+    def for_source(self, addresses, source):
+        """Resolve local initializers before reading constants or starting a worker session."""
+        if source is None:
+            return addresses
+        key = str(source).replace("\\", "/").casefold()
+        return [a for a in addresses if a not in self.local_objects or self.identified_tus[a].casefold() == key]
 
     def bytes(self, address: int, length: int) -> bytes:
         text = self._text
@@ -633,6 +647,15 @@ class Artist:
         self.names[address] = proof["symbol"]
         self.unnamed.discard(address)
         self.leaf_extents[address] = (size, "crt_leaf" if "crt_slot" in proof else kind)
+        if proof.get("object_local"):
+            source = proof.get("tu", "")
+            if (kind != "native_leaf" or "crt_slot" not in proof or not isinstance(source, str)
+                    or not source.startswith(("src/", "vendor/")) or not source.endswith((".cpp", ".c"))
+                    or "\\" in source or ".." in source.split("/")):
+                raise ValueError(f"object_local requires a native CRT slot and source path at {address:08X}")
+            # build_x360.py and the Wine compiler key objects by the entire source path.
+            suffix = hashlib.sha256(source.lower().encode()).hexdigest()[:8]
+            self.local_objects[address] = f"{Path(source).stem}-{suffix}.obj".casefold()
         if kind == "native_leaf":
             self.identified_addresses.add(address)
         if kind == "sdk_leaf":

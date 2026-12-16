@@ -375,6 +375,9 @@ def try_cmd(args) -> int:
     )
     if not addresses:
         raise SystemExit(f"{args.name}: no ARTIST function by that name")
+    addresses = artist.for_source(addresses, args.source)
+    if not addresses:
+        raise SystemExit(f"{args.source} is not the registered owner of {args.name}")
     address = addresses[0]
     addr_hex = f"{address:08X}"
     name = artist.name_at(address) or args.name
@@ -533,6 +536,9 @@ def try_cmd(args) -> int:
     chk = _check_compiled(index, compile_list, committed, artist, args.strict_verify)
 
     # Locate target function result
+    addresses = [a for a in addresses if artist.accepts_object(a, entry["object"])]
+    if not addresses:
+        raise SystemExit(f"{source} did not build the registered object for {name}")
     obj = coff.read_object(entry["object"])
     fns = [f for f in obj.functions() if artist_mod.normal_name(artist_mod.demangle(f.symbol)) == artist_mod.normal_name(name)]
     if not fns:
