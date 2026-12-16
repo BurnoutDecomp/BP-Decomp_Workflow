@@ -676,7 +676,8 @@
         "Attrib::ClassStaticDesc::GetStatic": "src/GameSource/AttribSys/Generated/codegen.cpp",
         "CgsResource::DebugDatabaseInterface::FindResourceAtAddress": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
         "CgsResource::DebugDatabaseInterface::FindResourceByName": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
-        "CgsResource::DebugDatabaseInterface::FindResourceById": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp"
+        "CgsResource::DebugDatabaseInterface::FindResourceById": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
+        "BrnWorld::WorldEntityModule::QueryWorldGraphicsUnload": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModule.cpp"
       },
       "call_evidence": {
         "CgsNetwork::Message::PackOrUnpack": "The fold body is `li r3,0; blr`; both natives are exact at the address. Callers calling 0x827E2F38 where ours calls the base Message::PackOrUnpack: AggressiveDrivingMessage 0x8257A8C0, CameraStatusMessage 0x8257AD58, CrashingTrafficMessage 0x8257A650, FburnSuccessUpdateMessage 0x8257C898, StatsUpdateMessage 0x8257D000, TrafficHashMessage 0x8257A410, UpdateMessage 0x82579DA0 (all ::PackOrUnpack). BrnServerInterfaceBase::Release 0x82589958 calls it twice where ours calls ServerInterfaceDirtySockX360::Release.",
@@ -684,7 +685,8 @@
         "Attrib::ClassStaticDesc::GetStatic": "The fold body is `li r3,0 ; blr` (8 B): the shipped generated table of static-class descriptors is empty, so DWARF's ClassStaticDesc::GetStatic (GameSource/AttribSys/Generated/codegen.cpp:120, locals index / count :122, table :123; it walks GetTable :113) reduces to a null return, and the linker folds it with the other `return 0` bodies. Three ARTIST callers land on the shared address where our source calls GetStatic by its own name, each with the class key in r3 as a whole doubleword (`ld r3,0(rX)`, DWARF's Attribute::Key is uint64_t): ClassExportPolicy::PrepareToClean 0x8280B450 at 0x8280B4D8 (key = the Class's first member, `ld r3,0(r27)`; DWARF attribdatabase.cpp:239 `sDesc`), ClassExportPolicy::Initialize 0x8280EE38 at 0x8280EEDC (`ld r3,0(r30)`, the ClassLoadData's class key; :200 `sDesc`), and the live-link function RetrieveAttribDbDataPointer 0x8280D298 at 0x8280D4B0 (`ld r3,0(r27)`; attriblivelink.cpp:345 `sDesc`). Each caller then reads mSize at +0xC and mStruct at +8 of the result and tests it for null first, as ClassStaticDesc's DWARF members (key, struct, size) place them. The folded name is called from every site that names it in our source and from no other (D7 condition met); our codegen.cpp copy compiles to the same two words.",
         "CgsResource::DebugDatabaseInterface::FindResourceAtAddress": "The fold body is `li r3,0 ; blr`; DWARF CgsDebugDatabaseInterface.h:62 / .cpp:120 returns a null DebugResourceInfo* (the database is compiled out: every caller prints \"[ResourceDatabaseDisabled]\"). PrepareVehicleList 0x8266C410 calls 0x827E2F38 at 0x8266C734 with r3 = &lInterface and r4 = ResourcePtr<VehicleListResource>::operator*(&lVehicleListPtr) (the address argument); our source calls FindResourceAtAddress(&*lVehicleListPtr) there and nowhere else.",
         "CgsResource::DebugDatabaseInterface::FindResourceByName": "DWARF h:53 / .cpp:67, same null return. PrepareVehicleList calls 0x827E2F38 at 0x8266C780 with r4 = the loaded KPC_VEHICLELIST_DATA_RESOURCENAME pointer (lwz r4,0(r22)); our source calls FindResourceByName(KPC_VEHICLELIST_DATA_RESOURCENAME) there and nowhere else.",
-        "CgsResource::DebugDatabaseInterface::FindResourceById": "DWARF h:56 / :59 (const char* and ID overloads), .cpp:84 / :103, same null return. PrepareVehicleList calls 0x827E2F38 at 0x8266C7D0 with r4 = the literal \"B5VehicleList\" (0x8209FA0C); our source calls the const char* overload there and nowhere else (the ID overload has no caller). Both overloads' bodies are the same two words."
+        "CgsResource::DebugDatabaseInterface::FindResourceById": "DWARF h:56 / :59 (const char* and ID overloads), .cpp:84 / :103, same null return. PrepareVehicleList calls 0x827E2F38 at 0x8266C7D0 with r4 = the literal \"B5VehicleList\" (0x8209FA0C); our source calls the const char* overload there and nowhere else (the ID overload has no caller). Both overloads' bodies are the same two words.",
+        "BrnWorld::WorldEntityModule::QueryWorldGraphicsUnload": "DecFIGS declares WorldEntityModule::QueryWorldGraphicsUnload next to QueryWorldGraphicsLoad. The named WorldGraphicsStreamer wrapper forwards r4 and r5 unchanged and loads its WorldEntityModule pointer at 0x827B0CA0. Its tail branch at 0x827B0CA4 targets the already catalogued 0x827E2F38 fold, whose complete li r3,0; blr body exactly matches the changed native QueryWorldGraphicsUnload COFF. This supplies a branch identity without giving the fold another extent."
       }
     },
     "0x82815E58": {
@@ -48954,6 +48956,20 @@
       "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
       "exported_name": "sub_822A3628",
       "evidence": "The original direct call at 0x822A4A84 in GetPersistentDamageCarCount passes this and the EGlobalRaceCarIndex loop counter and lands at 0x822A3628. DecFIGS BrnRaceCarEntityModule.h:1119 declares the const overload, and its GetPersistentDamageCarCount DWARF requires a const RaceCar pointer returned by this overload. ARTIST's callee at 0x822A3628 has a range assertion at BrnRaceCarEntityModule.h:1122, while the named mutable overload at 0x822A3568 asserts at :1114. The restored native call relocates to ?GetGlobalRaceCar@RaceCarEntityModule@BrnWorld@@QBAPBVRaceCar@2@W4EGlobalRaceCarIndex@@@Z, which compares exact against the full 188-byte pdata extent at 0x822A3628 and remains distinct from the existing mutable overload."
+    },
+    "0x82B1E2E0": {
+      "exported_name": "sub_82B1E2E0",
+      "symbol": "_GameManagerDisconnect",
+      "size": 232,
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "evidence": "gamemanager.cpp:183 declares the internal disconnect routine. The 232-byte ARTIST body calls ConnApiStatus('ingm') at 0x82B1E304 and ConnApiDisconnect at 0x82B1E314. It restores both saved ports with ConnApiControl('gprt') at 0x82B1E340 and ConnApiControl('vprt') at 0x82B1E368, and clears the 0x858-byte last-play record at 0x82B1E37C before the gated post-disconnect callback. These are the same operations and field roles in the typed local source. The event handler at 0x82B1EE58 calls it with the user-data GameManagerRefT. This is a supporting identity only: the native provider has 244 bytes and does not compare exact."
+    },
+    "0x8284EF98": {
+      "exported_name": "sub_8284EF98",
+      "symbol": "CgsGui::ViewIO::InputBuffer::GetViewStateQueue",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "evidence": "ARTIST CgsGui::ViewModule::Update branches at 0x8286074C to 0x8284EF98, passing its const input buffer and forwarding the returned pointer to ProcessIncomingViewEvents at 0x8286075C. The callee checks the read lock, streams Not locked for reading at 0x8284EFFC with the CgsGuiViewModuleIO.h:172 path at 0x8284F024, and returns the view-state queue at this+4. DecFIGS CgsGuiViewModuleIO.h declares the const queue-pointer overload, and _compile/CgsGuiUnity.cpp:10863-10867 ties it to the line-172 StrStream. The writable sibling 0x824F7AB8 has its own write-lock assertion and is already named. The CgsGuiUnity COFF body for ?GetViewStateQueue@InputBuffer@ViewIO@CgsGui@@QBAPBV?$GuiEventQueueBase@$0BAAAA@$0BA@@3@XZ is exact at 164 bytes with six verified calls and two matching strings in scratch/bmFull16/hud4/view_address.log."
     }
   },
   "native_leaf_functions": {
@@ -54178,6 +54194,32 @@
       "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
       "evidence": "src/GameSource/World/AI/RacingLine/BrnAISteeringFan.cpp:62 defines KF_TRAFFIC_IMPACT_TIME_SQUARED. Input KF_TRAFFIC_IMPACT_TIME is the 4.0f word at 0x82F302C8 and linked 0x82E2FFA4. The pair of initialized float words at those addresses is 408000003F733333 in both images. BrnAISteeringFan.cpp:61-62 defines the input and the product, and ARTIST's operand 0x827876E8 loads the input independently when converting collision time to the risk factor. The initialized storage at operand 0x82C69340 is 0x8300DB00. The native COFF destination at 0x82B69E80 is KF_TRAFFIC_IMPACT_TIME_SQUARED at 0x830C7908. The same typed data is consumed by BrnAI::SteeringFan::IncludeConstantBearing at 0x827876C4 in ARTIST and at 0x828152EC in the pinned native link. ARTIST CRT slot 0x82CD2790 and linked 0x82BD1E08 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 24-byte COFF body for ??__EKF_TRAFFIC_IMPACT_TIME_SQUARED@BrnAI@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B69E70 in brnworldaiunity-ef823752.obj.",
       "crt_slot": "0x82CD2790"
+    },
+    "0x82B1EE58": {
+      "symbol": "_GameManagerLobbyDisconnectCb",
+      "size": 32,
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "caller": "0x82B1F6C8",
+      "refhi_site": "0x82B1F760",
+      "reflo_site": "0x82B1F768",
+      "evidence": "The exact GameManagerCreate at 0x82B1F6C8 registers this handler by the address materialization at 0x82B1F768, linked at 0x8291B830. gamemanager.cpp:493 tests the lobby message's 'disc' event at +8 and passes the supplied user-data pointer to _GameManagerDisconnect, matching the test and tail branch to 0x82B1E2E0. ARTIST terminates this 32-byte leaf before the next body at 0x82B1EE78. The native handler compares exact against the digest-pinned 25ea260ef5fa COFF and PE/map at 0x8291AF48 in gamemanager-ceeff711.obj."
+    },
+    "0x827B0CA0": {
+      "symbol": "BrnWorld::WorldGraphicsStreamer::QueryUnload",
+      "size": 8,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "vtable_slots": [
+        "0x820D0F24"
+      ],
+      "evidence": "The exact WorldEntityModule constructor's branch at 0x827E53C8 calls the WorldGraphicsStreamer constructor at 0x827E3EE8. That constructor installs the 0x820D0F20 table, whose +4 slot selects 0x827B0CA0. The wrapper loads the module from +0x19F8 and tail-branches to the module's QueryWorldGraphicsUnload, folded at 0x827E2F38 in ARTIST. DecFIGS declares both methods. The pinned 25ea260ef5fa PE places the same wrapper at 0x82830820 in the matching 0x82110A94 slot and selects the same native typed delegate. The checked-out delegate now matches 0x827E2F38, and the isolated World unity wrapper matches all 8 bytes with its one branch target verified."
+    },
+    "0x827E3EE8": {
+      "symbol": "BrnWorld::WorldGraphicsStreamer::WorldGraphicsStreamer",
+      "size": 80,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "caller": "0x827E5358",
+      "call_site": "0x827E53C8",
+      "evidence": "The exact WorldEntityModule constructor at 0x827E5358 calls this constructor at 0x827E53C8. The 80-byte body initializes the graphic-streamer base and installs its vtable from operand 0x827E3EF0 at 0x820D0F20. The pinned 25ea260ef5fa PE/map place the constructor at 0x828556A0 and its table at 0x82110A90. The table has eight slots with the same named or exact folded targets, including the separately verified QueryUnload at slot +4 and the matching return-zero delegate. The isolated World unity constructor matches its whole extent."
     }
   },
   "sdk_archive_splits": {
