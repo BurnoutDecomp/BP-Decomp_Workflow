@@ -1,13 +1,13 @@
 {
  "blob": "ae52bfcee248750710d78f849a5456b889b87708",
- "commit": "d3a6a9d57b0a9392029695330fcb4f01b99e8e66",
+ "commit": "25ea260ef5fa6feb79441cb579b96aaae363aa7e",
  "compiled": true,
- "measured": "2026-12-16T19:35:18Z",
+ "measured": "2026-12-16T19:52:03Z",
  "schema": 1,
  "source": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 663,
+ "unpaired": 656,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -144,7 +144,6 @@
   {"artist": "8270E278", "artist_size": 260, "name": "BrnTraffic::Vehicle::SetLinearVelocity", "score": 100.0, "size": 260, "status": "exact", "symbol": "?SetLinearVelocity@Vehicle@BrnTraffic@@QAAXVVector3@vpu@math@rw@@@Z"},
   {"artist": "8270E380", "artist_size": 232, "name": "BrnTraffic::Vehicle::GetLinearVelocity", "score": 100.0, "size": 232, "status": "exact", "symbol": "?GetLinearVelocity@Vehicle@BrnTraffic@@QBA?AVVector3@vpu@math@rw@@XZ"},
   {"artist": "8270E468", "artist_size": 92, "name": "BrnTraffic::Vehicle::GetTrailerIndex", "score": 100.0, "size": 92, "status": "exact", "symbol": "?GetTrailerIndex@Vehicle@BrnTraffic@@QBAGXZ"},
-  {"artist": "8270E4C8", "artist_size": 92, "name": "BrnTraffic::Vehicle::GetCabIndex", "score": 100.0, "size": 92, "status": "exact", "symbol": "?GetCabIndex@Vehicle@BrnTraffic@@QBAGXZ"},
   {"artist": "8270E528", "artist_size": 92, "name": "BrnTraffic::Vehicle::GetVehicleType", "score": 100.0, "size": 92, "status": "exact", "symbol": "?GetVehicleType@Vehicle@BrnTraffic@@QBAEXZ"},
   {"artist": "8270E588", "artist_size": 192, "first_diff": 0, "name": "BrnTraffic::Vehicle::GetCurrentManoeuvre", "score": 7.8, "size": 12, "status": "nonmatching", "symbol": "?GetCurrentManoeuvre@Vehicle@BrnTraffic@@QBA?AW4Manoeuvre@12@XZ"},
   {"artist": "8270E648", "artist_size": 192, "name": "BrnTraffic::Vehicle::SetCurrentManoeuvre", "score": 100.0, "size": 192, "status": "exact", "symbol": "?SetCurrentManoeuvre@Vehicle@BrnTraffic@@QAAXW4Manoeuvre@12@@Z"},
@@ -176,6 +175,7 @@
   {"artist": "82711118", "artist_size": 164, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostScene::GetSceneCoarseQueryQueue", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetSceneCoarseQueryQueue@OutputBuffer_PostScene@BrnTrafficIO@BrnTraffic@@QAAPAV?$InCoarseQueryQueue@$0EAAA@@SceneManagerIO@CgsSceneManager@@XZ"},
   {"artist": "82711310", "artist_size": 168, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::InputBuffer_PrePhysics::GetSceneResultQueue", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetSceneResultQueue@InputBuffer_PrePhysics@BrnTrafficIO@BrnTraffic@@QBAPBV?$VariableEventQueue@$0IAAA@$0BA@@CgsModule@@XZ"},
   {"artist": "827113B8", "artist_size": 168, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::InputBuffer_PrePhysics::GetPropToTrafficInterface", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetPropToTrafficInterface@InputBuffer_PrePhysics@BrnTrafficIO@BrnTraffic@@QBAPBUPropToTrafficInterface@PropEntityIO@BrnWorld@@XZ"},
+  {"artist": "82711460", "artist_size": 164, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleInputInterface", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetVehicleInputInterface@OutputBuffer_PrePhysics@BrnTrafficIO@BrnTraffic@@QAAPAUVehicleInputInterface@Vehicle@BrnPhysics@@XZ"},
   {"artist": "82711508", "artist_size": 168, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::OutputBuffer_PrePhysics::GetVehicleDriverInterface", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetVehicleDriverInterface@OutputBuffer_PrePhysics@BrnTrafficIO@BrnTraffic@@QAAPAVVehicleDriverInputInterface@Vehicle@BrnPhysics@@XZ"},
   {"artist": "827115B0", "artist_size": 164, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetVehicleOutputInterface", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetVehicleOutputInterface@InputBuffer_PostPhysics@BrnTrafficIO@BrnTraffic@@QBAPBUVehicleOutputInterface@Vehicle@BrnPhysics@@XZ"},
   {"artist": "82711700", "artist_size": 168, "data_unchecked": 5, "name": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetVehicleManagerOutputInterface", "score": 100.0, "size": 168, "status": "exact", "symbol": "?GetVehicleManagerOutputInterface@InputBuffer_PostPhysics@BrnTrafficIO@BrnTraffic@@QBAPBUVehicleManagerOutputInterface@Vehicle@BrnPhysics@@XZ"},
@@ -448,6 +448,11 @@
   {"artist": "8291B1F8", "artist_size": 92, "first_diff": 0, "name": "BrnTraffic::Vehicle::SetWantsToExtremeSwerve", "score": 27.0, "size": 56, "status": "nonmatching", "symbol": "?SetWantsToExtremeSwerve@Vehicle@BrnTraffic@@QAAX_N@Z"},
   {"artist": "82C130D0", "artist_size": 8, "name": "fabs", "score": 100.0, "size": 8, "status": "exact", "symbol": "?fabs@@YAMM@Z"},
   {"artist": "82C67170", "artist_size": 56, "data_unchecked": 1, "name": "CgsResource::`dynamic initializer for 'NULLResourcePtr''", "score": 100.0, "size": 56, "status": "exact", "symbol": "??__ENULLResourcePtr@CgsResource@@YAXXZ"},
+  {"artist": "82C673E0", "artist_size": 32, "data_unchecked": 2, "name": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ"},
+  {"artist": "82C67400", "artist_size": 32, "data_unchecked": 2, "name": "BrnPhysics::Vehicle::`dynamic initializer for 'KVR_RADS_TO_RPM''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKVR_RADS_TO_RPM@Vehicle@BrnPhysics@@YAXXZ"},
+  {"artist": "82C67420", "artist_size": 32, "data_unchecked": 2, "name": "BrnPhysics::Vehicle::`dynamic initializer for 'KVR_RPM_TO_RADS''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKVR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ"},
+  {"artist": "82C67460", "artist_size": 32, "data_unchecked": 2, "name": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_GRAVITY''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKVF_GRAVITY@Vehicle@BrnPhysics@@YAXXZ"},
+  {"artist": "82C67830", "artist_size": 40, "data_unchecked": 1, "name": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR''", "score": 100.0, "size": 40, "status": "exact", "symbol": "??__EKF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR@BrnTraffic@@YAXXZ"},
   {"artist": "82C75228", "artist_size": 60, "data_unchecked": 1, "name": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''", "score": 100.0, "size": 60, "status": "exact", "symbol": "??__FNULLResourcePtr@CgsResource@@YAXXZ"}
  ]
 }
