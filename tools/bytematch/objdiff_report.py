@@ -23,8 +23,47 @@ def git(repo, *args):
     return subprocess.check_output(["git", "-C", str(repo), *args])
 
 
-def link_addresses(commit, sha, *, wait=False, history_tip=None):
-    """Only accept the linker's evidence for this exact native and ledger tree."""
+def link_proof(revision):
+    """The link evidence committed in one workflow revision, if any."""
+    if not git(ledger.REPO, "ls-tree", revision, "--", link_coverage.PATH):
+        return None
+    return json.loads(git(ledger.REPO, "show", revision + ":" + link_coverage.PATH))
+
+
+def is_ancestor(native, older, newer):
+    try:
+        git(native, "merge-base", "--is-ancestor", older, newer)
+    except subprocess.CalledProcessError:
+        return False
+    return True
+
+
+def recorder_moved_on(sha):
+    """Link evidence is produced only while the ledger certifies its head."""
+    state = json.loads(git(ledger.REPO, "show", "origin/main:progress/bytematch/state.json"))
+    return state["verified_commit"] != sha
+
+
+def carried_link(commit, sha, native):
+    """Keep the last verified link line until a newer link proof replaces it.
+
+    The carried proof is the one committed at or before this ledger revision,
+    for this native head or one of its ancestors."""
+    proof = link_proof(commit)
+    if proof is None or (proof["head"] != sha and not is_ancestor(native, proof["head"], sha)):
+        print(f"No verified link coverage for {sha[:12]}. Exporting matching only.")
+        return set()
+    linked = link_coverage.addresses(proof)
+    print(f"No verified link coverage for {sha[:12]}. Carrying forward the link verified at "
+          f"{proof['head'][:12]}.")
+    return linked
+
+
+def link_addresses(commit, sha, *, wait=False, history_tip=None, native=None):
+    """Accept the linker's evidence for this exact native and ledger tree.
+
+    Given the native tree, a head without its own evidence carries forward the
+    last verified link instead of exporting matching only."""
     tree = git(ledger.REPO, "rev-parse", commit + ":progress/bytematch").decode().strip()
     deadline = time.monotonic() + (45 * 60 if wait else 0)
     revision = history_tip or commit
@@ -37,12 +76,14 @@ def link_addresses(commit, sha, *, wait=False, history_tip=None):
                              "-S" + tree, commit + ".." + revision, "--",
                              link_coverage.PATH).decode().splitlines() + [commit]
         for candidate in candidates:
-            if not git(ledger.REPO, "ls-tree", candidate, "--", link_coverage.PATH):
-                continue
-            proof = json.loads(git(ledger.REPO, "show", candidate + ":" + link_coverage.PATH))
-            if proof["head"] == sha and proof["ledger_tree"] == tree:
+            proof = link_proof(candidate)
+            if proof is not None and proof["head"] == sha and proof["ledger_tree"] == tree:
                 return link_coverage.addresses(proof)
-        if time.monotonic() >= deadline:
+        # Once the recorder certifies a later head, no proof for this one can follow.
+        if (time.monotonic() >= deadline
+                or (revision == "origin/main" and recorder_moved_on(sha))):
+            if native is not None:
+                return carried_link(commit, sha, native)
             print(f"No verified link coverage for {sha[:12]}. Exporting matching only.")
             return set()
         if revision != commit:
@@ -87,7 +128,7 @@ def snapshot(revision, native, branch, *, expected=None, history_tip=None):
         raise ValueError("incomplete verified snapshot")
     wait = bool(expected and os.environ.get("GITHUB_REPOSITORY") == "BurnoutDecomp/b5-decomp"
                 and os.environ.get("GITHUB_SHA") == expected)
-    linked = link_addresses(commit, sha, wait=wait, history_tip=history_tip)
+    linked = link_addresses(commit, sha, wait=wait, history_tip=history_tip, native=native)
     return sha, report(universe, records, blobs, linked)
 
 

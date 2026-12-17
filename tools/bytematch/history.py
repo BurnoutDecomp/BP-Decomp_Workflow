@@ -97,6 +97,14 @@ def replay(native, points, accepted, links, reader):
             ledger_tree = exporter.git(ledger.REPO, "rev-parse", rev + ":progress/bytematch").decode().strip()
             if links[sha]["ledger_tree"] == ledger_tree:
                 linked = link_coverage.addresses(links[sha])
+        if not linked:
+            # As the exporter does: keep the last verified link line, the proof committed
+            # at or before this ledger revision for this head or an ancestor.
+            committed = tree(ledger.REPO, rev, link_coverage.PATH)
+            if committed:
+                proof = json.loads(blob(reader, committed[link_coverage.PATH]))
+                if proof["head"] == sha or exporter.is_ancestor(native, proof["head"], sha):
+                    linked = link_coverage.addresses(proof)
         result = exporter.report(universe, records, blobs, linked)
         stamp, message = exporter.git(native, "show", "-s", "--format=%cI%n%B", sha).decode().split("\n", 1)
         history.append((rev, dict(timestamp=stamp, commit_sha=sha, commit_message=message.strip(),

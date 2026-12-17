@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import struct
+import subprocess
 import sys
 
 import pytest
@@ -162,3 +163,63 @@ def test_history_recovers_post_record_proof_without_using_a_newer_build(monkeypa
     monkeypatch.setattr(exporter, "git", git)
     assert not exporter.link_addresses("record", head)
     assert exporter.link_addresses("record", head, history_tip="tip") == {"821F0000"}
+
+
+def test_export_carries_the_last_verified_link_forward(monkeypatch):
+    old, new, tree = "a" * 40, "c" * 40, "b" * 40
+    proof = dict(schema=1, head=old, ledger_tree="d" * 40, objects=1, linked=["821F0000"],
+                 map_sha256="1" * 64, xex_sha256="2" * 64,
+                 inputs_sha256="3" * 64, audit_sha256="4" * 64)
+    ancestors = {(old, new)}
+
+    def git(repo, command, *args):
+        if command == "rev-parse":
+            return tree.encode()
+        if command == "ls-tree":
+            return links.PATH.encode()
+        if command == "merge-base":
+            assert repo == "native" and args[0] == "--is-ancestor"
+            if tuple(args[1:]) not in ancestors:
+                raise subprocess.CalledProcessError(1, "git")
+            return b""
+        assert command == "show"
+        return json.dumps(proof).encode()
+
+    monkeypatch.setattr(exporter, "git", git)
+    # Without the native tree the lookup stays strict.
+    assert not exporter.link_addresses("HEAD", new)
+    # A newer head keeps the last verified link until its own proof lands.
+    assert exporter.link_addresses("HEAD", new, native="native") == {"821F0000"}
+    # Evidence for a head that is not an ancestor is never carried.
+    ancestors.clear()
+    assert not exporter.link_addresses("HEAD", new, native="native")
+
+
+def test_waiting_export_stops_once_the_recorder_moved_on(monkeypatch):
+    old, new, tree = "a" * 40, "c" * 40, "b" * 40
+    proof = dict(schema=1, head=old, ledger_tree="d" * 40, objects=1, linked=["821F0000"],
+                 map_sha256="1" * 64, xex_sha256="2" * 64,
+                 inputs_sha256="3" * 64, audit_sha256="4" * 64)
+    fetched = []
+
+    def git(repo, command, *args):
+        if command == "rev-parse":
+            return tree.encode()
+        if command == "fetch":
+            fetched.append(args)
+            return b""
+        if command == "log":
+            return b""
+        if command == "ls-tree":
+            return links.PATH.encode()
+        if command == "merge-base":
+            return b""
+        assert command == "show"
+        if args[0] == "origin/main:progress/bytematch/state.json":
+            return json.dumps(dict(verified_commit="e" * 40)).encode()
+        return json.dumps(proof).encode()
+
+    monkeypatch.setattr(exporter, "git", git)
+    monkeypatch.setattr(exporter.time, "sleep", lambda seconds: pytest.fail("waited"))
+    assert exporter.link_addresses("record", new, wait=True, native="native") == {"821F0000"}
+    assert len(fetched) == 1
