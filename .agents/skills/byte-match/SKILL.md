@@ -292,6 +292,11 @@ models to work safely on bounded `.cpp`-only slices:
   dependents and owning unity TUs, blocks any exact regression, any vanished `(no longer defined)`
   exact address with no surviving holder, and any new `sdk`-category reimplementation; flags
   unverified/unchecked growth (`--strict-verify` fails on it).
+  - **Shared SDK copies are not reimplementations** (maintainer decision 2026-12-17): an exact
+    copy of an `sdk` function that at least `SHARED_SDK_MIN_HOLDERS` (10) committed records
+    already hold exact is the compiler emitting an SDK header inline out of line (the vector
+    constructor iterator, `VecFloat::VecFloat`), so the gate reports it as `SDK SHARED` and
+    passes. A rarely held or non-exact `sdk` definition still blocks.
 - **Single-call dossier (`work match dossier NAME [--compile] [--micro-brief]`)**: assembles
   ARTIST metadata, owning unity TU, current C++ body, DecFIGS DWARF locals/calls/linkage,
   decoded `.rdata`/`.data` constants, decoded `FireAssert` sites, optional PS3 line order, and

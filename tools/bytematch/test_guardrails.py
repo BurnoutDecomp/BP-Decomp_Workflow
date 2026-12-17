@@ -292,6 +292,46 @@ def test_check_detects_regressions_vanished_symbols_moved_copies_sdk_reimpl_and_
     assert ("82100040", "strict_verify_unverified") in {(r["artist"], r["kind"]) for r in rep_strict.regressions}
 
 
+def test_check_allows_exact_copies_of_shared_sdk_header_inlines_only():
+    shared, rare = "821F0000", "82999900"
+    committed = {
+        f"src/Holder{i}.cpp": {
+            "source": f"src/Holder{i}.cpp",
+            "functions": [{"artist": shared, "name": "`vector constructor iterator'",
+                           "status": "exact", "score": 100.0, "size": 96}],
+        }
+        for i in range(check.SHARED_SDK_MIN_HOLDERS)
+    }
+    committed["src/Rare.cpp"] = {
+        "source": "src/Rare.cpp",
+        "functions": [{"artist": rare, "name": "XdkLib::Helper", "status": "exact", "score": 100.0, "size": 12}],
+    }
+    committed["src/A.cpp"] = {"source": "src/A.cpp", "functions": []}
+    cats = {shared: "sdk", rare: "sdk"}
+
+    # A compiler-emitted exact copy of an SDK header inline that many records hold: allowed, reported.
+    measured = {"src/A.cpp": [
+        {"artist": shared, "name": "`vector constructor iterator'", "status": "exact", "score": 100.0, "size": 96},
+    ]}
+    rep = check.evaluate_results(measured, committed, universe_categories=cats)
+    assert rep.passed and not rep.sdk_reimpls
+    assert [(s["artist"], s["holders"]) for s in rep.sdk_shared] == [(shared, check.SHARED_SDK_MIN_HOLDERS)]
+
+    # A new definition of an SDK function few records hold: still a reimplementation.
+    measured = {"src/A.cpp": [
+        {"artist": rare, "name": "XdkLib::Helper", "status": "exact", "score": 100.0, "size": 12},
+    ]}
+    rep = check.evaluate_results(measured, committed, universe_categories=cats)
+    assert not rep.passed and [s["artist"] for s in rep.sdk_reimpls] == [rare]
+
+    # A non-exact copy of even a shared SDK function: still blocked.
+    measured = {"src/A.cpp": [
+        {"artist": shared, "name": "`vector constructor iterator'", "status": "nonmatching", "score": 90.0, "size": 96},
+    ]}
+    rep = check.evaluate_results(measured, committed, universe_categories=cats)
+    assert not rep.passed and [s["artist"] for s in rep.sdk_reimpls] == [shared]
+
+
 # --------------------------------------------------------------------------- dossier.py diagnostics
 def test_diagnose_diff_identifies_yoda_cr0_signedness_frame_and_d18_swaps():
     # 1. Yoda compare + signedness + frame + /Os cr0

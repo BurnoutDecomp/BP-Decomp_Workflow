@@ -7,7 +7,10 @@ Promotes the campaign's `bmcheck.py` and `global_check.py` into a first-class ga
   - compiles with the XDK (`CGS_MATCH_ASSERT_LOCATIONS=1`) and measures every object;
   - checks per-object regressions AND global address survival (refusing `(no longer defined)`
     renames/deletions unless another object still holds that ARTIST address exact);
-  - blocks newly introduced implementations of `sdk`-category functions;
+  - blocks newly introduced implementations of `sdk`-category functions, except an exact copy
+    of one that at least SHARED_SDK_MIN_HOLDERS committed records already hold exact: that is
+    the compiler emitting an SDK header inline out of line (a COMDAT such as the vector
+    constructor iterator), not a hand rewrite of an XDK library function;
   - flags newly exact functions whose `calls_unverified` or `data_unchecked` grew.
 
 Usage:
@@ -32,6 +35,12 @@ import lint  # noqa: E402
 
 REPO = ledger.REPO
 
+# An XDK library function is linked from one archive member, so committed records never hold it
+# exact in many objects. A header inline the compiler emits out of line wherever it is used is
+# exact in many. Maintainer decision 2026-12-17: an exact copy of such a shared SDK function is
+# not a reimplementation.
+SHARED_SDK_MIN_HOLDERS = 10
+
 
 @dataclass
 class CheckReport:
@@ -41,6 +50,7 @@ class CheckReport:
     regressions: list[dict] = field(default_factory=list)
     moved: list[dict] = field(default_factory=list)
     sdk_reimpls: list[dict] = field(default_factory=list)
+    sdk_shared: list[dict] = field(default_factory=list)
     needs_review: list[dict] = field(default_factory=list)
     compile_failures: list[dict] = field(default_factory=list)
     lint_violations: list[dict] = field(default_factory=list)
@@ -58,6 +68,7 @@ class CheckReport:
             "regressions": self.regressions,
             "moved": self.moved,
             "sdk_reimpls": self.sdk_reimpls,
+            "sdk_shared": self.sdk_shared,
             "needs_review": self.needs_review,
             "compile_failures": self.compile_failures,
             "lint_violations": self.lint_violations,
@@ -91,6 +102,14 @@ def evaluate_results(
     for src, errs in sorted((compile_failures or {}).items()):
         report.compile_failures.append({"source": src, "errors": errs})
 
+    # How many committed records hold each sdk-category address exact (see SHARED_SDK_MIN_HOLDERS).
+    sdk_holders: dict[str, int] = {}
+    for rec in committed_records.values():
+        for row in rec.get("functions", ()):
+            addr = row.get("artist")
+            if row.get("status") == "exact" and cats.get(addr) == "sdk":
+                sdk_holders[addr] = sdk_holders.get(addr, 0) + 1
+
     # Global exact addresses across unaffected committed records + newly measured objects
     surviving_exact: dict[str, set[str]] = {}
     for src, rec in committed_records.items():
@@ -117,10 +136,16 @@ def evaluate_results(
 
             # SDK reimplementation guard (ratcheted: only blocks NEW definitions of sdk functions)
             if cats.get(addr) == "sdk" and addr not in old_addrs:
-                report.sdk_reimpls.append({
-                    "artist": addr, "name": name, "source": source,
-                    "reason": "ARTIST function is provided by an XDK library (`sdk`); link it, never rewrite it",
-                })
+                holders = sdk_holders.get(addr, 0)
+                if row.get("status") == "exact" and holders >= SHARED_SDK_MIN_HOLDERS:
+                    report.sdk_shared.append({
+                        "artist": addr, "name": name, "source": source, "holders": holders,
+                    })
+                else:
+                    report.sdk_reimpls.append({
+                        "artist": addr, "name": name, "source": source,
+                        "reason": "ARTIST function is provided by an XDK library (`sdk`); link it, never rewrite it",
+                    })
 
             if row.get("status") == "exact":
                 report.exact_now += 1
@@ -189,6 +214,9 @@ def format_report(report: CheckReport, *, quiet: bool = False) -> str:
             lines.append(f"REGRESSION  {r['artist']}  {r['score']:5.1f}  {r['name']}  [{r['source']}]")
     for s in report.sdk_reimpls:
         lines.append(f"SDK REIMPL  {s['artist']}  {s['name']}  [{s['source']}]")
+    if not quiet:
+        for s in report.sdk_shared:
+            lines.append(f"SDK SHARED  {s['artist']}  (exact in {s['holders']} records)  {s['name']}  [{s['source']}]")
     for n in report.needs_review:
         lines.append(f"NEEDS REVIEW {n['artist']}  (calls_unverified={n['calls_unverified']}, data_unchecked={n['data_unchecked']})  {n['name']}  [{n['source']}]")
     for c in report.compile_failures:
