@@ -2781,6 +2781,14 @@
     }
   },
   "functions": {
+    "CgsSound::Logic::Micropho": {
+      "symbol": "CgsSound::Logic::MicrophoneSystem::Microphone::GetMicrophoneMatrix",
+      "file": "GameShared/GameClasses/Sound/Logic/CgsMicrophone.cpp",
+      "x360_address": "0x826ABAE8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA kept only `CgsSound::Logic::Micropho` of the name CgsSound::Logic::MicrophoneSystem::Microphone::GetMicrophoneMatrix (DecFIGS CgsMicrophone.h:153, `const DataPoint<rw::math::vpu::Matrix44Affine>& GetMicrophoneMatrix() const`); no other ARTIST name starts with that prefix except the four fully named Microphone/MicrophoneSystem methods (GetMicrophone 0x826804E0, SetMicrophoneMatrix 0x826AB8A8, the ctor 0x826C3A60, UpdateMicrophones 0x826C3C70). The 496-byte body loads the four rows of this+0x00..0x30 (the DataPoint's current matrix), tests every x/y/z lane with vspltw + vcmpeqfp., ANDs the four row flags and, when false, asserts \"rw::math::IsValid( mMicrophoneMatrix )\" (0x826ABCB4) with file \"..\\\\..\\\\..\\\\GameShared\\\\GameClasses\\\\Sound/Logic/CgsMicrophone.h\" (0x820AA824) and line 155 (li r5,0x9B at 0x826ABCA8), then returns r3 = this. Its only caller is BrnSound::Logic::Collision::CollisionControl::Attach (bl at 0x826BD5CC), whose DWARF call list (BrnSoundUnity, BrnCollisionControl.cpp:96 local lMicroPhone) names Microphone::GetMicrophoneMatrix followed by DataPoint<Matrix44Affine>::operator Matrix44Affine and four vpu::IsValid, and ours calls GetMicrophoneMatrix at the same site. Not byte-matched yet: the out-of-line copy in CgsMicrophone.cpp (and the BrnSoundUnity COMDAT) is 540 bytes, 40.2 against ARTIST."
+    },
     "BrnPhysics::Deformation::StreamedDeformationSpec::": {
       "symbol": "BrnPhysics::Deformation::StreamedDeformationSpec::GetGlassPaneSpec",
       "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnStreamedDeformationSpec.cpp",
