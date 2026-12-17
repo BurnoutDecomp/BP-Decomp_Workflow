@@ -2781,6 +2781,14 @@
     }
   },
   "functions": {
+    "CgsResource::Events::LoadBundleRequest,128>::Push": {
+      "symbol": "CgsContainers::PriorityQueue<CgsResource::Events::LoadBundleRequest,128>::Push",
+      "file": "GameShared/GameClasses/System/Resource/PriorityQueue_LoadBundleRequest_128.cpp",
+      "x360_address": "0x828DF858",
+      "byte_match": true,
+      "evidence": "IDA kept only `CgsResource::Events::LoadBundleRequest,128>::Push` of the name CgsContainers::PriorityQueue<CgsResource::Events::LoadBundleRequest,128>::Push (DecFIGS CgsPriorityQueue.h:276, `using namespace CgsDev::Message` at :281, luIndex at :285). The explicit instantiation in GameShared/GameClasses/System/Resource/PriorityQueue_LoadBundleRequest_128.cpp (and the CgsSystemUnity COMDAT) equals this 156-byte function word for word outside its relocation fields: the muNumEntries == muMaxEntries test, the gxMessageFilterFlags bit-0 print of \"Unable to add entry. Queue is full.\\n\" (0x820F9BA4) through CgsDev::Log::gpDebugPrint and StrStreamBase::operator<< (0x821F01A8), then AddEntry (0x82815160) and memcpy of 0x94 bytes. Its only caller, CgsResource::BundleLoaderModule::ProcessBundleLoadRequests, calls it at 0x828E2AD0 where ours calls PriorityQueue<LoadBundleRequest,128>::Push.",
+      "name_evidence": true
+    },
     "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOu": {
       "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOutputInterface",
       "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp",
