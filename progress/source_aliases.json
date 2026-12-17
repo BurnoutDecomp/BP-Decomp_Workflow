@@ -49589,6 +49589,94 @@
       "tu": "GameSource/Gui/Flow/PreEvent/States/BrnPreRaceFlyBy.cpp",
       "evidence": "XDK .CRT$XCU registers the exact 72-byte object body and all float literals agree. The initializer relocation at 0x82C54CD0 targets 0x82FB4AF0. The native reader and original address agree in BrnGui::PreRaceFlyByState::OnEnter at 0x824C6680."
     },
+    "0x82C660E8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2320",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:38 defines KF_MIN_SPAWNING_DISTANCE. ARTIST CRT slot 0x82CD2320 registers the 40-byte initializer. It loads 0x820BA5C8 (42C80000, 100.0) at 0x82C660F0, splats it and stores the vector to 0x8300C960 at 0x82C66100/0x82C66108. Its only reader is the next registered initializer KF_MIN_SPAWNING_DISTANCE_SQ (0x82C662B0, slot 0x82CD2344), which squares 0x8300C960 into 0x8300CC00; BrnTraffic::TrafficEntityModule::GenerateNewVehicle reads 0x8300CC00 at 0x827366C8 and compares at 0x827366D4 (vcmpgtfp.), and the native GenerateNewVehicle relocates against KF_MIN_SPAWNING_DISTANCE_SQ at +0x188. In the native object KF_MIN_SPAWNING_DISTANCE is likewise read only by the two initializers. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C66110": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2324",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:39 defines KF_MIN_STATIC_SPAWNING_DISTANCE. ARTIST CRT slot 0x82CD2324 registers the 40-byte initializer. It loads 0x820BA590 (42200000, 40.0) at 0x82C66118, splats it and stores the vector to 0x8300CB80 at 0x82C66128/0x82C66130. Its only reader is the initializer KF_MIN_STATIC_SPAWNING_DISTANCE_SQ (0x82C662D0, slot 0x82CD2348), which squares 0x8300CB80 into 0x8300CC90; BrnTraffic::TrafficEntityModule::FillNewHull takes 0x8300CC90 at 0x82743A30, loads it at 0x82743B0C and compares at 0x82743B18, and the native FillNewHull relocates against KF_MIN_STATIC_SPAWNING_DISTANCE_SQ at +0x3E8. In the native object KF_MIN_STATIC_SPAWNING_DISTANCE is likewise read only by the two initializers. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C66190": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2330",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:93 defines KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. ARTIST CRT slot 0x82CD2330 registers the 52-byte initializer. It multiplies CgsCore::KF_MPH_TO_MPS at 0x82F31928 (3EE4E26D, 0.44704) by 0x820BA5E8 (41F00000, 30.0) at 0x82C661A8 and stores the splat to 0x8300CC30 at 0x82C661B4/0x82C661BC. BrnTraffic::TrafficEntityModule::RenderTrafficCar loads 0x8300CC30 at 0x8272AA74/0x8272AA80 before its vsubfp, and the native RenderTrafficCar relocates against KVF_VEHICLE_MIN_ROAD_NOISE_SPEED at +0xCBC. The range initializer 0x82C66200 also reads it at 0x82C66208. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 52 bytes; its ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C661C8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2334",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:94 defines KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. ARTIST CRT slot 0x82CD2334 registers the 52-byte initializer. It multiplies CgsCore::KF_MPH_TO_MPS at 0x82F31928 (3EE4E26D, 0.44704) by 0x820BA5C8 (42C80000, 100.0) at 0x82C661E0 and stores the splat to 0x8300CA20 at 0x82C661EC/0x82C661F4. Its only reader is KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP's initializer (0x82C66200, slot 0x82CD2338), which loads 0x8300CA20 at 0x82C66214 and stores 1/(MAX-MIN) to 0x8300CB70; RenderTrafficCar reads 0x8300CB70 at 0x8272AA8C. The native object has the same single reader, the RANGE_RECIP initializer at +0x14. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 52 bytes; its ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C66200": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP''",
+      "size": 84,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2338",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:95-96 defines KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP. ARTIST CRT slot 0x82CD2338 registers the 84-byte initializer. It loads 0x8300CC30 (MIN) at 0x82C66208 and 0x8300CA20 (MAX) at 0x82C66214, subtracts at 0x82C66220, divides 0x82001C98 (3F800000, 1.0) by lane 0 at 0x82C66238 and stores the splat to 0x8300CB70 at 0x82C66244/0x82C6624C. BrnTraffic::TrafficEntityModule::RenderTrafficCar loads 0x8300CB70 at 0x8272AA8C/0x8272AA90, and the native RenderTrafficCar relocates against KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP at +0xCCC. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 84 bytes; its ??__EKVF_VEHICLE_ROAD_NOISE_RANGE_RECIP@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C66258": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD233C",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:97 defines KVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE. ARTIST CRT slot 0x82CD233C registers the 40-byte initializer. It loads 0x8200D508 (3E645A1D, 0.223) at 0x82C66260, splats it and stores the vector to 0x8300C970 at 0x82C66270/0x82C66278. BrnTraffic::TrafficEntityModule::RenderTrafficCar forms 0x8300C970 at 0x8272AA94/0x8272AA98, and the native RenderTrafficCar relocates against KVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE at +0xCD8. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C662B0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2344",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:145-146 defines KF_MIN_SPAWNING_DISTANCE_SQ. ARTIST CRT slot 0x82CD2344 registers the 32-byte initializer. It loads KF_MIN_SPAWNING_DISTANCE's 0x8300C960 at 0x82C662B4, squares it with vmulfp128 at 0x82C662C0 and stores 0x8300CC00 at 0x82C662C4/0x82C662C8. BrnTraffic::TrafficEntityModule::GenerateNewVehicle loads 0x8300CC00 at 0x827366C8/0x827366CC and compares at 0x827366D4 (vcmpgtfp.), and the native GenerateNewVehicle relocates against KF_MIN_SPAWNING_DISTANCE_SQ at +0x188. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 32 bytes; its ??__EKF_MIN_SPAWNING_DISTANCE_SQ@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C662D0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2348",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:147-148 defines KF_MIN_STATIC_SPAWNING_DISTANCE_SQ. ARTIST CRT slot 0x82CD2348 registers the 32-byte initializer. It loads KF_MIN_STATIC_SPAWNING_DISTANCE's 0x8300CB80 at 0x82C662D4, squares it at 0x82C662E0 and stores 0x8300CC90 at 0x82C662E4/0x82C662E8. BrnTraffic::TrafficEntityModule::FillNewHull takes 0x8300CC90 into r25 at 0x82743A30, loads it at 0x82743B0C and compares at 0x82743B18 (vcmpgtfp.), and the native FillNewHull relocates against KF_MIN_STATIC_SPAWNING_DISTANCE_SQ at +0x3E8. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 32 bytes; its ??__EKF_MIN_STATIC_SPAWNING_DISTANCE_SQ@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C662F0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_MIN_DIST_FOR_CLEANUP_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD234C",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:149-150 defines KF_VEHICLE_MIN_DIST_FOR_CLEANUP_SQ as the square of the 150.0 KF_VEHICLE_MIN_DIST_FOR_CLEANUP. ARTIST CRT slot 0x82CD234C registers the 40-byte initializer. It loads the folded 0x8200D50C (46AFC800, 22500.0) at 0x82C662F8, splats it and stores the vector to 0x8300CC80 at 0x82C66308/0x82C66310. BrnTraffic::TrafficEntityModule::TryClearupOffscreenTraffic forms 0x8300CC80 at 0x8273C5A8 and compares at 0x8273C5EC (vcmpgtfp.), and the native TryClearupOffscreenTraffic relocates against KF_VEHICLE_MIN_DIST_FOR_CLEANUP_SQ at +0x1D8. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKF_VEHICLE_MIN_DIST_FOR_CLEANUP_SQ@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C663E8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MAX_DEFORMATION_FOR_FATAL_WIDTH_PERC''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD235C",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:176 defines KF_MAX_DEFORMATION_FOR_FATAL_WIDTH_PERC. ARTIST CRT slot 0x82CD235C registers the 40-byte initializer. It loads 0x82004014 (3DCCCCCD, 0.1) at 0x82C663F0, splats it and stores the vector to 0x8300CF80 at 0x82C66400/0x82C66408. BrnTraffic::TrafficEntityModule::ProcessDeformationData forms 0x8300CF80 at 0x8271DFA0 for its width compare at 0x8271E300 (vcmpgefp.), and the native ProcessDeformationData relocates against KF_MAX_DEFORMATION_FOR_FATAL_WIDTH_PERC at +0xF4. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKF_MAX_DEFORMATION_FOR_FATAL_WIDTH_PERC@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
+    "0x82C66410": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MAX_DEFORMATION_FOR_FATAL_LENGTH_PERC''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2360",
+      "object_local": true,
+      "evidence": "BrnTrafficTweakConstants.h:177 defines KF_MAX_DEFORMATION_FOR_FATAL_LENGTH_PERC. ARTIST CRT slot 0x82CD2360 registers the 40-byte initializer. It loads 0x82004014 (3DCCCCCD, 0.1) at 0x82C66418, splats it and stores the vector to 0x8300CB10 at 0x82C66428/0x82C66430. BrnTraffic::TrafficEntityModule::ProcessDeformationData forms 0x8300CB10 at 0x8271DF94 and stores it at 0xBC(r1) for its length compare at 0x8271E32C (vcmpgefp.), and the native ProcessDeformationData relocates against KF_MAX_DEFORMATION_FOR_FATAL_LENGTH_PERC at +0xE8. The XDK compile of BrnTrafficUnity at b5-x360 464a7033a (brntrafficunity-e371b51c.obj) is exact at 40 bytes; its ??__EKF_MAX_DEFORMATION_FOR_FATAL_LENGTH_PERC@BrnTraffic@@YAXXZ is a static (internal-linkage) .bss global's initializer listed in the object's .CRT$XCU, one copy per includer as in ARTIST, so the alias is bound to this object."
+    },
     "0x82C6AF60": {
       "symbol": "BrnWorld::`dynamic initializer for 'gShadowConstantRowOffset''",
       "size": 64,
