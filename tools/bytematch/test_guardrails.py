@@ -331,6 +331,23 @@ def test_check_allows_exact_copies_of_shared_sdk_header_inlines_only():
     rep = check.evaluate_results(measured, committed, universe_categories=cats)
     assert not rep.passed and [s["artist"] for s in rep.sdk_reimpls] == [shared]
 
+    # Another overload of a shared header inline, paired to the address by name only: allowed.
+    for rec in committed.values():
+        for row in rec["functions"]:
+            if row["artist"] == shared:
+                row["symbol"] = "??0VecFloat@vpu@math@rw@@QAA@ABM@Z"
+    measured = {"src/A.cpp": [
+        {"artist": shared, "name": "rw::math::vpu::VecFloat::VecFloat", "status": "nonmatching",
+         "score": 33.3, "size": 8, "symbol": "??0VecFloat@vpu@math@rw@@QAA@U__vector4@@@Z"},
+    ]}
+    rep = check.evaluate_results(measured, committed, universe_categories=cats)
+    assert rep.passed and [s["other_overload"] for s in rep.sdk_shared] == ["??0VecFloat@vpu@math@rw@@QAA@U__vector4@@@Z"]
+
+    # The same overload as the holders but not exact: still blocked.
+    measured["src/A.cpp"][0]["symbol"] = "??0VecFloat@vpu@math@rw@@QAA@ABM@Z"
+    rep = check.evaluate_results(measured, committed, universe_categories=cats)
+    assert not rep.passed and [s["artist"] for s in rep.sdk_reimpls] == [shared]
+
 
 # --------------------------------------------------------------------------- dossier.py diagnostics
 def test_diagnose_diff_identifies_yoda_cr0_signedness_frame_and_d18_swaps():

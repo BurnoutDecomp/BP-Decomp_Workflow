@@ -296,7 +296,9 @@ models to work safely on bounded `.cpp`-only slices:
     copy of an `sdk` function that at least `SHARED_SDK_MIN_HOLDERS` (10) committed records
     already hold exact is the compiler emitting an SDK header inline out of line (the vector
     constructor iterator, `VecFloat::VecFloat`), so the gate reports it as `SDK SHARED` and
-    passes. A rarely held or non-exact `sdk` definition still blocks.
+    passes. So does another overload of such a header inline that the measurer pairs to the
+    address by name only (its decorated symbol differs from every exact holder's). A rarely held
+    `sdk` definition, or a non-exact one with the holders' own symbol, still blocks.
 - **Single-call dossier (`work match dossier NAME [--compile] [--micro-brief]`)**: assembles
   ARTIST metadata, owning unity TU, current C++ body, DecFIGS DWARF locals/calls/linkage,
   decoded `.rdata`/`.data` constants, decoded `FireAssert` sites, optional PS3 line order, and

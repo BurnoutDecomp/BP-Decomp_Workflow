@@ -102,13 +102,17 @@ def evaluate_results(
     for src, errs in sorted((compile_failures or {}).items()):
         report.compile_failures.append({"source": src, "errors": errs})
 
-    # How many committed records hold each sdk-category address exact (see SHARED_SDK_MIN_HOLDERS).
+    # How many committed records hold each sdk-category address exact (see SHARED_SDK_MIN_HOLDERS),
+    # and under which decorated symbols.
     sdk_holders: dict[str, int] = {}
+    sdk_symbols: dict[str, set[str]] = {}
     for rec in committed_records.values():
         for row in rec.get("functions", ()):
             addr = row.get("artist")
             if row.get("status") == "exact" and cats.get(addr) == "sdk":
                 sdk_holders[addr] = sdk_holders.get(addr, 0) + 1
+                if row.get("symbol"):
+                    sdk_symbols.setdefault(addr, set()).add(row["symbol"])
 
     # Global exact addresses across unaffected committed records + newly measured objects
     surviving_exact: dict[str, set[str]] = {}
@@ -137,9 +141,14 @@ def evaluate_results(
             # SDK reimplementation guard (ratcheted: only blocks NEW definitions of sdk functions)
             if cats.get(addr) == "sdk" and addr not in old_addrs:
                 holders = sdk_holders.get(addr, 0)
-                if row.get("status") == "exact" and holders >= SHARED_SDK_MIN_HOLDERS:
+                # A different decorated symbol is another overload of the same header inline that
+                # the measurer paired to this address by name: not a definition of this function.
+                other_overload = bool(row.get("symbol")) and bool(sdk_symbols.get(addr)) \
+                    and row["symbol"] not in sdk_symbols[addr]
+                if holders >= SHARED_SDK_MIN_HOLDERS and (row.get("status") == "exact" or other_overload):
                     report.sdk_shared.append({
                         "artist": addr, "name": name, "source": source, "holders": holders,
+                        **({"other_overload": row["symbol"]} if other_overload else {}),
                     })
                 else:
                     report.sdk_reimpls.append({
