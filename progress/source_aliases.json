@@ -2781,6 +2781,14 @@
     }
   },
   "functions": {
+    "BrnTraffic::BrnTrafficIO::TrafficSoundOutput": {
+      "symbol": "BrnTraffic::BrnTrafficIO::TrafficSoundOutputInterface::GetTrafficEntityIndex",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/SharedIO/BrnTrafficSoundInterfaces.cpp",
+      "x360_address": "0x82681EC8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA kept only `BrnTraffic::BrnTrafficIO::TrafficSoundOutput` of the name BrnTraffic::BrnTrafficIO::TrafficSoundOutputInterface::GetTrafficEntityIndex. ARTIST calls this address from exactly two sites, both on the traffic-owner arm after GetTrafficOutputInterface: BrnSound::Logic::Collision::MapEntityIdToMaterial at 0x826A0D40, whose body equals ours word for word outside its relocation fields where ours calls GetTrafficEntityIndex, and CollisionStateManager::FindEntity at 0x826A0484, where ours calls the same accessor. The 108-byte body itself is not byte-matched (ours is 96 bytes)."
+    },
     "rw::audio::core::Gain::`vector deleting destructor'": {
       "x360_address": "0x82BA1710",
       "symbol": "rw::audio::core::Gain::`scalar deleting destructor'",
