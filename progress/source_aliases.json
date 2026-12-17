@@ -30761,6 +30761,13 @@
     }
   },
   "identified_functions": {
+    "0x82694FD0": {
+      "exported_name": "sub_82694FD0",
+      "symbol": "BrnSound::Module::Io::RootInputBuffer::GetWorldLoadInterface",
+      "size": 168,
+      "tu": "src/GameSource/Sound/Module/BrnRootSoundModuleIO.cpp",
+      "evidence": "ARTIST 0x82694FD0 is an unnamed 168-byte pdata extent (ledger name sub_82694FD0). DecFIGS BrnRootSoundModuleIo.h:508 declares RootInputBuffer::GetWorldLoadInterface() const, and the DWARF body places its CgsDev::StrStream lStrStream at BrnRootSoundModuleIo.h:502. The extent tests IsBufferLockedForReading, streams \"Not locked for reading\\n\" (0x820062AC) with \"..\\\\..\\\\..\\\\GameSource\\\\Sound/Module/BrnRootSoundModuleIo.h\" (0x820370E0) at line 503 (li 0x1F7, assert site 0x82694FF0), and returns this+offset of mWorldLoadInterface. The out-of-line RootInputBuffer::GetWorldLoadInterface compiled from src/GameSource/Sound/Module/BrnRootSoundModuleIO.cpp equals all 168 bytes outside its relocation fields in both BrnRootSoundModuleIO.obj and the BrnSoundUnity COMDAT; the sibling GetUpdateInfo, same shape, differs at byte 132 (assert line and member offset). Its only ARTIST caller, BrnSound::Logic::World::SoundWorldScene::Update, calls it at 0x826E64B8 right after the inlined GetBrnInputStructure, where DWARF's Update lists GetWorldLoadInterface and ours calls RootInputBuffer::GetWorldLoadInterface."
+    },
     "0x826C6D40": {
       "exported_name": null,
       "symbol": "CgsSound::Playback::ContentLoader<CgsResource::AlignedBinaryFileResource>::StartResourceModuleLoading",
