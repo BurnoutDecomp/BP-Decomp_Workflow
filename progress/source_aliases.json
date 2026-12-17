@@ -27612,6 +27612,34 @@
       "x360_address": "0x8228E1D8",
       "name_evidence": true,
       "evidence": "ARTIST Im3dSkidsRenderer::Construct @0x82295150 targets 0x8228E1D8 at 0x82295198. Its explicitly typed DecFIGS call names ImRenderer<BrnGraphics::SkidVertex>::Construct. The target fills the vertex format with words 0x2A23B9 and 0x1A23A6 at offsets 0 and 12 of that vertex. The native provider is the typed explicit instantiation in BrnSkidVertex.cpp."
+    },
+    "BrnTraffic::BrnTrafficIO::OutputBuffer_PostScene::": {
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostScene::GetTrafficAIInterface",
+      "x360_address": "0x827111C0",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:256 declares the mutable overload. In ARTIST, ConvertSceneResultsToTrafficDataForAI calls at 0x827286E8 to fill the TrafficAIInterface. The extent at 0x827111C0 tests the writing lock, streams at BrnTrafficEntityModuleIO.h:260 and returns this+0x4020. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "BrnTraff": {
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PrePhysics::GetOverlapPairsQueue",
+      "x360_address": "0x82711268",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:280 declares the const overload. In ARTIST, BuildPotentialCollisionList calls at 0x8274B40C and 0x8274B424 to read overlap records. The extent at 0x82711268 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:284 and returns this+0x28020. The native unity and standalone objects match the full 168-byte extent, including the assert."
+    },
+    "BrnTraffic::BrnTraffi": {
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetDeformationOutputInterfaceForEntityModules",
+      "x360_address": "0x827118F8",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO_InputBuffer_Getters.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:361 declares the const overload. In ARTIST, PostPhysicsUpdate passes the returned pointer from 0x8274E898 and 0x8274EA70 onward to the deformation readers. The extent at 0x827118F8 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:365 and returns this+0x151B0. The native unity and standalone objects match the full 168-byte extent, including the assert."
+    },
+    "BrnTraffic::BrnTr": {
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetTrafficTypeResponseQueue",
+      "x360_address": "0x82711EE0",
+      "file": "GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "byte_match": true,
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:406 declares the mutable overload. In ARTIST, PostPhysicsUpdate calls at 0x8274EEB4 to fill a TrafficTypeResponse queue. The extent at 0x82711EE0 tests the writing lock, streams at BrnTrafficEntityModuleIO.h:413 and returns this+0xCAAC0. The native unity and standalone objects match the full 168-byte extent, including the assert."
     }
   },
   "sdk_entry_groups": {
@@ -46880,15 +46908,6 @@
       "caller": "0x8285EE68",
       "evidence": "The Apt host-callback AptCallbackRender::SetColourTransform (DWARF CgsAptRender.cpp:409, AptCallbackRender namespace list; the _compile entry lists lpAptRenderHandler :413, VecFloat KF_ONE_OVER_255 :429, Vector4::Set x2 and operator*= x2). It compares exact by address in the gui tree (cmpaddr.py 100.0, calls_wrong 0, data_wrong 0). ARTIST 0x82851CB8 makes the two streamed asserts at CgsAptRender.cpp lines 411 / 414 ('Invalid pointer to AptColourTransform in AptCallbackRender::SetColourTransform', 'Invalid pointer to apt render handler in AptCallbackRender::SetColourTransform'), sets the transform's colour rows from the CXForm's translate and scale floats in (R, G, B, A) order and scales both by 1/255 (0x82010C1C). It is installed into the Apt host-function table by AptAux::ConstructApt 0x8285EE68 (lis r25 at 0x8285EEC0, addi r10,r25,0x1cb8 at 0x8285F058); the sibling callbacks SetBackgroundColour 0x8284AF78, GetStageWidth 0x82851E50 and GetStageHeight 0x82854388 are named and exact."
     },
-    "0x82676640": {
-      "exported_name": null,
-      "symbol": "BrnStreetData::ChallengeData::CompareScores",
-      "size": 0,
-      "tu": "src/SharedClasses/StreetData/BrnChallengeData.cpp",
-      "caller": "BrnGameState::ScoringSystem::GetHighestLobbyRoadRuleScore",
-      "call_site": "0x8232B3B0",
-      "evidence": "DecFIGS BrnChallengeData.h:123 / BrnChallengeData.cpp:7 declares the static int32_t ChallengeData::CompareScores(ScoreType, int32_t, int32_t). ARTIST 0x82676640 is its 36-byte per-score-type dispatcher (the type indexes the pointer table at 0x820A765C, the two scores shift down into r3 / r4, bctr). Our BrnChallengeData.cpp body compares exact against it as a 36 B body (compare() with the explicit size: exact, 100.0, first_diff none). GetHighestLobbyRoadRuleScore 0x8232B280 calls it at 0x8232B3B0 with (type, candidate score, best score), the same arguments as DWARF's signature."
-    },
     "0x8231E340": {
       "exported_name": "sub_8231E340",
       "symbol": "BrnGameState::ScoringSystem::AddPlayer",
@@ -48970,6 +48989,182 @@
       "size": 164,
       "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
       "evidence": "ARTIST CgsGui::ViewModule::Update branches at 0x8286074C to 0x8284EF98, passing its const input buffer and forwarding the returned pointer to ProcessIncomingViewEvents at 0x8286075C. The callee checks the read lock, streams Not locked for reading at 0x8284EFFC with the CgsGuiViewModuleIO.h:172 path at 0x8284F024, and returns the view-state queue at this+4. DecFIGS CgsGuiViewModuleIO.h declares the const queue-pointer overload, and _compile/CgsGuiUnity.cpp:10863-10867 ties it to the line-172 StrStream. The writable sibling 0x824F7AB8 has its own write-lock assertion and is already named. The CgsGuiUnity COFF body for ?GetViewStateQueue@InputBuffer@ViewIO@CgsGui@@QBAPBV?$GuiEventQueueBase@$0BAAAA@$0BA@@3@XZ is exact at 164 bytes with six verified calls and two matching strings in scratch/bmFull16/hud4/view_address.log."
+    },
+    "0x82682EB8": {
+      "symbol": "Attrib::Gen::crashbin::mCollisionsSmall",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": null,
+      "evidence": "The Attrib::Private::GetLength export's incoming code xref names Attrib::Gen::crashbin::mCollisionsSmall. The branch at 0x82682ED8 independently confirms that caller start and identity. The indexed accessor reads the crashbin array header at layout+0x48, returns the indexed 32-bit element at layout+0x50, and requests four fallback bytes from DefaultDataArea when the index is outside the array. The qualified xrefs distinguish this generated accessor from the similarly laid-out propscrashbin member. Attrib::Private::GetLength resolves to 0x82803558 at the ARTIST branch at 0x82682ED8 and to 0x822CB7A0 at the linked branch at 0x8274E2F0. Attrib::DefaultDataArea resolves to 0x821F0048 at the ARTIST branch at 0x82682EF8 and to 0x82314190 at the linked branch at 0x8274E310. The complete 92-byte COFF comparison is exact."
+    },
+    "0x82B44E80": {
+      "symbol": "Nicotine::IDynamicMixer::`scalar deleting destructor'",
+      "size": 80,
+      "tu": "src/SDKs/EATech/include/Nicotine/IDynamicMixer.cpp",
+      "exported_name": null,
+      "evidence": "The Nicotine::IDynamicMixer::~IDynamicMixer export's incoming code xref names Nicotine::IDynamicMixer::`scalar deleting destructor'. The branch at 0x82B44E9C independently confirms that caller start and identity. The wrapper calls the same-class destructor and tests the low bit of its original r4 flags before invoking operator delete, then returns this. The scalar and vector deleting names resolve to one native linked address. Nicotine::IDynamicMixer::~IDynamicMixer resolves to 0x82B44DD0 at the ARTIST branch at 0x82B44E9C and to 0x828BDDC8 at the linked branch at 0x828BDE9C. operator delete resolves to 0x82C08FB0 at the ARTIST branch at 0x82B44EB0 and to 0x829B8380 at the linked branch at 0x828BDEB0. The complete 80-byte COFF comparison is exact."
+    },
+    "0x826DEEC8": {
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<int> >",
+      "size": 196,
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The direct call in SoundLogicModule::ProcessCameraFlags at 0x826ED5B0 and linked 0x82795CEC passes mMessageQueue from this+0x2C74, the stack message from r1+0x50, and event type 4 in r5. Both build the same online rival sweep message with destination effect 3 and a signed 32-bit payload of 9, given by static_cast<s32>(9) in the source. Its implementation passes 0x14 serialized bytes to the named non-template AddEvent. The assertion has the same line 688, path, and message. CgsDev::StrStreamBase::`vftable' at 0x82000D00 and linked 0x82000D20 is also read by CgsDev::StrStream::StrStream at 0x821F016C and 0x821B00E4. CgsDev::Assert::giMessageBufferSize at 0x82F32264 and linked 0x82BD2C80 is also read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF548 and 0x821B01D8. CgsDev::Assert::gpcMessageBuffer at 0x82F32260 and linked 0x82BD2C7C is also read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and 0x821B01E0. CgsDev::StrStream::`vftable' at 0x82000D08 and linked 0x82000D38 is also read by CgsDev::StrStream::StrStream at 0x821F0190 and 0x821B0108. All 196 bytes agree after resolving the independently witnessed COFF symbols and linked operands."
+    },
+    "0x82C62908": {
+      "symbol": "BrnSound::Vehicles::Wheels::`anonymous namespace'::`dynamic initializer for 'KU_SURFACE_LIST_COLLECTION''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": "sub_82C62908",
+      "object_local": true,
+      "crt_slot": "0x82CD1F7C",
+      "evidence": "ARTIST CRT slot 0x82CD1F7C and linked slot 0x82BD1AF4 select the two 48-byte initializers. Both call Attrib::StringToKey on '340654' and write the resulting 64-bit key to the same relocation-bound storage read by RoadnoiseEffect::Attach. The qualified RoadnoiseEffect EffectObject vtable at 0x820B5CE4 and linked 0x820FB544 places Attach in slot +0x14, with the qualified destructor, controller, update, and detach slots independently establishing the class. Attach loads the 64-bit collection key at 0x826F49A4 from 0x82FFBDA0 and at linked 0x8279C5D8 from 0x830BCC10. Both call FindCollectionWithDefault and pass its result to Change on the instance at this+0x278. This use distinguishes the exact Roadnoise initializer from the other '340654' thunks."
+    },
+    "0x826F4988": {
+      "symbol": "BrnSound::Vehicles::Wheels::RoadnoiseEffect::Attach",
+      "size": 668,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": null,
+      "evidence": "The qualified RoadnoiseEffect EffectObject vtable at 0x820B5CE4 and linked 0x820FB544 places Attach in slot +0x14, with the qualified destructor, controller, update, and detach slots independently establishing the class. Attach loads the 64-bit collection key at 0x826F49A4 from 0x82FFBDA0 and at linked 0x8279C5D8 from 0x830BCC10. Both call FindCollectionWithDefault and pass its result to Change on the instance at this+0x278. Supporting identity only. ARTIST Attach is 668 bytes and the linked body is 428 bytes."
+    },
+    "0x826DE568": {
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnGameState::GameStateModuleIO::RoadRagePlayerDamageAction> >",
+      "size": 196,
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The jump table at 0x826ECB74 indexes action 205 through 0x826ECD48 to 0x826ECFD0. That case copies the eight-byte RoadRagePlayerDamageAction at message+0x10, passes message ID 20 in r5, and calls this function at 0x826ED004. The caller export's code xref names the RoadRagePlayerDamageAction template, and DecFIGS CgsVariableEventQueue.h:6076 names the complete specialization. The privately rebuilt BrnSoundUnity directly references the restored typed instance through PostSoundMessage and its 196 bytes, including relocation types and targets, agree with the previously linked body at 0x8277B340. CgsDev::StrStreamBase::`vftable' at 0x82000D00 and pinned 0x82000D20 is independently read by CgsDev::StrStream::StrStream at 0x821F016C and 0x821B00E4. CgsDev::Assert::giMessageBufferSize at 0x82F32264 and pinned 0x82BD2C80 is independently read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF548 and 0x821B01D8. CgsDev::Assert::gpcMessageBuffer at 0x82F32260 and pinned 0x82BD2C7C is independently read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and 0x821B01E0. CgsDev::StrStream::`vftable' at 0x82000D08 and pinned 0x82000D38 is independently read by CgsDev::StrStream::StrStream at 0x821F0190 and 0x821B0108. Exactness is verified against the rebuilt typed COFF. Its new linked VA awaits the full native link."
+    },
+    "0x82C65998": {
+      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerPitch''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": "sub_82C65998",
+      "crt_slot": "0x82CD226C",
+      "object_local": true,
+      "evidence": "ARTIST slot 0x82CD226C records this initializer, and linked CRT slot 0x82BD1C38 records CgsSound::Playback::`dynamic initializer for 'skSplicerPitch''. The call hashes the exact literal '~SplicerPlayerVoice::Pitch~' from 0x820B96CC and linked 0x820557C8 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerPitch at 0x830082D0 and linked 0x830C0E20. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9DB0 and linked 0x82786608. The complete 48-byte COFF body matches after resolving those operands."
+    },
+    "0x82C659C8": {
+      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerAzimuth''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": "sub_82C659C8",
+      "crt_slot": "0x82CD2270",
+      "object_local": true,
+      "evidence": "ARTIST slot 0x82CD2270 records this initializer, and linked CRT slot 0x82BD1C3C records CgsSound::Playback::`dynamic initializer for 'skSplicerAzimuth''. The call hashes the exact literal '~SplicerPlayerVoice::Azimuth~' from 0x820B96AC and linked 0x820557A8 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerAzimuth at 0x83008090 and linked 0x830BCC00. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9DA4 and linked 0x827865FC. The complete 48-byte COFF body matches after resolving those operands."
+    },
+    "0x82C659F8": {
+      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerSpread''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "exported_name": "sub_82C659F8",
+      "crt_slot": "0x82CD2274",
+      "object_local": true,
+      "evidence": "ARTIST slot 0x82CD2274 records this initializer, and linked CRT slot 0x82BD1C40 records CgsSound::Playback::`dynamic initializer for 'skSplicerSpread''. The call hashes the exact literal '~SplicerPlayerVoice::Spread~' from 0x820B968C and linked 0x82055788 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerSpread at 0x82FFBD80 and linked 0x830BED18. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9D98 and linked 0x827865F0. The complete 48-byte COFF body matches after resolving those operands."
+    },
+    "0x826CF040": {
+      "symbol": "BrnSound::Vehicles::Engines::TurboEffect::TurboEffect",
+      "size": 164,
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The BrnSound::Vehicles::Engines::TurboEffect::`vftable' assignment binds ARTIST table 0x820B3D90 and linked table 0x820FB414. All 2 slots resolve to their named or identical folded bodies. The BrnSound::Vehicles::Engines::TurboEffect::`vftable' assignment binds ARTIST table 0x820B3D5C and linked table 0x820FB3E0. All 13 slots resolve to their named or identical folded bodies. The CgsSound::Logic::EffectObject::`vftable' assignment binds ARTIST table 0x820AE954 and linked table 0x820F45F4. All 13 slots resolve to their named or identical folded bodies. The same stores at +0 and +4 write the qualified vtables. Both bodies create VoiceWrapper at this+0x38, then return this. Supporting identity only. The 164-byte ARTIST ctor differs from the 192-byte linked ctor by the extra f31 save and restore and extra member writes through this+0x90..+0xA0 in the linked version."
+    },
+    "0x826E45B8": {
+      "symbol": "BrnSound::Vehicles::Engines::TurboEffect::CreateObject",
+      "size": 92,
+      "exported_name": null,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The TurboEffect class descriptor uses the same object ID 0x100b0 at 0x82F2F648 and 0x82E2F8C8. Its CreateObject slot at +0xC binds this body in both images. BrnSound::Vehicles::Engines::TurboEffect::GetTypeInfo independently reads the same descriptor at 0x82685314 and linked 0x82736C44. Branch 0x826E45E4 selects CgsSound::MemBase::operator new at 0x826AB5C8, linked at 0x82746778. Branch 0x826E45F0 selects BrnSound::Vehicles::Engines::TurboEffect::TurboEffect at 0x826CF040, linked at 0x8278C2D8. The independently typed constructor at 0x826CF040 and 0x8278C2D8 identifies the final relocation. All 92 factory bytes in the relocation-aware COFF comparison are exact."
+    },
+    "0x82680418": {
+      "symbol": "rw::audio::core::PlugIn::`scalar deleting destructor'",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact rw::audio::core::GinsuPlayer::`scalar deleting destructor' at 0x826AA950 and linked 0x8275B598 select rw::audio::core::PlugIn::`vftable' at 0x820AA810 and 0x820F054C. The +0xC COFF pointer slot binds rw::audio::core::PlugIn::`scalar deleting destructor' at 0x82680418 and linked 0x82733260. The rw::audio::core::PlugIn::`vftable' assignment binds ARTIST table 0x820AA810 and linked table 0x820F054C. All 4 slots resolve to their named or identical folded bodies. Branch 0x82680444 selects operator delete at 0x82C08FB0, linked at 0x829B8380. The complete 72-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x826AF6B0": {
+      "symbol": "BrnSound::Logic::BrnEffectControl::CreateObject",
+      "size": 320,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::BrnEffectControl::GetTypeInfo at 0x82682C0C and linked 0x82733A9C select BrnSound::Logic::BrnEffectControl::sTypeInfo at 0x82F2E80C and 0x82E2EEDC. The +0xC COFF pointer slot binds BrnSound::Logic::BrnEffectControl::CreateObject at 0x826AF6B0 and linked 0x82763070. The BrnEffectControl class descriptor uses the same object ID 0xffffffff at 0x82F2E80C and 0x82E2EEDC. Its CreateObject slot at +0xC binds this body in both images. BrnSound::Logic::BrnEffectControl::GetTypeInfo independently reads the same descriptor at 0x82682C0C and linked 0x82733A9C. Branch 0x826AF6D8 selects CgsSound::MemBase::operator new at 0x826AB5C8, linked at 0x82746778. The CgsSound::Logic::EffectControl::`vftable' assignment binds ARTIST table 0x820AE920 and linked table 0x820F46A4. All 13 slots resolve to their named or identical folded bodies. Both images read literal 00000000 at 0x82001CC0 and linked 0x82003000. The BrnSound::Logic::BrnEffectControl::`vftable' table at 0x820AEA6C and linked 0x820F470C is independently materialized with the same typed relocation by BrnSound::Vehicles::Engines::PhysicsControl::~PhysicsControl at 0x82698F80, linked 0x8274B9F0 and BrnSound::Vehicles::Engines::ShiftControl::~ShiftControl at 0x826AF1C0, linked 0x8274C6D8. The BrnSound::Logic::BrnEffectControl::`vftable' assignment binds ARTIST table 0x820AEA38 and linked table 0x820F46D8. All 13 slots resolve to their named or identical folded bodies. Branch 0x826AF75C selects CgsSound::MemBase::operator new at 0x826AB5C8, linked at 0x82746778. The complete 320-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x826CB3A0": {
+      "symbol": "BrnSound::Logic::Traffic::TrafficControl::CreateObject",
+      "size": 320,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The exact BrnSound::Logic::Traffic::TrafficControl::GetTypeInfo at 0x8268431C and linked 0x8273594C select BrnSound::Logic::Traffic::TrafficControl::sTypeInfo at 0x82F2E910 and 0x82E2EFE0. The +0xC COFF pointer slot binds BrnSound::Logic::Traffic::TrafficControl::CreateObject at 0x826CB3A0 and linked 0x827658E0. The TrafficControl class descriptor uses the same object ID 0x30000 at 0x82F2E910 and 0x82E2EFE0. Its CreateObject slot at +0xC binds this body in both images. BrnSound::Logic::Traffic::TrafficControl::GetTypeInfo independently reads the same descriptor at 0x8268431C and linked 0x8273594C. Branch 0x826CB3C8 selects CgsSound::MemBase::operator new at 0x826AB5C8, linked at 0x82746778. The CgsSound::Logic::EffectControl::`vftable' assignment binds ARTIST table 0x820AE920 and linked table 0x820F46A4. All 13 slots resolve to their named or identical folded bodies. Both images read literal 00000000 at 0x82001CC0 and linked 0x82003000. The BrnSound::Logic::Traffic::TrafficControl::`vftable' IResourceRequester table at 0x820B18E4 and linked 0x820F78D8 has exactly the same two target words in each image as the separately located BrnEffectControl secondary table. The BrnSound::Logic::Traffic::TrafficControl::`vftable' assignment binds ARTIST table 0x820B18B0 and linked table 0x820F78A4. All 13 slots resolve to their named or identical folded bodies. Branch 0x826CB44C selects CgsSound::MemBase::operator new at 0x826AB5C8, linked at 0x82746778. The complete 320-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x827DE3C0": {
+      "symbol": "BrnNetwork::BrnServerInterfaceTelemetry::`scalar deleting destructor'",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnNetworkUnity.cpp",
+      "evidence": "The exact BrnNetwork::BrnServerInterfaceBase::BrnServerInterfaceBase at 0x827E16E0 and linked 0x826656A8 select BrnNetwork::BrnServerInterfaceTelemetry::`vftable' at 0x820CF588 and 0x820D1D98. The +0x4 COFF pointer slot binds BrnNetwork::BrnServerInterfaceTelemetry::`scalar deleting destructor' at 0x827DE3C0 and linked 0x8265FA98. The CgsNetwork::ServerInterfaceComponent::`vftable' assignment binds ARTIST table 0x820CDBF8 and linked table 0x82049E2C. All 5 slots resolve to their named or identical folded bodies. Branch 0x827DE3EC selects operator delete at 0x82C08FB0, linked at 0x829B8380. The complete 72-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x82B542F8": {
+      "symbol": "RealmcCore::IMessageProcessor::`scalar deleting destructor'",
+      "size": 68,
+      "tu": "src/SDKs/Realmc/RealmcCoreUnity.cpp",
+      "evidence": "The exact RealmcCore::MessageFilter::~MessageFilter at 0x82C45FA0 and linked 0x828E5D68 select RealmcCore::IMessageProcessor::`vftable' at 0x82148660 and 0x82123BA0. The +0x0 COFF pointer slot binds RealmcCore::IMessageProcessor::`scalar deleting destructor' at 0x82B542F8 and linked 0x828E5510. The RealmcCore::IMessageProcessor::`vftable' assignment binds ARTIST table 0x82148660 and linked table 0x82123BA0. All 22 slots resolve to their named or identical folded bodies. Branch 0x82B54320 selects operator delete at 0x82C08FB0, linked at 0x829B8380. The complete 68-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x82BA1878": {
+      "symbol": "rw::audio::core::HighShelfIir2::`scalar deleting destructor'",
+      "size": 68,
+      "tu": "vendor/renderware/src/rw/audio/core/HighShelfIir2.cpp",
+      "evidence": "The exact ??$Initialize@VHighShelfIir2@core@audio@rw@@@PlugIn@core@audio@rw@@KAXPAVHighShelfIir2@123@I@Z at 0x82BA13DC and linked 0x8296C51C select rw::audio::core::HighShelfIir2::`vftable' at 0x8217F424 and 0x82131AB0. The +0xC COFF pointer slot binds rw::audio::core::HighShelfIir2::`scalar deleting destructor' at 0x82BA1878 and linked 0x8296C4B0. The rw::audio::core::PlugIn::`vftable' table at 0x820AA810 and linked 0x820F054C is independently materialized with the same typed relocation by rw::audio::core::GinsuPlayer::`scalar deleting destructor' at 0x826AA950, linked 0x8275B598 and rw::audio::core::SndPlayer1_CgsStreamMod::`scalar deleting destructor' at 0x826AA9AC, linked 0x8275B734. Branch 0x82BA18A0 selects operator delete at 0x82C08FB0, linked at 0x829B8380. The complete 68-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "exported_name": null
+    },
+    "0x82711658": {
+      "exported_name": "sub_82711658",
+      "symbol": "BrnTraffic::BrnTrafficIO::InputBuffer_PostPhysics::GetSceneResultQueue",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO_InputBuffer_Getters.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:349 declares the const overload. In ARTIST, ProcessNearbyTrafficSceneQueryResults calls at 0x82726D2C to walk the scene result events. The extent at 0x82711658 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:353 and returns this+0x6C20. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x82711AF0": {
+      "exported_name": "sub_82711AF0",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetNetworkInterface",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:391 declares the mutable overload. In ARTIST, GenerateNetworkUpdateEvents obtains the output at 0x82728998, 0x82728A2C, 0x82728A90 and 0x82728AE4 to write the active-hull table, divergence byte, hull broadcast and data hash. The extent at 0x82711AF0 tests the writing lock, streams at BrnTrafficEntityModuleIO.h:395 and returns this+0xDA0. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x82711C40": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetTrafficDirectorOutputInterface",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:397 declares the mutable overload. In ARTIST, ProcessNearbyTrafficSceneQueryResults calls at 0x827271B8 to write the traffic director output array. The extent at 0x82711C40 tests the writing lock, streams at BrnTrafficEntityModuleIO.h:401 and returns this+0x1840. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x82711E38": {
+      "exported_name": "sub_82711E38",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetSceneInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:403 declares the mutable overload. In ARTIST, GenerateSceneUpdateEvents calls at 0x8273B5BC to enqueue the traffic scene updates. The extent at 0x82711E38 tests the writing lock, streams at BrnTrafficEntityModuleIO.h:410 and returns this+0x2C70. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x8279FD58": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PreScene::GetSceneInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:182 declares the const overload. In ARTIST, WorldModule::BridgeEntityModulesToSceneModule_PreScene calls at 0x827AB574 before passing the traffic scene input to the scene module. The extent at 0x8279FD58 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:186 and returns this+0x10. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x827A0C20": {
+      "exported_name": "sub_827A0C20",
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetSceneInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:402 declares the const overload. In ARTIST, WorldModule::BridgeEntityModulesToScene_PostPhysics calls at 0x827AB6C4 to read the scene input from the traffic output. The extent at 0x827A0C20 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:409 and returns this+0x2C70. The native unity and standalone objects match the full 164-byte extent, including the assert."
+    },
+    "0x827A0D70": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::BrnTrafficIO::OutputBuffer_PostPhysics::GetResourceRequestInterface",
+      "size": 168,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModuleIO.cpp",
+      "evidence": "DecFIGS BrnTrafficEntityModuleIO.h:408 declares the const overload. In ARTIST, WorldModule::BridgeEntityModulesToOutput_PostPhysics calls at 0x827AEFAC to append traffic resource requests to the outgoing world buffer. The extent at 0x827A0D70 tests the reading lock, streams at BrnTrafficEntityModuleIO.h:415 and returns this+0xCACD0. The native unity and standalone objects match the full 168-byte extent, including the assert."
     }
   },
   "native_leaf_functions": {
@@ -54220,6 +54415,183 @@
       "caller": "0x827E5358",
       "call_site": "0x827E53C8",
       "evidence": "The exact WorldEntityModule constructor at 0x827E5358 calls this constructor at 0x827E53C8. The 80-byte body initializes the graphic-streamer base and installs its vtable from operand 0x827E3EF0 at 0x820D0F20. The pinned 25ea260ef5fa PE/map place the constructor at 0x828556A0 and its table at 0x82110A90. The table has eight slots with the same named or exact folded targets, including the separately verified QueryUnload at slot +4 and the matching return-zero delegate. The isolated World unity constructor matches its whole extent."
+    },
+    "0x82B4C6A0": {
+      "symbol": "NFSMixMapState::NFSMixMapState",
+      "size": 16,
+      "tu": "src/SDKs/EATech/include/NFSMix/NFSMixMapState.cpp",
+      "caller": "0x82B48AF8",
+      "call_site": "0x82B48C54",
+      "evidence": "NFSMixMap::AllocateMixerMemory calls the leaf at 0x82B48C54 and linked 0x828B992C. Both allocation loops advance by 0x60 and read the map state count at +0xA8. The source constructs NFSMixMapState at each placement address. Both callees install the class vtable at this+0, with qualified deleting destructor and Initialize targets confirming the two slots at ARTIST 0x821483EC and linked 0x82119970. The full 16-byte linked COFF body matches. The terminating blr is followed by the independently identified NFSMixMapState::Initialize at 0x82B4C6B0."
+    },
+    "0x8287E4B0": {
+      "symbol": "CgsNetwork::VoIPManager::SetVoipVolume",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "caller": "0x82571610",
+      "call_site": "0x82572CF8",
+      "evidence": "BrnNetwork::StateManager::ProcessNetworkEvents calls the leaf at 0x82572CF8 and linked 0x8264A9D0. Both branches pass the VoIPManager at network manager +0x366C and scale the event value by ten. Both implementations cache the volume at this+0x268 and tail-branch to VoipControl with the selector 'plvl' if mpVoiceRef is present. The full 40-byte linked COFF body matches. The terminating blr is followed by the independently identified CgsNetwork::VoIPManager::GetRegisteredTalker at 0x8287E4D8."
+    },
+    "0x827E8E50": {
+      "symbol": "ShaderConstantTable::ResetShadowingForDispatch",
+      "size": 88,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "caller": "0x823F5898",
+      "call_site": "0x823F5E1C",
+      "evidence": "ARTIST's BrnRendererModule::ConvertObjectsToMeshes export names the code xref ShaderConstantTable::ResetShadowingForDispatch. Its PPC branch at 0x823F5E1C and the linked caller's relocation at 0x824FB744 bind the same qualified helper. The callee tests the count at this+0x578 and clears both shadow arrays at this+4 and this+0x3E8. The CgsShaderConstantTable.cpp definition and shader dispatch caller own those fields.  The complete 88-byte comparison is exact, with a disjoint terminal extent."
+    },
+    "0x82817700": {
+      "symbol": "CgsDev::Log::LogCombined::RemoveAllStreams",
+      "size": 24,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "caller": "0x826893B0",
+      "call_site": "0x8268949C",
+      "evidence": "ARTIST's BrnSound::Debug::DebugComponent::InstallConsole export names the code xref CgsDev::Log::LogCombined::RemoveAllStreams. Its PPC branch at 0x8268949C and the linked caller's relocation at 0x8273CAF0 bind the same qualified helper. The six-word body clears all four LogCombined stream pointers at this+8 through this+0x14. InstallConsole supplies the LogCombined instance.  The complete 24-byte comparison is exact, with a disjoint terminal extent."
+    },
+    "0x82757758": {
+      "symbol": "BrnTraffic::TrafficJobStub::Construct",
+      "size": 16,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "caller": "0x82740220",
+      "call_site": "0x827407BC",
+      "evidence": "ARTIST's BrnTraffic::TrafficEntityModule::Construct export names the code xref BrnTraffic::TrafficJobStub::Construct. Its PPC branch at 0x827407BC and the linked caller's relocation at 0x827BC028 bind the same qualified helper. The four-word body clears the job stub's first byte and its +0x548 word, matching the TrafficJobStub construction in BrnTrafficJob.cpp.  The complete 16-byte comparison is exact, with a disjoint terminal extent."
+    },
+    "0x82B60810": {
+      "symbol": "renderengine::IndexBuffer::Unlock",
+      "size": 4,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/indexbuffer.cpp",
+      "caller": "0x824076D8",
+      "call_site": "0x82407FB0",
+      "evidence": "ARTIST's BrnSkyDomeManager::CreateGeometry export names the code xref renderengine::IndexBuffer::Unlock. Its PPC branch at 0x82407FB0 and the linked caller's relocation at 0x82505C04 bind the same qualified helper. The single instruction is a tail branch to the independently named D3DIndexBuffer_Unlock, which is also the only call in the RenderEngineClub IndexBuffer::Unlock definition. That branch resolves to 0x829420C0 and linked 0x8298F168. The complete 4-byte comparison is exact, with a disjoint terminal extent."
+    },
+    "0x82C6ACD0": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kNegativeX''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29C4",
+      "evidence": "ARTIST CRT slot 0x82CD29C4 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x54 binds BrnGraphics::`dynamic initializer for 'kNegativeX''. It writes kNegativeX at 0x8300EA50 using the floating-point literal 0xBF800000 at 0x820037C8 and the floating-point literal 0x00000000 at 0x82001CC0. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 64 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6AD10": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kPositiveY''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29C8",
+      "evidence": "ARTIST CRT slot 0x82CD29C8 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x58 binds BrnGraphics::`dynamic initializer for 'kPositiveY''. It writes kPositiveY at 0x8300F3F0 using the floating-point literal 0x00000000 at 0x82001CC0 and the floating-point literal 0x3F800000 at 0x82001C98. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 64 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6AD50": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kNegativeZ''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29CC",
+      "evidence": "ARTIST CRT slot 0x82CD29CC records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x5C binds BrnGraphics::`dynamic initializer for 'kNegativeZ''. It writes kNegativeZ at 0x8300F430 using the floating-point literal 0x00000000 at 0x82001CC0 and the floating-point literal 0xBF800000 at 0x820037C8. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 64 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6AD90": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kPositiveX''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29D0",
+      "evidence": "ARTIST CRT slot 0x82CD29D0 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x60 binds BrnGraphics::`dynamic initializer for 'kPositiveX''. It writes kPositiveX at 0x8300E200 using the exact sign inversion of kNegativeX at 0x8300EA50. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 40 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6ADB8": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kNegativeY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29D4",
+      "evidence": "ARTIST CRT slot 0x82CD29D4 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x64 binds BrnGraphics::`dynamic initializer for 'kNegativeY''. It writes kNegativeY at 0x8300F400 using the exact sign inversion of kPositiveY at 0x8300F3F0. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 40 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6ADE0": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kPositiveZ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29D8",
+      "evidence": "ARTIST CRT slot 0x82CD29D8 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x68 binds BrnGraphics::`dynamic initializer for 'kPositiveZ''. It writes kPositiveZ at 0x8300F4B0 using the exact sign inversion of kNegativeZ at 0x8300F430. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 40 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6AE08": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kZero''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29DC",
+      "evidence": "ARTIST CRT slot 0x82CD29DC records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x6C binds BrnGraphics::`dynamic initializer for 'kZero''. It writes kZero at 0x8300EA40 using the floating-point literal 0x00000000 at 0x82001CC0. The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 56 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82C6AE40": {
+      "symbol": "BrnGraphics::`dynamic initializer for 'kaEnvMapViewMatrices''",
+      "size": 284,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD29E0",
+      "evidence": "ARTIST CRT slot 0x82CD29E0 records this initializer. The rebuilt BrnWorldUnity .CRT$XCU relocation at offset 0x70 binds BrnGraphics::`dynamic initializer for 'kaEnvMapViewMatrices''. It writes kaEnvMapViewMatrices at 0x8300F660 using all seven typed vector inputs via kPositiveZ at 0x82C6AE48 (0x8300F4B0), kPositiveY at 0x82C6AE4C (0x8300F3F0), kNegativeX at 0x82C6AE70 (0x8300EA50), kZero at 0x82C6AE84 (0x8300EA40), kNegativeZ at 0x82C6AE98 (0x8300F430), kPositiveX at 0x82C6AEB4 (0x8300E200), kNegativeY at 0x82C6AEE0 (0x8300F400). The matrix initializer consumes these same vector slots and writes the six 64-byte EnvironmentMap face matrices. The exact EnvironmentMap::Update reads that typed array at 0x827B428C, with its COFF relocation resolving to kaEnvMapViewMatrices. All 284 bytes compare exact in the rebuilt typed COFF. Its linked VA awaits the full native link."
+    },
+    "0x82676640": {
+      "symbol": "BrnStreetData::ChallengeData::CompareScores",
+      "size": 36,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "caller": "0x8232B280",
+      "call_site": "0x8232B3B0",
+      "evidence": "DecFIGS BrnChallengeData.h:123 declares the typed static CompareScores method. ARTIST GetHighestLobbyRoadRuleScore at 0x8232B280 calls it at 0x8232B3B0. The corresponding native caller at 0x82461C20 selects this same provider at 0x82461D50, linked at 0x8272AA40. The four argument instructions and return comparison around that branch agree in the two images. ARTIST indexes the score-type comparison table at 0x820A765C at the tail dispatch, and native COFF operand 0x8272AA4C selects gapComparisonFunctions at 0x82E2E2BC. Both function pointer slots are checked separately with their ScoreType semantics. The 36-byte ARTIST and COFF dispatch ends at bctr before the zero alignment word."
+    },
+    "0x82674CF8": {
+      "symbol": "BrnStreetData::`anonymous namespace'::CompareTimeScores",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "function_table_slots": [
+        "0x820A765C"
+      ],
+      "evidence": "BrnChallengeData.cpp defines gapComparisonFunctions indexed by ScoreType. Its E_SCORE_TYPE_TIME comparator is stored at ARTIST slot 0x820A765C and linked slot 0x82E2E2BC, whose COFF relocation selects ?CompareTimeScores@?A0xad1d9068@BrnStreetData@@YAHHH@Z. CompareScores loads these exact tables at 0x8267664C and linked 0x8272AA4C. Ranks lower nonzero times first and gives zero the explicit winning case. The whole 56-byte ARTIST and COFF bodies compare exact at 0x82674CF8 and 0x8272A9E8. The named dispatcher establishes the live table use, independently of the adjacent entries. See BrnChallengeData.cpp:181-210."
+    },
+    "0x82674D30": {
+      "symbol": "BrnStreetData::`anonymous namespace'::CompareCrashScores",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "function_table_slots": [
+        "0x820A7660"
+      ],
+      "evidence": "BrnChallengeData.cpp defines gapComparisonFunctions indexed by ScoreType. Its E_SCORE_TYPE_CRASH comparator is stored at ARTIST slot 0x820A7660 and linked slot 0x82E2E2C0, whose COFF relocation selects ?CompareCrashScores@?A0xad1d9068@BrnStreetData@@YAHHH@Z. CompareScores loads these exact tables at 0x8267664C and linked 0x8272AA4C. Ranks a higher crash score first without a special zero case. The whole 32-byte ARTIST and COFF bodies compare exact at 0x82674D30 and 0x8272AA20. The named dispatcher establishes the live table use, independently of the adjacent entries. See BrnChallengeData.cpp:181-210."
+    },
+    "0x825DB0C0": {
+      "symbol": "BrnPhysics::Deformation::DeformationDebugComponent::GetName",
+      "size": 12,
+      "tu": "src/GameSource/Physics/DeformationManager/BrnDeformationConstructShims.cpp",
+      "vtable_slots": [
+        "0x8209520C"
+      ],
+      "evidence": "The pinned COFF table BrnPhysics::Deformation::DeformationDebugComponent::`vftable' at 0x8204F8D4 has the same named Update, RenderWorld and OnActivate targets as ARTIST's table at 0x82095200, at unchanged offsets +0x0, +0x4 and +0x18. Slot +0xC returns the Deformation menu label: ARTIST operand 0x825DB0C4 and linked 0x8234C86C both point to the exact NUL-terminated bytes 'Deformation' at 0x82038908 and 0x8204F8F4. The comparator confirms the whole 12-byte leaf and the literal relocation."
+    },
+    "0x82833110": {
+      "symbol": "CgsDev::DebugUI::ScriptInterface::ScriptCommand_Save",
+      "size": 8,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "The exact CgsDev::DebugUI::ScriptInterface::ScriptCommand_Help at 0x828313AC and linked 0x821D542C select CgsDev::DebugUI::ScriptInterface::KA_COMMAND_TABLE at 0x820DC198 and 0x82BD2350. The +0x48 COFF pointer slot binds CgsDev::DebugUI::ScriptInterface::ScriptCommand_Save at 0x82833110 and linked 0x821D69E8. The adjacent command name and help fields agree in both images as 'SAVE' and '<FILE> - Save UI state'. Branch 0x82833114 selects CgsDev::DebugUI::ScriptInterface::SaveState at 0x82832660, linked at 0x821D5970. The complete 8-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "data_table_slot": {
+        "address": "0x820DC198",
+        "offset": 72
+      }
+    },
+    "0x82B91E58": {
+      "symbol": "rw::audio::core::Pcm16BigDecCreateThunk",
+      "size": 24,
+      "tu": "vendor/renderware/src/rw/audio/core/Pcm16BigDec.cpp",
+      "evidence": "The exact rw::audio::core::Pcm16BigDec::GetDecoderDesc at 0x82B91E3C and linked 0x8296CD0C select rw::audio::core::Pcm16BigDec::sDecoderDesc at 0x82F893CC and 0x82E4029C. The +0x4 COFF pointer slot binds rw::audio::core::Pcm16BigDecCreateThunk at 0x82B91E58 and linked 0x8296CE50.  The complete 24-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "data_table_slot": {
+        "address": "0x82F893CC",
+        "offset": 4
+      }
+    },
+    "0x82B9C2D8": {
+      "symbol": "rw::audio::core::SndPlayer1::PreProcess",
+      "size": 16,
+      "tu": "vendor/renderware/src/rw/audio/core/plugins/SndPlayer1.cpp",
+      "evidence": "The exact rw::audio::core::SndPlayer1::GetPlugInDescRunTime at 0x82B9BE64 and linked 0x8297511C select g_SndPlayer1Desc at 0x82F901C4 and 0x82E4093C. The +0xC COFF pointer slot binds rw::audio::core::SndPlayer1::PreProcess at 0x82B9C2D8 and linked 0x829743A8.  The complete 16-byte COFF body matches the ARTIST instructions and pinned linked words.",
+      "data_table_slot": {
+        "address": "0x82F901C4",
+        "offset": 12
+      }
     }
   },
   "sdk_archive_splits": {
