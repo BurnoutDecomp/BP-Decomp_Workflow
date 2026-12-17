@@ -2781,6 +2781,14 @@
     }
   },
   "functions": {
+    "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOu": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOutputInterface",
+      "file": "GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp",
+      "x360_address": "0x823B3458",
+      "byte_match": true,
+      "name_evidence": true,
+      "evidence": "IDA kept only `BrnDirector::DirectorIO::OutputBuffer::GetDirectorOu` of the name BrnDirector::DirectorIO::OutputBuffer::GetDirectorOutputInterface. The const overload compiled from src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp equals this 164-byte function word for word outside its relocation fields; the mutable overload scores 92.7. ARTIST calls it from BrnGameModule::BridgeDirectorToGui at 0x823DD7D4, 0x823DD80C and 0x823DD830 and from BrnGameModule::DoUpdate_GameStatePostWorld at 0x823E9390 and 0x823E93A4, where ours calls the const GetDirectorOutputInterface."
+    },
     "BrnTraffic::BrnTrafficIO::TrafficSoundOutput": {
       "symbol": "BrnTraffic::BrnTrafficIO::TrafficSoundOutputInterface::GetTrafficEntityIndex",
       "file": "GameSource/World/EntityModules/TrafficEntityModule/SharedIO/BrnTrafficSoundInterfaces.cpp",
