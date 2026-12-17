@@ -16,6 +16,15 @@
     }
   },
   "folded_functions": {
+    "0x82B51C00": {
+      "exported_name": "RealmcIface::MemcardInterface::MemcardInterface",
+      "aliases": {
+        "RealmcIface::MemcardInterface::~MemcardInterface": "src/SDKs/Realmc/RealmcMemcardInterface.cpp"
+      },
+      "call_evidence": {
+        "RealmcIface::MemcardInterface::~MemcardInterface": "The original MemcardInterfaceImpl destructor calls this address at 0x82B52D78 after destroying its owned members, with r3 set to the base this. The corresponding linked destructor calls the same-class base destructor through its typed relocation at 0x828EBE38. Both native base ctor and dtor map to 0x828EB288 and independently compare exact against the same 16-byte ARTIST body. Both reinstall only the base MemcardInterface vtable at this+0. The vtables at 0x821484E0 and 0x82123E60 have the same qualified deleting destructor slot and nine _purecall slots. The base destructor is an additional name for the original constructor-labeled extent."
+      }
+    },
     "0x82BCC6C0": {
       "exported_name": "AptSharedPtrIncRef",
       "aliases": {
@@ -4706,7 +4715,9 @@
       "symbol": "RealmcCore::ResponseList::DoClear",
       "file": "SDKs/Realmc/RealmcContainers.cpp",
       "x360_address": "0x82C46AF8",
-      "evidence": "Truncated eastl::list<pair<MessagePtr,ResponsePtr>> member; sole caller MessageQueue::~MessageQueue; walks sentinel->next until the sentinel, destroying ResponsePtr (off_821BA308 + ~MessagePtr) at node+16 then MessagePtr at node+8 and freeing 0x18 bytes = EASTL DoClear."
+      "evidence": "Truncated eastl::list<pair<MessagePtr,ResponsePtr>> member; sole caller MessageQueue::~MessageQueue; walks sentinel->next until the sentinel, destroying ResponsePtr (off_821BA308 + ~MessagePtr) at node+16 then MessagePtr at node+8 and freeing 0x18 bytes = EASTL DoClear. ARTIST MessageQueue::~MessageQueue at 0x82C46FF4 passes its response list at this+0xC to the call at 0x82C46FF8. Linked sites 0x828E7BF4 and 0x828E7BF8 pass the same member to ResponseList::DoClear at 0x828E7518. Both walk the response sentinel and free 24-byte nodes through the allocator's +0xC virtual slot. The reconstructed list clear is 96 bytes and uses the pair destructor where ARTIST's 116-byte function destroys the two members directly. The identity permits the distinct 72-byte queue destructor to compare exact.",
+      "name_evidence": true,
+      "byte_match": false
     },
     "RealmcCore::ResponsePtr>,clas": {
       "symbol": "RealmcCore::ResponseList::DoErase",
@@ -49168,6 +49179,24 @@
     }
   },
   "native_leaf_functions": {
+    "0x825B9778": {
+      "symbol": "BrnPhysics::Deformation::DeformationDebugComponent::ResetSelectedRig",
+      "size": 24,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "caller": "0x82623198",
+      "refhi_site": "0x82623630",
+      "reflo_site": "0x82623638",
+      "evidence": "BrnPhysics::Deformation::DeformationDebugComponent::OnActivate materializes the original callback at 0x82623630 / 0x82623638 and the linked function at 0x826EE664 / 0x826EE66C. The next branch calls DebugComponent::RegisterFunction with the pointer in r4, this in r5, and the unchanged menu literal 'Reset selected rig' in r6. This is the action registered by DeformationDebugComponent::OnActivate. Its helper tests the selected rig at this+0x14 and sets its reset byte at +0x6730. Its full 24-byte COFF body matches both images exactly."
+    },
+    "0x82B3D7A8": {
+      "symbol": "CommSRPStatus",
+      "size": 76,
+      "tu": "vendor/dirtysdk/src/x360/commsrp_native_x360.cpp",
+      "caller": "0x82B3DD68",
+      "refhi_site": "0x82B3DE10",
+      "reflo_site": "0x82B3DE28",
+      "evidence": "CommSRPConstruct materializes the original callback at 0x82B3DE10 / 0x82B3DE28 and the linked function at 0x82912C90 / 0x82912CA8. The pointer is stored to CommRef::Status at +0x24 at 0x82B3DE48 and linked 0x82912CC8. The same constructor writes the adjacent callback table slots from the same argument registers. The linked source assigns CommSRPStatus to that member. Both helper bodies read the state at +0x94 and return the same values for each state. Its full 76-byte COFF body matches both images exactly."
+    },
     "0x82816AA0": {
       "symbol": "CgsDev::DebugController::CopyKeyboardToPad",
       "size": 756,
