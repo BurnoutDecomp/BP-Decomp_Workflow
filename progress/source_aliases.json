@@ -2781,6 +2781,14 @@
     }
   },
   "functions": {
+    "BrnPhysics::Deformation::StreamedDeformationSpec::": {
+      "symbol": "BrnPhysics::Deformation::StreamedDeformationSpec::GetGlassPaneSpec",
+      "file": "GameSource/Physics/DeformationManager/DeformationPhysics/BrnStreamedDeformationSpec.cpp",
+      "x360_address": "0x825B32D8",
+      "byte_match": false,
+      "name_evidence": true,
+      "evidence": "IDA kept only `BrnPhysics::Deformation::StreamedDeformationSpec::` of the name StreamedDeformationSpec::GetGlassPaneSpec (DecFIGS BrnStreamedDeformationSpec.h:230, `const GlassPaneSpec* GetGlassPaneSpec(int32_t) const`). The 124-byte body asserts liIndex < miNumGlassPanes (this+0x20; string \"liIndex < miNumGlassPanes\" 0x820900EC, line 397 = li 0x18D) and liIndex >= 0 (\"liIndex >= 0\" 0x82004380, line 398 = li 0x18E), both with file \"..\\\\..\\\\..\\\\GameSource\\\\Physics/DeformationManager/DeformationPhysics/BrnStreamedDeformationSpec.h\" (0x82014EF0), then returns 112 * liIndex + maGlassPaneData (this+0x1C). Its only two ARTIST callers are DeformableObject::UpdateGlassSmashedState (bl at 0x825B9DE4) and DeformableObject::SendGlassUpdateEvents (bl at 0x82608970), exactly the two DWARF bodies (BrnDeformableObject.cpp:2915 and :3019) that list StreamedDeformationSpec::GetGlassPaneSpec, and ours call GetGlassPaneSpec at both sites. Not byte-matched yet: the out-of-line copy in BrnStreamedDeformationSpec.cpp equals ARTIST in all 124 bytes outside its relocation fields except the two assert line immediates (ours uses the .cpp __LINE__ 108/109 instead of the header's 397/398)."
+    },
     "CgsResource::Events::LoadBundleRequest,128>::Push": {
       "symbol": "CgsContainers::PriorityQueue<CgsResource::Events::LoadBundleRequest,128>::Push",
       "file": "GameShared/GameClasses/System/Resource/PriorityQueue_LoadBundleRequest_128.cpp",
