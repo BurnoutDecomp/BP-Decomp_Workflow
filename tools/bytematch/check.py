@@ -129,6 +129,7 @@ def evaluate_results(
 
     for source in sorted(measured_by_source):
         rows = [r for r in measured_by_source[source] if r.get("status") != "unpaired"]
+        new_symbols = {r.get("symbol") for r in measured_by_source[source] if r.get("symbol")}
         old_rows = committed_records.get(source, {}).get("functions", ())
         old_by_key = {(r.get("artist"), r.get("name")): r for r in old_rows if r.get("artist")}
         old_addrs = {r.get("artist") for r in old_rows if r.get("artist")}
@@ -181,10 +182,23 @@ def evaluate_results(
                                 "detail": f"calls_unverified={unv}, data_unchecked={unc}",
                             })
             elif was_exact:
-                report.regressions.append({
-                    "artist": addr, "name": name, "source": source,
-                    "score": row.get("score", 0.0), "kind": "regressed",
-                })
+                # The object no longer defines the decorated symbol the record held exact; the measurer
+                # paired another overload of the same name to the address instead. That is the
+                # "no longer defined" case below in disguise: moved if another object still holds it.
+                old_sym = prev.get("symbol")
+                replaced = bool(old_sym) and bool(row.get("symbol")) and row["symbol"] != old_sym \
+                    and old_sym not in new_symbols
+                holders = sorted(surviving_exact.get(addr, ()))
+                if replaced and holders:
+                    report.moved.append({
+                        "artist": addr, "name": name, "source": source, "held_by": holders[:3],
+                        "other_overload": row["symbol"],
+                    })
+                else:
+                    report.regressions.append({
+                        "artist": addr, "name": name, "source": source,
+                        "score": row.get("score", 0.0), "kind": "regressed",
+                    })
 
         for (addr, name), prev in sorted(old_by_key.items()):
             if (addr, name) not in new_by_key and prev.get("status") == "exact":

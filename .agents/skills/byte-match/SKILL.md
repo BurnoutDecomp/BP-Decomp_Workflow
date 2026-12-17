@@ -299,6 +299,11 @@ models to work safely on bounded `.cpp`-only slices:
     passes. So does another overload of such a header inline that the measurer pairs to the
     address by name only (its decorated symbol differs from every exact holder's). A rarely held
     `sdk` definition, or a non-exact one with the holders' own symbol, still blocks.
+  - **An overload swap is a move, not a regression**: when an object stops defining the decorated
+    symbol its record held exact and the measurer pairs another overload of the same name to that
+    address, the gate reports `MOVED` (with `other_overload`) if another object still holds the
+    address exact. It stays a regression when the old symbol is still defined in the object, when
+    no other object holds the address, or when the same symbol merely stopped matching.
 - **Single-call dossier (`work match dossier NAME [--compile] [--micro-brief]`)**: assembles
   ARTIST metadata, owning unity TU, current C++ body, DecFIGS DWARF locals/calls/linkage,
   decoded `.rdata`/`.data` constants, decoded `FireAssert` sites, optional PS3 line order, and

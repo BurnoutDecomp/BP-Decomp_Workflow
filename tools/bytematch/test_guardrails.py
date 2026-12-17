@@ -349,6 +349,38 @@ def test_check_allows_exact_copies_of_shared_sdk_header_inlines_only():
     assert not rep.passed and [s["artist"] for s in rep.sdk_reimpls] == [shared]
 
 
+def test_check_reports_an_overload_swap_as_moved_only_when_the_old_symbol_is_gone():
+    addr, name = "821F0DD8", "rw::math::vpu::Vector3::Vector3"
+    old_sym, other_sym = "??0Vector3@vpu@math@rw@@QAA@MMM@Z", "??0Vector3@vpu@math@rw@@QAA@U__vector4@@@Z"
+    committed = {
+        "src/A.cpp": {"source": "src/A.cpp", "functions": [
+            {"artist": addr, "name": name, "status": "exact", "score": 100.0, "size": 40, "symbol": old_sym}]},
+        "src/Holder.cpp": {"source": "src/Holder.cpp", "functions": [
+            {"artist": addr, "name": name, "status": "exact", "score": 100.0, "size": 40, "symbol": old_sym}]},
+    }
+    swapped = {"artist": addr, "name": name, "status": "nonmatching", "score": 16.7, "size": 40, "symbol": other_sym}
+
+    # The object stopped defining the held overload; the measurer paired another one: moved.
+    rep = check.evaluate_results({"src/A.cpp": [dict(swapped)]}, committed)
+    assert rep.passed and [(m["artist"], m["other_overload"]) for m in rep.moved] == [(addr, other_sym)]
+
+    # The held overload is still defined here (unpaired): a real regression of the paired row.
+    measured = {"src/A.cpp": [dict(swapped), {"status": "unpaired", "symbol": old_sym, "size": 40}]}
+    rep = check.evaluate_results(measured, committed)
+    assert not rep.passed and [r["artist"] for r in rep.regressions] == [addr]
+
+    # No other object holds the address exact: a real regression.
+    del committed["src/Holder.cpp"]
+    rep = check.evaluate_results({"src/A.cpp": [dict(swapped)]}, committed)
+    assert not rep.passed and [r["artist"] for r in rep.regressions] == [addr]
+
+    # Same symbol, now nonmatching: a real regression.
+    committed["src/Holder.cpp"] = {"source": "src/Holder.cpp", "functions": [
+        {"artist": addr, "name": name, "status": "exact", "score": 100.0, "size": 40, "symbol": old_sym}]}
+    rep = check.evaluate_results({"src/A.cpp": [dict(swapped, symbol=old_sym)]}, committed)
+    assert not rep.passed and [r["artist"] for r in rep.regressions] == [addr]
+
+
 # --------------------------------------------------------------------------- dossier.py diagnostics
 def test_diagnose_diff_identifies_yoda_cr0_signedness_frame_and_d18_swaps():
     # 1. Yoda compare + signedness + frame + /Os cr0
