@@ -30790,6 +30790,224 @@
     }
   },
   "identified_functions": {
+    "0x82C70590": {
+      "exported_name": "sub_82C70590",
+      "symbol": "`dynamic initializer for 'gLionParticleParserDesTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30EC registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36A34 (its token array at 0x82F34F30), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gLionParticleParserDesTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75838": {
+      "exported_name": "nullsub_14",
+      "symbol": "`dynamic atexit destructor for 'gLionParticleParserDesTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70590",
+      "refhi_site": "0x82C705A8",
+      "reflo_site": "0x82C705AC",
+      "evidence": "The initializer of gLionParticleParserDesTokenTable at 0x82C70590 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C705C8": {
+      "exported_name": "sub_82C705C8",
+      "symbol": "`dynamic initializer for 'gLionParticleParserBehTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30F0 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36A38 (its token array at 0x82F35100), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gLionParticleParserBehTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75840": {
+      "exported_name": "nullsub_13",
+      "symbol": "`dynamic atexit destructor for 'gLionParticleParserBehTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C705C8",
+      "refhi_site": "0x82C705E0",
+      "reflo_site": "0x82C705E4",
+      "evidence": "The initializer of gLionParticleParserBehTokenTable at 0x82C705C8 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70600": {
+      "exported_name": "sub_82C70600",
+      "symbol": "`dynamic initializer for 'gLionParticleParserMatTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30F4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30F4 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36A3C (its token array at 0x82F357F8), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gLionParticleParserMatTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75848": {
+      "exported_name": "nullsub_12",
+      "symbol": "`dynamic atexit destructor for 'gLionParticleParserMatTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70600",
+      "refhi_site": "0x82C70618",
+      "reflo_site": "0x82C7061C",
+      "evidence": "The initializer of gLionParticleParserMatTokenTable at 0x82C70600 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70638": {
+      "exported_name": "sub_82C70638",
+      "symbol": "`dynamic initializer for 'gLionParticleParserWaveTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30F8 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36A40 (its token array at 0x82F35BC8), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gLionParticleParserWaveTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75850": {
+      "exported_name": "nullsub_11",
+      "symbol": "`dynamic atexit destructor for 'gLionParticleParserWaveTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70638",
+      "refhi_site": "0x82C70650",
+      "reflo_site": "0x82C70654",
+      "evidence": "The initializer of gLionParticleParserWaveTokenTable at 0x82C70638 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C708D0": {
+      "exported_name": "sub_82C708D0",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD314C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD314C registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AAC (its token array at 0x82F36220), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75858": {
+      "exported_name": "nullsub_10",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C708D0",
+      "refhi_site": "0x82C708E8",
+      "reflo_site": "0x82C708EC",
+      "evidence": "The initializer of gGroperTokenTable at 0x82C708D0 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70908": {
+      "exported_name": "sub_82C70908",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperBindGroupTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3150",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3150 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AB0 (its token array at 0x82F36248), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperBindGroupTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75860": {
+      "exported_name": "nullsub_9",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperBindGroupTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70908",
+      "refhi_site": "0x82C70920",
+      "reflo_site": "0x82C70924",
+      "evidence": "The initializer of gGroperBindGroupTokenTable at 0x82C70908 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70940": {
+      "exported_name": "sub_82C70940",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperBindingTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3154",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3154 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AB4 (its token array at 0x82F362C0), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperBindingTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75868": {
+      "exported_name": "nullsub_8",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperBindingTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70940",
+      "refhi_site": "0x82C70958",
+      "reflo_site": "0x82C7095C",
+      "evidence": "The initializer of gGroperBindingTokenTable at 0x82C70940 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70978": {
+      "exported_name": "sub_82C70978",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperPassTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3158",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3158 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AB8 (its token array at 0x82F36310), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperPassTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75870": {
+      "exported_name": "nullsub_7",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperPassTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70978",
+      "refhi_site": "0x82C70990",
+      "reflo_site": "0x82C70994",
+      "evidence": "The initializer of gGroperPassTokenTable at 0x82C70978 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C709B0": {
+      "exported_name": "sub_82C709B0",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperStateTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD315C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD315C registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36ABC (its token array at 0x82F367AC), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperStateTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75878": {
+      "exported_name": "nullsub_6",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperStateTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C709B0",
+      "refhi_site": "0x82C709C8",
+      "reflo_site": "0x82C709CC",
+      "evidence": "The initializer of gGroperStateTokenTable at 0x82C709B0 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C709E8": {
+      "exported_name": null,
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperUVTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3160",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3160 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AC0 (its token array at 0x82F367D8), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperUVTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75880": {
+      "exported_name": "nullsub_5",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperUVTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C709E8",
+      "refhi_site": "0x82C70A00",
+      "reflo_site": "0x82C70A04",
+      "evidence": "The initializer of gGroperUVTokenTable at 0x82C709E8 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C70A20": {
+      "exported_name": "sub_82C70A20",
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperWaveTokenTable''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3164",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3164 registers this 52-byte initializer. It builds the cLionTokenTable object at 0x82F36AC4 (its token array at 0x82F36890), calls cLionTokenTable::BuildHashes on it and registers its destructor with atexit. DecFIGS declares gGroperWaveTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C75888": {
+      "exported_name": "nullsub_4",
+      "symbol": "GROPERS::`dynamic atexit destructor for 'gGroperWaveTokenTable''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "caller": "0x82C70A20",
+      "refhi_site": "0x82C70A38",
+      "reflo_site": "0x82C70A3C",
+      "evidence": "The initializer of gGroperWaveTokenTable at 0x82C70A20 passes this function to atexit, as our Lion_Unity.cpp object does with the table's destructor; the token table's destructor is empty in both."
+    },
+    "0x82C691A8": {
+      "exported_name": "sub_82C691A8",
+      "symbol": "`dynamic initializer for 'BrnAI::ResetOnTrackManager::KF_CAR_ROUTE_DIRECTION_TOLERANCE''",
+      "size": 104,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2774",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2774 registers this 104-byte initializer; DecFIGS BrnResetOnTrackManager.h:312 declares KF_CAR_ROUTE_DIRECTION_TOLERANCE. The object of BrnWorldAIUnity.cpp at b5-x360 1fa44970936f registers ??__E?KF_CAR_ROUTE_DIRECTION_TOLERANCE@ResetOnTrackManager@BrnAI@@0MB@@YAXXZ at .CRT$XCU+0x1EC; its 104 bytes and every literal it loads equal ARTIST's (1.91986). It writes 0x8300D98C, which BrnAI::ResetOnTrackManager::UpdateResetOnTrackSectionUsingRoute (0x82786100) reads; our body of the same function reads this global."
+    },
     "0x82C4CE08": {
       "exported_name": "sub_82C4CE08",
       "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
@@ -44911,12 +45129,6 @@
       "size": 104,
       "evidence": "Export hole. The export of PlugIn::Initialize<HighPassIir2> (0x82BA1358) lists 0x82BA2E40 as its only caller (xrefs_to), the exact analogue of LowShelfIir2::CreateInstance 0x82BA3198 calling Initialize<LowShelfIir2>; the audio MAP lists ?CreateInstance@HighPassIir2@core@audio@rw@@CA_NPAVPlugIn@234@PAX@Z, and the plug-in descriptor at 0x82F8CFB0 holds the address in its create slot (our HighPassIir2.cpp:49). Byte-identical (104 B)."
     },
-    "0x82C51C20": {
-      "exported_name": "sub_82C51C20",
-      "symbol": "rw::audio::core::SubMix::EnumerateSubMixReset",
-      "size": 20,
-      "evidence": "Export hole, 20 B: lis/lis/lwz 0x82F25798/stw 0x82F25BE4/blr, i.e. spSubMixNextNode = sSubMixList.phead. The audio MAP lists ?EnumerateSubMixReset@SubMix@core@audio@rw@@CAXXZ (an inline COMDAT, so this is the out-of-line copy the linker kept). No export references the address (it is called from inlined sites or nowhere), so there is no same-named caller to corroborate; the identity rests on the MAP name and on the five instruction words matching our SubMix::EnumerateSubMixReset (SubMix.cpp:187) exactly."
-    },
     "0x82C759A0": {
       "exported_name": "sub_82C759A0",
       "symbol": "`dynamic atexit destructor for 'gAptNullCXForm''",
@@ -49712,6 +49924,422 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C48538": {
+      "symbol": "`dynamic initializer for 'BrnDirector::AllVehicleData::KVF_LOOSE_HEADING_SPACE_BLEND_AMOUNT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00F8 registers this 40-byte initializer; DecFIGS BrnDirectorAllVehicleData.h:136 declares the constant. The object of BrnDirectorUnity.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.07). It writes 0x82FAA950, which BrnDirector::AllVehicleData::Update reads at 0x8221DD9C; our UpdatePlayerSpaces, which ARTIST inlines there, reads the same global."
+    },
+    "0x82C48560": {
+      "symbol": "`dynamic initializer for 'BrnDirector::AllVehicleData::KVF_HEADING_SPACE_BLEND_AMOUNT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00FC registers this 40-byte initializer; DecFIGS BrnDirectorAllVehicleData.h:137 declares the constant. The object of BrnDirectorUnity.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FAA6D0, which BrnDirector::AllVehicleData::Update reads at 0x8221DD40; our UpdatePlayerSpaces, which ARTIST inlines there, reads the same global."
+    },
+    "0x82C49FD8": {
+      "symbol": "`dynamic initializer for 'BrnEffects::Utils::DebrisColourRandomiser::K_VECTOR4_ONETHIRD_ONETHIRD_ONETHIRD_ZERO''",
+      "size": 56,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD0298",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0298 registers this 56-byte initializer; DecFIGS BrnEffectsUtils.h:215 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 56 bytes and every literal it loads equal ARTIST's (0.33333, 0). It writes 0x82FAB840, which BrnParticle::ParticleModule::SpawnDebris reads at 0x8228A624; our ParticleModule_DebrisSpawn.cpp reads the five constants in the same order through DebrisColourRandomiser::Prepare."
+    },
+    "0x82C4A010": {
+      "symbol": "`dynamic initializer for 'BrnEffects::Utils::DebrisColourRandomiser::K_VECFLOAT_MINSATURATION''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD029C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD029C registers this 40-byte initializer; DecFIGS BrnEffectsUtils.h:216 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x82FAB7F0, which BrnParticle::ParticleModule::SpawnDebris reads at 0x8228A63C; our ParticleModule_DebrisSpawn.cpp reads the five constants in the same order through DebrisColourRandomiser::Prepare."
+    },
+    "0x82C4A038": {
+      "symbol": "`dynamic initializer for 'BrnEffects::Utils::DebrisColourRandomiser::K_VECFLOAT_MAXSATURATION''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02A0 registers this 40-byte initializer; DecFIGS BrnEffectsUtils.h:217 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.75). It writes 0x82FAB890, which BrnParticle::ParticleModule::SpawnDebris reads at 0x8228A648; our ParticleModule_DebrisSpawn.cpp reads the five constants in the same order through DebrisColourRandomiser::Prepare."
+    },
+    "0x82C4A060": {
+      "symbol": "`dynamic initializer for 'BrnEffects::Utils::DebrisColourRandomiser::K_VECFLOAT_MINBRIGHTNESS''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02A4 registers this 40-byte initializer; DecFIGS BrnEffectsUtils.h:218 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.5). It writes 0x82FAB7D0, which BrnParticle::ParticleModule::SpawnDebris reads at 0x8228A654; our ParticleModule_DebrisSpawn.cpp reads the five constants in the same order through DebrisColourRandomiser::Prepare."
+    },
+    "0x82C4A088": {
+      "symbol": "`dynamic initializer for 'BrnEffects::Utils::DebrisColourRandomiser::K_VECFLOAT_MAXBRIGHTNESS''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02A8 registers this 40-byte initializer; DecFIGS BrnEffectsUtils.h:219 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (0.9). It writes 0x82FACC10, which BrnParticle::ParticleModule::SpawnDebris reads at 0x8228A664; our ParticleModule_DebrisSpawn.cpp reads the five constants in the same order through DebrisColourRandomiser::Prepare."
+    },
+    "0x82C4A138": {
+      "symbol": "BrnEffects::Utils::`dynamic initializer for 'K_VECTOR3_MINUS_ONE''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02B8 registers this 40-byte initializer; DecFIGS BrnEffectsUtils.cpp:40 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (-1). It writes 0x82FAB7B0, which cParticleEmitter::ParticleBuild reads at 0x829102E4; our ParticleEmitter.cpp reads the same global there."
+    },
+    "0x82C4A160": {
+      "symbol": "BrnEffects::Utils::`dynamic initializer for 'K_VECTOR3_TWO''",
+      "size": 40,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02BC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02BC registers this 40-byte initializer; DecFIGS BrnEffectsUtils.cpp:41 declares the constant. The object of BrnEffectsUtils.cpp at b5-x360 1fa449709 registers it; its 40 bytes and every literal it loads equal ARTIST's (2). It writes 0x82FAC140, which cParticleEmitter::ParticleBuild reads at 0x829102D4; our ParticleEmitter.cpp reads the same global there."
+    },
+    "0x82C70470": {
+      "symbol": "`dynamic initializer for 'gLionChunkTypeTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30A4 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369AC (33 keys, string array at 0x82F348D0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionChunkTypeTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70480": {
+      "symbol": "`dynamic initializer for 'gLionConvertChunkTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30A8 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369B4 (6 keys, string array at 0x82F34AC8) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionConvertChunkTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70490": {
+      "symbol": "`dynamic initializer for 'gLionConvertBehWaveTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30AC registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369BC (5 keys, string array at 0x82F34894) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionConvertBehWaveTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C704A0": {
+      "symbol": "`dynamic initializer for 'gLionConvertBehWaveFlagTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30B0 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369C4 (5 keys, string array at 0x82F34A8C) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionConvertBehWaveFlagTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C704C0": {
+      "symbol": "`dynamic initializer for 'gLionParticleParserTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30B8 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369CC (5 keys, string array at 0x82F34B34) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleParserTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C704D0": {
+      "symbol": "`dynamic initializer for 'gLionParticleShapeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30BC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30BC registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369D4 (10 keys, string array at 0x82F34BD0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleShapeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C704E0": {
+      "symbol": "`dynamic initializer for 'gLionParticleAlphaTestModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30C0 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369DC (8 keys, string array at 0x82F34C48) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleAlphaTestModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C704F0": {
+      "symbol": "`dynamic initializer for 'gLionParticleBlendModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30C4 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369E4 (26 keys, string array at 0x82F34CA8) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleBlendModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70500": {
+      "symbol": "`dynamic initializer for 'gLionParticleZTestModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30C8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30C8 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369EC (6 keys, string array at 0x82F34DE0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleZTestModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70510": {
+      "symbol": "`dynamic initializer for 'gLionParticleWaveTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30CC registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369F4 (8 keys, string array at 0x82F34ED0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleWaveTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70520": {
+      "symbol": "`dynamic initializer for 'gLionParticleBehWaveTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30D0 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F369FC (5 keys, string array at 0x82F34B70) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleBehWaveTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70530": {
+      "symbol": "`dynamic initializer for 'gLionParticleBehRgbaVarTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30D4 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A04 (3 keys, string array at 0x82F34B10) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleBehRgbaVarTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70540": {
+      "symbol": "`dynamic initializer for 'gLionParticleUVOptionTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30D8 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A0C (3 keys, string array at 0x82F34EAC) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleUVOptionTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70550": {
+      "symbol": "`dynamic initializer for 'gLionParticleCollisionTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30DC registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A14 (3 keys, string array at 0x82F34BAC) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleCollisionTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70560": {
+      "symbol": "`dynamic initializer for 'gLionParticleTexAnimOptionsTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30E0 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A1C (4 keys, string array at 0x82F34E28) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleTexAnimOptionsTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70570": {
+      "symbol": "`dynamic initializer for 'gLionParticleShaderTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30E4 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A24 (3 keys, string array at 0x82F34E58) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleShaderTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70580": {
+      "symbol": "`dynamic initializer for 'gLionParticleNormalOptionTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30E8 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A2C (4 keys, string array at 0x82F34E7C) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionParticleNormalOptionTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70670": {
+      "symbol": "`dynamic initializer for 'gLionTextParserChunkTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30FC registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A44 (12 keys, string array at 0x82F35CE0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionTextParserChunkTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70680": {
+      "symbol": "`dynamic initializer for 'gLionMemberTypeNameTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3100",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3100 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A54 (16 keys, string array at 0x82F35D70) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gLionMemberTypeNameTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70830": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperAlphaTestModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3124",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3124 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A5C (8 keys, string array at 0x82F35F08) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperAlphaTestModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70840": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperBlendModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3128",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3128 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A64 (26 keys, string array at 0x82F35F68) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperBlendModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70850": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperCullTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD312C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD312C registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A6C (4 keys, string array at 0x82F360A0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperCullTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70860": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperGropeTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3130",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3130 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A74 (3 keys, string array at 0x82F35BA4) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperGropeTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70870": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperPassWaveTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3134",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3134 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A7C (4 keys, string array at 0x82F360D0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperPassWaveTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70880": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperSurfaceTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3138",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3138 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A84 (2 keys, string array at 0x82F36100) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperSurfaceTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C70890": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperTextureModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD313C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD313C registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A8C (8 keys, string array at 0x82F36118) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperTextureModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C708A0": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperUVTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3140",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3140 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A94 (7 keys, string array at 0x82F35EB0) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperUVTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C708B0": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperWaveTypeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3144",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3144 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36A9C (8 keys, string array at 0x82F36178) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperWaveTypeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C708C0": {
+      "symbol": "GROPERS::`dynamic initializer for 'gGroperZTestModeTokenTable''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3148",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3148 registers this 12-byte initializer. It builds the cKeyStringTable object at 0x82F36AA4 (6 keys, string array at 0x82F361D8) and jumps to cKeyStringTable::BuildHashes. DecFIGS declares gGroperZTestModeTokenTable in this place of the Lion_Unity compile unit; the object of Lion_Unity.cpp at b5-x360 1fa449709 registers it, its bytes are equal, and our table holds the same count, keys, strings, token types and offsets as ARTIST's (compared word by word)."
+    },
+    "0x82C47BE0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0028",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0028 registers this 40-byte initializer; DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x4; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FAA900, which BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP'' reads at 0x82C47C10; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C47DF0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0058",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0058 registers this 32-byte initializer; DecFIGS Engine.h:34 declares KR_RPM_TO_RADS. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x34; its 32 bytes and every literal it loads equal ARTIST's (1, 9.5493). It writes 0x82FAA84C, which BrnPhysics::Vehicle::`dynamic initializer for 'KVR_RPM_TO_RADS'' reads at 0x82C47E34; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C48088": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0094",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0094 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FAA810, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C48254; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C480B0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0098",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0098 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x82FAA8A0, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C48274; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C48130": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00A4 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x82FAA8E0, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C481A8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C48168": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00A8 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x84; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x82FAA850, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C481B4; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C49170": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::GeometryCollisionPredictor::KF_LOOKAHEAD_TIME_VECFLOAT''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0164",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0164 registers this 32-byte initializer; DecFIGS BrnCollisionPolicy.h:209 declares KF_LOOKAHEAD_TIME_VECFLOAT. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__E?KF_LOOKAHEAD_TIME_VECFLOAT@GeometryCollisionPredictor@Camera@BrnDirector@@2VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x134; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FAA9A0, which BrnDirector::Camera::VisibilityCollisionPolicy::GenerateSceneQueries (0x822402F8) reads; our body of the same function reads this global."
+    },
+    "0x82C49190": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::FrustrumCollisionResolver::sDefaultDesiredNearClip''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0168",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0168 registers this 32-byte initializer; DecFIGS BrnCollisionPolicy.h:156 declares sDefaultDesiredNearClip. The object of BrnDirectorUnity.cpp at b5-x360 1fa44970936f registers ??__E?sDefaultDesiredNearClip@FrustrumCollisionResolver@Camera@BrnDirector@@0VVecFloat@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x138; its 32 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FAA790. It lies between slot 0x82CD0164 and slot 0x82CD016C, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C49850": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD01F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01F0 registers this 40-byte initializer; DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of BrnEffectsUnity.cpp at b5-x360 1fa44970936f registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x18; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FABA30, which BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP'' reads at 0x82C49880; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4AF10": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEPSILON_VecFloat''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD033C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD033C registers this 40-byte initializer; DecFIGS trianglequery.h:80 declares RTINTSECEPSILON_VecFloat. The object of BrnEffectsUnity.cpp at b5-x360 1fa44970936f registers ??__ERTINTSECEPSILON_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x130; its 40 bytes and every literal it loads equal ARTIST's (1e-08). It writes 0x82FACC00, which BrnEffects::BrnCrashTriangleCache::CollideWithTriangleCache (0x822849B8) reads; our body of the same function reads this global."
+    },
+    "0x82C4AF38": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEDGEEPS_VecFloat''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0340",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0340 registers this 40-byte initializer; DecFIGS trianglequery.h:81 declares RTINTSECEDGEEPS_VecFloat. The object of BrnEffectsUnity.cpp at b5-x360 1fa44970936f registers ??__ERTINTSECEDGEEPS_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x134; its 40 bytes and every literal it loads equal ARTIST's (1e-05). It writes 0x82FACBE0, which BrnEffects::BrnCrashTriangleCache::CollideWithTriangleCache (0x822849B8) reads; our body of the same function reads this global."
+    },
+    "0x82C4A188": {
+      "symbol": "BrnEffects::Utils::`dynamic initializer for 'K_VECTOR4_0101''",
+      "size": 56,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02C0 registers this 56-byte initializer; DecFIGS BrnEffectsUtils.cpp:42 declares K_VECTOR4_0101. The object of BrnEffectsUtils.cpp at b5-x360 1fa44970936f registers ??__EK_VECTOR4_0101@Utils@BrnEffects@@YAXXZ at .CRT$XCU+0x28; its 56 bytes and every literal it loads equal ARTIST's (0, 1). It writes 0x82FABA60, which BrnEffects::Utils::BuildUVs (0x822781E0) reads; our body of the same function reads this global."
+    },
+    "0x82C4A1C0": {
+      "symbol": "BrnEffects::Utils::`dynamic initializer for 'K_VECTOR4_1010''",
+      "size": 56,
+      "tu": "src/GameSource/Effects/BrnEffectsUtils.cpp",
+      "crt_slot": "0x82CD02C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02C4 registers this 56-byte initializer; DecFIGS BrnEffectsUtils.cpp:43 declares K_VECTOR4_1010. The object of BrnEffectsUtils.cpp at b5-x360 1fa44970936f registers ??__EK_VECTOR4_1010@Utils@BrnEffects@@YAXXZ at .CRT$XCU+0x2C; its 56 bytes and every literal it loads equal ARTIST's (1, 0). It writes 0x82FAB880, which BrnEffects::Utils::BuildUVs (0x822781E0) reads; our body of the same function reads this global."
+    },
+    "0x82C51C20": {
+      "size": 20,
+      "symbol": "`dynamic initializer for 'BrnGui::AboveCarRenderer::KAP_ONLINE_COLOUR_LOOKUP''",
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0ADC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0ADC registers this 20-byte initializer; DecFIGS BrnAboveCarRenderer.cpp:87 declares KAP_ONLINE_COLOUR_LOOKUP. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 9f43369c4 registers ??__E?KAP_ONLINE_COLOUR_LOOKUP@AboveCarRenderer@BrnGui@@0PAPAURGBA@rw@@A@@YAXXZ at .CRT$XCU+0x188; its 20 bytes and every literal it loads equal ARTIST's. It writes 0x82F25BE4, which BrnGui::AboveCarRenderer::UpdateCachedInfoForRival reads at 0x82454D34; our body of that function refers to the same global at the aligned instruction. An earlier entry named this address rw::audio::core::SubMix::EnumerateSubMixReset from the instruction shape alone; the registers it writes are the marker colours' table, not the audio list, and _cinit registers it, so that name was wrong."
+    },
     "0x82C49830": {
       "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
       "size": 32,
