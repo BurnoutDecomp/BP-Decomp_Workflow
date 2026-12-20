@@ -70,7 +70,7 @@ jobs:
       - name: Test the ledger tools
         run: |
           python -m pip install pytest
-          python -m pytest tools/bytematch/test_bytematch.py tools/bytematch/test_wine.py tools/bytematch/test_guardrails.py tools/bytematch/test_dashboard_names.py tools/bytematch/test_reconcile_artist.py -q
+          python -m pytest tools/bytematch/test_bytematch.py tools/bytematch/test_wine.py tools/bytematch/test_guardrails.py tools/bytematch/test_dashboard_names.py tools/bytematch/test_dashboard_sources.py tools/bytematch/test_reconcile_artist.py -q
 
       - name: Resolve the native branch commit
         id: target

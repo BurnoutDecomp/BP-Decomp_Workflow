@@ -4,6 +4,7 @@ import json
 import re
 
 import ledger
+from dashboard_sources import apply_catalogue
 from reconcile_artist import verify_summary
 
 
@@ -72,13 +73,13 @@ def apply(summary, meta, names, measured=()):
 def main():
     summary = json.loads(ledger.SUMMARY.read_text(encoding="utf-8"))
     verify_summary(summary)
-    if not CATALOGUE.is_file():
-        return
-    measured = {row["artist"] for record in ledger.load_records() for row in record["functions"]
-                if row.get("artist") and row["status"] in ledger.RANK}
-    count = apply(summary, *load_catalogue(CATALOGUE), measured=measured)
+    if CATALOGUE.is_file():
+        measured = {row["artist"] for record in ledger.load_records() for row in record["functions"]
+                    if row.get("artist") and row["status"] in ledger.RANK}
+        count = apply(summary, *load_catalogue(CATALOGUE), measured=measured)
+        print(f"Published {count:,} ARTIST names from Build Graph")
+    apply_catalogue(summary)
     ledger.write_summary(summary)
-    print(f"Published {count:,} ARTIST names from Build Graph")
 
 
 if __name__ == "__main__":

@@ -64,3 +64,22 @@ It records the ARTIST CRT functions shared with Build Graph and the attested exc
 data excluded from the census. After changing that evidence, run
 `python tools/bytematch/reconcile_artist.py` and review the universe diff. The regular
 `work match universe` command reapplies those exclusions after regenerating the census.
+
+## Dashboard source groups
+
+`progress/bytematch/artist_source_groups.jsonl` records Build Graph source evidence
+checked against ARTIST addresses and extents. It also records the implementation
+includes of measured unity files, pinned to their native source blobs. Refresh it
+from a summary built at the same native revision, before applying source groups.
+The exporter reads the local ARTIST image to verify the CRT table.
+
+```powershell
+python tools/bytematch/export_source_groups.py --graph <build-graph> --tree <b5-x360> --head <native-revision>
+```
+
+Publication fills missing areas from current native receipts, checked unity
+members, recorded graph files, or established TU and class homes. For a mixed unity file with uncertain member
+ownership it uses the measured unity object as the group. Registered CRT
+initializers with an evidenced source go in its area. The other verified CRT
+bodies go in **CRT/Static initializers**. `source_group_evidence` in the summary
+records each assignment. The existing TU keys and native verdicts stay intact.
