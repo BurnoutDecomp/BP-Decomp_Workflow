@@ -2781,6 +2781,13 @@
     }
   },
   "functions": {
+    "Rea": {
+      "symbol": "RealmcCore::Allocator64::Allocator64",
+      "file": "SDKs/Realmc/RealmcAllocator64.cpp",
+      "x360_address": "0x82C45B48",
+      "byte_match": true,
+      "evidence": "IDA kept only `Rea` of the name. RealmcCore::MemcardState::MemcardState (0x82C47328) calls it at 0x82C47364 (+0x3C); ours constructs its Allocator64 base there (at +0x38). The body calls that instance's DoInit at 0x82C45B88. Allocator64 is this project's stand-in for the cut template name `...allocator,64>`, the one the sibling entries DoInit, DoPushBack, DoPopFront and DoFreeSubar use; it is not proof of the original class name. The 92-byte body our object of RealmcCoreUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
     "CgsSound::Logic::Micropho": {
       "symbol": "CgsSound::Logic::MicrophoneSystem::Microphone::GetMicrophoneMatrix",
       "file": "GameShared/GameClasses/Sound/Logic/CgsMicrophone.cpp",
@@ -30777,6 +30784,71 @@
     }
   },
   "identified_functions": {
+    "0x82C56198": {
+      "exported_name": "sub_82C56198",
+      "symbol": "`dynamic initializer for 'BrnGui::HudMessageAnalyzer::KA_SKILLZ_MESSAGE_IDS''",
+      "size": 992,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD1050",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1050 registers this 992-byte initializer; DecFIGS BrnGuiHudMessageAnalyzer.h:129 declares KA_SKILLZ_MESSAGE_IDS. The object of BrnGuiUnity.cpp at b5-x360 207d82627a5c registers ??__E?KA_SKILLZ_MESSAGE_IDS@HudMessageAnalyzer@BrnGui@@0QAY0O@$$CB_KA@@YAXXZ at .CRT$XCU+0x2C; its 992 bytes and every literal it loads equal ARTIST's. It writes 0x82FB56D8, which BrnGui::HudMessageAnalyzer::Update reads at 0x82526180; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x822AA150": {
+      "exported_name": "sub_822AA150",
+      "symbol": "BrnReplays::PropSerialiserFrame::AllocateLoadedZoneRecord",
+      "size": 252,
+      "tu": "src/GameSource/Unity/BrnReplayUnity.cpp",
+      "evidence": "Its caller BrnReplays::PropEntitySerialiser::AddLoadedZone calls it at 0x822E77D4 (+0x9C); our exact body of AddLoadedZone calls PropSerialiserFrame::AllocateLoadedZoneRecord at the same offset. Build Graph recovered the same name independently. The 252-byte body our object of BrnReplayUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x827B1CF8": {
+      "exported_name": null,
+      "symbol": "BrnWorld::WorldDebugComponent::PrimeGunCallback",
+      "size": 196,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "BrnWorld::WorldDebugComponent::OnActivate forms its address at 0x827BF574 (+0xCC) as a menu callback; our exact body of OnActivate loads WorldDebugComponent::PrimeGunCallback at the same offset. Build Graph recovered the same name independently. The 196-byte body our object of BrnWorldUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x827A2F20": {
+      "exported_name": "sub_827A2F20",
+      "symbol": "BrnWorld::WorldEntityIO::OutputBuffer_PostPhysics::GetSceneInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeEntityModulesToScene_PostPhysics calls it at 0x827AB718 (+0x110); our exact body of that bridge calls OutputBuffer_PostPhysics::GetSceneInputInterface at the same offset. The streamed lock assert (message, file and line) is compared against the image. The 164-byte body our object of BrnEntityModuleUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x824B2E98": {
+      "exported_name": "sub_824B2E98",
+      "symbol": "BrnGui::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnGuiScreenUnity.cpp",
+      "evidence": "BrnGui::InGame::PauseAllowed calls it at 0x824B8EB4 (+0xBC); our exact body of PauseAllowed calls BrnGui::operator++(GuiFlow&, int) (??EBrnGui@@YA?AW4GuiFlow@0@AAW410@H@Z) at the same offset. Build Graph recovered the same name independently. The 92-byte body our object of BrnGuiScreenUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x828E0518": {
+      "exported_name": "sub_828E0518",
+      "symbol": "CgsDev::StrStreamBase::operator<<",
+      "size": 136,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "evidence": "CgsSystem::DateAndTime::GetDifferenceInSeconds streams two 64-bit values through it at 0x828E1484 (+0x1A4) and 0x828E14B4 (+0x1D4); our exact body of that function calls StrStreamBase::operator<<(unsigned __int64) (??6StrStreamBase@CgsDev@@QAAAAU01@_K@Z) at the same two offsets. The 136-byte body our object of CgsSystemUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x8264E320": {
+      "exported_name": null,
+      "symbol": "BrnReplays::ReplayIO::InputBuffer_PostSim::GetRequestInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnReplayUnity.cpp",
+      "evidence": "Its only ARTIST caller, BrnReplays::ReplayModule::Update_PostSim, calls it at 0x8265F650 (+0x38), where ours calls InputBuffer_PostSim::GetRequestInterface. The streamed lock assert's message, file path (BrnReplayModuleIO.h) and line are compared against the image, and no other accessor our objects define has these bytes. The 164-byte body our object of BrnReplayUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x827A2DD0": {
+      "exported_name": null,
+      "symbol": "BrnWorld::WorldEntityIO::OutputBuffer_PostPhysics::GetResourceRequestInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Its only ARTIST caller, WorldModule::BridgeEntityModulesToOutput_PostPhysics, calls it at 0x827AEF80 (+0xD0), where ours calls OutputBuffer_PostPhysics::GetResourceRequestInterface. The streamed lock assert's message, file path and line are compared against the image, and no other accessor our objects define has these bytes. The 164-byte body our object of BrnEntityModuleUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
+    "0x82681080": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::GenericRwacFeatureImplementation::GetPluginInfoAddress",
+      "size": 116,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Its only ARTIST caller, GenericRwacFeatureImplementation::ResolvePluginInfoHandle (0x82693C00), calls it at 0x82693C4C (+0x4C); DWARF lists GetPluginInfoAddress among that function's calls and ours calls it too (at +0x18: our caller lacks its first assert). No other function our objects define has these bytes. The 116-byte body our object of BrnSoundUnity.cpp compiles (b5-x360 a238f25da) equals ARTIST's outside its relocation fields, with every call name and string literal checked."
+    },
     "0x82694FD0": {
       "exported_name": "sub_82694FD0",
       "symbol": "BrnSound::Module::Io::RootInputBuffer::GetWorldLoadInterface",
@@ -49226,6 +49298,758 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C4BCB8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'saNearShadowMapThreshSq''",
+      "size": 104,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD047C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD047C registers this 104-byte initializer; DecFIGS BrnRaceCarEntityModule.cpp:319 declares saNearShadowMapThreshSq. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EsaNearShadowMapThreshSq@BrnWorld@@YAXXZ at .CRT$XCU+0x30; its 104 bytes and every literal it loads equal ARTIST's (0, 64, 144). It writes 0x82FAD4A0, which BrnWorld::RaceCarEntityModule::GenerateDispatchLists (0x822E79F8) reads; our body of the same function reads this global."
+    },
+    "0x82C4BF10": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_TWO_PI''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD048C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD048C registers this 40-byte initializer; DecFIGS BrnPlaceOnTrackManager.cpp:32 declares KVF_TWO_PI. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_TWO_PI@BrnWorld@@YAXXZ at .CRT$XCU+0x34; its 40 bytes and every literal it loads equal ARTIST's (6.28319). It writes 0x82FAD400, which BrnWorld::PlaceOnTrackManager::GetValuesForCarSelect (0x822D3470) reads; our body of the same function reads this global."
+    },
+    "0x82C4C128": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KF_TOTAL_SCORE_WEIGHTS''",
+      "size": 84,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD04A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD04A8 registers this 84-byte initializer; DecFIGS BrnPowerParkingManager.cpp:49 declares KF_TOTAL_SCORE_WEIGHTS. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKF_TOTAL_SCORE_WEIGHTS@BrnWorld@@YAXXZ at .CRT$XCU+0x50; its 84 bytes and every literal it loads equal ARTIST's (0.5, 0.5, 0, 0, 0). It writes 0x82FAD3FC, which BrnWorld::PowerParkingManager::UpdateScoring reads at 0x822A7368; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C4C1A0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_VISIBLE_SIGN_INFO_RADIUS_SQUARED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD04B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD04B0 registers this 40-byte initializer; DecFIGS BrnPropEntityModule.cpp:52 declares KVF_VISIBLE_SIGN_INFO_RADIUS_SQUARED. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_VISIBLE_SIGN_INFO_RADIUS_SQUARED@BrnWorld@@YAXXZ at .CRT$XCU+0x60; its 40 bytes and every literal it loads equal ARTIST's (10000). It writes 0x82FAD730, which BrnWorld::PropEntityModule::GenerateDispatchLists reads at 0x822FBE88; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C4C1C8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_DISPLACEMENT_FOR_OVERHEAD_SIGN_SCORES''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD04B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD04B4 registers this 64-byte initializer; DecFIGS BrnPropEntityModule.cpp:53 declares KVF_DISPLACEMENT_FOR_OVERHEAD_SIGN_SCORES. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_DISPLACEMENT_FOR_OVERHEAD_SIGN_SCORES@BrnWorld@@YAXXZ at .CRT$XCU+0x64; its 64 bytes and every literal it loads equal ARTIST's (0, 3). It writes 0x82FAD740, which BrnWorld::PropEntityModule::GenerateDispatchLists (0x822FB4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C4C208": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_DISPLACEMENT_FOR_BILLBOARD_SCORES''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD04B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD04B8 registers this 64-byte initializer; DecFIGS BrnPropEntityModule.cpp:54 declares KVF_DISPLACEMENT_FOR_BILLBOARD_SCORES. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_DISPLACEMENT_FOR_BILLBOARD_SCORES@BrnWorld@@YAXXZ at .CRT$XCU+0x68; its 64 bytes and every literal it loads equal ARTIST's (0, 5). It writes 0x82FAD900, which BrnWorld::PropEntityModule::GenerateDispatchLists (0x822FB4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C4C2B8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_VELOCITY_FOR_MOVE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD04C8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD04C8 registers this 40-byte initializer; DecFIGS BrnPropZoneManager.cpp:675 declares KVF_VELOCITY_FOR_MOVE. The object of BrnEntityModuleUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_VELOCITY_FOR_MOVE@BrnWorld@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (0.5). It writes 0x82FAD4D0, which BrnWorld::PropZoneManager::UpdateInstance reads at 0x822F150C; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C4CC48": {
+      "symbol": "BrnGameState::`anonymous namespace'::`dynamic initializer for 'KVF_REVERSE_TAKEOFF_MIN_VELOCITY''",
+      "size": 24,
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp",
+      "crt_slot": "0x82CD0598",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0598 registers this 24-byte initializer; DecFIGS BrnStuntModeScoring.cpp:70 declares KVF_REVERSE_TAKEOFF_MIN_VELOCITY. The object of BrnGameStateScoringAndModesUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_REVERSE_TAKEOFF_MIN_VELOCITY@?A0x535b8d5d@BrnGameState@@YAXXZ at .CRT$XCU+0x24; its 24 bytes and every literal it loads equal ARTIST's. It writes 0x82FADAF0, which BrnGameState::StuntModeScoring::UpdateAirStunts (0x8232C640) reads; our body of the same function reads this global."
+    },
+    "0x82C4CC60": {
+      "symbol": "BrnGameState::`anonymous namespace'::`dynamic initializer for 'KVF_REVERSE_TAKEOFF_COS_MAX_ANGLE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp",
+      "crt_slot": "0x82CD059C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD059C registers this 40-byte initializer; DecFIGS BrnStuntModeScoring.cpp:71 declares KVF_REVERSE_TAKEOFF_COS_MAX_ANGLE. The object of BrnGameStateScoringAndModesUnity.cpp at b5-x360 207d82627a5c registers ??__EKVF_REVERSE_TAKEOFF_COS_MAX_ANGLE@?A0x535b8d5d@BrnGameState@@YAXXZ at .CRT$XCU+0x28; its 40 bytes and every literal it loads equal ARTIST's (-0.3). It writes 0x82FADC30, which BrnGameState::StuntModeScoring::UpdateAirStunts (0x8232C640) reads; our body of the same function reads this global."
+    },
+    "0x82C54BD0": {
+      "symbol": "`dynamic initializer for 'BrnGui::PreRaceFlyByState::K_PRERACE_LONG_DISPLAY_RECT''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnGuiScreenUnity.cpp",
+      "crt_slot": "0x82CD0EAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0EAC registers this 60-byte initializer; DecFIGS BrnPreRaceFlyBy.cpp:126 declares K_PRERACE_LONG_DISPLAY_RECT. The object of BrnGuiScreenUnity.cpp at b5-x360 207d82627a5c registers ??__E?K_PRERACE_LONG_DISPLAY_RECT@PreRaceFlyByState@BrnGui@@0UVector2@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x1C; its 60 bytes and every literal it loads equal ARTIST's (638, 349.8). It writes 0x82FB4AB0, which BrnGui::PreRaceFlyByState::CalculateZoomFactor reads at 0x824BEB20; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C54C10": {
+      "symbol": "`dynamic initializer for 'BrnGui::PreRaceFlyByState::K_PRERACE_TALL_DISPLAY_RECT''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnGuiScreenUnity.cpp",
+      "crt_slot": "0x82CD0EB0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0EB0 registers this 60-byte initializer; DecFIGS BrnPreRaceFlyBy.cpp:127 declares K_PRERACE_TALL_DISPLAY_RECT. The object of BrnGuiScreenUnity.cpp at b5-x360 207d82627a5c registers ??__E?K_PRERACE_TALL_DISPLAY_RECT@PreRaceFlyByState@BrnGui@@0UVector2@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x20; its 60 bytes and every literal it loads equal ARTIST's (638, 349.8). It writes 0x82FB4AA0, which BrnGui::PreRaceFlyByState::CalculateZoomFactor reads at 0x824BEB14; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C56928": {
+      "symbol": "`dynamic initializer for 'BrnGui::RoadSignIconManager::KF_SD_MIN_VIEW_LERP''",
+      "size": 20,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD105C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD105C registers this 20-byte initializer; DecFIGS BrnRoadSignIconManager.h:263 declares KF_SD_MIN_VIEW_LERP. The object of BrnGuiUnity.cpp at b5-x360 207d82627a5c registers ??__E?KF_SD_MIN_VIEW_LERP@RoadSignIconManager@BrnGui@@0MA@@YAXXZ at .CRT$XCU+0x34; its 20 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FB5178, which BrnGui::RoadSignIconManager::Update (0x82516FE8) reads; our body of the same function reads this global."
+    },
+    "0x82C56940": {
+      "symbol": "`dynamic initializer for 'BrnGui::RoadSignIconManager::KF_SD_MAX_VIEW_LERP''",
+      "size": 20,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD1060",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1060 registers this 20-byte initializer; DecFIGS BrnRoadSignIconManager.h:264 declares KF_SD_MAX_VIEW_LERP. The object of BrnGuiUnity.cpp at b5-x360 207d82627a5c registers ??__E?KF_SD_MAX_VIEW_LERP@RoadSignIconManager@BrnGui@@0MA@@YAXXZ at .CRT$XCU+0x38; its 20 bytes and every literal it loads equal ARTIST's (85). It writes 0x82FB53D4, which BrnGui::RoadSignIconManager::Update (0x82516FE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5BCC8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1698",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1698 registers this 40-byte initializer; DecFIGS BrnPhysicalTrafficManager.cpp:2214 declares KVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x24; its 40 bytes and every literal it loads equal ARTIST's (1000). It writes 0x82FB9350, which the initializer at 0x82C5BCF0 (BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER_RECIP''), itself proven by a reader, loads at +0x8; ours loads the same global there."
+    },
+    "0x82C5BCF0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER_RECIP''",
+      "size": 68,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD169C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD169C registers this 68-byte initializer; DecFIGS BrnPhysicalTrafficManager.cpp:2215 declares KVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER_RECIP. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SLAM_MAGNITUDE_FOR_MAX_SLAM_STEER_RECIP@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x28; its 68 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB8B50, which BrnPhysics::Vehicle::PhysicalTrafficManager::SetTrafficVehicleSlammed reads at 0x825EFF78; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5BFD8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_UP_SHIFT_CLUTCH_TIME''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD16D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD16D0 registers this 40-byte initializer; DecFIGS Engine.cpp:45 declares KF_UP_SHIFT_CLUTCH_TIME. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_UP_SHIFT_CLUTCH_TIME@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (0.3). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB90F0. It lies between slot 0x82CD16CC and slot 0x82CD16DC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 1 on both."
+    },
+    "0x82C5C000": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DOWN_SHIFT_CLUTCH_TIME''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD16D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD16D4 registers this 40-byte initializer; DecFIGS Engine.cpp:46 declares KF_DOWN_SHIFT_CLUTCH_TIME. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DOWN_SHIFT_CLUTCH_TIME@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (0.5). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB8850. It lies between slot 0x82CD16CC and slot 0x82CD16DC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C5C028": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DRIFTING_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD16D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD16D8 registers this 40-byte initializer; DecFIGS Engine.cpp:48 declares KF_DRIFTING_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DRIFTING_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (0.85). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB9B60. It lies between slot 0x82CD16CC and slot 0x82CD16DC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 3 on both."
+    },
+    "0x82C5C150": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_UPDATEENGINE_HANDBRAKE_THRESHOLD''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD16F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD16F0 registers this 40-byte initializer; DecFIGS Engine.cpp:152 declares KVF_UPDATEENGINE_HANDBRAKE_THRESHOLD. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_UPDATEENGINE_HANDBRAKE_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x8C; its 40 bytes and every literal it loads equal ARTIST's (0.1). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB9E90. It lies between slot 0x82CD16EC and slot 0x82CD16F4, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C5C398": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_LAST_HANDBRAKE_TIME_MAX''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1724",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1724 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:83 declares KVF_LAST_HANDBRAKE_TIME_MAX. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_LAST_HANDBRAKE_TIME_MAX@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xC4; its 40 bytes and every literal it loads equal ARTIST's (10000). It writes 0x82FB9080, which BrnPhysics::Vehicle::VehiclePhysics::UpdateHandBrake reads at 0x825CFA58; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5C410": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SHOWTIME_LOWEST_INPUT_MASS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1730",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1730 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:105 declares KF_SHOWTIME_LOWEST_INPUT_MASS. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SHOWTIME_LOWEST_INPUT_MASS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xD0; its 40 bytes and every literal it loads equal ARTIST's (721). It writes 0x82FB9270, which BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing (0x82638810) reads; our body of the same function reads this global."
+    },
+    "0x82C5C438": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SHOWTIME_HIGHEST_INPUT_MASS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1734",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1734 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:106 declares KF_SHOWTIME_HIGHEST_INPUT_MASS. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SHOWTIME_HIGHEST_INPUT_MASS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xD4; its 40 bytes and every literal it loads equal ARTIST's (3250). It writes 0x82FB9DC0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing (0x82638810) reads; our body of the same function reads this global."
+    },
+    "0x82C5C460": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SHOWTIME_LOWEST_OUTPUT_MASS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1738",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1738 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:107 declares KF_SHOWTIME_LOWEST_OUTPUT_MASS. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SHOWTIME_LOWEST_OUTPUT_MASS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xD8; its 40 bytes and every literal it loads equal ARTIST's (1400). It writes 0x82FB9030, which BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing (0x82638810) reads; our body of the same function reads this global."
+    },
+    "0x82C5C488": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SHOWTIME_HIGHEST_OUTPUT_MASS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD173C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD173C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:108 declares KF_SHOWTIME_HIGHEST_OUTPUT_MASS. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SHOWTIME_HIGHEST_OUTPUT_MASS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xDC; its 40 bytes and every literal it loads equal ARTIST's (2100). It writes 0x82FB9EA0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing (0x82638810) reads; our body of the same function reads this global."
+    },
+    "0x82C5C4F0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_60_HTZ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1744",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1744 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:170 declares KVF_60_HTZ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_60_HTZ@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xE0; its 40 bytes and every literal it loads equal ARTIST's (60). It writes 0x82FB8470, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C518": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TIME_TO_LOCK_HANDBRAKE_ON''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1748",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1748 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:655 declares KVF_TIME_TO_LOCK_HANDBRAKE_ON. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_TIME_TO_LOCK_HANDBRAKE_ON@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xE4; its 40 bytes and every literal it loads equal ARTIST's (0.275). It writes 0x82FB8B00, which BrnPhysics::Vehicle::VehiclePhysics::UpdateHandBrake (0x825CFA10) reads; our body of the same function reads this global."
+    },
+    "0x82C5C540": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MIN_TIME_SINCE_LAST_CONTACT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD174C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD174C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:704 declares KF_MIN_TIME_SINCE_LAST_CONTACT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MIN_TIME_SINCE_LAST_CONTACT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xE8; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FB9BE0, which BrnPhysics::Vehicle::VehiclePhysics::Update (0x826412C0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C568": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_COUNTER_STEER_DAMPENING_WITH_STEERING_WHEEL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1750",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1750 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:838 declares KVF_COUNTER_STEER_DAMPENING_WITH_STEERING_WHEEL. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_COUNTER_STEER_DAMPENING_WITH_STEERING_WHEEL@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xEC; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FB9370, which BrnPhysics::Vehicle::VehiclePhysics::ModifyControlsForSteeringWheelInput (0x825CFB70) reads; our body of the same function reads this global."
+    },
+    "0x82C5C590": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_STANDING_STILL_VELOCITY_LIMIT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1754",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1754 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1168 declares KVF_STANDING_STILL_VELOCITY_LIMIT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_STANDING_STILL_VELOCITY_LIMIT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xF0; its 40 bytes and every literal it loads equal ARTIST's (0.5). It writes 0x82FB8460, which BrnPhysics::Vehicle::VehiclePhysics::UpdateFreezing (0x825CFD20) reads; our body of the same function reads this global."
+    },
+    "0x82C5C5F0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SPEED_TO_APPLY_AUTO_BRAKING''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD175C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD175C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1658 declares KF_SPEED_TO_APPLY_AUTO_BRAKING. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SPEED_TO_APPLY_AUTO_BRAKING@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xF8; its 40 bytes and every literal it loads equal ARTIST's (5). It writes 0x82FB9240, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBrakesAndGetBrakingFactor (0x825D0238) reads; our body of the same function reads this global."
+    },
+    "0x82C5C618": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_AUTO_BRAKING_AMOUNT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1760",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1760 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1659 declares KF_AUTO_BRAKING_AMOUNT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_AUTO_BRAKING_AMOUNT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xFC; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FB9280, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBrakesAndGetBrakingFactor (0x825D0238) reads; our body of the same function reads this global."
+    },
+    "0x82C5C640": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_BRAKE_STATIC_FRICTION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1764",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1764 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1837 declares KF_BRAKE_STATIC_FRICTION. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_BRAKE_STATIC_FRICTION@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x100; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FB9E10, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C668": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_BRAKE_DYNAMIC_FRICTION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1768",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1768 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1838 declares KF_BRAKE_DYNAMIC_FRICTION. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_BRAKE_DYNAMIC_FRICTION@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x104; its 40 bytes and every literal it loads equal ARTIST's (1000). It writes 0x82FB9380, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C690": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MIN_REAR_BRAKING_SPEED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD176C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD176C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1839 declares KF_MIN_REAR_BRAKING_SPEED. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MIN_REAR_BRAKING_SPEED@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x108; its 40 bytes and every literal it loads equal ARTIST's (60). It writes 0x82FB9E20, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C6B8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MIN_REAR_BRAKING_RANGE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1770",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1770 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1840 declares KF_MIN_REAR_BRAKING_RANGE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MIN_REAR_BRAKING_RANGE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x10C; its 40 bytes and every literal it loads equal ARTIST's (10). It writes 0x82FB83C0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C6E0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MIN_REAR_BRAKE_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1774",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1774 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1841 declares KF_MIN_REAR_BRAKE_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MIN_REAR_BRAKE_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x110; its 40 bytes and every literal it loads equal ARTIST's (0). It writes 0x82FB91A0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C708": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MAX_REAR_BRAKE_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1778",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1778 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1842 declares KF_MAX_REAR_BRAKE_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MAX_REAR_BRAKE_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x114; its 40 bytes and every literal it loads equal ARTIST's (0.75). It writes 0x82FB9D00, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C730": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_MASS_FOR_CRASH_FRICTION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD177C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD177C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:1855 declares KVF_MAX_MASS_FOR_CRASH_FRICTION. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_MASS_FOR_CRASH_FRICTION@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x118; its 40 bytes and every literal it loads equal ARTIST's (3500). It writes 0x82FB90C0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C758": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURNOUT_GAS_BRAKE_THRESHOLD''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1780",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1780 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2129 declares KVF_BURNOUT_GAS_BRAKE_THRESHOLD. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BURNOUT_GAS_BRAKE_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x11C; its 40 bytes and every literal it loads equal ARTIST's (0.97). It writes 0x82FB9010, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout (0x825D05F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C780": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURNOUT_MAX_SPEED_MPS_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1784",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1784 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2130 declares KVF_BURNOUT_MAX_SPEED_MPS_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BURNOUT_MAX_SPEED_MPS_SQ@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x120; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x82FB9250, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout (0x825D05F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C7A8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURNOUT_REAR_FRONT_MIN_ANG_VEL_DIFF''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1788",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1788 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2131 declares KVF_BURNOUT_REAR_FRONT_MIN_ANG_VEL_DIFF. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BURNOUT_REAR_FRONT_MIN_ANG_VEL_DIFF@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x124; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB9EB0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout (0x825D05F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C7D0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD178C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD178C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2132 declares KVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x128; its 40 bytes and every literal it loads equal ARTIST's (70). It writes 0x82FB90E0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout (0x825D05F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C7F8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL_MULTIPLIER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1790",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1790 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2133 declares KVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL_MULTIPLIER. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BURNOUT_REAR_WHEEL_ANGULAR_VEL_MULTIPLIER@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x12C; its 40 bytes and every literal it loads equal ARTIST's (1.03). It writes 0x82FB8DD0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateBurnout (0x825D05F0) reads; our body of the same function reads this global."
+    },
+    "0x82C5C820": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_IN_AIR_MIN_SPEED_MPS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1794",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1794 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2285 declares KVF_IN_AIR_MIN_SPEED_MPS. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_IN_AIR_MIN_SPEED_MPS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x130; its 40 bytes and every literal it loads equal ARTIST's (1.8). It writes 0x82FB8390, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirStats (0x825D0A50) reads; our body of the same function reads this global."
+    },
+    "0x82C5C848": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DART_BEHAVIOUR_MAX_DOWN_COMPONENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1798",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1798 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2422 declares KF_DART_BEHAVIOUR_MAX_DOWN_COMPONENT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DART_BEHAVIOUR_MAX_DOWN_COMPONENT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x134; its 40 bytes and every literal it loads equal ARTIST's (0). It writes 0x82FB9310, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C870": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DART_BEHAVIOUR_TORQUE_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD179C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD179C registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2423 declares KF_DART_BEHAVIOUR_TORQUE_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DART_BEHAVIOUR_TORQUE_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x138; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB8B60, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C898": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DART_BEHAVIOUR_TORQUE_DAMP_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17A0 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2424 declares KF_DART_BEHAVIOUR_TORQUE_DAMP_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DART_BEHAVIOUR_TORQUE_DAMP_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x13C; its 40 bytes and every literal it loads equal ARTIST's (10). It writes 0x82FB9330, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C8C0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DART_BEHAVIOUR_DAMPING_TIME''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17A4 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2425 declares KF_DART_BEHAVIOUR_DAMPING_TIME. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DART_BEHAVIOUR_DAMPING_TIME@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x140; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FB9230, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C8E8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_DART_BEHAVIOUR_ROLL_THRESHOLD''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17A8 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2426 declares KF_DART_BEHAVIOUR_ROLL_THRESHOLD. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_DART_BEHAVIOUR_ROLL_THRESHOLD@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x144; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x82FB9190, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C910": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_DAMP_ROLL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17AC registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2428 declares KVF_DAMP_ROLL_VELOCITY. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_DAMP_ROLL_VELOCITY@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x148; its 40 bytes and every literal it loads equal ARTIST's (0.01). It writes 0x82FB91B0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C938": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_DAMP_ROLL_FLAT_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17B0 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:2429 declares KVF_DAMP_ROLL_FLAT_VELOCITY. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_DAMP_ROLL_FLAT_VELOCITY@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x14C; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FB8FF0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateInAirBehaviour (0x825D0BE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5C960": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_CALCWEIGHTTRANSFER_ANGLECLAMP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17B4 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:3391 declares KF_CALCWEIGHTTRANSFER_ANGLECLAMP. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_CALCWEIGHTTRANSFER_ANGLECLAMP@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x150; its 40 bytes and every literal it loads equal ARTIST's (80). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB9D50. It lies between slot 0x82CD17B0 and slot 0x82CD17B8, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C5C988": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TIME_FOR_HANDBRAKE_TO_EXIT_DRIFT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17B8 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:3778 declares KVF_TIME_FOR_HANDBRAKE_TO_EXIT_DRIFT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_TIME_FOR_HANDBRAKE_TO_EXIT_DRIFT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x154; its 40 bytes and every literal it loads equal ARTIST's (0.15). It writes 0x82FB8AC0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateDriftState (0x8261F728) reads; our body of the same function reads this global."
+    },
+    "0x82C5C9B0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MIN_DRIFT_SPEED_MPH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17BC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17BC registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:3779 declares KVF_MIN_DRIFT_SPEED_MPH. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MIN_DRIFT_SPEED_MPH@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x158; its 40 bytes and every literal it loads equal ARTIST's (10). It writes 0x82FB9ED0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateDriftState (0x8261F728) reads; our body of the same function reads this global."
+    },
+    "0x82C5CA00": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_POWER_SLIDE_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17C4 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:4272 declares KVF_MAX_POWER_SLIDE_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_POWER_SLIDE_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x15C; its 40 bytes and every literal it loads equal ARTIST's (5). It writes 0x82FB9290, which BrnPhysics::Vehicle::VehiclePhysics::ApplyDriftLatForce (0x825D2B20) reads; our body of the same function reads this global."
+    },
+    "0x82C5CAD8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_SPEED_WHEN_SHUNTED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17D0 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:5826 declares KVF_MAX_SPEED_WHEN_SHUNTED. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_SPEED_WHEN_SHUNTED@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x168; its 40 bytes and every literal it loads equal ARTIST's (180). It writes 0x82FB8B30, which BrnPhysics::Vehicle::VehiclePhysics::AddShunt (0x825FC630) reads; our body of the same function reads this global."
+    },
+    "0x82C5CB00": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_SHUNT_LIFE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17D4 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:5827 declares KVF_MAX_SHUNT_LIFE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_SHUNT_LIFE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x16C; its 40 bytes and every literal it loads equal ARTIST's (2). It writes 0x82FB90A0, which BrnPhysics::Vehicle::VehiclePhysics::AddShunt (0x825FC630) reads; our body of the same function reads this global."
+    },
+    "0x82C5CB28": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MAX_SPEED_INCREASE_FOR_SPEED_MATCHING''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17D8 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6154 declares KF_MAX_SPEED_INCREASE_FOR_SPEED_MATCHING. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MAX_SPEED_INCREASE_FOR_SPEED_MATCHING@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x170; its 40 bytes and every literal it loads equal ARTIST's (50). It writes 0x82FB8A90, which BrnPhysics::Vehicle::VehiclePhysics::UpdateSpeedMatch (0x825D4AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C5CB50": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_ANGLE_TO_ZERO_WORLD_IMPULSES''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17DC registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6835 declares KVF_ANGLE_TO_ZERO_WORLD_IMPULSES. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_ANGLE_TO_ZERO_WORLD_IMPULSES@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x174; its 40 bytes and every literal it loads equal ARTIST's (0.8). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB8820. It lies between slot 0x82CD17D8 and slot 0x82CD17E8, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 1 on both."
+    },
+    "0x82C5CB78": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_FOR_NO_ANGULAR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17E0 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6836 declares KVF_SPEED_FOR_NO_ANGULAR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SPEED_FOR_NO_ANGULAR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x178; its 40 bytes and every literal it loads equal ARTIST's (2). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB90D0. It lies between slot 0x82CD17D8 and slot 0x82CD17E8, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C5CBA0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_FOR_MAX_ANG_RECIP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17E4 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6837 declares KVF_SPEED_FOR_MAX_ANG_RECIP. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SPEED_FOR_MAX_ANG_RECIP@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x17C; its 40 bytes and every literal it loads equal ARTIST's (0.5). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB8AE0. It lies between slot 0x82CD17D8 and slot 0x82CD17E8, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 3 on both."
+    },
+    "0x82C5CBC8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfCarImpulseRollDamping''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17E8 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6903 declares kvfCarImpulseRollDamping. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EkvfCarImpulseRollDamping@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x180; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB8870, which BrnPhysics::Vehicle::VehiclePhysics::ApplyCarContactImpulse (0x825D4C10) reads; our body of the same function reads this global."
+    },
+    "0x82C5CBF0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfCarImpulseYawDamping''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17EC registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6904 declares kvfCarImpulseYawDamping. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EkvfCarImpulseYawDamping@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x184; its 40 bytes and every literal it loads equal ARTIST's (0.75). It writes 0x82FB9B70, which BrnPhysics::Vehicle::VehiclePhysics::ApplyCarContactImpulse (0x825D4C10) reads; our body of the same function reads this global."
+    },
+    "0x82C5CC18": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfCarImpulsePitchDamping''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17F0 registers this 40-byte initializer; DecFIGS VehiclePhysics.cpp:6905 declares kvfCarImpulsePitchDamping. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EkvfCarImpulsePitchDamping@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x188; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB9120, which BrnPhysics::Vehicle::VehiclePhysics::ApplyCarContactImpulse (0x825D4C10) reads; our body of the same function reads this global."
+    },
+    "0x82C5CC68": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_WHEEL_INVERSE_INERTIA''",
+      "size": 68,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17F8 registers this 68-byte initializer; DecFIGS Wheel.cpp:28 declares KF_WHEEL_INVERSE_INERTIA. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_WHEEL_INVERSE_INERTIA@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x190; its 68 bytes and every literal it loads equal ARTIST's (1). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB92F0. It lies between slot 0x82CD17F0 and slot 0x82CD1810, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 2 on both."
+    },
+    "0x82C5CDB0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_MAX_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1810",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1810 registers this 40-byte initializer; DecFIGS Wheel.cpp:765 declares KF_MAX_WHEEL_VELOCITY. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_MAX_WHEEL_VELOCITY@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1A8; its 40 bytes and every literal it loads equal ARTIST's (9000). It writes 0x82FB9CF0, which BrnPhysics::Vehicle::Wheel::UpdateVelocity (0x825D7008) reads; our body of the same function reads this global."
+    },
+    "0x82C5CDD8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_NATURAL_BRAKE_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1814",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1814 registers this 40-byte initializer; DecFIGS Wheel.cpp:766 declares KF_NATURAL_BRAKE_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_NATURAL_BRAKE_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1AC; its 40 bytes and every literal it loads equal ARTIST's (500). It writes 0x82FB8B40, which BrnPhysics::Vehicle::Wheel::UpdateVelocity (0x825D7008) reads; our body of the same function reads this global."
+    },
+    "0x82C5CE00": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1818",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1818 registers this 32-byte initializer; DecFIGS Wheel.cpp:767 declares KF_EPSILON. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_EPSILON@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1B0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB8BC0, which BrnPhysics::Vehicle::Wheel::UpdateVelocity (0x825D7008) reads; our body of the same function reads this global."
+    },
+    "0x82C5CEC0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_LINEAR_DRAG''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1830",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1830 registers this 40-byte initializer; DecFIGS TrafficPhysics.cpp:206 declares KVF_LINEAR_DRAG. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_LINEAR_DRAG@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1B4; its 40 bytes and every literal it loads equal ARTIST's (0.99). It writes 0x82FB9100, which BrnPhysics::Vehicle::TrafficPhysics::Update (0x82639590) reads; our body of the same function reads this global."
+    },
+    "0x82C5CEE8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_ANGULAR_DRAG''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1834",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1834 registers this 40-byte initializer; DecFIGS TrafficPhysics.cpp:207 declares KVF_ANGULAR_DRAG. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_ANGULAR_DRAG@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1B8; its 40 bytes and every literal it loads equal ARTIST's (0.99). It writes 0x82FB9BD0, which BrnPhysics::Vehicle::TrafficPhysics::Update (0x82639590) reads; our body of the same function reads this global."
+    },
+    "0x82C5CF10": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MASS_TO_DAMP_MOTION''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1838",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1838 registers this 40-byte initializer; DecFIGS TrafficPhysics.cpp:208 declares KVF_MASS_TO_DAMP_MOTION. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MASS_TO_DAMP_MOTION@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1BC; its 40 bytes and every literal it loads equal ARTIST's (3500). It writes 0x82FB9300, which BrnPhysics::Vehicle::TrafficPhysics::Update (0x82639590) reads; our body of the same function reads this global."
+    },
+    "0x82C5CF38": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'K_V3D_INITIAL_BOOST_ANGULAR_VELOCITY''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD183C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD183C registers this 64-byte initializer; DecFIGS RaceCarPhysics.cpp:39 declares K_V3D_INITIAL_BOOST_ANGULAR_VELOCITY. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EK_V3D_INITIAL_BOOST_ANGULAR_VELOCITY@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1C0; its 64 bytes and every literal it loads equal ARTIST's (40, 0). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB8840. It lies between slot 0x82CD1838 and slot 0x82CD1840, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C5CF78": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_SHOWTIME_BOUNCE_BOOST_FORCE_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1840",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1840 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:51 declares KF_SHOWTIME_BOUNCE_BOOST_FORCE_SCALE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKF_SHOWTIME_BOUNCE_BOOST_FORCE_SCALE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1C4; its 40 bytes and every literal it loads equal ARTIST's (2.5). It writes 0x82FB8830, which BrnPhysics::Vehicle::RaceCarPhysics::UpdateAftertouch (0x8262EBE8) reads; our body of the same function reads this global."
+    },
+    "0x82C5CFB8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TARGET_ASSIST_MAX_LERP_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1848",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1848 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:84 declares KVF_TARGET_ASSIST_MAX_LERP_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_TARGET_ASSIST_MAX_LERP_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1C8; its 40 bytes and every literal it loads equal ARTIST's (0.015). It writes 0x82FB92B0, which BrnPhysics::Vehicle::RaceCarPhysics::UpdateTargetAssist (0x8261FF50) reads; our body of the same function reads this global."
+    },
+    "0x82C5CFE0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TARGET_ASSIST_MIN_LERP_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD184C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD184C registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:85 declares KVF_TARGET_ASSIST_MIN_LERP_FACTOR. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_TARGET_ASSIST_MIN_LERP_FACTOR@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1CC; its 40 bytes and every literal it loads equal ARTIST's (0.001). It writes 0x82FB8AF0, which BrnPhysics::Vehicle::RaceCarPhysics::UpdateTargetAssist (0x8261FF50) reads; our body of the same function reads this global."
+    },
+    "0x82C5D008": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_TARGET_ASSIST_LERP_FALLOFF''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1850",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1850 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:86 declares KVF_TARGET_ASSIST_LERP_FALLOFF. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_TARGET_ASSIST_LERP_FALLOFF@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1D0; its 40 bytes and every literal it loads equal ARTIST's (0.01). It writes 0x82FB9320, which BrnPhysics::Vehicle::RaceCarPhysics::UpdateTargetAssist (0x8261FF50) reads; our body of the same function reads this global."
+    },
+    "0x82C5D080": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_GETSHOWTIMEDEFORMATIONSCALE_MIN_SCALE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD185C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD185C registers this 32-byte initializer; DecFIGS RaceCarPhysics.cpp:1377 declares KVF_GETSHOWTIMEDEFORMATIONSCALE_MIN_SCALE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_GETSHOWTIMEDEFORMATIONSCALE_MIN_SCALE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1DC; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB9060, which BrnPhysics::Vehicle::RaceCarPhysics::GetShowtimeDeformationScale reads at 0x825D7B40; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5D0A0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_GETSHOWTIMEDEFORMATIONSCALE_MAX_SCALE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1860",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1860 registers this 32-byte initializer; DecFIGS RaceCarPhysics.cpp:1378 declares KVF_GETSHOWTIMEDEFORMATIONSCALE_MAX_SCALE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_GETSHOWTIMEDEFORMATIONSCALE_MAX_SCALE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1E0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB9040, which BrnPhysics::Vehicle::RaceCarPhysics::GetShowtimeDeformationScale reads at 0x825D7B3C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5D0C0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_MODIFIER_UPPER_LIMIT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1864",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1864 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:1620 declares KVF_SPEED_MODIFIER_UPPER_LIMIT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SPEED_MODIFIER_UPPER_LIMIT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1E8; its 40 bytes and every literal it loads equal ARTIST's (85). It writes 0x82FB8AD0, which the initializer at 0x82C5D110 (BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_MODIFIER_RANGE''), itself proven by a reader, loads at +0x10; ours loads the same global there."
+    },
+    "0x82C5D0E8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_MODIFIER_LOWER_LIMIT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1868",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1868 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:1621 declares KVF_SPEED_MODIFIER_LOWER_LIMIT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SPEED_MODIFIER_LOWER_LIMIT@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1EC; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FB9C00, which BrnPhysics::Vehicle::RaceCarPhysics::ApplyPropCollisionImpulseSum (0x82600780) reads; our body of the same function reads this global."
+    },
+    "0x82C5D110": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_SPEED_MODIFIER_RANGE''",
+      "size": 44,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD186C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD186C registers this 44-byte initializer; DecFIGS RaceCarPhysics.cpp:1622 declares KVF_SPEED_MODIFIER_RANGE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SPEED_MODIFIER_RANGE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1F0; its 44 bytes and every literal it loads equal ARTIST's. It writes 0x82FB8B80, which BrnPhysics::Vehicle::RaceCarPhysics::ApplyPropCollisionImpulseSum (0x82600780) reads; our body of the same function reads this global."
+    },
+    "0x82C5D140": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_PROP_IMPULSE_MODIFIER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1870",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1870 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:1623 declares KVF_PROP_IMPULSE_MODIFIER. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_PROP_IMPULSE_MODIFIER@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1F4; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FB91C0, which BrnPhysics::Vehicle::RaceCarPhysics::ApplyPropCollisionImpulseSum (0x82600780) reads; our body of the same function reads this global."
+    },
+    "0x82C5D168": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'K_MAX_SLOWDOWN''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1874",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1874 registers this 40-byte initializer; DecFIGS RaceCarPhysics.cpp:1624 declares K_MAX_SLOWDOWN. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EK_MAX_SLOWDOWN@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1F8; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FB8430, which BrnPhysics::Vehicle::RaceCarPhysics::ApplyPropCollisionImpulseSum (0x82600780) reads; our body of the same function reads this global."
+    },
+    "0x82C5DA10": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_SMASH_SENSOR_DISPLACEMENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD192C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD192C registers this 40-byte initializer; DecFIGS BrnDeformableObject.cpp:2906 declares KVF_SMASH_SENSOR_DISPLACEMENT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SMASH_SENSOR_DISPLACEMENT@?A0xb95060d7@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0x25C; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FB9650, which BrnPhysics::Deformation::DeformableObject::SendGlassUpdateEvents reads at 0x82608CD0; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5DA38": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_SMASH_SENSOR_DISPLACEMENT_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1930",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1930 registers this 32-byte initializer; DecFIGS BrnDeformableObject.cpp:2907 declares KVF_SMASH_SENSOR_DISPLACEMENT_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_SMASH_SENSOR_DISPLACEMENT_SQ@?A0xb95060d7@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0x260; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB9BC0, which BrnPhysics::Deformation::DeformableObject::UpdateGlassSmashedState reads at 0x825B9F70; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5DA58": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_CRACK_SENSOR_DISPLACEMENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1934",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1934 registers this 40-byte initializer; DecFIGS BrnDeformableObject.cpp:2908 declares KVF_CRACK_SENSOR_DISPLACEMENT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_CRACK_SENSOR_DISPLACEMENT@?A0xb95060d7@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0x264; its 40 bytes and every literal it loads equal ARTIST's (0.001). It writes 0x82FB9DF0, which BrnPhysics::Deformation::DeformableObject::SendGlassUpdateEvents reads at 0x82608CC0; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5DA80": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_CRACK_SENSOR_DISPLACEMENT_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1938",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1938 registers this 32-byte initializer; DecFIGS BrnDeformableObject.cpp:2909 declares KVF_CRACK_SENSOR_DISPLACEMENT_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_CRACK_SENSOR_DISPLACEMENT_SQ@?A0xb95060d7@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0x268; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB9AD0, which BrnPhysics::Deformation::DeformableObject::UpdateGlassSmashedState reads at 0x825B9FB0; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5DDC8": {
+      "symbol": "BrnPhysics::Deformation::`anonymous namespace'::`dynamic initializer for 'KVF_MIN_ROTATION_FOR_DETACHMENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1980",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1980 registers this 40-byte initializer; DecFIGS BrnPhysicalBodyPart.cpp:921 declares KVF_MIN_ROTATION_FOR_DETACHMENT. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MIN_ROTATION_FOR_DETACHMENT@?A0xb95060d7@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0x2B8; its 40 bytes and every literal it loads equal ARTIST's (0.3). It writes 0x82FB9E00, which BrnPhysics::Deformation::PhysicalBodyPart::TestJointForBreaking reads at 0x8260C194; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5E778": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_LEAN_PROP_LERP_SPEED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19B0 registers this 40-byte initializer; DecFIGS BrnPropManager.cpp:338 declares KVF_LEAN_PROP_LERP_SPEED. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_LEAN_PROP_LERP_SPEED@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x2CC; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FB9500, which BrnPhysics::Props::PropManager::UpdateJointedProps (0x82631260) reads; our body of the same function reads this global."
+    },
+    "0x82C5E7C8": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_LEAN_PROP_ORTHOGONAL_TOLERANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19B8 registers this 40-byte initializer; DecFIGS BrnPropManager.cpp:340 declares KVF_LEAN_PROP_ORTHOGONAL_TOLERANCE. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_LEAN_PROP_ORTHOGONAL_TOLERANCE@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x2D4; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FB9390, which BrnPhysics::Props::PropManager::UpdateJointedProps (0x82631260) reads; our body of the same function reads this global."
+    },
+    "0x82C5E880": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_LINEAR_ACCELERATION_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19C8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19C8 registers this 32-byte initializer; DecFIGS BrnPropManager.cpp:1176 declares KVF_MAX_LINEAR_ACCELERATION_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_LINEAR_ACCELERATION_SQ@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x2E4; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB9F40, which BrnPhysics::Props::PropManager::ClampAcceleration (0x82627F00) reads; our body of the same function reads this global."
+    },
+    "0x82C5E8A0": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_ANGULAR_ACCELERATION_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19CC registers this 32-byte initializer; DecFIGS BrnPropManager.cpp:1177 declares KVF_MAX_ANGULAR_ACCELERATION_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_MAX_ANGULAR_ACCELERATION_SQ@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x2E8; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FB94D0, which BrnPhysics::Props::PropManager::ClampAcceleration (0x82627F00) reads; our body of the same function reads this global."
+    },
+    "0x82C5E9B0": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_BREAK_JOINT_LINEAR_VEL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19E8 registers this 40-byte initializer; DecFIGS BrnPropManager.cpp:2046 declares KVF_BREAK_JOINT_LINEAR_VEL. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BREAK_JOINT_LINEAR_VEL@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x30C; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB9440, which BrnPhysics::Props::PropManager::BreakJoint (0x82628A88) reads; our body of the same function reads this global."
+    },
+    "0x82C5E9D8": {
+      "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_BREAK_JOINT_ANGULAR_VEL''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD19EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD19EC registers this 40-byte initializer; DecFIGS BrnPropManager.cpp:2047 declares KVF_BREAK_JOINT_ANGULAR_VEL. The object of BrnPhysicsUnity2.cpp at b5-x360 207d82627a5c registers ??__EKVF_BREAK_JOINT_ANGULAR_VEL@Props@BrnPhysics@@YAXXZ at .CRT$XCU+0x310; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB9460, which BrnPhysics::Props::PropManager::BreakJoint (0x82628A88) reads; our body of the same function reads this global."
+    },
     "0x825B9778": {
       "symbol": "BrnPhysics::Deformation::DeformationDebugComponent::ResetSelectedRig",
       "size": 24,
