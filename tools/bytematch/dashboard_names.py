@@ -53,7 +53,8 @@ def apply(summary, meta, names, measured=()):
         if area not in areas:
             areas[area] = {"area": area, **ledger._bucket()}
         ledger._add(areas[area], "missing", size, 0)
-        adopted[address] = {field: evidence[field] for field in ("evidence_type", "confidence", "recorded")}
+        adopted[address] = {field: evidence[field] for field in
+                            ("evidence_type", "confidence", "recorded", "extent", "label_kind") if field in evidence}
         byte_count += size
         recorded += evidence["recorded"]
     summary["areas"] = sorted(areas.values(), key=lambda row: (-row["bytes"], row["area"]))

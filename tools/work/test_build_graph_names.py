@@ -73,3 +73,26 @@ def test_import_preserves_graph_provenance_by_build(tmp_path, capsys):
     _, checked = list(json_rows(output / "reviewed" / ARTIST / "function.jsonl"))
     assert checked == local
     assert not (output / "reviewed" / other).exists()
+
+
+def test_reviewed_dashboard_export_preserves_audited_ledger_size(tmp_path, monkeypatch):
+    import build_graph_names as names
+
+    folder = tmp_path / ARTIST
+    folder.mkdir()
+    entry = {"ea": "0x821F0010", "name": "Game::Move", "size": 12, "recorded": True,
+             "evidence_type": "map", "confidence": 1, "method": "artist_review"}
+    names.write_rows(folder / "function.jsonl", {"format": 1, "build_id": ARTIST, "kind": "function",
+                     "crossmap_generated": "test"}, [entry])
+    review = tmp_path / "review.jsonl"
+    names.write_rows(review, {"schema": 1, "build_id": ARTIST}, [
+        {"target_ea": entry["ea"], "canonical_name": entry["name"], "atlas_size": 12,
+         "ledger_size": 8, "extent": "trailing_alignment", "evidence_type": "map", "confidence": 1},
+    ])
+    monkeypatch.setattr(names, "universe_functions", lambda: {int(entry["ea"], 16): {
+        "category": "unnamed", "size": 8,
+    }})
+    output = tmp_path / "dashboard.jsonl"
+    names.export_dashboard_names(tmp_path, "a" * 40, output, review)
+    _, row = list(names.json_rows(output))
+    assert row["size"] == 8 and row["recorded"] and row["extent"] == "trailing_alignment"

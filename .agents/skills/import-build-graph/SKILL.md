@@ -48,6 +48,13 @@ The exporter requires the same address and size as an unnamed ARTIST entry in th
 census. It accepts recorded names, committed proposals selected by Build Graph, and other
 graph matches at confidence 0.90 or above. It includes the source revision and confidence.
 
+`--review` can point to the Build Graph `mappings/artist_function_review.jsonl` used
+for the imported snapshot. Reviewed entries can retain provisional cross-build names
+with their original confidence and can document a difference in the two extent
+conventions without altering ledger bytes. CRT initializer labels describe verified
+stores or tail calls. They are reconstructed labels with inferred provenance. SDK
+cleanup bodies already measured in their parents stay out of the function census.
+
 The byte-match publication workflow applies this catalogue after measuring progress.
 The graph names appear under **no compiled body** when the ledger has no measured
 verdict for them. The original source, SDK and exact match evidence stays in the ledger.

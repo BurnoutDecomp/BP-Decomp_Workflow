@@ -86,12 +86,14 @@ def symbol_rows(db, build, kind, proposals, reviewed):
     found = set()
     for symbol in db.execute(query, (build, kind)):
         address = f"0x{int(symbol['ea'], 16):X}"
-        recorded = symbol["own_confidence"] >= 1.0
+        reviewed_name = symbol["method"] == "artist_review"
+        recorded = symbol["confidence"] >= 1.0 if reviewed_name else symbol["own_confidence"] >= 1.0
         row = {
             "ea": address,
-            "name": symbol["canonical_name"] if recorded else symbol["graph_name"],
-            "confidence": symbol["own_confidence"] if recorded else min(0.95, symbol["confidence"]),
-            "evidence_type": symbol["own_evidence"] if recorded else symbol["evidence_type"],
+            "name": (symbol["canonical_name"] if recorded and not reviewed_name
+                     else symbol["graph_name"]),
+            "confidence": 1.0 if recorded else min(0.95, symbol["confidence"]),
+            "evidence_type": symbol["own_evidence"] if recorded and not reviewed_name else symbol["evidence_type"],
             "method": symbol["method"],
             "recorded": recorded,
             "entity_id": symbol["entity_id"],
@@ -215,7 +217,24 @@ def universe_functions():
     return {}
 
 
-def export_dashboard_names(output, revision, path):
+def load_artist_review(path):
+    if not path or not path.is_file():
+        return {}
+    rows = json_rows(path)
+    header = next(rows)
+    if header["schema"] != 1 or header["build_id"] != ARTIST:
+        raise ValueError(f"{path}: expected an ARTIST function review")
+    entries = {}
+    for row in rows:
+        address = int(row["target_ea"], 16)
+        if address in entries:
+            raise ValueError(f"{path}: duplicate review address {address:08X}")
+        if row["extent"] != "parent_sdk_extent":
+            entries[address] = row
+    return entries
+
+
+def export_dashboard_names(output, revision, path, review_path=None):
     snapshot = output / ARTIST / "function.jsonl"
     rows = json_rows(snapshot)
     header = next(rows)
@@ -226,24 +245,36 @@ def export_dashboard_names(output, revision, path):
     census = universe_functions()
     if not census:
         raise ValueError("the byte-match universe is missing")
+    review = load_artist_review(review_path)
     candidates = defaultdict(dict)
     for row in rows:
         address = int(row["ea"], 16)
         local = census.get(address)
         name = row.get("name")
-        if not local or local["category"] != "unnamed" or local["size"] != row.get("size") or not name:
+        if not local or local["category"] != "unnamed" or not name:
+            continue
+        audited = review.get(address)
+        if audited and (audited["ledger_size"], audited["atlas_size"], audited["canonical_name"]) != (
+                local["size"], row.get("size"), name):
+            continue
+        if not audited and local["size"] != row.get("size"):
             continue
         if re.match(r"^(?:\[|\?|\$|\.?_Z|\.+|(?:sub|loc|off|unk|nullsub|unknown_libname|def)_)", name):
             continue
         recorded = row["recorded"]
         proposal = row.get("proposal", {})
         reviewed = row["method"] == "ai" and proposal.get("name") == name
-        if not recorded and not reviewed and (row["confidence"] < 0.90 or row["evidence_type"] == "stripped"):
+        if not audited and not recorded and not reviewed and (row["confidence"] < 0.90 or row["evidence_type"] == "stripped"):
             continue
         entry = {
             "artist": f"{address:08X}", "size": local["size"], "name": name,
             "recorded": recorded, "evidence_type": row["evidence_type"], "confidence": row["confidence"],
         }
+        if audited:
+            entry.update(recorded=audited["confidence"] == 1, evidence_type=audited["evidence_type"],
+                         confidence=audited["confidence"], extent=audited["extent"])
+        if name.startswith("ARTISTCRT::"):
+            entry["label_kind"] = "reconstructed_initializer"
         candidates[address][name] = entry
     # An address with multiple eligible names needs a separate review before publication.
     entries = [next(iter(options.values())) for _, options in sorted(candidates.items()) if len(options) == 1]
@@ -313,6 +344,7 @@ def main(argv=None):
     publish.add_argument("--revision", required=True, help="full Build Graph commit for this snapshot")
     publish.add_argument("--out", type=Path, default=DESTINATION, help="directory with the local imported snapshots")
     publish.add_argument("--catalogue", type=Path, default=PUBLIC_NAMES)
+    publish.add_argument("--review", type=Path, default=GRAPH / "mappings" / "artist_function_review.jsonl")
     args = parser.parse_args(argv)
     try:
         if args.command == "import":
@@ -322,7 +354,7 @@ def main(argv=None):
             import_names(args.db, proposals, args.out, builds, kinds, layouts=args.layouts, reviewed=args.reviewed)
             return 0
         if args.command == "export-dashboard":
-            export_dashboard_names(args.out, args.revision, args.catalogue)
+            export_dashboard_names(args.out, args.revision, args.catalogue, args.review)
             return 0
         if args.limit < 1:
             parser.error("--limit must be positive")
