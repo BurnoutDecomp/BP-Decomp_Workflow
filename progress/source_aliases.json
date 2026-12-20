@@ -2781,6 +2781,12 @@
     }
   },
   "functions": {
+    "CgsSound::Logic::StateManager>::AddToClassTypeInfoArray": {
+      "symbol": "CgsSound::Logic::ClassTypeInfo<CgsSound::Logic::StateManager>::AddToClassTypeInfoArray",
+      "x360_address": "0x8268DFE8",
+      "byte_match": true,
+      "evidence": "IDA kept only `CgsSound::Logic::StateManager>::AddToClassTypeInfoArray` of the template name. The state managers' descriptor initializers call it (0x82C61B60, 0x82C61C18, 0x82C61D68, 0x82C61DA0 and the others of slots 0x82CD1DE4..0x82CD2094); ours calls ClassTypeInfo<StateManager>::AddToClassTypeInfoArray from the same descriptors' constructor. The 220-byte body our object of BrnSoundUnity.cpp compiles (b5-x360 7348753b0) equals ARTIST's outside its relocation fields, strings and call names included; its three siblings for EffectControl (0x8268DD48), EffectObject (0x8268DE28) and State (0x8268DF08) already have their names."
+    },
     "Rea": {
       "symbol": "RealmcCore::Allocator64::Allocator64",
       "file": "SDKs/Realmc/RealmcAllocator64.cpp",
@@ -30784,6 +30790,240 @@
     }
   },
   "identified_functions": {
+    "0x82C61C70": {
+      "exported_name": "sub_82C61C70",
+      "symbol": "BrnSound::Vehicles::`dynamic initializer for 'K_TURBO_SUPRAAKTURBOPATCHBANK''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E14",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E14 registers this 48-byte initializer; DecFIGS BrnPlayerVehicleStateManager.cpp:29 declares K_TURBO_SUPRAAKTURBOPATCHBANK. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_TURBO_SUPRAAKTURBOPATCHBANK@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x5C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008454. It lies between slot 0x82CD1E10 and slot 0x82CD1E20, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 1 on both."
+    },
+    "0x82C61CA0": {
+      "exported_name": "sub_82C61CA0",
+      "symbol": "BrnSound::Vehicles::`dynamic initializer for 'K_TURBO_BANK''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E18",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E18 registers this 48-byte initializer; DecFIGS BrnPlayerVehicleStateManager.cpp:31 declares K_TURBO_BANK. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_TURBO_BANK@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x60; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x830060CC. It lies between slot 0x82CD1E10 and slot 0x82CD1E20, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C61CD0": {
+      "exported_name": "sub_82C61CD0",
+      "symbol": "BrnSound::Vehicles::`dynamic initializer for 'K_GEARWHINE_BANK''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E1C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E1C registers this 48-byte initializer; DecFIGS BrnPlayerVehicleStateManager.cpp:32 declares K_GEARWHINE_BANK. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_GEARWHINE_BANK@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x64; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83006008. It lies between slot 0x82CD1E10 and slot 0x82CD1E20, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 3 on both."
+    },
+    "0x82C62EC0": {
+      "exported_name": "sub_82C62EC0",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_STUNTS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2010",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2010 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:36 declares K_COMPLETE_ALL_STUNTS. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_STUNTS@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x290; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x8300A6F4, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62EF0": {
+      "exported_name": "sub_82C62EF0",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_SMASHES''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2014",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2014 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:37 declares K_COMPLETE_ALL_SMASHES. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_SMASHES@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x294; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x8300833C, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62F20": {
+      "exported_name": "sub_82C62F20",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_JUMPS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2018",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2018 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:38 declares K_COMPLETE_ALL_JUMPS. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_JUMPS@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x298; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x83008098, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62F50": {
+      "exported_name": "sub_82C62F50",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_TIMEROADRULES''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD201C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD201C registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:39 declares K_COMPLETE_ALL_TIMEROADRULES. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_TIMEROADRULES@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x29C; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x82FFBF28, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62F80": {
+      "exported_name": "sub_82C62F80",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_CRASHROADRULES''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2020",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2020 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:40 declares K_COMPLETE_ALL_CRASHROADRULES. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_CRASHROADRULES@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2A0; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x82FFBF2C, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62FB0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_COMPLETE_ALL_CHALLENGES''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2024",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2024 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:41 declares K_COMPLETE_ALL_CHALLENGES. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_COMPLETE_ALL_CHALLENGES@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2A4; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x82FFBF24, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C62FE0": {
+      "exported_name": "sub_82C62FE0",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_ALREADY_COMPLETED_STUNT_RUN''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2028",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2028 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:43 declares K_ALREADY_COMPLETED_STUNT_RUN. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_ALREADY_COMPLETED_STUNT_RUN@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2A8; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x830080B4, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C63010": {
+      "exported_name": "sub_82C63010",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_ALREADY_COMPLETED_ROAD_RAGE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD202C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD202C registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:44 declares K_ALREADY_COMPLETED_ROAD_RAGE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_ALREADY_COMPLETED_ROAD_RAGE@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2AC; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x83005FB4, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C63040": {
+      "exported_name": "sub_82C63040",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_ALREADY_COMPLETED_RACE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2030",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2030 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:45 declares K_ALREADY_COMPLETED_RACE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_ALREADY_COMPLETED_RACE@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2B0; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x83005FD4, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C63070": {
+      "exported_name": "sub_82C63070",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_ALREADY_COMPLETED_MARKED_MAN''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2034",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2034 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:46 declares K_ALREADY_COMPLETED_MARKED_MAN. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_ALREADY_COMPLETED_MARKED_MAN@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2B4; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x8300869C, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C630A0": {
+      "exported_name": "sub_82C630A0",
+      "symbol": "BrnSound::Logic::`dynamic initializer for 'K_ALREADY_COMPLETED_BURNING_ROUTE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2038",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2038 registers this 48-byte initializer; DecFIGS BrnSpeechEffect.cpp:47 declares K_ALREADY_COMPLETED_BURNING_ROUTE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_ALREADY_COMPLETED_BURNING_ROUTE@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2B8; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x830082AC, which BrnSound::Logic::SpeechEffect::Notify (0x826E7B20) reads; our body of the same function reads this global."
+    },
+    "0x82C652A0": {
+      "exported_name": "sub_82C652A0",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_REVERB_IR_SLOT_NAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21D8 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:40 declares SK_REVERB_IR_SLOT_NAME. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_REVERB_IR_SLOT_NAME@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x334; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBD88. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 1 on both."
+    },
+    "0x82C652D0": {
+      "exported_name": "sub_82C652D0",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_REVERB_IR_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21DC registers this 48-byte initializer; DecFIGS CgsVoice.cpp:43 declares SK_REVERB_IR_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_REVERB_IR_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x338; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x830085E8. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 2 on both."
+    },
+    "0x82C65300": {
+      "exported_name": "sub_82C65300",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_LOWPASS_IIR2_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21E0 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:46 declares SK_LOWPASS_IIR2_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_LOWPASS_IIR2_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x33C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008364. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 3 on both."
+    },
+    "0x82C65330": {
+      "exported_name": "sub_82C65330",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_LOWSHELF_IIR2_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21E4 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:49 declares SK_LOWSHELF_IIR2_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_LOWSHELF_IIR2_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x340; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300828C. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 4 on both."
+    },
+    "0x82C65360": {
+      "exported_name": "sub_82C65360",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_LOWPASS_BUTTERWORTH_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21E8 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:52 declares SK_LOWPASS_BUTTERWORTH_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_LOWPASS_BUTTERWORTH_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x344; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008104. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 5 on both."
+    },
+    "0x82C65390": {
+      "exported_name": "sub_82C65390",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_DISTORTION_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21EC registers this 48-byte initializer; DecFIGS CgsVoice.cpp:55 declares SK_DISTORTION_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_DISTORTION_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x348; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300807C. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 6 on both."
+    },
+    "0x82C653C0": {
+      "exported_name": "sub_82C653C0",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_FREQUENCYANALYSER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21F0 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:58 declares SK_FREQUENCYANALYSER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_FREQUENCYANALYSER_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x34C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300600C. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 7 on both."
+    },
+    "0x82C653F0": {
+      "exported_name": null,
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_AMBISONICSDECODER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21F4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21F4 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:61 declares SK_AMBISONICSDECODER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_AMBISONICSDECODER_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x350; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x830080B0. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 8 on both."
+    },
+    "0x82C65420": {
+      "exported_name": "sub_82C65420",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Voice::SK_PANNING2D1_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21F8 registers this 48-byte initializer; DecFIGS CgsVoice.cpp:64 declares SK_PANNING2D1_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SK_PANNING2D1_FEATURE@Voice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x354; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83006028. It lies between slot 0x82CD21D4 and slot 0x82CD21FC, proven initializers, and ours lies between the same two; both sides hold 9 entries there and this is number 9 on both."
+    },
+    "0x82C68918": {
+      "exported_name": "sub_82C68918",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_TRIGGER_TURN''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD26B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD26B0 registers this 76-byte initializer; DecFIGS BrnAIDriver.cpp:127 declares KF_TRIGGER_TURN. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_TRIGGER_TURN@BrnAI@@YAXXZ at .CRT$XCU+0x74; its 76 bytes and every literal it loads equal ARTIST's (1.0472). It writes 0x8300D74C, which BrnAI::AIDriver::Determine180Turn reads at 0x8277C798; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C68968": {
+      "exported_name": "sub_82C68968",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_QUICKTURN_DROP_OUT''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD26B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD26B4 registers this 76-byte initializer; DecFIGS BrnAIDriver.cpp:129 declares KF_QUICKTURN_DROP_OUT. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_QUICKTURN_DROP_OUT@BrnAI@@YAXXZ at .CRT$XCU+0x78; its 76 bytes and every literal it loads equal ARTIST's (0.523599). It writes 0x8300DC00, which BrnAI::AIDriver::UpdateQuickTurn reads at 0x8278B1E8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C68A18": {
+      "exported_name": "sub_82C68A18",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLOW_TURN_DROP_OUT''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD26C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD26C4 registers this 76-byte initializer; DecFIGS BrnAIDriver.cpp:135 declares KF_SLOW_TURN_DROP_OUT. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_SLOW_TURN_DROP_OUT@BrnAI@@YAXXZ at .CRT$XCU+0x88; its 76 bytes and every literal it loads equal ARTIST's (0.349066). It writes 0x8300D710, which BrnAI::AIDriver::DoSlowTurnBehaviour reads at 0x8277C9BC; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C56198": {
       "exported_name": "sub_82C56198",
       "symbol": "`dynamic initializer for 'BrnGui::HudMessageAnalyzer::KA_SKILLZ_MESSAGE_IDS''",
@@ -47754,16 +47994,16 @@
     "0x82C656C0": {
       "exported_name": "sub_82C656C0",
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skReverbIrContentType''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacReverbIRContent::SK_REVERB_IR_DATA_CONTENT_TYPE''",
       "size": 48,
-      "evidence": "ARTIST CRT slot 0x82CD2230 registers the 48-byte initializer. String operand 0x82C656D0 reads '~GenericRwacReverbIRContent::SK_REVERB_IR_DATA_CONTENT_TYPE~' from 0x820BA000. Branch 0x82C656D4 targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C656DC names skReverbIrContentType at 0x83008400. The independently named CgsSound::Playback::GenericRwacFactory::DoCreateContent references that same address at 0x826E9A0C and its linked COFF relocation binds the same 0x830BC924 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68568 and CRT slot 0x82BD1C04. Instruction words and relocation operands match."
+      "evidence": "ARTIST CRT slot 0x82CD2230 registers the 48-byte initializer. String operand 0x82C656D0 reads '~GenericRwacReverbIRContent::SK_REVERB_IR_DATA_CONTENT_TYPE~' from 0x820BA000. Branch 0x82C656D4 targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C656DC names skReverbIrContentType at 0x83008400. The independently named CgsSound::Playback::GenericRwacFactory::DoCreateContent references that same address at 0x826E9A0C and its linked COFF relocation binds the same 0x830BC924 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68568 and CRT slot 0x82BD1C04. Instruction words and relocation operands match. DWARF and the string it hashes give the class static's name."
     },
     "0x82C656F0": {
       "exported_name": "sub_82C656F0",
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skWaveContentType''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacWaveContent::SK_WAVE_DATA_CONTENT_TYPE''",
       "size": 48,
-      "evidence": "ARTIST CRT slot 0x82CD2234 registers the 48-byte initializer. String operand 0x82C65700 reads '~GenericRwacWaveContent::SK_WAVE_DATA_CONTENT_TYPE~' from 0x820BA040. Branch 0x82C65704 targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C6570C names skWaveContentType at 0x83008408. The independently named CgsSound::Playback::GenericRwacFactory::DoCreateContent references that same address at 0x826E99BC and its linked COFF relocation binds the same 0x830C09F4 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68538 and CRT slot 0x82BD1C00. Instruction words and relocation operands match."
+      "evidence": "ARTIST CRT slot 0x82CD2234 registers the 48-byte initializer. String operand 0x82C65700 reads '~GenericRwacWaveContent::SK_WAVE_DATA_CONTENT_TYPE~' from 0x820BA040. Branch 0x82C65704 targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C6570C names skWaveContentType at 0x83008408. The independently named CgsSound::Playback::GenericRwacFactory::DoCreateContent references that same address at 0x826E99BC and its linked COFF relocation binds the same 0x830C09F4 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68538 and CRT slot 0x82BD1C00. Instruction words and relocation operands match. DWARF and the string it hashes give the class static's name."
     },
     "0x82C65788": {
       "exported_name": "sub_82C65788",
@@ -47775,16 +48015,16 @@
     "0x82C657E8": {
       "exported_name": "sub_82C657E8",
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skCsisContentType''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::CsisContent::SK_CONTENT_TYPE''",
       "size": 48,
-      "evidence": "ARTIST CRT slot 0x82CD2248 registers the 48-byte initializer. String operand 0x82C657F8 reads '~CsisContent::SK_CONTENT_TYPE~' from 0x820BA0C8. Branch 0x82C657FC targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C65804 names skCsisContentType at 0x830082A4. The independently named CgsSound::Playback::AemsFactory::DoCreateContent references that same address at 0x826E9BC4 and its linked COFF relocation binds the same 0x830BE914 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68720 and CRT slot 0x82BD1C28. Instruction words and relocation operands match."
+      "evidence": "ARTIST CRT slot 0x82CD2248 registers the 48-byte initializer. String operand 0x82C657F8 reads '~CsisContent::SK_CONTENT_TYPE~' from 0x820BA0C8. Branch 0x82C657FC targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C65804 names skCsisContentType at 0x830082A4. The independently named CgsSound::Playback::AemsFactory::DoCreateContent references that same address at 0x826E9BC4 and its linked COFF relocation binds the same 0x830BE914 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B68720 and CRT slot 0x82BD1C28. Instruction words and relocation operands match. DWARF and the string it hashes give the class static's name."
     },
     "0x82C65848": {
       "exported_name": "sub_82C65848",
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'skAemsContentType''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::AemsContent::SK_CONTENT_TYPE''",
       "size": 48,
-      "evidence": "ARTIST CRT slot 0x82CD2250 registers the 48-byte initializer. String operand 0x82C65858 reads '~AemsContent::SK_CONTENT_TYPE~' from 0x820BA108. Branch 0x82C6585C targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C65864 names skAemsContentType at 0x83005F28. The independently named CgsSound::Playback::AemsFactory::DoCreateContent references that same address at 0x826E9C20 and its linked COFF relocation binds the same 0x830C0980 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B686F0 and CRT slot 0x82BD1C24. Instruction words and relocation operands match."
+      "evidence": "ARTIST CRT slot 0x82CD2250 registers the 48-byte initializer. String operand 0x82C65858 reads '~AemsContent::SK_CONTENT_TYPE~' from 0x820BA108. Branch 0x82C6585C targets CgsSound::Playback::Name::MakeHash at 0x82689A50 and the linked operand selects 0x8273BED0. Data operand 0x82C65864 names skAemsContentType at 0x83005F28. The independently named CgsSound::Playback::AemsFactory::DoCreateContent references that same address at 0x826E9C20 and its linked COFF relocation binds the same 0x830C0980 symbol as the initializer. XDK .CRT$XCU and the strict link agree, with brnsoundunity-0d5db300.obj at 0x82B686F0 and CRT slot 0x82BD1C24. Instruction words and relocation operands match. DWARF and the string it hashes give the class static's name."
     },
     "0x82C658E0": {
       "exported_name": "sub_82C658E0",
@@ -49298,6 +49538,1350 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C49368": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::BehaviourGameplayExternal::kvfMaxPitchLimit''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD0198",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0198 registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:40 declares kvfMaxPitchLimit. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?kvfMaxPitchLimit@BehaviourGameplayExternal@Camera@BrnDirector@@0VVecFloat@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x5C; its 40 bytes and every literal it loads equal ARTIST's (5). It writes 0x82FAA800, which BrnDirector::Camera::BehaviourGameplayExternal::Update (0x82240828) reads; our body of the same function reads this global."
+    },
+    "0x82C49390": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::BehaviourGameplayExternal::kvfVelocityTransformSlerpSpeed''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD019C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD019C registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:42 declares kvfVelocityTransformSlerpSpeed. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?kvfVelocityTransformSlerpSpeed@BehaviourGameplayExternal@Camera@BrnDirector@@0VVecFloat@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x60; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FAAC40, which BrnDirector::Camera::BehaviourGameplayExternal::Update (0x82240828) reads; our body of the same function reads this global."
+    },
+    "0x82C493B8": {
+      "symbol": "BrnDirector::Camera::`anonymous namespace'::`dynamic initializer for 'KVF_LAST_PLAYER_TRANSFORM_CAR_SPEED_FACTOR''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01A0 registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:565 declares KVF_LAST_PLAYER_TRANSFORM_CAR_SPEED_FACTOR. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_LAST_PLAYER_TRANSFORM_CAR_SPEED_FACTOR@?A0x440d272e@Camera@BrnDirector@@YAXXZ at .CRT$XCU+0x64; its 40 bytes and every literal it loads equal ARTIST's (0.6). It writes 0x82FAAB40, which BrnDirector::Camera::BehaviourGameplayExternal::InterpolateLastPlayerTransform (0x82224BF0) reads; our body of the same function reads this global."
+    },
+    "0x82C493E0": {
+      "symbol": "BrnDirector::Camera::`anonymous namespace'::`dynamic initializer for 'KVF_LAST_PLAYER_TRANSFORM_SPEED_TO_INTERP_MPS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01A4 registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:566 declares KVF_LAST_PLAYER_TRANSFORM_SPEED_TO_INTERP_MPS. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_LAST_PLAYER_TRANSFORM_SPEED_TO_INTERP_MPS@?A0x440d272e@Camera@BrnDirector@@YAXXZ at .CRT$XCU+0x68; its 40 bytes and every literal it loads equal ARTIST's (3). It writes 0x82FAA940, which BrnDirector::Camera::BehaviourGameplayExternal::InterpolateLastPlayerTransform (0x82224BF0) reads; our body of the same function reads this global."
+    },
+    "0x82C49408": {
+      "symbol": "BrnDirector::Camera::`anonymous namespace'::`dynamic initializer for 'KVF_LAST_PLAYER_TRANSFORM_MAX_INTERP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01A8 registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:567 declares KVF_LAST_PLAYER_TRANSFORM_MAX_INTERP. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_LAST_PLAYER_TRANSFORM_MAX_INTERP@?A0x440d272e@Camera@BrnDirector@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FAA770, which BrnDirector::Camera::BehaviourGameplayExternal::InterpolateLastPlayerTransform (0x82224BF0) reads; our body of the same function reads this global."
+    },
+    "0x82C49430": {
+      "symbol": "BrnDirector::Camera::`anonymous namespace'::`dynamic initializer for 'KVF_LAST_PLAYER_TRANSFORM_MIN_INTERP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01AC registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:568 declares KVF_LAST_PLAYER_TRANSFORM_MIN_INTERP. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_LAST_PLAYER_TRANSFORM_MIN_INTERP@?A0x440d272e@Camera@BrnDirector@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (0.01). It writes 0x82FAA7C0, which BrnDirector::Camera::BehaviourGameplayExternal::InterpolateLastPlayerTransform (0x82224BF0) reads; our body of the same function reads this global."
+    },
+    "0x82C49458": {
+      "symbol": "BrnDirector::Camera::`anonymous namespace'::`dynamic initializer for 'KVF_LAST_PLAYER_TRANSFORM_MIN_DIV_ANGLE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01B0 registers this 40-byte initializer; DecFIGS BehaviourGameplayExternal.cpp:569 declares KVF_LAST_PLAYER_TRANSFORM_MIN_DIV_ANGLE. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_LAST_PLAYER_TRANSFORM_MIN_DIV_ANGLE@?A0x440d272e@Camera@BrnDirector@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (1e-05). It writes 0x82FAABF0, which BrnDirector::Camera::BehaviourGameplayExternal::InterpolateLastPlayerTransform (0x82224BF0) reads; our body of the same function reads this global."
+    },
+    "0x82C49480": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::ImpactSlomoController::K_MIN_VELOCITY_SQUARED_MPS''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01B4 registers this 56-byte initializer; DecFIGS BehaviourBystanderCam.h:65 declares K_MIN_VELOCITY_SQUARED_MPS. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?K_MIN_VELOCITY_SQUARED_MPS@ImpactSlomoController@Camera@BrnDirector@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x78; its 56 bytes and every literal it loads equal ARTIST's (0.44704, 900). It writes 0x82FAA730, which BrnDirector::Camera::ImpactSlomoController::Update (0x82227230) reads; our body of the same function reads this global."
+    },
+    "0x82C49580": {
+      "symbol": "`dynamic initializer for 'BrnDirector::Camera::BehaviourIceAnim::KF_HEADING_SPACE_2_SLERP_AMOUNT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD01CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01CC registers this 40-byte initializer; DecFIGS BrnBehaviourIceAnim.cpp:21 declares KF_HEADING_SPACE_2_SLERP_AMOUNT. The object of BrnDirectorUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_HEADING_SPACE_2_SLERP_AMOUNT@BehaviourIceAnim@Camera@BrnDirector@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x7C; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FAA6F0, which BrnDirector::Camera::BehaviourIceAnim::Update (0x82247108) reads; our body of the same function reads this global."
+    },
+    "0x82C4A8F8": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_VECFLOAT_TWOPI''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02E4 registers this 32-byte initializer; DecFIGS EffectsModule.cpp:308 declares K_VECFLOAT_TWOPI. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_VECFLOAT_TWOPI@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x5C; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x82FAB8D0, which BrnEffects::EffectsModule::JunkyardVfxStart (0x82291AE8) reads; our body of the same function reads this global."
+    },
+    "0x82C4A918": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_VECFLOAT_DEGREES_TO_RADIANS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02E8 registers this 40-byte initializer; DecFIGS EffectsModule.cpp:309 declares K_VECFLOAT_DEGREES_TO_RADIANS. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_VECFLOAT_DEGREES_TO_RADIANS@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x60; its 40 bytes and every literal it loads equal ARTIST's (0.0174533). It writes 0x82FAC1F0, which BrnEffects::EffectsModule::DoSparkShower (0x822920C0) reads; our body of the same function reads this global."
+    },
+    "0x82C4A940": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_VECFLOAT_EPSILON''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02EC registers this 40-byte initializer; DecFIGS EffectsModule.cpp:310 declares K_VECFLOAT_EPSILON. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_VECFLOAT_EPSILON@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x64; its 40 bytes and every literal it loads equal ARTIST's (0.001). It writes 0x82FAC390, which BrnEffects::EffectsModule::ProcessRaceCarContacts (0x82297C08) reads; our body of the same function reads this global."
+    },
+    "0x82C4A968": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_VECTOR3_1_0_1''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02F0 registers this 64-byte initializer; DecFIGS EffectsModule.cpp:311 declares K_VECTOR3_1_0_1. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_VECTOR3_1_0_1@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x68; its 64 bytes and every literal it loads equal ARTIST's (1, 0). It writes 0x82FAC200, which BrnEffects::EffectsModule::HandleVehicleVehicleSparks (0x82296790) reads; our body of the same function reads this global."
+    },
+    "0x82C4AAA8": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_JUMP_DEBRIS_MIN_INHERITED_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0304",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0304 registers this 40-byte initializer; DecFIGS JumpStateMachine.cpp:33 declares K_JUMP_DEBRIS_MIN_INHERITED_VELOCITY. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_JUMP_DEBRIS_MIN_INHERITED_VELOCITY@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x7C; its 40 bytes and every literal it loads equal ARTIST's (0.8). It writes 0x82FAB7C0, which BrnEffects::JumpStateMachine::FireWheelDebris (0x822939D8) reads; our body of the same function reads this global."
+    },
+    "0x82C4AAD0": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'K_JUMP_DEBRIS_MAX_INHERITED_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0308",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0308 registers this 40-byte initializer; DecFIGS JumpStateMachine.cpp:34 declares K_JUMP_DEBRIS_MAX_INHERITED_VELOCITY. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_JUMP_DEBRIS_MAX_INHERITED_VELOCITY@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x80; its 40 bytes and every literal it loads equal ARTIST's (1.1). It writes 0x82FAC120, which BrnEffects::JumpStateMachine::FireWheelDebris (0x822939D8) reads; our body of the same function reads this global."
+    },
+    "0x82C4AE48": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'kvHalfTrailSize''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD032C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD032C registers this 56-byte initializer; DecFIGS BrnTrailRender.cpp:31 declares kvHalfTrailSize. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkvHalfTrailSize@Native@BrnParticle@@YAXXZ at .CRT$XCU+0xA8; its 56 bytes and every literal it loads equal ARTIST's (0.125). It writes 0x82FAB930, which BrnParticle::Native::TrailRenderer::Render (0x82295930) reads; our body of the same function reads this global."
+    },
+    "0x82C4AE80": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'kvMinusHalfTrailSize''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0330",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0330 registers this 40-byte initializer; DecFIGS BrnTrailRender.cpp:32 declares kvMinusHalfTrailSize. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkvMinusHalfTrailSize@Native@BrnParticle@@YAXXZ at .CRT$XCU+0xAC; its 40 bytes and every literal it loads equal ARTIST's. It writes 0x82FAB940, which BrnParticle::Native::TrailRenderer::Render (0x82295930) reads; our body of the same function reads this global."
+    },
+    "0x82C4AEA8": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'kvOneOverTrailBaseLife''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0334",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0334 registers this 40-byte initializer; DecFIGS BrnTrailRender.cpp:34 declares kvOneOverTrailBaseLife. The object of BrnEffectsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkvOneOverTrailBaseLife@Native@BrnParticle@@YAXXZ at .CRT$XCU+0xB0; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FAB920, which BrnParticle::Native::TrailRenderer::Render (0x82295930) reads; our body of the same function reads this global."
+    },
+    "0x82C4ED88": {
+      "symbol": "`dynamic initializer for 'kfAmbientShadowFadeDistance''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "crt_slot": "0x82CD0874",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0874 registers this 40-byte initializer; DecFIGS BrnBlobbyShadowManager.cpp:26 declares kfAmbientShadowFadeDistance. The object of BrnGraphicsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkfAmbientShadowFadeDistance@@YAXXZ at .CRT$XCU+0x1C; its 40 bytes and every literal it loads equal ARTIST's (1.25). It writes 0x82FAF0E0, which BrnBlobbyShadowManager::BrnBlobbyShadowBuffer::AddShadow reads at 0x823F764C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4EDB0": {
+      "symbol": "`dynamic initializer for 'kfAmbientShadowScaleFactor''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "crt_slot": "0x82CD0878",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0878 registers this 40-byte initializer; DecFIGS BrnBlobbyShadowManager.cpp:27 declares kfAmbientShadowScaleFactor. The object of BrnGraphicsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkfAmbientShadowScaleFactor@@YAXXZ at .CRT$XCU+0x20; its 40 bytes and every literal it loads equal ARTIST's (0.4). It writes 0x82FAFBF0, which BrnBlobbyShadowManager::Render (0x824071B0) reads; our body of the same function reads this global."
+    },
+    "0x82C4F9C8": {
+      "symbol": "rw::graphics::postfx::`dynamic initializer for 'debugVertex''",
+      "size": 180,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "crt_slot": "0x82CD088C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD088C registers this 180-byte initializer; DecFIGS rwgpfxrendertargetdebugger.cpp:114 declares debugVertex. The object of BrnGraphicsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EdebugVertex@postfx@graphics@rw@@YAXXZ at .CRT$XCU+0x34; its 180 bytes and every literal it loads equal ARTIST's (-1, 0, -0). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FAFFB0. It lies between slot 0x82CD0888 and slot 0x82CD0894, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 1 on both."
+    },
+    "0x82C4FA80": {
+      "symbol": "rw::graphics::postfx::`dynamic initializer for 'shiftVertex''",
+      "size": 172,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "crt_slot": "0x82CD0890",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0890 registers this 172-byte initializer; DecFIGS rwgpfxrendertargetdebugger.cpp:122 declares shiftVertex. The object of BrnGraphicsUnity.cpp at b5-x360 378de1d5ab2b registers ??__EshiftVertex@postfx@graphics@rw@@YAXXZ at .CRT$XCU+0x38; its 172 bytes and every literal it loads equal ARTIST's (0, 1). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FAFF70. It lies between slot 0x82CD0888 and slot 0x82CD0894, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 2 on both."
+    },
+    "0x82C50548": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'KAAVF_ROAD_SIGN_SIDE_OFFSETS''",
+      "size": 248,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "crt_slot": "0x82CD096C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD096C registers this 248-byte initializer; DecFIGS BrnRoadRuleComponent.cpp:104 declares KAAVF_ROAD_SIGN_SIDE_OFFSETS. The object of BrnGuiComponentUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKAAVF_ROAD_SIGN_SIDE_OFFSETS@?A0x19e929d7@BrnGui@@YAXXZ at .CRT$XCU+0x3C; its 248 bytes and every literal it loads equal ARTIST's (92, 0, 56, -2, 33). It writes 0x82FB2A10, which BrnGui::RoadRuleComponent::GetSignOffsetSizeAdjustment reads at 0x82414254; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C50640": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'KAAVF_ROAD_SIGN_CENTRE_OFFSETS''",
+      "size": 232,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "crt_slot": "0x82CD0970",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0970 registers this 232-byte initializer; DecFIGS BrnRoadRuleComponent.cpp:112 declares KAAVF_ROAD_SIGN_CENTRE_OFFSETS. The object of BrnGuiComponentUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKAAVF_ROAD_SIGN_CENTRE_OFFSETS@?A0x19e929d7@BrnGui@@YAXXZ at .CRT$XCU+0x40; its 232 bytes and every literal it loads equal ARTIST's (0, 4, 5, 6.5). It writes 0x82FB2920, which BrnGui::RoadRuleComponent::GetSignOffsetSizeAdjustment reads at 0x82414250; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C50750": {
+      "symbol": "BrnGui::`anonymous namespace'::`dynamic initializer for 'KVF_ROAD_SIGN_CLOSE_OFFSET''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "crt_slot": "0x82CD0978",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0978 registers this 72-byte initializer; DecFIGS BrnRoadRuleComponent.cpp:123 declares KVF_ROAD_SIGN_CLOSE_OFFSET. The object of BrnGuiComponentUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_ROAD_SIGN_CLOSE_OFFSET@?A0x19e929d7@BrnGui@@YAXXZ at .CRT$XCU+0x48; its 72 bytes and every literal it loads equal ARTIST's (0, -160). It writes 0x82FB2AA0, which BrnGui::RoadRuleComponent::UpdateRoadSignDistance (0x8242AFF8) reads; our body of the same function reads this global."
+    },
+    "0x82C51560": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KV4_FIREBALL_COLOUR''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A44",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A44 registers this 48-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:36 declares KV4_FIREBALL_COLOUR. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KV4_FIREBALL_COLOUR@BoostBarRenderer@BrnGui@@0VVector4@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x40; its 48 bytes and every literal it loads equal ARTIST's (1). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB31C0. It lies between slot 0x82CD0A40 and slot 0x82CD0A48, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C515C0": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BOOSTING_FLAME_Y_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A4C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A4C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:68 declares KF_BOOSTING_FLAME_Y_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BOOSTING_FLAME_Y_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x48; its 40 bytes and every literal it loads equal ARTIST's (3). It writes 0x82FB3120, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C515E8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BOOSTING_FLAME_X_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A50",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A50 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:69 declares KF_BOOSTING_FLAME_X_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BOOSTING_FLAME_X_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x4C; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FB30B0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51610": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BOOSTING_FLAME_X_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A54 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:70 declares KF_BOOSTING_FLAME_X_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BOOSTING_FLAME_X_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x50; its 40 bytes and every literal it loads equal ARTIST's (0.04). It writes 0x82FB3670, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51638": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BOOSTING_FLAME_Y_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A58",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A58 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:71 declares KF_BOOSTING_FLAME_Y_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BOOSTING_FLAME_Y_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x54; its 40 bytes and every literal it loads equal ARTIST's (-0.03). It writes 0x82FB2FD0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51660": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_MASK_WIDTH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A5C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A5C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:73 declares KF_FIRE_MASK_WIDTH. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_MASK_WIDTH@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x58; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB32D0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51688": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_GROW_FIREBALL_X_SIZE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A60",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A60 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:77 declares KF_GROW_FIREBALL_X_SIZE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_GROW_FIREBALL_X_SIZE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x5C; its 40 bytes and every literal it loads equal ARTIST's (0.12). It writes 0x82FB3280, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C516B0": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_GROW_FIREBALL_Y_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A64",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A64 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:78 declares KF_GROW_FIREBALL_Y_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_GROW_FIREBALL_Y_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x60; its 40 bytes and every literal it loads equal ARTIST's (3.5). It writes 0x82FB34B0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C516D8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_GROW_FIREBALL_X_OFFSET''",
+      "size": 84,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A68",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A68 registers this 84-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:79 declares KF_GROW_FIREBALL_X_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_GROW_FIREBALL_X_OFFSET@BoostBarRenderer@BrnGui@@0MB@@YAXXZ at .CRT$XCU+0x64; its 84 bytes and every literal it loads equal ARTIST's (0.3). It writes 0x82FB3114, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51730": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BLACK_SMOKE_X_SIZE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A6C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A6C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:84 declares KF_BLACK_SMOKE_X_SIZE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BLACK_SMOKE_X_SIZE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x68; its 40 bytes and every literal it loads equal ARTIST's (0.12). No ARTIST function was found reading its destination 0x82FB31A0; its one reader is the initializer three slots later, 0x82C517A8 (slot 0x82CD0A78, KF_BLACK_SMOKE_X_OFFSET), which loads it at 0x82C517B4, and ours loads this same global there. Proof by position: it lies between slot 0x82CD0A68 and slot 0x82CD0A7C, proven initializers, and ours lies between the same two; both sides hold 4 entries there and this is number 1 on both, in DecFIGS line order (:84 to :87)."
+    },
+    "0x82C51758": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BLACK_SMOKE_Y_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A70",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A70 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:85 declares KF_BLACK_SMOKE_Y_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BLACK_SMOKE_Y_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (2.8). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB3040. It lies between slot 0x82CD0A68 and slot 0x82CD0A7C, proven initializers, and ours lies between the same two; both sides hold 4 entries there and this is number 2 on both."
+    },
+    "0x82C51780": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BLACK_SMOKE_Y_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A74",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A74 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:86 declares KF_BLACK_SMOKE_Y_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BLACK_SMOKE_Y_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (-0.01). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB30E0. It lies between slot 0x82CD0A68 and slot 0x82CD0A7C, proven initializers, and ours lies between the same two; both sides hold 4 entries there and this is number 3 on both."
+    },
+    "0x82C517A8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BLACK_SMOKE_X_OFFSET''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A78",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A78 registers this 76-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:87 declares KF_BLACK_SMOKE_X_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BLACK_SMOKE_X_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x74; its 76 bytes and every literal it loads equal ARTIST's (0.5). It loads KF_BLACK_SMOKE_X_SIZE (0x82FB31A0, at 0x82C517B4) and writes 0x82FB30D0; ours loads the same global there. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB30D0. It lies between slot 0x82CD0A68 and slot 0x82CD0A7C, proven initializers, and ours lies between the same two; both sides hold 4 entries there and this is number 4 on both."
+    },
+    "0x82C517F8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_EARN_FLAME_WIDTH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A7C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A7C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:89 declares KF_EARN_FLAME_WIDTH. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_EARN_FLAME_WIDTH@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x78; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FB2FF0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51820": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_EARN_FLAME_X_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A80",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A80 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:90 declares KF_EARN_FLAME_X_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_EARN_FLAME_X_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x7C; its 40 bytes and every literal it loads equal ARTIST's (-0.015). It writes 0x82FB34C0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51848": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_EARN_FLAME_Y_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A84",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A84 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:91 declares KF_EARN_FLAME_Y_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_EARN_FLAME_Y_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x80; its 40 bytes and every literal it loads equal ARTIST's (2.5). It writes 0x82FB3490, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51870": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_EARN_FLAME_FLICKER_PROP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A88",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A88 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:92 declares KF_EARN_FLAME_FLICKER_PROP. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_EARN_FLAME_FLICKER_PROP@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x84; its 40 bytes and every literal it loads equal ARTIST's (0.5). It writes 0x82FB3320, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51898": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BACKGROUND_ENDCAP_WIDTH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A8C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A8C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:94 declares KF_BACKGROUND_ENDCAP_WIDTH. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BACKGROUND_ENDCAP_WIDTH@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x88; its 40 bytes and every literal it loads equal ARTIST's (0.02). It writes 0x82FB3470, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C518C0": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BACKGROUND_ENDCAP_YSCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A90",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A90 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:95 declares KF_BACKGROUND_ENDCAP_YSCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BACKGROUND_ENDCAP_YSCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x8C; its 40 bytes and every literal it loads equal ARTIST's (1.1). It writes 0x82FB32B0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C518E8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_BACKGROUND_ENDCAP_XOFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A94",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A94 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:96 declares KF_BACKGROUND_ENDCAP_XOFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_BACKGROUND_ENDCAP_XOFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x90; its 40 bytes and every literal it loads equal ARTIST's (-0.013). It writes 0x82FB30F0, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51910": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_X_SIZE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A98",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A98 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:98 declares KF_FIRE_BODY_X_SIZE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_X_SIZE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x94; its 40 bytes and every literal it loads equal ARTIST's (0.12). It writes 0x82FB35E0, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51938": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_X_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0A9C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0A9C registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:99 declares KF_FIRE_BODY_X_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_X_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x98; its 40 bytes and every literal it loads equal ARTIST's (-0.01). It writes 0x82FB3400, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51960": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_Y_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AA0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AA0 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:100 declares KF_FIRE_BODY_Y_SCALE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_Y_SCALE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x9C; its 40 bytes and every literal it loads equal ARTIST's (3.1). It writes 0x82FB3190, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51988": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_Y_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AA4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AA4 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:101 declares KF_FIRE_BODY_Y_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_Y_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xA0; its 40 bytes and every literal it loads equal ARTIST's (-0.008). It writes 0x82FB31B0, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C519B0": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_ENDCAP_X_SIZE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AA8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AA8 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:104 declares KF_FIRE_BODY_ENDCAP_X_SIZE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_ENDCAP_X_SIZE@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xA4; its 40 bytes and every literal it loads equal ARTIST's (0.07). It writes 0x82FB3090, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C519D8": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_ENDCAP_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AAC registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:105 declares KF_FIRE_BODY_ENDCAP_OFFSET. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_ENDCAP_OFFSET@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xA8; its 40 bytes and every literal it loads equal ARTIST's (-0.015). It writes 0x82FB31E0, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51A00": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_ENDCAP_FEATHER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AB0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AB0 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:106 declares KF_FIRE_BODY_ENDCAP_FEATHER. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_ENDCAP_FEATHER@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xAC; its 40 bytes and every literal it loads equal ARTIST's (0.02). It writes 0x82FB32A0, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51A28": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_FIRE_BODY_MASK_WIDTH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AB4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AB4 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:107 declares KF_FIRE_BODY_MASK_WIDTH. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_FIRE_BODY_MASK_WIDTH@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xB0; its 40 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB3250, which BrnGui::BoostBarRenderer::RenderFire (0x82452AD8) reads; our body of the same function reads this global."
+    },
+    "0x82C51A50": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_DANGER_END_GLOW_WIDTH''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AB8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AB8 registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:109 declares KF_DANGER_END_GLOW_WIDTH. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_DANGER_END_GLOW_WIDTH@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xB4; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x82FB3690, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C51A78": {
+      "symbol": "`dynamic initializer for 'BrnGui::BoostBarRenderer::KF_AGRESSION_BOOST_TRANSPARENCY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0ABC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0ABC registers this 40-byte initializer; DecFIGS BrnBoostBarRenderer.cpp:113 declares KF_AGRESSION_BOOST_TRANSPARENCY. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?KF_AGRESSION_BOOST_TRANSPARENCY@BoostBarRenderer@BrnGui@@0VVecFloat@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xB8; its 40 bytes and every literal it loads equal ARTIST's (0.75). It writes 0x82FB2F80, which BrnGui::BoostBarRenderer::RenderComponent (0x82466638) reads; our body of the same function reads this global."
+    },
+    "0x82C52058": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33WorldSpace''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B30",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B30 registers this 160-byte initializer; DecFIGS BrnMapUtils.h:272 declares smm33WorldSpace. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33WorldSpace@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x10C; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB3610, which BrnGui::MapManager::Construct (0x82458590) reads; our body of the same function reads this global."
+    },
+    "0x82C52130": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33NormalisedSpace''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B38",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B38 registers this 160-byte initializer; DecFIGS BrnMapUtils.h:274 declares smm33NormalisedSpace. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33NormalisedSpace@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x114; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB2FA0, which BrnGui::SetMaskRect (0x82450BE0) reads; our body of the same function reads this global."
+    },
+    "0x82C52210": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33DeviceSpace''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B40",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B40 registers this 160-byte initializer; DecFIGS BrnMapUtils.h:275 declares smm33DeviceSpace. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33DeviceSpace@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x11C; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB3050, which BrnGui::MapTransform::SetZoomedViewportRect reads at 0x82450644; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C52360": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smv4MainMapViewRect''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B50",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B50 registers this 72-byte initializer; DecFIGS BrnMapUtils.h:281 declares smv4MainMapViewRect. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smv4MainMapViewRect@MapTransform@BrnGui@@0VVector4@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x12C; its 72 bytes and every literal it loads equal ARTIST's (0, 0.169722, 1, 0.838889). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB31D0. It lies between slot 0x82CD0B4C and slot 0x82CD0B58, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 1 on both."
+    },
+    "0x82C523A8": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smv4EventMapViewRect''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B54 registers this 72-byte initializer; DecFIGS BrnMapUtils.h:282 declares smv4EventMapViewRect. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smv4EventMapViewRect@MapTransform@BrnGui@@0VVector4@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x130; its 72 bytes and every literal it loads equal ARTIST's (0, 0.169722, 1, 0.838889). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB3000. It lies between slot 0x82CD0B4C and slot 0x82CD0B58, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 2 on both."
+    },
+    "0x82C523F0": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33ZoomedWorldTransform''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B58",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B58 registers this 160-byte initializer; DecFIGS BrnMapUtils.h:293 declares smm33ZoomedWorldTransform. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33ZoomedWorldTransform@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x134; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB32E0, which BrnGui::MapTransform::WorldToDevice (0x82428878) reads; our body of the same function reads this global."
+    },
+    "0x82C52490": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33ZoomedViewportTransform''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B5C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B5C registers this 160-byte initializer; DecFIGS BrnMapUtils.h:294 declares smm33ZoomedViewportTransform. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33ZoomedViewportTransform@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x138; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB3330, which BrnGui::MapTransform::SetZoomedViewportRect reads at 0x82450678; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C52530": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapTransform::smm33ZoomedViewportScreenTransform''",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0B60",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0B60 registers this 160-byte initializer; DecFIGS BrnMapUtils.h:295 declares smm33ZoomedViewportScreenTransform. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?smm33ZoomedViewportScreenTransform@MapTransform@BrnGui@@0VMatrix33@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x13C; its 160 bytes and every literal it loads equal ARTIST's. It writes 0x82FB3140, which BrnGui::MapTransform::SetZoomedViewportRect reads at 0x824506C8; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C61BA8": {
+      "symbol": "BrnSound::Module::`dynamic initializer for 'KVF_CAR_MIC_OFFSET''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1DF8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1DF8 registers this 40-byte initializer; DecFIGS BrnSoundLogicModule.cpp:120 declares KVF_CAR_MIC_OFFSET. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_CAR_MIC_OFFSET@Module@BrnSound@@YAXXZ at .CRT$XCU+0x44; its 40 bytes and every literal it loads equal ARTIST's (2.5). It writes 0x830060B0, which BrnSound::Module::SoundLogicModule::UpdateMicrophones reads at 0x826C9964; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61E18": {
+      "symbol": "BrnSound::Logic::Traffic::`dynamic initializer for 'K_TRAFFIC_IGNORE_HEIGHT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E50",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E50 registers this 40-byte initializer; DecFIGS BrnTrafficStateManager.cpp:34 declares K_TRAFFIC_IGNORE_HEIGHT. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_TRAFFIC_IGNORE_HEIGHT@Traffic@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x94; its 40 bytes and every literal it loads equal ARTIST's (99). It writes 0x83006090, which BrnSound::Logic::Traffic::TrafficStateManager::UpdateParams (0x82702ED8) reads; our body of the same function reads this global."
+    },
+    "0x82C61E40": {
+      "symbol": "BrnSound::Logic::Traffic::`dynamic initializer for 'KF_TRAFFIC_PASSBY_TIME_TO_APEX''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E54 registers this 40-byte initializer; DecFIGS BrnTrafficControl.cpp:27 declares KF_TRAFFIC_PASSBY_TIME_TO_APEX. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_TRAFFIC_PASSBY_TIME_TO_APEX@Traffic@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x9C; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x83006040, which BrnSound::Logic::Traffic::TrafficControl::UpdateParams (0x82698CC8) reads; our body of the same function reads this global."
+    },
+    "0x82C61E68": {
+      "symbol": "BrnSound::Logic::Traffic::`dynamic initializer for 'KF_TRAFFIC_PASSBY_MIN_VELOCITY_THRESHOLD''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E58",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E58 registers this 52-byte initializer; DecFIGS BrnTrafficControl.cpp:28 declares KF_TRAFFIC_PASSBY_MIN_VELOCITY_THRESHOLD. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_TRAFFIC_PASSBY_MIN_VELOCITY_THRESHOLD@Traffic@Logic@BrnSound@@YAXXZ at .CRT$XCU+0xA0; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 40). It writes 0x830080E0, which BrnSound::Logic::Traffic::TrafficControl::UpdateParams (0x82698CC8) reads; our body of the same function reads this global."
+    },
+    "0x82C61EA0": {
+      "symbol": "BrnSound::Logic::Traffic::`dynamic initializer for 'KF_TRAFFIC_PASSBY_MAX_VELOCITY_THRESHOLD''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E5C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E5C registers this 40-byte initializer; DecFIGS BrnTrafficControl.cpp:29 declares KF_TRAFFIC_PASSBY_MAX_VELOCITY_THRESHOLD. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_TRAFFIC_PASSBY_MAX_VELOCITY_THRESHOLD@Traffic@Logic@BrnSound@@YAXXZ at .CRT$XCU+0xA4; its 40 bytes and every literal it loads equal ARTIST's (500). It writes 0x830083D0, which BrnSound::Logic::Traffic::TrafficControl::UpdateParams (0x82698CC8) reads; our body of the same function reads this global."
+    },
+    "0x82C62478": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'KF_PASSBY_MIN_VELOCITY_THRESHOLD''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1EFC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1EFC registers this 52-byte initializer; DecFIGS BrnAIPhysicsControl.cpp:45 declares KF_PASSBY_MIN_VELOCITY_THRESHOLD. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_PASSBY_MIN_VELOCITY_THRESHOLD@Engines@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x150; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 40). It writes 0x83005FC0, which BrnSound::Vehicles::Engines::AIPhysicsControl::UpdateAIPassbys (0x826B4A98) reads; our body of the same function reads this global."
+    },
+    "0x82C624B0": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'KF_NEARMISS_MIN_VELOCITY_THRESHOLD''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1F00",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1F00 registers this 52-byte initializer; DecFIGS BrnAIPhysicsControl.cpp:46 declares KF_NEARMISS_MIN_VELOCITY_THRESHOLD. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_NEARMISS_MIN_VELOCITY_THRESHOLD@Engines@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x154; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 20). It writes 0x830085C0, which BrnSound::Vehicles::Engines::AIPhysicsControl::UpdateAIPassbys (0x826B4A98) reads; our body of the same function reads this global."
+    },
+    "0x82C624E8": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'KF_RAFFIC_PASSBY_TIME_TO_APEX''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1F04",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1F04 registers this 40-byte initializer; DecFIGS BrnAIPhysicsControl.cpp:48 declares KF_RAFFIC_PASSBY_TIME_TO_APEX. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_RAFFIC_PASSBY_TIME_TO_APEX@Engines@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x158; its 40 bytes and every literal it loads equal ARTIST's (0.25). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBDF0. It lies between slot 0x82CD1F00 and slot 0x82CD1F08, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C62510": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'KF_DISTANCE_TO_TRIGGER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1F08",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1F08 registers this 40-byte initializer; DecFIGS BrnAIPhysicsControl.cpp:49 declares KF_DISTANCE_TO_TRIGGER. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_DISTANCE_TO_TRIGGER@Engines@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x15C; its 40 bytes and every literal it loads equal ARTIST's (10). It writes 0x830080D0, which BrnSound::Vehicles::Engines::AIPhysicsControl::UpdateAIPassbys (0x826B4A98) reads; our body of the same function reads this global."
+    },
+    "0x82C62538": {
+      "symbol": "BrnSound::Vehicles::Engines::`dynamic initializer for 'KF_NEARMISS_DISTANCE_TO_TRIGGER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1F0C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1F0C registers this 40-byte initializer; DecFIGS BrnAIPhysicsControl.cpp:50 declares KF_NEARMISS_DISTANCE_TO_TRIGGER. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_NEARMISS_DISTANCE_TO_TRIGGER@Engines@Vehicles@BrnSound@@YAXXZ at .CRT$XCU+0x160; its 40 bytes and every literal it loads equal ARTIST's (5). It writes 0x8300A6B0, which BrnSound::Vehicles::Engines::AIPhysicsControl::UpdateAIPassbys (0x826B4A98) reads; our body of the same function reads this global."
+    },
+    "0x82C63190": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_MINIMUM_DISTANCE_BETWEEN_COLLISIONS''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD205C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD205C registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:60 declares KF_MINIMUM_DISTANCE_BETWEEN_COLLISIONS. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MINIMUM_DISTANCE_BETWEEN_COLLISIONS@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2D4; its 40 bytes and every literal it loads equal ARTIST's (2). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBF30. It lies between slot 0x82CD2058 and slot 0x82CD2068, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 1 on both."
+    },
+    "0x82C631B8": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_BODYPART_MASS_THRESHOLD''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2060",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2060 registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:61 declares KF_BODYPART_MASS_THRESHOLD. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_BODYPART_MASS_THRESHOLD@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2D8; its 40 bytes and every literal it loads equal ARTIST's (10). Proof by position: no ARTIST function or initializer was found reading its destination 0x83008340. It lies between slot 0x82CD2058 and slot 0x82CD2068, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C63208": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_CULLAGAINSTPLAYING_IMPULSE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2068",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2068 registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:63 declares KF_CULLAGAINSTPLAYING_IMPULSE. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CULLAGAINSTPLAYING_IMPULSE@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2E0; its 40 bytes and every literal it loads equal ARTIST's (0.1). It writes 0x830082E0, which BrnSound::Logic::Collision::CollisionStateManager::CullAgainstPlaying (0x826BE5E0) reads; our body of the same function reads this global."
+    },
+    "0x82C63250": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_SCRAPE_IDLE_TIME''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2070",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2070 registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:77 declares KF_SCRAPE_IDLE_TIME. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_SCRAPE_IDLE_TIME@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2E8; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FFBF40, which BrnSound::Logic::Collision::CollisionStateManager::UpdateScrapeHistory (0x826BEB98) reads; our body of the same function reads this global."
+    },
+    "0x82C63278": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Collision::CollisionStateManager::SKF32_CAMERA_ASPECT_RATIO_NORMAL''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2074",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2074 registers this 32-byte initializer; DecFIGS BrnCollisionStateManager.cpp:82 declares SKF32_CAMERA_ASPECT_RATIO_NORMAL. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SKF32_CAMERA_ASPECT_RATIO_NORMAL@CollisionStateManager@Collision@Logic@BrnSound@@2VVecFloat@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x2EC; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x830085F0, which BrnSound::Logic::Collision::CollisionStateManager::SetCameraInfo reads at 0x826A0084; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C63298": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Collision::CollisionStateManager::SKF32_CAMERA_ASPECT_RATIO_WIDESCREEN''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2078",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2078 registers this 32-byte initializer; DecFIGS BrnCollisionStateManager.cpp:83 declares SKF32_CAMERA_ASPECT_RATIO_WIDESCREEN. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__E?SKF32_CAMERA_ASPECT_RATIO_WIDESCREEN@CollisionStateManager@Collision@Logic@BrnSound@@2VVecFloat@vpu@math@rw@@A@@YAXXZ at .CRT$XCU+0x2F0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x83005F30, which BrnSound::Logic::Collision::CollisionStateManager::SetCameraInfo reads at 0x826A0078; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C632B8": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_EARLY_CULL_DISTANCE_SQUARED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD207C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD207C registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:85 declares KF_EARLY_CULL_DISTANCE_SQUARED. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_EARLY_CULL_DISTANCE_SQUARED@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2F4; its 40 bytes and every literal it loads equal ARTIST's (4900). It writes 0x830085A0, which BrnSound::Logic::Collision::CollisionStateManager::AddInputCollision (0x826D3CF0) reads; our body of the same function reads this global."
+    },
+    "0x82C632E0": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_CULLING_DISTANCE_SQUARED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2080",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2080 registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:86 declares KF_CULLING_DISTANCE_SQUARED. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CULLING_DISTANCE_SQUARED@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2F8; its 40 bytes and every literal it loads equal ARTIST's (2500). It writes 0x82FFBF50, which BrnSound::Logic::Collision::CollisionStateManager::UpdateScrapes (0x826D3F50) reads; our body of the same function reads this global."
+    },
+    "0x82C63308": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KV_DIRECTION_BIAS''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2084",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2084 registers this 56-byte initializer; DecFIGS BrnCollisionStateManager.cpp:88 declares KV_DIRECTION_BIAS. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKV_DIRECTION_BIAS@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2FC; its 56 bytes and every literal it loads equal ARTIST's (1). It writes 0x83008160, which BrnSound::Logic::Collision::MapPositionToOrientationUsingBox (0x8269ED18) reads; our body of the same function reads this global."
+    },
+    "0x82C65B78": {
+      "symbol": "CgsSound::Logic::`dynamic initializer for 'KVF_MINIMUM_DISTANCE_SQUARED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2298",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2298 registers this 40-byte initializer; DecFIGS Cgs3dEffectControl.cpp:30 declares KVF_MINIMUM_DISTANCE_SQUARED. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_MINIMUM_DISTANCE_SQUARED@Logic@CgsSound@@YAXXZ at .CRT$XCU+0x3D0; its 40 bytes and every literal it loads equal ARTIST's (0.01). It writes 0x830084E0, which CgsSound::Logic::Cgs3dEffectControl::GetPanningAngle (0x826DBEA0) reads; our body of the same function reads this global."
+    },
+    "0x82C65BA0": {
+      "symbol": "CgsSound::Logic::`dynamic initializer for 'KVF_FULL_SCALE_PAN''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD229C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD229C registers this 40-byte initializer; DecFIGS Cgs3dEffectControl.cpp:31 declares KVF_FULL_SCALE_PAN. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_FULL_SCALE_PAN@Logic@CgsSound@@YAXXZ at .CRT$XCU+0x3D4; its 40 bytes and every literal it loads equal ARTIST's (65535). It writes 0x83008420, which CgsSound::Logic::Cgs3dEffectControl::GetPanningAngle (0x826DBEA0) reads; our body of the same function reads this global."
+    },
+    "0x82C65BC8": {
+      "symbol": "CgsSound::Logic::`dynamic initializer for 'KVF_PANNING_COEFFICIENT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD22A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD22A0 registers this 40-byte initializer; DecFIGS Cgs3dEffectControl.cpp:32 declares KVF_PANNING_COEFFICIENT. The object of BrnSoundUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKVF_PANNING_COEFFICIENT@Logic@CgsSound@@YAXXZ at .CRT$XCU+0x3D8; its 40 bytes and every literal it loads equal ARTIST's (10430.2). It writes 0x83008410, which CgsSound::Logic::Cgs3dEffectControl::GetPanningAngle (0x826DBEA0) reads; our body of the same function reads this global."
+    },
+    "0x82C669E0": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CONTACT_SIDE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23CC registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:239 declares KF_CONTACT_SIDE. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CONTACT_SIDE@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (0.9). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300CA00. It lies between slot 0x82CD23C8 and slot 0x82CD23D0, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C66B30": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_MAX_SCALED_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23EC registers this 32-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:302 declares KF_CALCACCEL_MAX_SCALED_SPEED. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_MAX_SCALED_SPEED@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x8C; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 90). It writes 0x8300CB50, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66B50": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_SHOWTIME_MIN_SPEED_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23F0 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:305 declares KF_CALCACCEL_SHOWTIME_MIN_SPEED_SCALE. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_SHOWTIME_MIN_SPEED_SCALE@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x90; its 40 bytes and every literal it loads equal ARTIST's (0.3). It writes 0x8300CCA0, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66B78": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_SHOWTIME_MAX_SPEED_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23F4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23F4 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:306 declares KF_CALCACCEL_SHOWTIME_MAX_SPEED_SCALE. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_SHOWTIME_MAX_SPEED_SCALE@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x94; its 40 bytes and every literal it loads equal ARTIST's (1.8). It writes 0x8300CB20, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66BA0": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_SHOWTIME_DIST_TO_SLOW_RECIP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23F8 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:307 declares KF_CALCACCEL_SHOWTIME_DIST_TO_SLOW_RECIP. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_SHOWTIME_DIST_TO_SLOW_RECIP@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x98; its 40 bytes and every literal it loads equal ARTIST's (0.025). It writes 0x8300CB40, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66BC8": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_SHOWTIME_MIN_NEAR_SPEED_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23FC registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:308 declares KF_CALCACCEL_SHOWTIME_MIN_NEAR_SPEED_SCALE. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_SHOWTIME_MIN_NEAR_SPEED_SCALE@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x9C; its 40 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x8300CA30, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66BF0": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_MAX_SYMP_CRASH_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2400",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2400 registers this 32-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:310 declares KF_CALCACCEL_MAX_SYMP_CRASH_SPEED. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_MAX_SYMP_CRASH_SPEED@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xA0; its 32 bytes and every literal it loads equal ARTIST's (0, 80). It writes 0x8300C958, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66C10": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_CALCACCEL_MAX_SYMP_CRASH_ACCEL''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2404",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2404 registers this 32-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:311 declares KF_CALCACCEL_MAX_SYMP_CRASH_ACCEL. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_CALCACCEL_MAX_SYMP_CRASH_ACCEL@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xA4; its 32 bytes and every literal it loads equal ARTIST's (0, 2). It writes 0x8300C95C, which BrnTraffic::TrafficEntityModule::UpdateParams_CalcAcceleration (0x827172B8) reads; our body of the same function reads this global."
+    },
+    "0x82C66D90": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_GASBRAKE_MIN_SPEED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD242C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD242C registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:361 declares KF_GASBRAKE_MIN_SPEED. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_GASBRAKE_MIN_SPEED@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xC8; its 40 bytes and every literal it loads equal ARTIST's (0.1). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300CC70. It lies between slot 0x82CD2428 and slot 0x82CD2440, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 1 on both."
+    },
+    "0x82C66DB8": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_GASBRAKE_TIME_FOR_TINY_SPEED''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2430",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2430 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:362 declares KF_GASBRAKE_TIME_FOR_TINY_SPEED. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_GASBRAKE_TIME_FOR_TINY_SPEED@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xCC; its 40 bytes and every literal it loads equal ARTIST's (100). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300CC20. It lies between slot 0x82CD2428 and slot 0x82CD2440, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 2 on both."
+    },
+    "0x82C66DE0": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_GASBRAKE_TIME_TO_SLOW''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2434",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2434 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:363 declares KF_GASBRAKE_TIME_TO_SLOW. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_GASBRAKE_TIME_TO_SLOW@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xD0; its 40 bytes and every literal it loads equal ARTIST's (2). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300CB60. It lies between slot 0x82CD2428 and slot 0x82CD2440, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 3 on both."
+    },
+    "0x82C66FA0": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfParamInsideFront_DistSqParam_DistSqVehicle_OnlineDistSqParam_W''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2450",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2450 registers this 64-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:414 declares kfParamInsideFront_DistSqParam_DistSqVehicle_OnlineDistSqParam_W. The object of BrnTrafficUnity.cpp at b5-x360 378de1d5ab2b registers ??__EkfParamInsideFront_DistSqParam_DistSqVehicle_OnlineDistSqParam_W@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0xEC; its 64 bytes and every literal it loads equal ARTIST's (36, 4, 0). It writes 0x8300CAC0, which BrnTraffic::TrafficEntityModule::UpdateParam_CheckIfInsideParamInFront reads at 0x82717BA0; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C67A08": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_AXLE_LINE_TEST_HALF_HEIGHT''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "crt_slot": "0x82CD2534",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2534 registers this 40-byte initializer; DecFIGS BrnTrafficVehicle.cpp:34 declares KF_AXLE_LINE_TEST_HALF_HEIGHT. The object of BrnTrafficUnity2.cpp at b5-x360 378de1d5ab2b registers ??__EKF_AXLE_LINE_TEST_HALF_HEIGHT@?A0x15874ecc@BrnTraffic@@YAXXZ at .CRT$XCU+0x48; its 40 bytes and every literal it loads equal ARTIST's (10). It writes 0x8300D270, which BrnTraffic::Axle::TryIntersectWithLane (0x8275EB50) reads; our body of the same function reads this global."
+    },
+    "0x82C67A50": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_TRIANGLE_INTERSECT_EDGE_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "crt_slot": "0x82CD253C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD253C registers this 32-byte initializer; DecFIGS BrnTrafficVehicle.cpp:40 declares KF_TRIANGLE_INTERSECT_EDGE_EPSILON. The object of BrnTrafficUnity2.cpp at b5-x360 378de1d5ab2b registers ??__EKF_TRIANGLE_INTERSECT_EDGE_EPSILON@?A0x15874ecc@BrnTraffic@@YAXXZ at .CRT$XCU+0x50; its 32 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300D420. It lies between slot 0x82CD2534 and slot 0x82CD2540, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 2 on both."
+    },
+    "0x82C67A70": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_MIN_CORRECTION_DIST_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "crt_slot": "0x82CD2540",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2540 registers this 40-byte initializer; DecFIGS BrnTrafficVehicle.cpp:43 declares KF_MIN_CORRECTION_DIST_SQ. The object of BrnTrafficUnity2.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MIN_CORRECTION_DIST_SQ@?A0x15874ecc@BrnTraffic@@YAXXZ at .CRT$XCU+0x54; its 40 bytes and every literal it loads equal ARTIST's (2.5e-05). It writes 0x8300D210, which BrnTraffic::Axle::TryIntersectWithLane (0x8275EB50) reads; our body of the same function reads this global."
+    },
+    "0x82C685C0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MINIMUM_PERSONALITY_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2644",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2644 registers this 32-byte initializer; DecFIGS BrnAICar.cpp:38 declares KF_MINIMUM_PERSONALITY_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MINIMUM_PERSONALITY_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0x8; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 20). It writes 0x8300D93C, which BrnAI::AICar::CalcPersonalitySpeed (0x8276F610) reads; our body of the same function reads this global."
+    },
+    "0x82C68660": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_PLAYER_ROLLING_START_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2658",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2658 registers this 32-byte initializer; DecFIGS BrnAICar.cpp:50 declares KF_PLAYER_ROLLING_START_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_PLAYER_ROLLING_START_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0x1C; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 80). It writes 0x8300D980, which BrnAI::AICar::CalcDesiredSpeed (0x82796078) reads; our body of the same function reads this global."
+    },
+    "0x82C68680": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AI_ROLLING_START_MAX_SPEED_RACE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD265C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD265C registers this 32-byte initializer; DecFIGS BrnAICar.cpp:51 declares KF_AI_ROLLING_START_MAX_SPEED_RACE. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_AI_ROLLING_START_MAX_SPEED_RACE@BrnAI@@YAXXZ at .CRT$XCU+0x20; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 80). It writes 0x8300D708, which BrnAI::AICar::CalcDesiredSpeed (0x82796078) reads; our body of the same function reads this global."
+    },
+    "0x82C68700": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_OVERTAKE_FROM_BEHIND''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD266C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD266C registers this 32-byte initializer; DecFIGS BrnAICar.cpp:70 declares KF_OVERTAKE_FROM_BEHIND. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_OVERTAKE_FROM_BEHIND@BrnAI@@YAXXZ at .CRT$XCU+0x30; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 20). It writes 0x8300D788, which BrnAI::AICar::CalcPersonalitySpeed (0x8276F610) reads; our body of the same function reads this global."
+    },
+    "0x82C68740": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_FREE_ROAM_LOW_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2674",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2674 registers this 32-byte initializer; DecFIGS BrnAICar.cpp:81 declares KF_FREE_ROAM_LOW_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_FREE_ROAM_LOW_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0x38; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 80). It writes 0x8300DB04, which BrnAI::AICar::CalcDesiredSpeed (0x82796078) reads; our body of the same function reads this global."
+    },
+    "0x82C687C0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_AI_MIN_BRAKING_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2684",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2684 registers this 32-byte initializer; DecFIGS BrnAIDriver.cpp:46 declares KF_AI_MIN_BRAKING_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_AI_MIN_BRAKING_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0x48; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 60). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300D748. It lies between slot 0x82CD2680 and slot 0x82CD2688, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C68820": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_BRAKING_ANGLE_RANGE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2690",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2690 registers this 32-byte initializer; DecFIGS BrnAIDriver.cpp:60 declares KF_BRAKING_ANGLE_RANGE. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_BRAKING_ANGLE_RANGE@BrnAI@@YAXXZ at .CRT$XCU+0x54; its 32 bytes and every literal it loads equal ARTIST's (1.5708, 0.523599). It writes 0x8300DC38, which BrnAI::AIDriver::CorneringTopSpeed (0x8277D0F0) reads; our body of the same function reads this global."
+    },
+    "0x82C68840": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_DRIFT_UNNECESSARY_ANGLE''",
+      "size": 20,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2694",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2694 registers this 20-byte initializer; DecFIGS BrnAIDriver.cpp:72 declares KF_MAX_DRIFT_UNNECESSARY_ANGLE. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MAX_DRIFT_UNNECESSARY_ANGLE@BrnAI@@YAXXZ at .CRT$XCU+0x58; its 20 bytes and every literal it loads equal ARTIST's (0.0698132). It writes 0x8300D7AC, which BrnAI::AIDriver::DoDrivingBehaviour (0x82799660) reads; our body of the same function reads this global."
+    },
+    "0x82C68C28": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLOW_CLIP_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2700",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2700 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:58 declares KF_SLOW_CLIP_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_SLOW_CLIP_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0xC4; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 20). It writes 0x8300D754, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C68C48": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_RELATIVE_CLIP_AWAY_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2704",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2704 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:59 declares KF_RELATIVE_CLIP_AWAY_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_RELATIVE_CLIP_AWAY_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0xC8; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 10). It writes 0x8300D7F0, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C68CA8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_RELATIVE_FAST_OVERTAKING_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2710",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2710 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:69 declares KF_RELATIVE_FAST_OVERTAKING_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_RELATIVE_FAST_OVERTAKING_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0xD4; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 20). It writes 0x8300DBE0, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C68DA8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_SLAM_MAX_SPEED_DIFF''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2730",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2730 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:84 declares KF_SLAM_MAX_SPEED_DIFF. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_SLAM_MAX_SPEED_DIFF@BrnAI@@YAXXZ at .CRT$XCU+0xF4; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 40). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300D70C. It lies between slot 0x82CD272C and slot 0x82CD2734, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C68DE8": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MAX_ATTACK_SPEEDMATCH_RANGE''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2738",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2738 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:90 declares KF_MAX_ATTACK_SPEEDMATCH_RANGE. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MAX_ATTACK_SPEEDMATCH_RANGE@BrnAI@@YAXXZ at .CRT$XCU+0xFC; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 50). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300D930. It lies between slot 0x82CD2734 and slot 0x82CD273C, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C68E08": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_MIN_AGGRESSIVE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD273C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD273C registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:91 declares KF_MIN_AGGRESSIVE_SPEED. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_MIN_AGGRESSIVE_SPEED@BrnAI@@YAXXZ at .CRT$XCU+0x100; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 50). It writes 0x8300D7D0, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C68E48": {
+      "symbol": "BrnAI::`dynamic initializer for 'K_SPEED_MATCH_MAX_SLOW_DOWN_EASY''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2744",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2744 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:104 declares K_SPEED_MATCH_MAX_SLOW_DOWN_EASY. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_SPEED_MATCH_MAX_SLOW_DOWN_EASY@BrnAI@@YAXXZ at .CRT$XCU+0x108; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 50). It writes 0x8300D72C, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C68E68": {
+      "symbol": "BrnAI::`dynamic initializer for 'K_SPEED_MATCH_MAX_SLOW_DOWN_HARD''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2748",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2748 registers this 32-byte initializer; DecFIGS BrnAIAggression.cpp:105 declares K_SPEED_MATCH_MAX_SLOW_DOWN_HARD. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_SPEED_MATCH_MAX_SLOW_DOWN_HARD@BrnAI@@YAXXZ at .CRT$XCU+0x10C; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 10). It writes 0x8300DB08, which BrnAI::AIAggression::GetSpeedMatchSpeed (0x8277E058) reads; our body of the same function reads this global."
+    },
+    "0x82C692B0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_JUMP_RESET_SPEED_SLOW''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2780",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2780 registers this 32-byte initializer; DecFIGS BrnResetOnTrackManager.cpp:65 declares KF_JUMP_RESET_SPEED_SLOW. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_JUMP_RESET_SPEED_SLOW@BrnAI@@YAXXZ at .CRT$XCU+0x140; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 60). It writes 0x8300D6EC, which BrnAI::ResetOnTrackManager::ProcessResetOnTrackRequest reads at 0x82799E10; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C692D0": {
+      "symbol": "BrnAI::`dynamic initializer for 'KF_JUMP_RESET_SPEED_FAST''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2784",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2784 registers this 32-byte initializer; DecFIGS BrnResetOnTrackManager.cpp:66 declares KF_JUMP_RESET_SPEED_FAST. The object of BrnWorldAIUnity.cpp at b5-x360 378de1d5ab2b registers ??__EKF_JUMP_RESET_SPEED_FAST@BrnAI@@YAXXZ at .CRT$XCU+0x144; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 140). It writes 0x8300D770, which BrnAI::ResetOnTrackManager::ProcessResetOnTrackRequest reads at 0x82799EFC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C6AFA0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_VECFLOAT_ZEROPOINTTWOFIVE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD29E8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD29E8 registers this 40-byte initializer; DecFIGS BrnShadowMap.cpp:78 declares K_VECFLOAT_ZEROPOINTTWOFIVE. The object of BrnWorldUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_VECFLOAT_ZEROPOINTTWOFIVE@BrnWorld@@YAXXZ at .CRT$XCU+0xA4; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x8300F980, which BrnWorld::ShadowMap::ComputeBoundingBoxMatrix (0x827D91B0) reads; our body of the same function reads this global."
+    },
+    "0x82C6B2D8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_SHADOWMAP_MIN_ROTATION_DEGREES''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD29FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD29FC registers this 40-byte initializer; DecFIGS BrnShadowMap.cpp:783 declares K_SHADOWMAP_MIN_ROTATION_DEGREES. The object of BrnWorldUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_SHADOWMAP_MIN_ROTATION_DEGREES@BrnWorld@@YAXXZ at .CRT$XCU+0xB8; its 40 bytes and every literal it loads equal ARTIST's (2). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300F5A0. It lies between slot 0x82CD29F8 and slot 0x82CD2A04, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 1 on both."
+    },
+    "0x82C6B300": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_SHADOWMAP_MIN_TRANSLATION_METRES''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD2A00",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2A00 registers this 40-byte initializer; DecFIGS BrnShadowMap.cpp:784 declares K_SHADOWMAP_MIN_TRANSLATION_METRES. The object of BrnWorldUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_SHADOWMAP_MIN_TRANSLATION_METRES@BrnWorld@@YAXXZ at .CRT$XCU+0xBC; its 40 bytes and every literal it loads equal ARTIST's (0.2). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300F3D0. It lies between slot 0x82CD29F8 and slot 0x82CD2A04, proven initializers, and ours lies between the same two; both sides hold 2 entries there and this is number 2 on both."
+    },
+    "0x82C6B328": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_1_OVER_4''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD2A04",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2A04 registers this 40-byte initializer; DecFIGS BrnShadowMap.cpp:1219 declares K_1_OVER_4. The object of BrnWorldUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_1_OVER_4@BrnWorld@@YAXXZ at .CRT$XCU+0xC0; its 40 bytes and every literal it loads equal ARTIST's (0.25). It writes 0x8300F630, which BrnWorld::ShadowMap::ComputeBoundingBoxMatrix (0x827D91B0) reads; our body of the same function reads this global."
+    },
+    "0x82C6B350": {
+      "symbol": "BrnWorld::`dynamic initializer for 'K_HALF''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD2A08",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2A08 registers this 40-byte initializer; DecFIGS BrnShadowMap.cpp:1220 declares K_HALF. The object of BrnWorldUnity.cpp at b5-x360 378de1d5ab2b registers ??__EK_HALF@BrnWorld@@YAXXZ at .CRT$XCU+0xC4; its 40 bytes and every literal it loads equal ARTIST's (0.5). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300F610. It lies between slot 0x82CD2A04 and slot 0x82CD2A0C, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C57248": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_OUTLINE_DEFAULT_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1130",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1130 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_OUTLINE_DEFAULT_COLOR@ICE@@YAXXZ at .CRT$XCU+0x18; its 56 bytes and every literal it loads equal ARTIST's (100, 128). It writes 0x82FB65E0, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C57280": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_OUTLINE_LINEAR_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1134",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1134 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_OUTLINE_LINEAR_COLOR@ICE@@YAXXZ at .CRT$XCU+0x1C; its 56 bytes and every literal it loads equal ARTIST's (96, 128). It writes 0x82FB6600, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C572B8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_OUTLINE_CUBIC_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1138",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1138 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_OUTLINE_CUBIC_COLOR@ICE@@YAXXZ at .CRT$XCU+0x20; its 56 bytes and every literal it loads equal ARTIST's (128, 96). It writes 0x82FB6930, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C572F0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_FILL_DEFAULT_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD113C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD113C registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_FILL_DEFAULT_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x24; its 64 bytes and every literal it loads equal ARTIST's (20, 60, 128). It writes 0x82FB6660, which ICE::ICEController::RenderBars reads at 0x825390F0; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C57330": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_FILL_DEFAULT_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1140",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1140 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_FILL_DEFAULT_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x28; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). It writes 0x82FB6990, which ICE::ICEController::RenderBars reads at 0x825390F8; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C57370": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_FILL_OVERRIDE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1144",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1144 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_FILL_OVERRIDE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x2C; its 72 bytes and every literal it loads equal ARTIST's (80, 40, 20, 128). It writes 0x82FB6920, the address ARTIST's pointer table at 0x82F280A0 holds at +0x8; our table OverrideBarColors holds this constant's address at the same place."
+    },
+    "0x82C573B8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_FILL_OVERRIDE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1148",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1148 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_FILL_OVERRIDE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x30; its 72 bytes and every literal it loads equal ARTIST's (200, 100, 20, 128). It writes 0x82FB6760, the address ARTIST's pointer table at 0x82F280A0 holds at +0xC; our table OverrideBarColors holds this constant's address at the same place."
+    },
+    "0x82C57400": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_CAR_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD114C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD114C registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_CAR_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x34; its 64 bytes and every literal it loads equal ARTIST's (60, 20, 128). It writes 0x82FB66E0, the address ARTIST's pointer table at 0x82F28030 holds at +0x0; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57440": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_CAR_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1150",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1150 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_CAR_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x38; its 64 bytes and every literal it loads equal ARTIST's (160, 20, 128). It writes 0x82FB6890, the address ARTIST's pointer table at 0x82F28030 holds at +0x4; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57480": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_WORLD_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1154",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1154 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_WORLD_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x3C; its 64 bytes and every literal it loads equal ARTIST's (20, 80, 128). It writes 0x82FB68C0, the address ARTIST's pointer table at 0x82F28030 holds at +0x8; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C574C0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_WORLD_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1158",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1158 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_WORLD_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x40; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). It writes 0x82FB65A0, the address ARTIST's pointer table at 0x82F28030 holds at +0xC; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57500": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_SCENE_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD115C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD115C registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_SCENE_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x44; its 64 bytes and every literal it loads equal ARTIST's (60, 20, 128). It writes 0x82FB68F0, the address ARTIST's pointer table at 0x82F28030 holds at +0x18; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57540": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_SCENE_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1160",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1160 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_SCENE_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x48; its 64 bytes and every literal it loads equal ARTIST's (160, 20, 128). It writes 0x82FB6550, the address ARTIST's pointer table at 0x82F28030 holds at +0x1C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57580": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HYBRID_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1164",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1164 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HYBRID_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x4C; its 72 bytes and every literal it loads equal ARTIST's (60, 20, 80, 128). It writes 0x82FB69A0, the address ARTIST's pointer table at 0x82F28030 holds at +0x10; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C575C8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HYBRID_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1168",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1168 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HYBRID_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x50; its 72 bytes and every literal it loads equal ARTIST's (160, 20, 200, 128). It writes 0x82FB6520, the address ARTIST's pointer table at 0x82F28030 holds at +0x14; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57610": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_CAR2_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD116C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD116C registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_CAR2_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x54; its 72 bytes and every literal it loads equal ARTIST's (20, 60, 80, 128). It writes 0x82FB6560, the address ARTIST's pointer table at 0x82F28030 holds at +0x20; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57658": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_CAR2_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1170",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1170 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_CAR2_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x58; its 72 bytes and every literal it loads equal ARTIST's (20, 160, 200, 128). It writes 0x82FB6700, the address ARTIST's pointer table at 0x82F28030 holds at +0x24; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C576A0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_TRAFFIC_LIGHT_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1174",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1174 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_TRAFFIC_LIGHT_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x5C; its 64 bytes and every literal it loads equal ARTIST's (20, 80, 128). It writes 0x82FB6730, the address ARTIST's pointer table at 0x82F28030 holds at +0x28; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C576E0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_TRAFFIC_LIGHT_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1178",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1178 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_TRAFFIC_LIGHT_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x60; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). It writes 0x82FB6860, the address ARTIST's pointer table at 0x82F28030 holds at +0x2C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57720": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_TAKEDOWN_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD117C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD117C registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_TAKEDOWN_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x64; its 64 bytes and every literal it loads equal ARTIST's (60, 80, 128). It writes 0x82FB6830, the address ARTIST's pointer table at 0x82F28030 holds at +0x30; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57760": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_TAKEDOWN_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1180",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1180 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_TAKEDOWN_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x68; its 64 bytes and every literal it loads equal ARTIST's (160, 200, 128). It writes 0x82FB6720, the address ARTIST's pointer table at 0x82F28030 holds at +0x34; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C577A0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_IMPACT_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1184",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1184 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_IMPACT_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x6C; its 72 bytes and every literal it loads equal ARTIST's (20, 80, 60, 128). It writes 0x82FB6590, the address ARTIST's pointer table at 0x82F28030 holds at +0x38; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C577E8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_IMPACT_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1188",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1188 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_IMPACT_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x70; its 72 bytes and every literal it loads equal ARTIST's (20, 200, 160, 128). It writes 0x82FB66D0, the address ARTIST's pointer table at 0x82F28030 holds at +0x3C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57830": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_REVERSE_TAKEDOWN_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD118C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD118C registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_REVERSE_TAKEDOWN_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x74; its 72 bytes and every literal it loads equal ARTIST's (80, 60, 20, 128). It writes 0x82FB6690, the address ARTIST's pointer table at 0x82F28030 holds at +0x40; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57878": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_REVERSE_TAKEDOWN_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1190",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1190 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_REVERSE_TAKEDOWN_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x78; its 72 bytes and every literal it loads equal ARTIST's (200, 160, 20, 128). It writes 0x82FB6620, the address ARTIST's pointer table at 0x82F28030 holds at +0x44; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C578C0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_GAMEPLAY_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1194",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1194 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_GAMEPLAY_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x7C; its 64 bytes and every literal it loads equal ARTIST's (40, 60, 128). It writes 0x82FB65F0, the address ARTIST's pointer table at 0x82F28030 holds at +0x48; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57900": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_GAMEPLAY_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1198",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1198 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_GAMEPLAY_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x80; its 64 bytes and every literal it loads equal ARTIST's (100, 160, 128). It writes 0x82FB68E0, the address ARTIST's pointer table at 0x82F28030 holds at +0x4C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57940": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HEADING_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD119C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD119C registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HEADING_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x84; its 72 bytes and every literal it loads equal ARTIST's (40, 60, 30, 128). It writes 0x82FB69B0, the address ARTIST's pointer table at 0x82F28030 holds at +0x50; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57988": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HEADING_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11A0 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HEADING_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x88; its 72 bytes and every literal it loads equal ARTIST's (100, 160, 80, 128). It writes 0x82FB6640, the address ARTIST's pointer table at 0x82F28030 holds at +0x54; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C579D0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_BYSTANDER_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11A4 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_BYSTANDER_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x8C; its 72 bytes and every literal it loads equal ARTIST's (60, 30, 40, 128). It writes 0x82FB66C0, the address ARTIST's pointer table at 0x82F28030 holds at +0x58; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57A18": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_BYSTANDER_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11A8 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_BYSTANDER_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x90; its 72 bytes and every literal it loads equal ARTIST's (160, 80, 100, 128). It writes 0x82FB6540, the address ARTIST's pointer table at 0x82F28030 holds at +0x5C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57A60": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HEADING2_SPACE_LO_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11AC registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HEADING2_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x94; its 72 bytes and every literal it loads equal ARTIST's (30, 60, 40, 128). It writes 0x82FB6750, the address ARTIST's pointer table at 0x82F28030 holds at +0x60; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57AA8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HEADING2_SPACE_HI_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11B0 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HEADING2_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0x98; its 72 bytes and every literal it loads equal ARTIST's (80, 160, 100, 128). It writes 0x82FB66F0, the address ARTIST's pointer table at 0x82F28030 holds at +0x64; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57AF0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_LOOSE_HEADING_SPACE_LO_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11B4 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_LOOSE_HEADING_SPACE_LO_COLOR@ICE@@YAXXZ at .CRT$XCU+0x9C; its 64 bytes and every literal it loads equal ARTIST's (40, 60, 128). It writes 0x82FB6840, the address ARTIST's pointer table at 0x82F28030 holds at +0x68; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57B30": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_LOOSE_HEADING_SPACE_HI_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11B8 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_LOOSE_HEADING_SPACE_HI_COLOR@ICE@@YAXXZ at .CRT$XCU+0xA0; its 64 bytes and every literal it loads equal ARTIST's (100, 160, 128). It writes 0x82FB6630, the address ARTIST's pointer table at 0x82F28030 holds at +0x6C; our table SpaceBarColors holds this constant's address at the same place."
+    },
+    "0x82C57B70": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_ASSEMBLY_OUTLINE_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11BC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11BC registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_ASSEMBLY_OUTLINE_COLOR@ICE@@YAXXZ at .CRT$XCU+0xA4; its 56 bytes and every literal it loads equal ARTIST's (200, 128). It writes 0x82FB6530, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C57BA8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_ASSEMBLY_NO_TAKE_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11C0 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_ASSEMBLY_NO_TAKE_COLOR@ICE@@YAXXZ at .CRT$XCU+0xA8; its 56 bytes and every literal it loads equal ARTIST's (100, 128). It writes 0x82FB6610, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C57BE0": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_ASSEMBLY_HAS_TAKE_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11C4 registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_ASSEMBLY_HAS_TAKE_COLOR@ICE@@YAXXZ at .CRT$XCU+0xAC; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). It writes 0x82FB6870, which ICE::ICEController::RenderBars (0x82538E18) reads; our body of the same function reads this global."
+    },
+    "0x82C57D58": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_DEFAULT_FILL_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11DC registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_DEFAULT_FILL_COLOR@ICE@@YAXXZ at .CRT$XCU+0xC4; its 56 bytes and every literal it loads equal ARTIST's (100, 128). It writes 0x82FB6580, which ICE::ICEWidgetTimeBar::Reset (0x8252D398) reads; our body of the same function reads this global."
+    },
+    "0x82C57D90": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_DEFAULT_LINE_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11E0 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_DEFAULT_LINE_COLOR@ICE@@YAXXZ at .CRT$XCU+0xC8; its 56 bytes and every literal it loads equal ARTIST's (100, 128). It writes 0x82FB66A0, which ICE::ICEWidgetTimeBar::Reset (0x8252D398) reads; our body of the same function reads this global."
+    },
+    "0x82C57DC8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_CURSOR_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11E4 registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_CURSOR_COLOR@ICE@@YAXXZ at .CRT$XCU+0xCC; its 56 bytes and every literal it loads equal ARTIST's (0, 128). It writes 0x82FB6960, which ICE::ICEWidgetTimeBar::Render (0x825352E0) reads; our body of the same function reads this global."
+    },
+    "0x82C57E48": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_HARD_CUT_COLOR''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11EC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11EC registers this 56-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_HARD_CUT_COLOR@ICE@@YAXXZ at .CRT$XCU+0xD4; its 56 bytes and every literal it loads equal ARTIST's (250, 128). It writes 0x82FB6880, which ICE::ICEWidgetTimeBar::Render (0x825352E0) reads; our body of the same function reads this global."
+    },
+    "0x82C57E80": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_FUSED_CUT_COLOR''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11F0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11F0 registers this 72-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_FUSED_CUT_COLOR@ICE@@YAXXZ at .CRT$XCU+0xD8; its 72 bytes and every literal it loads equal ARTIST's (200, 220, 10, 128). It writes 0x82FB6740, which ICE::ICEWidgetTimeBar::Render (0x825352E0) reads; our body of the same function reads this global."
+    },
+    "0x82C57EC8": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_MARKING_COLOR''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11F4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11F4 registers this 48-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_MARKING_COLOR@ICE@@YAXXZ at .CRT$XCU+0xDC; its 48 bytes and every literal it loads equal ARTIST's (230). It writes 0x82FB66B0, which ICE::ICEWidgetTimeBar::Render (0x825352E0) reads; our body of the same function reads this global."
+    },
+    "0x82C57F30": {
+      "symbol": "ICE::`dynamic initializer for 'BAR_TAKE_SEGMENT_COLOR''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11FC registers this 64-byte initializer; the PS3 symbol table names the constant (DecFIGS DWARF does not list it). The object of BrnICEUnity.cpp at b5-x360 378de1d5ab2b registers ??__EBAR_TAKE_SEGMENT_COLOR@ICE@@YAXXZ at .CRT$XCU+0xE4; its 64 bytes and every literal it loads equal ARTIST's (150, 255, 180). It writes 0x82FB6510, which ICE::ICEWidgetTimeBar::Render (0x825352E0) reads; our body of the same function reads this global."
+    },
     "0x82C4BCB8": {
       "symbol": "BrnWorld::`dynamic initializer for 'saNearShadowMapThreshSq''",
       "size": 104,
@@ -50540,25 +52124,25 @@
       "evidence": "XDK .CRT$XCU registers the exact 64-byte object body and all float literals agree. The initializer relocation at 0x82C6AF90 targets 0x8300FB00. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C1798."
     },
     "0x82C6AFF0": {
-      "symbol": "BrnWorld::`dynamic initializer for 'gShadowPostProjectionMatrix''",
+      "symbol": "BrnWorld::`dynamic initializer for 'K_SCALE_AND_BIAS_MATRIX''",
       "size": 168,
       "source": "src/GameSource/World/ShadowMap/BrnShadowMap.cpp",
       "crt_slot": "0x82CD29F0",
-      "evidence": "XDK .CRT$XCU registers the exact 168-byte object body and all float literals agree. The initializer relocation at 0x82C6B04C targets 0x8300F470. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C1760."
+      "evidence": "XDK .CRT$XCU registers the exact 168-byte object body and all float literals agree. The initializer relocation at 0x82C6B04C targets 0x8300F470. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C1760. DWARF BrnShadowMap.cpp:129 gives the name; the PS3 build of SetConstants loads it by that name."
     },
     "0x82C6B098": {
-      "symbol": "BrnWorld::`dynamic initializer for 'gShadowDisabledConstantMatrix''",
+      "symbol": "BrnWorld::`dynamic initializer for 'K_DISABLE_MATRIX''",
       "size": 152,
       "source": "src/GameSource/World/ShadowMap/BrnShadowMap.cpp",
       "crt_slot": "0x82CD29F4",
-      "evidence": "XDK .CRT$XCU registers the exact 152-byte object body and all float literals agree. The initializer relocation at 0x82C6B0C8 targets 0x8300E9F0. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C17AC."
+      "evidence": "XDK .CRT$XCU registers the exact 152-byte object body and all float literals agree. The initializer relocation at 0x82C6B0C8 targets 0x8300E9F0. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C17AC. DWARF BrnShadowMap.cpp:135 gives the name; the PS3 build of SetConstants loads it by that name."
     },
     "0x82C6B130": {
-      "symbol": "BrnWorld::`dynamic initializer for 'gaShadowConstantMatrix''",
+      "symbol": "BrnWorld::`dynamic initializer for 'KA_SINGLE_SHADOWMAP_BIAS_AND_SCALE''",
       "size": 424,
       "source": "src/GameSource/World/ShadowMap/BrnShadowMap.cpp",
       "crt_slot": "0x82CD29F8",
-      "evidence": "XDK .CRT$XCU registers the exact 424-byte object body and all float literals agree. The initializer relocation at 0x82C6B190 targets 0x8300F9A0. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C1754."
+      "evidence": "XDK .CRT$XCU registers the exact 424-byte object body and all float literals agree. The initializer relocation at 0x82C6B190 targets 0x8300F9A0. The native reader and original address agree in BrnWorld::ShadowMap::SetConstants at 0x827C1754. DWARF BrnShadowMap.cpp:225 gives the name; the PS3 build of SetConstants loads it by that name."
     },
     "0x82C6BFE0": {
       "symbol": "CgsGraphics::`dynamic initializer for 'gaTheFirstFewIntegersAsVectors''",
