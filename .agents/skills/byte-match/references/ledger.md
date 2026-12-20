@@ -189,6 +189,17 @@ previous summary, dropped on a regression) and `recent`.
   extent. Check that the compiled `.CRT$XCU` slot registers the same object symbol, then verify
   its literals and data relocations against ARTIST. Record how independent readers confirm the
   destinations before giving the initializer a name.
+  An initializer whose global **nothing in ARTIST reads** (most per-unit copies of a shared header's
+  constants) has no reader to find. Name it by position (maintainer decision 2026-12-20) when all of
+  these hold, and say in the evidence that the proof is positional:
+  - the `_cinit` slot registers the address, and our linked object's `.CRT$XCU` registers the symbol;
+  - the body is exact, every literal it loads included;
+  - no ARTIST function or initializer was found reading the destination;
+  - it lies between two initializers already proven, with the same number of entries between them
+    on both sides and the same place in that run. The object's first or last entry can stand in
+    for one neighbour when ARTIST's adjacent slot is a proven initializer of the next linked object;
+  - DecFIGS declares the constant, and its declaration order agrees with the slots.
+  Where ARTIST does read the global, position is not enough: our source must use the constant there.
 - Rebuild the universe when identity changes (new names, new TUs), when the export pack
   `progress/asmaudit_artist.json.gz` is repacked, or when the SDK identification should be
   redone: `work match universe` (needs the XDK's `lib/xbox` and the ARTIST image; tens of minutes,
