@@ -1,22 +1,26 @@
 {
- "blob": "9ebc5b06ebb62fafbb6321ad57e9dcacb957a891",
- "commit": "9f43369c40d20f772067f9b0cc2ef83a55332aa9",
+ "blob": "c67b6fcf6f1cde5d098b524198af28fdfd0f229c",
+ "commit": "7da8b5e9d3f2b6ff6d55567285191f3d53d2c197",
  "compiled": true,
- "measured": "2026-12-20T18:40:36Z",
+ "measured": "2026-12-20T21:18:47Z",
  "schema": 1,
  "source": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 89,
+ "unpaired": 109,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
   {"artist": "821F01A8", "artist_size": 88, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 88, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@PBD@Z"},
+  {"artist": "821F05B0", "artist_size": 24, "name": "rw::RGBA::RGBA", "score": 100.0, "size": 24, "status": "exact", "symbol": "??0RGBA@rw@@QAA@EEEE@Z"},
   {"artist": "821F0DA0", "artist_size": 16, "name": "rw::math::vpu::VecFloat::VecFloat", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0VecFloat@vpu@math@rw@@QAA@ABM@Z"},
+  {"artist": "821F0DB0", "artist_size": 36, "name": "rw::math::vpu::Vector2::Vector2", "score": 100.0, "size": 36, "status": "exact", "symbol": "??0Vector2@vpu@math@rw@@QAA@MM@Z"},
   {"artist": "821F0DD8", "artist_size": 40, "name": "rw::math::vpu::Vector3::Vector3", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0Vector3@vpu@math@rw@@QAA@MMM@Z"},
   {"artist": "821F0E00", "artist_size": 32, "name": "rw::math::vpu::Vector4::Vector4", "score": 100.0, "size": 32, "status": "exact", "symbol": "??0Vector4@vpu@math@rw@@QAA@MMMM@Z"},
   {"artist": "821F0E50", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@I@Z"},
+  {"artist": "821F1E18", "artist_size": 52, "name": "CgsResource::BaseResourcePtr::~BaseResourcePtr", "score": 100.0, "size": 52, "status": "exact", "symbol": "??1BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "821F52E0", "artist_size": 116, "name": "BrnTraffic::Hull::GetSection", "score": 100.0, "size": 116, "status": "exact", "symbol": "?GetSection@Hull@BrnTraffic@@QBAPBUSection@2@I@Z"},
+  {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
   {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVector3@012@V3012@0@Z"},
   {"artist": "82709748", "artist_size": 88, "name": "CgsContainers::Array<BrnTraffic::PhysicalRequestInfo,25>::GetLength", "score": 100.0, "size": 88, "status": "exact", "symbol": "?GetLength@?$Array@UPhysicalRequestInfo@BrnTraffic@@$0BJ@@CgsContainers@@QBAIXZ"},
@@ -36,7 +40,7 @@
   {"artist": "82918A20", "artist_size": 372, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::PlaceVehicleOnRoad", "score": 29.5, "size": 524, "status": "nonmatching", "symbol": "?PlaceVehicleOnRoad@UpdateVehiclesJob@BrnTraffic@@QAAXXZ"},
   {"artist": "82919488", "artist_size": 800, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicleTransform", "score": 63.1, "size": 620, "status": "nonmatching", "symbol": "?GetCurrentVehicleTransform@UpdateVehiclesJob@BrnTraffic@@QBA?AUMatrix44Affine@vpu@math@rw@@XZ"},
   {"artist": "829197A8", "artist_size": 808, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::SetCurrentVehicleTransform", "score": 63.0, "size": 628, "status": "nonmatching", "symbol": "?SetCurrentVehicleTransform@UpdateVehiclesJob@BrnTraffic@@QAAXABUMatrix44Affine@vpu@math@rw@@@Z"},
-  {"artist": "82919AD0", "artist_size": 1792, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::Initialise", "score": 36.8, "size": 1644, "status": "nonmatching", "symbol": "?Initialise@UpdateVehiclesJob@BrnTraffic@@QAAXPAUUpdateVehiclesJobParams@2@@Z"},
+  {"artist": "82919AD0", "artist_size": 1792, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::Initialise", "score": 35.8, "size": 1648, "status": "nonmatching", "symbol": "?Initialise@UpdateVehiclesJob@BrnTraffic@@QAAXPAUUpdateVehiclesJobParams@2@@Z"},
   {"artist": "8291A1D0", "artist_size": 1040, "first_diff": 4, "name": "BrnTraffic::UpdateVehiclesJob::MoveToNextVehicle", "score": 29.7, "size": 628, "status": "nonmatching", "symbol": "?MoveToNextVehicle@UpdateVehiclesJob@BrnTraffic@@QAA_NXZ"},
   {"artist": "8291A5E0", "artist_size": 736, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::CalcTargetPos", "score": 18.8, "size": 580, "status": "nonmatching", "symbol": "?CalcTargetPos@UpdateVehiclesJob@BrnTraffic@@QBAXVVecFloat@vpu@math@rw@@AAVVector3@456@_N@Z"},
   {"artist": "8291A8C0", "artist_size": 924, "first_diff": 0, "name": "BrnTraffic::UpdateVehiclesJob::UpdateEffects", "score": 0.0, "size": 4, "status": "nonmatching", "symbol": "?UpdateEffects@UpdateVehiclesJob@BrnTraffic@@QAAXPBVParam@2@@Z"},
@@ -46,6 +50,7 @@
   {"artist": "8291CE48", "artist_size": 204, "first_diff": 12, "name": "BrnTraffic::UpdateVehiclesJob::RequestNewPhysicalVehicle", "score": 24.7, "size": 184, "status": "nonmatching", "symbol": "?RequestNewPhysicalVehicle@UpdateVehiclesJob@BrnTraffic@@QAAXGW4PhysicalReason@2@VEntityId@CgsSceneManager@@@Z"},
   {"artist": "8291CF18", "artist_size": 2296, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::CalcSwerveAmount", "score": 11.3, "size": 1440, "status": "nonmatching", "symbol": "?CalcSwerveAmount@UpdateVehiclesJob@BrnTraffic@@QAA?AVVecFloat@vpu@math@rw@@VVector3@456@00V3456@PA_N2@Z"},
   {"artist": "8291D810", "artist_size": 1204, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::UpdateVehicle", "score": 32.2, "size": 1004, "status": "nonmatching", "symbol": "?UpdateVehicle@UpdateVehiclesJob@BrnTraffic@@QAAXXZ"},
-  {"artist": "8291DCC8", "artist_size": 144, "name": "BrnTraffic::UpdateVehiclesJob::Execute", "score": 100.0, "size": 144, "status": "exact", "symbol": "?Execute@UpdateVehiclesJob@BrnTraffic@@QAAXPAUUpdateVehiclesJobParams@2@PAX@Z"}
+  {"artist": "8291DCC8", "artist_size": 144, "name": "BrnTraffic::UpdateVehiclesJob::Execute", "score": 100.0, "size": 144, "status": "exact", "symbol": "?Execute@UpdateVehiclesJob@BrnTraffic@@QAAXPAUUpdateVehiclesJobParams@2@PAX@Z"},
+  {"artist": "82C71640", "artist_size": 44, "data_unchecked": 2, "name": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs''", "score": 100.0, "size": 44, "status": "exact", "symbol": "??__EKF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs@BrnTraffic@@YAXXZ"}
  ]
 }
