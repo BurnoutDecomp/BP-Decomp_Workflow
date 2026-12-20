@@ -198,7 +198,8 @@ def compile_sources(tree, xdk, sources, jobs=8, batch=150):
             raise SystemExit(f"The XDK build did not write a fresh compile report.\n{run.stderr or run.stdout}")
         results = json.loads(report_path.read_text(encoding="utf-8"))
         if results["state"] != "complete" or len(results["results"]) != len(set(chunk)):
-            raise SystemExit("The XDK build did not report a result for each requested source.")
+            raise SystemExit("The XDK build did not report a result for each requested source.\n"
+                             f"{(run.stderr or run.stdout).strip()[-2000:]}")
         built_at = build_head if build_head and clean_build_head(tree) == build_head else None
         for row in results["results"]:
             log = Path(row["log"])
