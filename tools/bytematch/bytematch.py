@@ -694,6 +694,8 @@ def record_cmd(args):
         providers = cache_dir(tree) / "sdk_providers.json"
         print("rebuilding the universe" + (" (saved SDK identification)" if providers.is_file() else ""), flush=True)
         universe(argparse.Namespace(**{**vars(args), "providers": str(providers) if providers.is_file() else None}))
+        from reconcile_artist import reconcile   # the attested exclusions `work match universe` applies too
+        reconcile()
     refresh(argparse.Namespace(**{**vars(args), "record": True}))
     before, after = ledger_exact_before_after()
     gained, lost = ledger.exact_delta(before, after)

@@ -24,3 +24,21 @@ def test_exclude_artists_exception_header_once_and_preserve_verdicts():
         {"artist": "82200008", "status": "exact", "artist_size": 12, "size": 12, "score": 100},
     ]}])
     assert summary["totals"]["all"] == {"functions": 2, "bytes": 16, "matched": 1, "matched_bytes": 12}
+
+
+def test_recording_changed_aliases_reapplies_the_exclusions(monkeypatch, tmp_path):
+    import argparse
+    import bytematch
+    import reconcile_artist
+
+    order = []
+    monkeypatch.setattr(bytematch, "need_tree", lambda args: tmp_path)
+    monkeypatch.setattr(bytematch, "cache_dir", lambda tree: tmp_path)
+    monkeypatch.setattr(bytematch, "git", lambda *args: "progress/source_aliases.json\n")
+    monkeypatch.setattr(bytematch, "universe", lambda args: order.append("universe"))
+    monkeypatch.setattr(reconcile_artist, "reconcile", lambda: order.append("reconcile"))
+    monkeypatch.setattr(bytematch, "refresh", lambda args: order.append("refresh"))
+    monkeypatch.setattr(bytematch, "ledger_exact_before_after", lambda: ({}, {}))
+    args = argparse.Namespace(pull=False, universe=False, stage=False)
+    assert bytematch.record_cmd(args) == 0
+    assert order == ["universe", "reconcile", "refresh"]
