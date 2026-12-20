@@ -70,7 +70,7 @@ jobs:
       - name: Test the ledger tools
         run: |
           python -m pip install pytest
-          python -m pytest tools/bytematch/test_bytematch.py tools/bytematch/test_wine.py tools/bytematch/test_guardrails.py -q
+          python -m pytest tools/bytematch/test_bytematch.py tools/bytematch/test_wine.py tools/bytematch/test_guardrails.py tools/bytematch/test_dashboard_names.py -q
 
       - name: Resolve the native branch commit
         id: target
@@ -124,7 +124,9 @@ jobs:
 
       - name: Build the summary
         run: |
+          set -euo pipefail
           python tools/bytematch/bytematch.py summary --b5 b5-x360 --head "${{ steps.tip.outputs.sha }}"
+          python tools/bytematch/dashboard_names.py
           head -c 1200 progress/BYTEMATCH.md
 
       - name: Commit + push the summary

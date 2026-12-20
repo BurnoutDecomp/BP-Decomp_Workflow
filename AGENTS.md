@@ -30,6 +30,7 @@ detailed rules — commands, flags, traps, the reasons behind them — live ther
 | run the verification sweep of already-done TUs | `verify-sweep` |
 | set, tune or import a `work goal` | `goal-scoping` |
 | byte-match functions on the native X360 tree, or read or land byte-match progress | `byte-match` |
+| import or look up Build Graph names, prototypes, globals, vtables, or types in the local ledger | `import-build-graph` |
 | set up the XDK or the `x360` worktree, compile or link the native tree | `x360-toolchain` |
 | work as one lane of a multi-agent campaign | `campaign-lane` |
 | plan and run a multi-agent campaign | `campaign-conductor` |
