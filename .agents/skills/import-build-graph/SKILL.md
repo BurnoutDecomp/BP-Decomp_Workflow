@@ -51,3 +51,9 @@ graph matches at confidence 0.90 or above. It includes the source revision and c
 The byte-match publication workflow applies this catalogue after measuring progress.
 The graph names appear under **no compiled body** when the ledger has no measured
 verdict for them. The original source, SDK and exact match evidence stays in the ledger.
+
+For changes to function boundaries, check `progress/bytematch/artist_inventory.json`.
+It records the ARTIST CRT functions shared with Build Graph and the attested exception
+data excluded from the census. After changing that evidence, run
+`python tools/bytematch/reconcile_artist.py` and review the universe diff. The regular
+`work match universe` command reapplies those exclusions after regenerating the census.

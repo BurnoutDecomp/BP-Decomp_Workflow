@@ -21,6 +21,9 @@ def main(argv):
     build_xex = argv[:1] == ["record"] and "--push" in argv and "--no-xex" not in argv
     argv = [a for a in argv if a != "--no-xex"]
     rc = bytematch.main(argv)
+    if not rc and argv[:1] == ["universe"]:
+        from reconcile_artist import reconcile
+        reconcile()
     if build_xex and not rc:
         import xex
         if xex.main([]) != 0:

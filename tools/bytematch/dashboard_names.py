@@ -4,6 +4,7 @@ import json
 import re
 
 import ledger
+from reconcile_artist import verify_summary
 
 
 ARTIST = "2008-01-31_main_x360_artist"
@@ -68,9 +69,10 @@ def apply(summary, meta, names, measured=()):
 
 
 def main():
+    summary = json.loads(ledger.SUMMARY.read_text(encoding="utf-8"))
+    verify_summary(summary)
     if not CATALOGUE.is_file():
         return
-    summary = json.loads(ledger.SUMMARY.read_text(encoding="utf-8"))
     measured = {row["artist"] for record in ledger.load_records() for row in record["functions"]
                 if row.get("artist") and row["status"] in ledger.RANK}
     count = apply(summary, *load_catalogue(CATALOGUE), measured=measured)

@@ -24,7 +24,7 @@ def test_dashboard_names_change_only_unmeasured_unnamed_extents():
     ]}
     records = [{
         "source": "src/A.cpp",
-        "functions": [{"artist": "82100040", "status": "exact", "artist_size": 12, "score": 100}],
+        "functions": [{"artist": "82100040", "status": "exact", "artist_size": 12, "size": 12, "score": 100}],
     }]
     summary = ledger.build_summary(universe, records)
     original = copy.deepcopy(summary)
