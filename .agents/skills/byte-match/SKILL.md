@@ -247,6 +247,26 @@ fidelity corrections separately. Compare time and quota per accepted result. If 
 credit cost, include cached input from repeated assembly and tool output. Keep dated results
 in the campaign notes so the next round can revisit the choice.
 
+**Starting point as of 2026-12-22** (a proposal to test, not a verdict; recheck it when a model is released):
+
+| Work | Setting |
+|---|---|
+| Matching lanes | Opus 5.6, half at low and half at medium effort on similar targets |
+| Hard work (a cross-unit regression, missing bodies, shared layouts) | Opus 5.6 medium |
+| Independent reviewers | Opus 5.6 high |
+| Simple, scriptable work (names, reorders, identity checks) | Sonnet 5.6 medium |
+
+- **Why.** On the Artificial Analysis Intelligence Index, Opus 5.6 low scores above Opus 5.5 max at about half
+  the cost per task of the Opus 5.5 medium that the 2026-12-20 lanes ran on. Medium scores about the same
+  as low for roughly 12% more. Sonnet 5.6 high costs as much as Opus 5.6 low and scores lower.
+- **What it leaves open.** That index does not measure byte matching or subscription quota, nor whether a
+  low-effort agent finishes a long assignment. On 2026-12-08, Codex at low effort and Haiku quit within
+  minutes.
+- **Baseline to beat.** Seven Opus 5.5 medium lanes on 2026-12-20: 86 exact functions confirmed by review, about
+  39,000 reported lane tokens each (60,000 with the review) and 8.5 per lane-hour.
+- **Decision.** Make medium the default if low-effort lanes stop early, need more review corrections or do
+  not beat medium per token. Otherwise use low. Then replace this block with the result.
+
 ## Guardrails and small-model workflow
 
 Mechanical checks enforce source fidelity before code is committed or pushed, allowing smaller
