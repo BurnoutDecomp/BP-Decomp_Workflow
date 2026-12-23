@@ -131,7 +131,7 @@ public class RepairX360SharedSaveBoundaries extends GhidraScript {
     }
 
     private boolean isSaveHelper(Function f) {
-        return f != null && (f.getName().matches("_+savegprlr_(1[4-9]|2[0-9])") ||
+        return f != null && (f.getName().matches("_+savegprlr_(1[4-9]|2[0-9]|3[01])") ||
             f.getName().matches("_+savefpr_(1[4-9]|2[0-9]|3[01])") || isSaveVmx(f));
     }
     private boolean isSaveVmx(Function f) {

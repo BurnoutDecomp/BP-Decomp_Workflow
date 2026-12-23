@@ -202,7 +202,7 @@ public class ExportX360Functions extends GhidraScript {
             Function target = currentProgram.getFunctionManager().getFunctionContaining(r.getToAddress());
             String fallback = target == null ? "" : target.getName();
             String targetName = symbols.getOrDefault(normalizeAddress(hex(r.getToAddress())), fallback);
-            if (targetName.startsWith("__savegprlr_")) return true;
+            if (targetName.matches("_+savegprlr_(1[4-9]|2[0-9]|3[01])")) return true;
         }
         return false;
     }

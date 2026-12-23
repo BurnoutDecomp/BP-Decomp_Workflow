@@ -147,7 +147,7 @@ public class RepairX360SaveGprBoundaries extends GhidraScript {
     }
 
     private boolean isSaveHelper(Function f) {
-        return f != null && f.getName().matches("_+savegprlr_(1[4-9]|2[0-9])");
+        return f != null && f.getName().matches("_+savegprlr_(1[4-9]|2[0-9]|3[01])");
     }
 
     private void verifyRawBytes(Address entry, ghidra.program.model.address.AddressSetView body) throws Exception {
