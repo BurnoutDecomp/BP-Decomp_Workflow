@@ -27,7 +27,7 @@ DB = os.path.join(ROOT, "progress", "ledger.sqlite")
 OUT_DIR = os.path.join(ROOT, "progress", "stubs")
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_skeleton import load_export, signature_from_pseudocode
+from gen_skeleton import is_ghidra_export, load_export, signature_from_pseudocode
 
 DONE = ("compiles", "reviewed", "external")
 CC = re.compile(r"\b__(fastcall|cdecl|thiscall|stdcall|usercall|userpurge)\b|"
@@ -58,6 +58,19 @@ def is_void(sig: str) -> bool:
     return "void" in head and "*" not in head
 
 
+def safe_stub_signature(exp):
+    """Return a signature only when the export carries Hex-Rays pseudocode.
+
+    Ghidra exports use a separate schema and deliberately set `pseudocode` to
+    null. Their `prototype` and decompiler text are useful hints, but are not
+    reliable enough to synthesize trap-stub declarations.
+    """
+    if not exp or is_ghidra_export(exp):
+        return None
+    raw_sig = signature_from_pseudocode(exp.get("pseudocode"))
+    return clean_sig(raw_sig) if raw_sig else None
+
+
 def resolved_names(con):
     return {r[0] for r in con.execute(f"SELECT name FROM func WHERE status IN {DONE}")}
 
@@ -70,7 +83,7 @@ def collect(tu, identity, index, con):
     for nm in index[tu]["functions"]:
         e = identity.get(nm) or {}
         addr = (e.get("x360_addrs") or [None])[0]
-        exp = load_export(addr) if addr else None
+        exp = load_export(addr, allow_ghidra=True) if addr else None
         if not exp:
             continue
         for xr in exp.get("xrefs_from", []):
@@ -79,7 +92,7 @@ def collect(tu, identity, index, con):
                 continue
             seen.add(cn)
             cexp = load_export(xr.get("address"))
-            sig = clean_sig(signature_from_pseudocode(cexp.get("pseudocode"))) if cexp else None
+            sig = safe_stub_signature(cexp)
             out.append((cn, xr.get("address"), sig))
     return out
 

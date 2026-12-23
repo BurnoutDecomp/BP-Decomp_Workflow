@@ -65,6 +65,7 @@ Addresses are build-local and must not be treated as stable across binaries.
 | [`build.config.example.toml`](build.config.example.toml) | Machine-path template; copy to the gitignored `build.config.toml`. |
 | [`IDA Files/`](IDA%20Files/) | IDA Pro databases and RenderWare library/PDB inputs. Some large `.i64` files are intentionally git-ignored and must be supplied locally. |
 | [`.ida-exports/`](.ida-exports/) | Generated per-function JSON exports from IDA: names, prototypes, locals, pseudocode, asm, callers, and callees. Git-ignored. |
+| [`.ghidra-exports/`](tools/ghidra/README.md) | Optional local X360 export cache for dossier hints when an IDA function export is missing. Git-ignored. |
 | [`references/`](references/) | Non-disassembly evidence: LegacySrc source slice, DecFIGS DWARF artifacts, BPR module map, wiki index, and naming conventions. |
 | [`tools/`](tools/) | Domain-organized IDA, build, asset, RenderWare, diagnostic, and `tools/work/` ledger/reconstruction tooling. |
 | [`progress/`](progress/) | Shared ledger inputs and outputs: identity, TU index, dependencies, status mirror, goals, verification/review configs, and generated review packets. |

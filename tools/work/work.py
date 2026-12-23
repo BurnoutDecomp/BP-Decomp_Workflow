@@ -70,7 +70,9 @@ from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from gen_skeleton import signature_from_pseudocode, load_export  # noqa: E402
+from gen_skeleton import (  # noqa: E402
+    ghidra_prologue_only, is_ghidra_export, load_export, signature_from_pseudocode,
+)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 IDENTITY = os.path.join(ROOT, "progress", "identity.json")
@@ -1121,10 +1123,18 @@ def cmd_show(args):
             print(f"  ... +{len(deps)-12} more")
     print("\nfunctions:")
     for f in con.execute("SELECT * FROM func WHERE tu_id=? ORDER BY name", (args.tu,)):
-        exp = load_export(f["x360_addr"]) if f["x360_addr"] else None
-        sig = signature_from_pseudocode(exp.get("pseudocode")) if exp else None
+        exp = load_export(f["x360_addr"], allow_ghidra=True) if f["x360_addr"] else None
         print(f"  [{f['status']:9s}] {f['x360_addr']}  {f['name']}")
-        if sig:
+        if not exp:
+            continue
+        ghidra_hint = is_ghidra_export(exp)
+        if ghidra_hint and ghidra_prologue_only(exp):
+            print("             Ghidra body incomplete (shared __savegprlr_ prologue only)")
+            continue
+        sig = exp.get("prototype") if ghidra_hint else signature_from_pseudocode(exp.get("pseudocode"))
+        if ghidra_hint and sig:
+            print(f"             Ghidra signature hint (verify): {sig[:110]}")
+        elif sig:
             print(f"             {sig[:110]}")
     # The evidence layer: what the console does that these bodies do not, and which of them
     # are still stand-ins. Same data the dashboard's "Verified vs Console" ring is built from.
