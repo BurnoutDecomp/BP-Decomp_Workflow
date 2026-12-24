@@ -1,13 +1,13 @@
 {
- "blob": "0a1787330c17fed8dbd8b8b8a2130ba29e4376aa",
- "commit": "40bb4c497a557ef8fada64739d7d9e8d1530faf4",
+ "blob": "1110a104263903c8f61c2424c0b7bc8e1e031b7f",
+ "commit": "a050fc855e61df92662dcb2085bfac3d51bfc3c5",
  "compiled": true,
- "measured": "2026-12-24T15:36:12Z",
+ "measured": "2026-12-24T18:40:03Z",
  "schema": 1,
  "source": "src/GameSource/Gui/CustomRenderer/BrnCustomRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 83,
+ "unpaired": 112,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -22,6 +22,7 @@
   {"artist": "821FB8D0", "artist_size": 12, "first_diff": 0, "name": "rw::math::fpu::Vector2Template<float>::Vector2Template<float>", "score": 50.0, "size": 4, "status": "nonmatching", "symbol": "??0?$Vector2Template@M@fpu@math@rw@@QAA@XZ"},
   {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "8227C7A8", "artist_size": 376, "data_unchecked": 8, "name": "CgsModule::VariableEventQueue<4096,16>::Clear", "score": 100.0, "size": 376, "status": "exact", "symbol": "?Clear@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QAAXXZ"},
+  {"artist": "824435C8", "artist_size": 264, "first_diff": 148, "name": "BrnGui::MapTransform::MakeTransform", "score": 75.8, "size": 264, "status": "nonmatching", "symbol": "?MakeTransform@MapTransform@BrnGui@@SA?AVMatrix33@vpu@math@rw@@ABV3456@0@Z"},
   {"artist": "82444040", "artist_size": 252, "name": "BrnGui::CustomRendererManager::Construct", "score": 100.0, "size": 252, "status": "exact", "symbol": "?Construct@CustomRendererManager@BrnGui@@UAAXXZ"},
   {"artist": "82444140", "artist_size": 364, "data_unchecked": 3, "name": "BrnGui::CustomRendererManager::Prepare", "score": 100.0, "size": 364, "status": "exact", "symbol": "?Prepare@CustomRendererManager@BrnGui@@UAA_NPAUIResourceAllocator@rw@@0@Z"},
   {"artist": "824442B0", "artist_size": 196, "data_unchecked": 3, "name": "BrnGui::CustomRendererManager::Release", "score": 100.0, "size": 196, "status": "exact", "symbol": "?Release@CustomRendererManager@BrnGui@@UAA_NXZ"},
@@ -37,9 +38,12 @@
   {"artist": "82445658", "artist_size": 136, "name": "BrnGui::CustomRendererManager::GetNumTexturesForComponent", "score": 100.0, "size": 136, "status": "exact", "symbol": "?GetNumTexturesForComponent@CustomRendererManager@BrnGui@@UBAHH@Z"},
   {"artist": "82449920", "artist_size": 16, "first_diff": 0, "name": "BrnGui::CustomRendererManager::SetFlaptRenderer", "score": 11.1, "size": 56, "status": "nonmatching", "symbol": "?SetFlaptRenderer@CustomRendererManager@BrnGui@@QAAPAV12@PAUFlaptRenderer@BrnFlapt@@@Z"},
   {"artist": "82449930", "artist_size": 12, "name": "BrnGui::CustomRendererManager::EndOfFrame", "score": 100.0, "size": 12, "status": "exact", "symbol": "?EndOfFrame@CustomRendererManager@BrnGui@@QAAXXZ"},
+  {"artist": "824503C0", "artist_size": 156, "data_unchecked": 1, "name": "BrnGui::MapTransform::Transform", "score": 100.0, "size": 156, "status": "exact", "symbol": "?Transform@MapTransform@BrnGui@@SA?AUVector2@vpu@math@rw@@U3456@ABVMatrix33@456@1@Z"},
+  {"artist": "82450460", "artist_size": 132, "data_unchecked": 1, "name": "BrnGui::MapTransform::MakeCoordSpaceFromRect", "score": 100.0, "size": 132, "status": "exact", "symbol": "?MakeCoordSpaceFromRect@MapTransform@BrnGui@@SA?AVMatrix33@vpu@math@rw@@VVector4@456@@Z"},
   {"artist": "82450848", "artist_size": 188, "data_unchecked": 2, "name": "BrnGui::CustomRendererManager::Render", "score": 100.0, "size": 188, "status": "exact", "symbol": "?Render@CustomRendererManager@BrnGui@@UAAXPAUImRendererSet@CgsGui@@W4eCustomRenderLayer@4@@Z"},
   {"artist": "82450908", "artist_size": 300, "name": "BrnGui::CustomRendererManager::Update", "score": 100.0, "size": 300, "status": "exact", "symbol": "?Update@CustomRendererManager@BrnGui@@UAAXXZ"},
-  {"artist": "82450A38", "artist_size": 424, "first_diff": 0, "name": "BrnGui::SetMaskAspectCorrectionMatrix", "score": 14.3, "size": 360, "status": "nonmatching", "symbol": "?SetMaskAspectCorrectionMatrix@BrnGui@@YAXPAVGuiCache@1@@Z"},
-  {"artist": "82450BE0", "artist_size": 676, "first_diff": 8, "name": "BrnGui::SetMaskRect", "score": 10.5, "size": 620, "status": "nonmatching", "symbol": "?SetMaskRect@BrnGui@@YAXPAU?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@PBVTextureState@renderengine@@ABVVector4@vpu@math@rw@@2@Z"}
+  {"artist": "82450A38", "artist_size": 424, "data_unchecked": 4, "name": "BrnGui::SetMaskAspectCorrectionMatrix", "score": 100.0, "size": 424, "status": "exact", "symbol": "?SetMaskAspectCorrectionMatrix@BrnGui@@YAXPAVGuiCache@1@@Z"},
+  {"artist": "82450BE0", "artist_size": 676, "first_diff": 8, "name": "BrnGui::SetMaskRect", "score": 14.3, "size": 444, "status": "nonmatching", "symbol": "?SetMaskRect@BrnGui@@YAXPAU?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@PBVTextureState@renderengine@@ABVVector4@vpu@math@rw@@2@Z"},
+  {"artist": "825B2628", "artist_size": 464, "first_diff": 0, "name": "rw::math::vpu::Inverse", "score": 2.5, "size": 180, "status": "nonmatching", "symbol": "?Inverse@vpu@math@rw@@YA?AVMatrix33@123@ABV4123@@Z"}
  ]
 }

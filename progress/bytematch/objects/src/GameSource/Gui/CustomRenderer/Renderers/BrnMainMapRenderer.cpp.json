@@ -1,13 +1,13 @@
 {
  "blob": "0ed3bb62817049e12beefa6f265118832e5fbc33",
- "commit": "40bb4c497a557ef8fada64739d7d9e8d1530faf4",
+ "commit": "a050fc855e61df92662dcb2085bfac3d51bfc3c5",
  "compiled": true,
- "measured": "2026-12-24T15:36:12Z",
+ "measured": "2026-12-24T18:40:03Z",
  "schema": 1,
  "source": "src/GameSource/Gui/CustomRenderer/Renderers/BrnMainMapRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 84,
+ "unpaired": 119,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -24,6 +24,7 @@
   {"artist": "8227D048", "artist_size": 84, "first_diff": 0, "name": "rw::IResourceAllocator::Free", "score": 0.0, "size": 16, "status": "nonmatching", "symbol": "?Free@IResourceAllocator@rw@@QAAXABUResource@2@@Z"},
   {"artist": "8240E328", "artist_size": 96, "name": "CgsGui::GuiEventTimeInfo::GetTime", "score": 100.0, "size": 96, "status": "exact", "symbol": "?GetTime@GuiEventTimeInfo@CgsGui@@QBAMXZ"},
   {"artist": "8240F0B0", "artist_size": 96, "name": "BrnGui::GuiCache::GetTime", "score": 100.0, "size": 96, "status": "exact", "symbol": "?GetTime@GuiCache@BrnGui@@QBAMXZ"},
+  {"artist": "824435C8", "artist_size": 264, "first_diff": 148, "name": "BrnGui::MapTransform::MakeTransform", "score": 75.8, "size": 264, "status": "nonmatching", "symbol": "?MakeTransform@MapTransform@BrnGui@@SA?AVMatrix33@vpu@math@rw@@ABV3456@0@Z"},
   {"artist": "82446238", "artist_size": 152, "name": "BrnGui::MainMapRenderer::Construct", "score": 100.0, "size": 152, "status": "exact", "symbol": "?Construct@MainMapRenderer@BrnGui@@UAAXXZ"},
   {"artist": "824462D0", "artist_size": 176, "data_unchecked": 3, "name": "BrnGui::MainMapRenderer::Prepare", "score": 100.0, "size": 176, "status": "exact", "symbol": "?Prepare@MainMapRenderer@BrnGui@@UAA_NPAV?$GuiEventQueueBase@$0BAAA@$0BA@@CgsGui@@PAUIResourceAllocator@rw@@1@Z"},
   {"artist": "82446380", "artist_size": 372, "data_unchecked": 3, "name": "BrnGui::MainMapRenderer::Release", "score": 100.0, "size": 372, "status": "exact", "symbol": "?Release@MainMapRenderer@BrnGui@@UAA_NXZ"},
@@ -33,9 +34,12 @@
   {"artist": "824465E8", "artist_size": 560, "data_unchecked": 5, "name": "BrnGui::MainMapRenderer::UpdateAlphaForFadeState", "score": 100.0, "size": 560, "status": "exact", "symbol": "?UpdateAlphaForFadeState@MainMapRenderer@BrnGui@@AAAXXZ"},
   {"artist": "82448990", "artist_size": 100, "name": "CgsGraphics::ImRenderBuffer<CgsGraphics::Basic2dColouredTexturedVertex>::AllocVertices", "score": 100.0, "size": 100, "status": "exact", "symbol": "?AllocVertices@?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@QAAPAUBasic2dColouredTexturedVertex@2@I@Z"},
   {"artist": "82449E98", "artist_size": 896, "data_unchecked": 8, "name": "BrnGui::MainMapRenderer::RecvEvent", "score": 100.0, "size": 896, "status": "exact", "symbol": "?RecvEvent@MainMapRenderer@BrnGui@@UAAXPBUEvent@CgsModule@@H@Z"},
+  {"artist": "824503C0", "artist_size": 156, "first_diff": 0, "name": "BrnGui::MapTransform::Transform", "score": 23.0, "size": 88, "status": "nonmatching", "symbol": "?Transform@MapTransform@BrnGui@@SA?AUVector2@vpu@math@rw@@U3456@ABVMatrix33@456@@Z"},
+  {"artist": "82450460", "artist_size": 132, "data_unchecked": 1, "name": "BrnGui::MapTransform::MakeCoordSpaceFromRect", "score": 100.0, "size": 132, "status": "exact", "symbol": "?MakeCoordSpaceFromRect@MapTransform@BrnGui@@SA?AVMatrix33@vpu@math@rw@@VVector4@456@@Z"},
   {"artist": "82458988", "artist_size": 344, "name": "CgsGraphics::ImRenderBuffer<CgsGraphics::Basic2dColouredTexturedVertex>::Render", "score": 100.0, "size": 344, "status": "exact", "symbol": "?Render@?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@QAAXW4PrimitiveType@renderengine@@PBUBasic2dColouredTexturedVertex@2@I@Z"},
-  {"artist": "8245A5F0", "artist_size": 940, "first_diff": 8, "name": "BrnGui::MainMapRenderer::ClearBackgroundFadeToMapEdges", "score": 10.3, "size": 692, "status": "nonmatching", "symbol": "?ClearBackgroundFadeToMapEdges@MainMapRenderer@BrnGui@@AAAXPAU?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@ABVVector4@vpu@math@rw@@IABVMatrix33@678@@Z"},
-  {"artist": "82460130", "artist_size": 1280, "first_diff": 8, "name": "BrnGui::MainMapRenderer::RenderComponent", "score": 22.5, "size": 1032, "status": "nonmatching", "symbol": "?RenderComponent@MainMapRenderer@BrnGui@@MAAXPAUImRendererSet@CgsGui@@@Z"},
+  {"artist": "8245A5F0", "artist_size": 940, "first_diff": 8, "name": "BrnGui::MainMapRenderer::ClearBackgroundFadeToMapEdges", "score": 26.5, "size": 720, "status": "nonmatching", "symbol": "?ClearBackgroundFadeToMapEdges@MainMapRenderer@BrnGui@@AAAXPAU?$ImRenderBuffer@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@ABVVector4@vpu@math@rw@@IABVMatrix33@678@@Z"},
+  {"artist": "82460130", "artist_size": 1280, "first_diff": 8, "name": "BrnGui::MainMapRenderer::RenderComponent", "score": 25.3, "size": 1120, "status": "nonmatching", "symbol": "?RenderComponent@MainMapRenderer@BrnGui@@MAAXPAUImRendererSet@CgsGui@@@Z"},
+  {"artist": "825B2628", "artist_size": 464, "first_diff": 0, "name": "rw::math::vpu::Inverse", "score": 2.5, "size": 180, "status": "nonmatching", "symbol": "?Inverse@vpu@math@rw@@YA?AVMatrix33@123@ABV4123@@Z"},
   {"artist": "82C290D8", "artist_size": 8, "name": "BrnGui::MainMapRenderer::SetRenderEnabled", "score": 100.0, "size": 8, "status": "exact", "symbol": "?SetRenderEnabled@MainMapRenderer@BrnGui@@UAAX_N@Z"}
  ]
 }
