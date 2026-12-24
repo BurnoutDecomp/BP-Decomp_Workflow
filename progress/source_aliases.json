@@ -2781,6 +2781,18 @@
     }
   },
   "functions": {
+    "CgsAttribSys::AttribSysIO::Inp": {
+      "symbol": "CgsAttribSys::AttribSysIO::InputBuffer::GetVaultRequestInterface",
+      "x360_address": "0x828042D8",
+      "byte_match": true,
+      "evidence": "The export cuts the name at 'Inp'. Read-locked getter asserting CgsAttribSysModuleIO.h:85 (li r5,0x55; path 0x820A08F8), returns this+0x814; DWARF h:85 is the const overload. Our 164 bytes differ from ARTIST's only in relocated words."
+    },
+    "CgsAttribSys::AttribSysIO::InputBuff": {
+      "symbol": "CgsAttribSys::AttribSysIO::InputBuffer::GetVaultRequestInterface",
+      "x360_address": "0x82664188",
+      "byte_match": true,
+      "evidence": "The export cuts the name at 'InputBuff'. Write-locked getter asserting CgsAttribSysModuleIO.h:88 (li r5,0x58; path 0x820A08F8), returns this+0x814; DWARF h:88 is the non-const overload. Our 164 bytes differ from ARTIST's only in relocated words."
+    },
     "Burnout_X360_Artist_0007": {
       "symbol": "EAStringC::EAStringC",
       "x360_address": "0x828468E8",
@@ -31006,6 +31018,192 @@
     }
   },
   "identified_functions": {
+    "0x826C54A0": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::SlotFactory<CgsSound::Playback::GenericRwacReverbIRSlot>::DoCreateSlot",
+      "size": 220,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS CgsVoice.h:1562 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?DoCreateSlot@?$SlotFactory@UGenericRwacReverbIRSlot@Playback@CgsSound@@@Playback@CgsSound@@UBAPAVISlotImplementation@23@AAVVoice@23@@Z; its 220 bytes equal ARTIST's. It is the only slot of the vtable 0x820ADFBC that the factory's initializer 0x82C65688 stores, and it installs the slot's vtable 0x820B0830 (0x826C1C00 GenericRwacReverbIRSlot::DoPostAttach and 0x826C1D08 DoPreDetach)."
+    },
+    "0x826C5580": {
+      "exported_name": "sub_826C5580",
+      "symbol": "CgsSound::Playback::SlotFactory<CgsSound::Playback::GenericRwacContentSlot>::DoCreateSlot",
+      "size": 220,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS CgsVoice.h:1562 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?DoCreateSlot@?$SlotFactory@UGenericRwacContentSlot@Playback@CgsSound@@@Playback@CgsSound@@UBAPAVISlotImplementation@23@AAVVoice@23@@Z; its 220 bytes equal ARTIST's. It is the only slot of the vtable 0x820ADFC0 that the factory's initializer 0x82C65750 stores, and it installs the slot's vtable 0x820B0844 (0x826C1EA8 GenericRwacContentSlot::DoPlay, 0x826C1FE8 DoStop and 0x826C20A8 DoUpdatePlaying)."
+    },
+    "0x826C5660": {
+      "exported_name": "sub_826C5660",
+      "symbol": "CgsSound::Playback::SlotFactory<CgsSound::Playback::AemsContentSlot>::DoCreateSlot",
+      "size": 220,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS CgsVoice.h:1562 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?DoCreateSlot@?$SlotFactory@UAemsContentSlot@Playback@CgsSound@@@Playback@CgsSound@@UBAPAVISlotImplementation@23@AAVVoice@23@@Z; its 220 bytes equal ARTIST's. It is the only slot of the vtable 0x820ADFC4 that the factory's initializer 0x82C658A8 stores, and it installs the slot's vtable 0x820B085C (0x826DAFF0 AemsContentSlot::DoPlay, 0x826DB008 DoStop and 0x826DAFE8 DoUpdatePlaying)."
+    },
+    "0x826C5740": {
+      "exported_name": "sub_826C5740",
+      "symbol": "CgsSound::Playback::SlotFactory<CgsSound::Playback::SplicerContentSlot>::DoCreateSlot",
+      "size": 220,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS CgsVoice.h:1562 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?DoCreateSlot@?$SlotFactory@USplicerContentSlot@Playback@CgsSound@@@Playback@CgsSound@@UBAPAVISlotImplementation@23@AAVVoice@23@@Z; its 220 bytes equal ARTIST's. It is the only slot of the vtable 0x820ADFC8 that the factory's initializer 0x82C65AB8 stores, and it installs the slot's vtable 0x820B0870 (0x826FA7E8 SplicerContentSlot::DoStop and 0x826FA840 DoPreDetach)."
+    },
+    "0x826C5820": {
+      "exported_name": "sub_826C5820",
+      "symbol": "CgsSound::Playback::SlotFactory<CgsSound::Playback::Plugins::GinsuSlot>::DoCreateSlot",
+      "size": 220,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS CgsVoice.h:1562 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?DoCreateSlot@?$SlotFactory@VGinsuSlot@Plugins@Playback@CgsSound@@@Playback@CgsSound@@UBAPAVISlotImplementation@23@AAVVoice@23@@Z; its 220 bytes equal ARTIST's. It is the only slot of the vtable 0x820ADFCC that the factory's initializer 0x82C65B20 stores, and it installs the slot's vtable 0x820B0884 (0x826C3500 GinsuSlot::DoPlay and 0x826C3618 DoStop)."
+    },
+    "0x826E5F10": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Wheels::AISkidEffect::ProcessUpdate",
+      "size": 528,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "DecFIGS BrnAISkidEffect.cpp:220 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 holds ?ProcessUpdate@AISkidEffect@Wheels@Vehicles@BrnSound@@UAAXXZ; its 528 bytes equal ARTIST's. The PS3 symbol table names AISkidEffect::ProcessUpdate (0x8A0A50) with the same locals and calls; ARTIST's body reads gaAEMS_Skids_TrafficParameterNames (0x8300A694) and gaAEMS_Skids_TrafficSendNames (0x8300865C), as ours does."
+    },
+    "0x82C62CE8": {
+      "exported_name": "sub_82C62CE8",
+      "symbol": "BrnSound::Logic::World::`dynamic initializer for 'K_DefaultSendName''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1FC8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1FC8 registers this 48-byte initializer; DecFIGS BrnEmitterEffect.cpp:39 declares K_DefaultSendName. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EK_DefaultSendName@World@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2BC; its 48 bytes and every literal it loads equal ARTIST's. It writes 0x8300A6EC, which BrnSound::Logic::World::EmitterEffect::Attach reads at 0x826F58F4; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C62D18": {
+      "exported_name": "sub_82C62D18",
+      "symbol": "BrnSound::Logic::World::`dynamic initializer for 'K_ReverbSendName''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1FCC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1FCC registers this 48-byte initializer; DecFIGS BrnEmitterEffect.cpp:40 declares K_ReverbSendName. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EK_ReverbSendName@World@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x2C0; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008178. It lies between slot 0x82CD1FC8 and slot 0x82CD1FD0, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C65210": {
+      "exported_name": "sub_82C65210",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Content::SK_WAVE_DATA_CLASS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21CC registers this 48-byte initializer; DecFIGS CgsObject.cpp:63 declares SK_WAVE_DATA_CLASS. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_WAVE_DATA_CLASS@Content@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x4C0; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008354. It lies between slot 0x82CD21C4 and slot 0x82CD21D4, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C65240": {
+      "exported_name": "sub_82C65240",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::Content::SK_REVERB_IR_DATA_CLASS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21D0 registers this 48-byte initializer; DecFIGS CgsObject.cpp:66 declares SK_REVERB_IR_DATA_CLASS. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_REVERB_IR_DATA_CLASS@Content@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x4C4; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83005FBC. It lies between slot 0x82CD21C4 and slot 0x82CD21D4, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 3 on both."
+    },
+    "0x82C65568": {
+      "exported_name": "sub_82C65568",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacPlayerVoice::SK_PLAYER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2214",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2214 registers this 48-byte initializer; DecFIGS CgsGenericRwacPlayerVoice.cpp:43 declares SK_PLAYER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_PLAYER_FEATURE@GenericRwacPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x508; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x830086EC. It lies between slot 0x82CD2210 and slot 0x82CD2230, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 1 on both."
+    },
+    "0x82C65598": {
+      "exported_name": "sub_82C65598",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacPlayerVoice::SK_MONO_PLAYER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2218",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2218 registers this 48-byte initializer; DecFIGS CgsGenericRwacPlayerVoice.cpp:46 declares SK_MONO_PLAYER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_MONO_PLAYER_FEATURE@GenericRwacPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x50C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBD94. It lies between slot 0x82CD2210 and slot 0x82CD2230, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 2 on both."
+    },
+    "0x82C655C8": {
+      "exported_name": "sub_82C655C8",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacPlayerVoice::SK_STEREO_PLAYER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD221C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD221C registers this 48-byte initializer; DecFIGS CgsGenericRwacPlayerVoice.cpp:49 declares SK_STEREO_PLAYER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_STEREO_PLAYER_FEATURE@GenericRwacPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x510; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008674. It lies between slot 0x82CD2210 and slot 0x82CD2230, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 3 on both."
+    },
+    "0x82C655F8": {
+      "exported_name": "sub_82C655F8",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacPlayerVoice::SK_AMBISONICS_PLAYER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2220",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2220 registers this 48-byte initializer; DecFIGS CgsGenericRwacPlayerVoice.cpp:52 declares SK_AMBISONICS_PLAYER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_AMBISONICS_PLAYER_FEATURE@GenericRwacPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x514; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x83008284. It lies between slot 0x82CD2210 and slot 0x82CD2230, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 4 on both."
+    },
+    "0x82C65628": {
+      "exported_name": "sub_82C65628",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacPlayerVoice::SK_PLAYER_PARAMETER_PITCH''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2224",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2224 registers this 48-byte initializer; DecFIGS CgsGenericRwacPlayerVoice.cpp:55 declares SK_PLAYER_PARAMETER_PITCH. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_PLAYER_PARAMETER_PITCH@GenericRwacPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x518; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBD84. It lies between slot 0x82CD2210 and slot 0x82CD2230, proven initializers, and ours lies between the same two; both sides hold 7 entries there and this is number 5 on both."
+    },
+    "0x82C65658": {
+      "exported_name": null,
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::GenericRwacReverbIRSlot::SK_SLOT_CLASSNAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2228",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2228 registers this 48-byte initializer; DecFIGS CgsGenericRwacReverbIRContent.cpp:41 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_SLOT_CLASSNAME@GenericRwacReverbIRSlot@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x51C; its bytes and every literal equal ARTIST's. It writes 0x830082FC, which the next initializer 0x82C65688 (sGenericRwacReverbIRSlotSlotFactory, proven by its vtable) copies into the factory; ours loads the same constant there."
+    },
+    "0x82C657B8": {
+      "exported_name": "sub_82C657B8",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::CsisContent::SK_CONTENT_CLASS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2244",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2244 registers this 48-byte initializer; DecFIGS CgsAemsContent.cpp:39 declares SK_CONTENT_CLASS. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_CONTENT_CLASS@CsisContent@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x538; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x830082A0. It lies between slot 0x82CD2240 and slot 0x82CD2248, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C65818": {
+      "exported_name": "sub_82C65818",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::AemsContent::SK_CONTENT_CLASS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD224C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD224C registers this 48-byte initializer; DecFIGS CgsAemsContent.cpp:45 declares SK_CONTENT_CLASS. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_CONTENT_CLASS@AemsContent@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x540; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300860C. It lies between slot 0x82CD2248 and slot 0x82CD2250, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C65878": {
+      "exported_name": "sub_82C65878",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::AemsContentSlot::SK_SLOT_CLASSNAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2254",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2254 registers this 48-byte initializer; DecFIGS CgsAemsContent.cpp:54 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_SLOT_CLASSNAME@AemsContentSlot@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x548; its bytes and every literal equal ARTIST's. It writes 0x83005FB0, which the next initializer 0x82C658A8 (sAemsContentSlotSlotFactory, proven by its vtable) copies into the factory; ours loads the same constant there."
+    },
+    "0x82C65968": {
+      "exported_name": null,
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerPlayerVoice::SK_PLAYER_FEATURE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2268",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2268 registers this 48-byte initializer; DecFIGS CgsSplicerPlayerVoice.cpp:46 declares SK_PLAYER_FEATURE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_PLAYER_FEATURE@SplicerPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x55C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FFBD8C. It lies between slot 0x82CD2264 and slot 0x82CD226C, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C65A28": {
+      "exported_name": "sub_82C65A28",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerContent::SK_CONTENT_CLASS''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2278",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2278 registers this 48-byte initializer; DecFIGS CgsSplicerContent.cpp:33 declares SK_CONTENT_CLASS. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_CONTENT_CLASS@SplicerContent@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x56C; its 48 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x8300C698. It lies between slot 0x82CD2274 and slot 0x82CD227C, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C65A88": {
+      "exported_name": "sub_82C65A88",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerContentSlot::SK_SLOT_CLASSNAME''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2280",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2280 registers this 48-byte initializer; DecFIGS CgsSplicerContent.cpp:40 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_SLOT_CLASSNAME@SplicerContentSlot@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x574; its bytes and every literal equal ARTIST's. It writes 0x83008658, which the next initializer 0x82C65AB8 (sSplicerContentSlotSlotFactory, proven by its vtable) copies into the factory; ours loads the same constant there."
+    },
     "0x82C4DBC0": {
       "exported_name": "sub_82C4DBC0",
       "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
@@ -50974,31 +51172,31 @@
       "evidence": "The jump table at 0x826ECB74 indexes action 205 through 0x826ECD48 to 0x826ECFD0. That case copies the eight-byte RoadRagePlayerDamageAction at message+0x10, passes message ID 20 in r5, and calls this function at 0x826ED004. The caller export's code xref names the RoadRagePlayerDamageAction template, and DecFIGS CgsVariableEventQueue.h:6076 names the complete specialization. The privately rebuilt BrnSoundUnity directly references the restored typed instance through PostSoundMessage and its 196 bytes, including relocation types and targets, agree with the previously linked body at 0x8277B340. CgsDev::StrStreamBase::`vftable' at 0x82000D00 and pinned 0x82000D20 is independently read by CgsDev::StrStream::StrStream at 0x821F016C and 0x821B00E4. CgsDev::Assert::giMessageBufferSize at 0x82F32264 and pinned 0x82BD2C80 is independently read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF548 and 0x821B01D8. CgsDev::Assert::gpcMessageBuffer at 0x82F32260 and pinned 0x82BD2C7C is independently read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and 0x821B01E0. CgsDev::StrStream::`vftable' at 0x82000D08 and pinned 0x82000D38 is independently read by CgsDev::StrStream::StrStream at 0x821F0190 and 0x821B0108. Exactness is verified against the rebuilt typed COFF. Its new linked VA awaits the full native link."
     },
     "0x82C65998": {
-      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerPitch''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerPlayerVoice::SK_PITCH_PARAMETER''",
       "size": 48,
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
       "exported_name": "sub_82C65998",
       "crt_slot": "0x82CD226C",
       "object_local": true,
-      "evidence": "ARTIST slot 0x82CD226C records this initializer, and linked CRT slot 0x82BD1C38 records CgsSound::Playback::`dynamic initializer for 'skSplicerPitch''. The call hashes the exact literal '~SplicerPlayerVoice::Pitch~' from 0x820B96CC and linked 0x820557C8 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerPitch at 0x830082D0 and linked 0x830C0E20. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9DB0 and linked 0x82786608. The complete 48-byte COFF body matches after resolving those operands."
+      "evidence": "ARTIST CRT slot 0x82CD226C registers this 48-byte initializer; DecFIGS CgsSplicerPlayerVoice.cpp:48 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_PITCH_PARAMETER@SplicerPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x560; its bytes and every literal equal ARTIST's. It writes 0x830082D0, which the exact SplicerContentSlot::DoUpdatePlaying (0x826E9D58) reads; ours reads this constant there. It replaces the registered name of the same initializer (our source called it by an invented file-local name)."
     },
     "0x82C659C8": {
-      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerAzimuth''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerPlayerVoice::SK_AZIMUTH_PARAMETER''",
       "size": 48,
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
       "exported_name": "sub_82C659C8",
       "crt_slot": "0x82CD2270",
       "object_local": true,
-      "evidence": "ARTIST slot 0x82CD2270 records this initializer, and linked CRT slot 0x82BD1C3C records CgsSound::Playback::`dynamic initializer for 'skSplicerAzimuth''. The call hashes the exact literal '~SplicerPlayerVoice::Azimuth~' from 0x820B96AC and linked 0x820557A8 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerAzimuth at 0x83008090 and linked 0x830BCC00. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9DA4 and linked 0x827865FC. The complete 48-byte COFF body matches after resolving those operands."
+      "evidence": "ARTIST CRT slot 0x82CD2270 registers this 48-byte initializer; DecFIGS CgsSplicerPlayerVoice.cpp:50 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_AZIMUTH_PARAMETER@SplicerPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x564; its bytes and every literal equal ARTIST's. It writes 0x83008090, which the exact SplicerContentSlot::DoUpdatePlaying (0x826E9D58) reads; ours reads this constant there. It replaces the registered name of the same initializer (our source called it by an invented file-local name)."
     },
     "0x82C659F8": {
-      "symbol": "CgsSound::Playback::`dynamic initializer for 'skSplicerSpread''",
+      "symbol": "`dynamic initializer for 'CgsSound::Playback::SplicerPlayerVoice::SK_SPREAD_PARAMETER''",
       "size": 48,
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
       "exported_name": "sub_82C659F8",
       "crt_slot": "0x82CD2274",
       "object_local": true,
-      "evidence": "ARTIST slot 0x82CD2274 records this initializer, and linked CRT slot 0x82BD1C40 records CgsSound::Playback::`dynamic initializer for 'skSplicerSpread''. The call hashes the exact literal '~SplicerPlayerVoice::Spread~' from 0x820B968C and linked 0x82055788 via Name::MakeHash at 0x82689A50 and linked 0x8273D3E8. It stores the hash into skSplicerSpread at 0x82FFBD80 and linked 0x830BED18. The exact CgsSound::Playback::SplicerContentSlot::DoUpdatePlaying independently reads those same slots at 0x826E9D98 and linked 0x827865F0. The complete 48-byte COFF body matches after resolving those operands."
+      "evidence": "ARTIST CRT slot 0x82CD2274 registers this 48-byte initializer; DecFIGS CgsSplicerPlayerVoice.cpp:52 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?SK_SPREAD_PARAMETER@SplicerPlayerVoice@Playback@CgsSound@@2VName@23@B@@YAXXZ at .CRT$XCU+0x568; its bytes and every literal equal ARTIST's. It writes 0x82FFBD80, which the exact SplicerContentSlot::DoUpdatePlaying (0x826E9D58) reads; ours reads this constant there. It replaces the registered name of the same initializer (our source called it by an invented file-local name)."
     },
     "0x826CF040": {
       "symbol": "BrnSound::Vehicles::Engines::TurboEffect::TurboEffect",
@@ -51107,6 +51305,238 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C61168": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA32''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D0C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D0C registers this 48-byte initializer; DecFIGS CgsDefaultValues.h:38 declares mkDefault_rw_RGBA32. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EmkDefault_rw_RGBA32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x0; its 48 bytes and every literal it loads equal ARTIST's (0). Proof by position: no ARTIST function or initializer was found reading its destination 0x83006030. It lies between the end of this object's block (the adjacent slot is another object's) and slot 0x82CD1D20, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 1 on both."
+    },
+    "0x82C61198": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector2''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D10",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D10 registers this 52-byte initializer; DecFIGS CgsDefaultValues.h:39 declares mkDefault_rw_math_vpu_Vector2. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EmkDefault_rw_math_vpu_Vector2@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x4; its 52 bytes and every literal it loads equal ARTIST's (0). Proof by position: no ARTIST function or initializer was found reading its destination 0x83008080. It lies between the end of this object's block (the adjacent slot is another object's) and slot 0x82CD1D20, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 2 on both."
+    },
+    "0x82C611D0": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector3''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D14",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D14 registers this 56-byte initializer; DecFIGS CgsDefaultValues.h:40 declares mkDefault_rw_math_vpu_Vector3. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EmkDefault_rw_math_vpu_Vector3@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x8; its 56 bytes and every literal it loads equal ARTIST's (0). Proof by position: no ARTIST function or initializer was found reading its destination 0x830084C0. It lies between the end of this object's block (the adjacent slot is another object's) and slot 0x82CD1D20, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 3 on both."
+    },
+    "0x82C61208": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector4''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D18",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D18 registers this 48-byte initializer; DecFIGS CgsDefaultValues.h:41 declares mkDefault_rw_math_vpu_Vector4. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EmkDefault_rw_math_vpu_Vector4@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0xC; its 48 bytes and every literal it loads equal ARTIST's (0). Proof by position: no ARTIST function or initializer was found reading its destination 0x830080F0. It lies between the end of this object's block (the adjacent slot is another object's) and slot 0x82CD1D20, proven initializers, and ours lies between the same two; both sides hold 5 entries there and this is number 4 on both."
+    },
+    "0x82C612F0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D28",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D28 registers this 40-byte initializer; DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x1C; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x83008290, which sub_82C61318 reads at 0x82C61320; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61630": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D7C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D7C registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x830081B0, which sub_82C617F8 reads at 0x82C617FC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61658": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D80",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D80 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x83008230, which sub_82C61818 reads at 0x82C6181C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C616D8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D8C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D8C registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x83008270, which sub_82C61748 reads at 0x82C61750; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61710": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1D90",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D90 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x84; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x830081E0, which sub_82C61748 reads at 0x82C6175C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61B58": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::BrnStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1DE4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1DE4 registers this 12-byte initializer; DecFIGS BrnStateManager.cpp:34 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@BrnStateManager@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@2CgsSound@@A@@YAXXZ at .CRT$XCU+0xD8; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2E7EC, which BrnSound::Logic::BrnStateManager::GetTypeInfo reads at 0x82682AAC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61C10": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Streaming::StreamingStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E04",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E04 registers this 12-byte initializer; DecFIGS BrnStreamingStateManager.cpp:34 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@StreamingStateManager@Streaming@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ at .CRT$XCU+0xF8; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2E84C, which BrnSound::Logic::Streaming::StreamingStateManager::GetTypeInfo reads at 0x82683A7C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61D60": {
+      "symbol": "`dynamic initializer for 'BrnSound::Vehicles::PlayerVehicleStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E28",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E28 registers this 12-byte initializer; DecFIGS BrnPlayerVehicleStateManager.cpp:40 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@PlayerVehicleStateManager@Vehicles@BrnSound@@2U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@Logic@CgsSound@@A@@YAXXZ at .CRT$XCU+0x11C; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2E87C, which BrnSound::Vehicles::PlayerVehicleStateManager::GetTypeInfo reads at 0x82683FFC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61D98": {
+      "symbol": "`dynamic initializer for 'BrnSound::Vehicles::AIVehicleStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E30",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E30 registers this 12-byte initializer; DecFIGS BrnAIVehicleStateManager.cpp:61 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@AIVehicleStateManager@Vehicles@BrnSound@@2U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@Logic@CgsSound@@A@@YAXXZ at .CRT$XCU+0x124; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2E88C, which BrnSound::Vehicles::AIVehicleStateManager::GetTypeInfo reads at 0x8268401C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61E08": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Traffic::TrafficStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1E4C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1E4C registers this 12-byte initializer; DecFIGS BrnTrafficStateManager.cpp:29 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@TrafficStateManager@Traffic@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ at .CRT$XCU+0x140; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2E900, which BrnSound::Logic::Traffic::TrafficStateManager::GetTypeInfo reads at 0x826841CC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C62D78": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::World::EmitterStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1FDC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1FDC registers this 12-byte initializer; DecFIGS BrnEmitterStateManager.cpp:37 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@EmitterStateManager@World@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ at .CRT$XCU+0x2D0; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2F84C, which BrnSound::Logic::World::EmitterStateManager::GetTypeInfo reads at 0x826867AC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C62D88": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::GlobalStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1FE0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1FE0 registers this 12-byte initializer; DecFIGS BrnGlobalStateManager.cpp:29 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@GlobalStateManager@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@2CgsSound@@A@@YAXXZ at .CRT$XCU+0x2D4; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2F85C, which BrnSound::Logic::GlobalStateManager::GetTypeInfo reads at 0x826867DC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C631E0": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_MAX_IMPULSE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2064",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2064 registers this 40-byte initializer; DecFIGS BrnCollisionStateManager.cpp:62 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKF_MAX_IMPULSE@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x358; its bytes and every literal equal ARTIST's. It writes 3.0 to 0x82FFBF60, which the InputCollision constructors at 0x826BE108, 0x826BE250 and 0x826BE398 (glass, broken joint, detached part) store as the impulse; ours read this constant there. It lies directly between the proven KF_BODYPART_MASS_THRESHOLD (:61) and KF_CULLAGAINSTPLAYING_IMPULSE (:63) on both sides."
+    },
+    "0x82C63230": {
+      "symbol": "BrnSound::Logic::Collision::`dynamic initializer for 'KF_BIGGEST_COLLISION_IN_SECOND''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD206C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD206C registers this 32-byte initializer; DecFIGS BrnCollisionStateManager.cpp:74 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EKF_BIGGEST_COLLISION_IN_SECOND@Collision@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x360; its bytes and every literal equal ARTIST's. It multiplies 0x82F2CEFC (1600) and 0x82F2CEF8 (200), the image values of KF_BIGGEST_THING_MASS and KF_FASTEST_COLLISION (DWARF :72 / :71), and writes 0x830083E0. The InputCollision constructors at 0x826BDCB8, 0x826D3850 and 0x826E8B20 read that word as the divisor of the normalised impulse, as ours do (NormalisedImpulse). It lies between the proven KF_CULLAGAINSTPLAYING_IMPULSE (:63) and KF_SCRAPE_IDLE_TIME (:77) with nothing else between them on both sides."
+    },
+    "0x82C63370": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Collision::CollisionStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD208C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD208C registers this 12-byte initializer; DecFIGS BrnCollisionStateManager.cpp:152 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@CollisionStateManager@Collision@Logic@BrnSound@@0U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ at .CRT$XCU+0x380; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2F94C, which BrnSound::Logic::Collision::CollisionStateManager::GetTypeInfo reads at 0x8268875C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C63390": {
+      "symbol": "`dynamic initializer for 'BrnSound::Logic::Passby::PassbyStateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2094",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2094 registers this 12-byte initializer; DecFIGS BrnPassbyStateManager.cpp:27 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@PassbyStateManager@Passby@Logic@BrnSound@@1U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@3CgsSound@@A@@YAXXZ at .CRT$XCU+0x388; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2F96C, which BrnSound::Logic::Passby::PassbyStateManager::GetTypeInfo reads at 0x82688FEC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C64F80": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sContentClassFixer''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2190",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2190 registers this 40-byte initializer; DecFIGS CgsDataStructures.cpp:41 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsContentClassFixer@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x484; its bytes and every literal equal ARTIST's. It stores vtable 0x820AD5E0 into the object at 0x82F2F9D4 and links it into IEntityFixer::spHead 0x82FFB9DC, which IEntityFixer::GetFixer (0x826809B0) reads. The vtable's slots hold 0x8268DD28 EntityFixer<ContentClass>::DoGetTypeName, the same functions our vtable names in the same order."
+    },
+    "0x82C65030": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sParameterSchemaFixer''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21A0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21A0 registers this 40-byte initializer; DecFIGS CgsDataStructures.cpp:43 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsParameterSchemaFixer@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x494; its bytes and every literal equal ARTIST's. It stores vtable 0x820AD610 into the object at 0x82F2F9E4 and links it into IEntityFixer::spHead 0x82FFB9DC, which IEntityFixer::GetFixer (0x826809B0) reads. The vtable's slots hold 0x8268DB90 EntityFixer<ParameterSchema>::DoGetTypeName, 0x82689B30 DoFixUp and 0x82689B80 DoFixDown, the same functions our vtable names in the same order."
+    },
+    "0x82C650E0": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sFeatureSchemaFixer''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD21B0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD21B0 registers this 40-byte initializer; DecFIGS CgsDataStructures.cpp:45 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsFeatureSchemaFixer@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x4A4; its bytes and every literal equal ARTIST's. It stores vtable 0x820AD678 into the object at 0x82F2F9F4 and links it into IEntityFixer::spHead 0x82FFB9DC, which IEntityFixer::GetFixer (0x826809B0) reads. The vtable's slots hold 0x8268DBB0 EntityFixer<FeatureSchema>::DoGetTypeName, 0x826AC1F0 DoUnresolve, 0x82691CD8 DoFixUp and 0x82691DB8 DoFixDown, the same functions our vtable names in the same order."
+    },
+    "0x82C65480": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sGenericRwacFeatureImplementationFixer''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2200",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2200 registers this 40-byte initializer; DecFIGS CgsGenericRwacDataStructures.cpp:31 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsGenericRwacFeatureImplementationFixer@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x4F4; its bytes and every literal equal ARTIST's. It stores vtable 0x820AD7C8 into the object at 0x82F2FA14 and links it into IEntityFixer::spHead 0x82FFB9DC, which IEntityFixer::GetFixer (0x826809B0) reads. The vtable's slots hold 0x8268DBF0 EntityFixer<GenericRwacFeatureImplementation>::DoGetTypeName, the same functions our vtable names in the same order."
+    },
+    "0x82C65688": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sGenericRwacReverbIRSlotSlotFactory''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD222C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD222C registers this 52-byte initializer; DecFIGS CgsGenericRwacReverbIRContent.cpp:41 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsGenericRwacReverbIRSlotSlotFactory@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x520; its bytes and every literal equal ARTIST's. It stores vtable 0x820ADFBC and the class name word 0x830082FC into the object at 0x82F2FA1C and links it into ISlotFactory::spHead 0x82FFB9E8. The vtable's one slot is 0x826C54A0, whose exact body installs vtable 0x820B0830 (0x826C1C00 GenericRwacReverbIRSlot::DoPostAttach and 0x826C1D08 DoPreDetach)."
+    },
+    "0x82C658A8": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sAemsContentSlotSlotFactory''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2258",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2258 registers this 52-byte initializer; DecFIGS CgsAemsContent.cpp:54 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsAemsContentSlotSlotFactory@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x54C; its bytes and every literal equal ARTIST's. It stores vtable 0x820ADFC4 and the class name word 0x83005FB0 into the object at 0x82F2FA34 and links it into ISlotFactory::spHead 0x82FFB9E8. The vtable's one slot is 0x826C5660, whose exact body installs vtable 0x820B085C (0x826DAFF0 AemsContentSlot::DoPlay, 0x826DB008 DoStop and 0x826DAFE8 DoUpdatePlaying)."
+    },
+    "0x82C65910": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sAemsVoiceCsisClassFixer''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2260",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2260 registers this 40-byte initializer; DecFIGS CgsAemsDataStructures.cpp:23 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsAemsVoiceCsisClassFixer@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x554; its bytes and every literal equal ARTIST's. It stores vtable 0x820AD9E4 into the object at 0x82F2FA40 and links it into IEntityFixer::spHead 0x82FFB9DC, which IEntityFixer::GetFixer (0x826809B0) reads. The vtable's slots hold 0x8268DD38 EntityFixer<AemsVoiceCsisClass>::DoGetTypeName, 0x8268AAC0 DoFixUp and 0x8268AB10 DoFixDown, the same functions our vtable names in the same order."
+    },
+    "0x82C65AB8": {
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sSplicerContentSlotSlotFactory''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2284",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2284 registers this 52-byte initializer; DecFIGS CgsSplicerContent.cpp:40 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsSplicerContentSlotSlotFactory@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x578; its bytes and every literal equal ARTIST's. It stores vtable 0x820ADFC8 and the class name word 0x83008658 into the object at 0x82F2FA48 and links it into ISlotFactory::spHead 0x82FFB9E8. The vtable's one slot is 0x826C5740, whose exact body installs vtable 0x820B0870 (0x826FA7E8 SplicerContentSlot::DoStop and 0x826FA840 DoPreDetach)."
+    },
+    "0x82C65C10": {
+      "symbol": "`dynamic initializer for 'CgsSound::Logic::StateManager::sTypeInfo''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD22AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD22AC registers this 12-byte initializer; DecFIGS CgsStateManager.cpp:53 declares sTypeInfo. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__E?sTypeInfo@StateManager@Logic@CgsSound@@1U?$ClassTypeInfo@UStateManager@Logic@CgsSound@@@23@A@@YAXXZ at .CRT$XCU+0x5A0; its 12 bytes and every literal it loads equal ARTIST's. It writes 0x82F2FAA0, which CgsSound::Logic::StateManager::GetTypeInfo reads at 0x8268D79C; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C4D840": {
       "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
       "size": 32,
@@ -69832,18 +70262,20 @@
       "evidence": "CgsDataStructures.cpp declares sContentSpecFixer as a process-lifetime EntityFixer<ContentSpec>. All six vtable slots at 0x820AD6C0 and linked 0x82033060 bind DoGetTypeName, DoUnresolve, DoResolve, DoRelocate, DoFixUp and DoFixDown for ContentSpec in order. The initializer links the ContentSpec fixer object at 0x82F2FA0C vs linked 0x82BD4F00 into IEntityFixer::spHead at 0x82FFB9DC vs linked 0x82EDDF14. The independent exact IEntityFixer::GetFixer reads the same head at 0x826809CC and linked 0x822C2E34 before dispatching through slot 0. ARTIST CRT slot 0x82CD21C8 and linked slot 0x82BD0380 register the two bodies. The native initializer is backed by a .CRT$XCU relocation. The complete 40-byte COFF body for ??__EsContentSpecFixer@?A0xa5e909af@Playback@CgsSound@@YAXXZ compares exact and agrees with the pinned 2d2415ad8a66 PE and map at 0x82B54A60 in cgsdatastructures-b5b1bd83.obj."
     },
     "0x82C65750": {
-      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sGenericRwacContentSlotFactory''",
+      "symbol": "CgsSound::Playback::`anonymous namespace'::`dynamic initializer for 'sGenericRwacContentSlotSlotFactory''",
       "size": 52,
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
       "crt_slot": "0x82CD223C",
-      "evidence": "CgsGenericRwacWaveContent.cpp:54 defines sGenericRwacContentSlotFactory and its sole override DoCreateSlot. The factory vtables at 0x820ADFC0 and 0x820F35AC have one slot, pointing at 0x826C5580 and 0x82775C40. Their methods allocate 'SlotImplementation' and install the concrete GenericRwacContentSlot vtables at 0x820B0844 and 0x820F66EC, whose slot +4 is the named GenericRwacContentSlot::DoStop at 0x826C1FE8 and 0x82775E78. The factory object's image storage 0x82F2FA28 and linked 0x82E2FA74 begins with the ISlotFactory base vtable (0x820AABCC vs 0x820F3124, slot 0 _purecall). The initializer copies its class-specific SK_SLOT_CLASSNAME from 0x82FFBD98 vs linked 0x830BC810 into +4, and links the concrete object into ISlotFactory::spHead at 0x82FFB9E8 and 0x830BC570. GenericRwacFactory::SetupConf/SetupConfig independently reads that same head at 0x826D9244 and linked 0x82758208. ARTIST CRT slot 0x82CD223C and linked slot 0x82BD1C1C register the two bodies. The native initializer is backed by a .CRT$XCU relocation. The complete 52-byte COFF body for ??__EsGenericRwacContentSlotFactory@?A0x5dea49b0@Playback@CgsSound@@YAXXZ compares exact and agrees with the pinned 2d2415ad8a66 PE and map at 0x82B686B8 in brnsoundunity-0d5db300.obj."
+      "evidence": "ARTIST CRT slot 0x82CD223C registers this 52-byte initializer; DecFIGS CgsGenericRwacWaveContent.cpp:74 declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsGenericRwacContentSlotSlotFactory@?A0x5c5ca9d4@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x530; its bytes and every literal equal ARTIST's. It stores vtable 0x820ADFC0 and the class name word 0x82FFBD98 into the object at 0x82F2FA28 and links it into ISlotFactory::spHead 0x82FFB9E8. The vtable's one slot is 0x826C5580, whose exact body installs vtable 0x820B0844 (0x826C1EA8 GenericRwacContentSlot::DoPlay, 0x826C1FE8 DoStop and 0x826C20A8 DoUpdatePlaying). It replaces the registered name of the same initializer (our source used an invented factory class).",
+      "object_local": true
     },
     "0x82C65B20": {
-      "symbol": "CgsSound::Playback::Plugins::`anonymous namespace'::`dynamic initializer for 'sGinsuSlotFactory''",
+      "symbol": "CgsSound::Playback::Plugins::`anonymous namespace'::`dynamic initializer for 'sGinsuSlotSlotFactory''",
       "size": 52,
       "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
       "crt_slot": "0x82CD228C",
-      "evidence": "GinsuPlayer.cpp:958 defines sGinsuSlotFactory and its sole override DoCreateSlot. The factory vtables at 0x820ADFCC and 0x820F3B30 have one slot, pointing at 0x826C5820 and 0x8275A148. Their methods allocate 'SlotImplementation' and install the concrete GinsuSlot vtables at 0x820B0884 and 0x820F3B34, whose slot +4 is the named GinsuSlot::DoStop at 0x826C3618 and 0x82777048. The factory object's image storage 0x82F2FA54 and linked 0x82E2FA80 begins with the ISlotFactory base vtable (0x820AABCC vs 0x820F3124, slot 0 _purecall). The initializer copies its class-specific SK_SLOT_CLASSNAME from 0x830082F4 vs linked 0x830C0960 into +4, and links the concrete object into ISlotFactory::spHead at 0x82FFB9E8 and 0x830BC570. GenericRwacFactory::SetupConf/SetupConfig independently reads that same head at 0x826D9244 and linked 0x82758208. ARTIST CRT slot 0x82CD228C and linked slot 0x82BD1C38 register the two bodies. The native initializer is backed by a .CRT$XCU relocation. The complete 52-byte COFF body for ??__EsGinsuSlotFactory@?A0x5dea49b0@Plugins@Playback@CgsSound@@YAXXZ compares exact and agrees with the pinned 2d2415ad8a66 PE and map at 0x82B68810 in brnsoundunity-0d5db300.obj."
+      "evidence": "ARTIST CRT slot 0x82CD228C registers this 52-byte initializer; DecFIGS CgsGinsuSlot.cpp declares it. The object of BrnSoundUnity.cpp at b5-x360 ec444124b899 registers ??__EsGinsuSlotSlotFactory@?A0x5c5ca9d4@Plugins@Playback@CgsSound@@YAXXZ at .CRT$XCU+0x580; its bytes and every literal equal ARTIST's. It stores vtable 0x820ADFCC and the class name word 0x830082F4 into the object at 0x82F2FA54 and links it into ISlotFactory::spHead 0x82FFB9E8. The vtable's one slot is 0x826C5820, whose exact body installs vtable 0x820B0884 (0x826C3500 GinsuSlot::DoPlay and 0x826C3618 DoStop). It replaces the registered name of the same initializer (our source used an invented factory class).",
+      "object_local": true
     },
     "0x82C49A60": {
       "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
