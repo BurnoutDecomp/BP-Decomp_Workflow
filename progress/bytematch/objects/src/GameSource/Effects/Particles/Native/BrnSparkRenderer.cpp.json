@@ -1,23 +1,27 @@
 {
- "blob": "a936cd2720bc6f73d07afd999755db5743dfd441",
- "commit": "a050fc855e61df92662dcb2085bfac3d51bfc3c5",
+ "blob": "bbf43f282013083ab9f668b1311d6eb8a12d1acc",
+ "commit": "c32e2b4a4b8388880bb647e7b0d37f5e0fff084d",
  "compiled": true,
- "measured": "2026-12-24T18:40:03Z",
+ "measured": "2026-12-24T20:25:41Z",
  "schema": 1,
  "source": "src/GameSource/Effects/Particles/Native/BrnSparkRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 38,
+ "unpaired": 50,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
+  {"artist": "821F0DA0", "artist_size": 16, "first_diff": 0, "name": "rw::math::vpu::VecFloat::VecFloat", "score": 40.0, "size": 4, "status": "nonmatching", "symbol": "??0VecFloat@vpu@math@rw@@QAA@XZ"},
+  {"artist": "821F0DD8", "artist_size": 40, "first_diff": 0, "name": "rw::math::vpu::Vector3::Vector3", "score": 18.2, "size": 4, "status": "nonmatching", "symbol": "??0Vector3@vpu@math@rw@@QAA@XZ"},
   {"artist": "821F0E00", "artist_size": 32, "first_diff": 0, "name": "rw::math::vpu::Vector4::Vector4", "score": 53.3, "size": 28, "status": "nonmatching", "symbol": "??0Vector4@vpu@math@rw@@QAA@VVector3@123@M@Z"},
+  {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVector3@012@V3012@0@Z"},
   {"artist": "8227A610", "artist_size": 972, "name": "BrnParticle::Native::SparkFrameDataSet::Reset", "score": 100.0, "size": 972, "status": "exact", "symbol": "?Reset@SparkFrameDataSet@Native@BrnParticle@@QAAXABUMatrix44Affine@vpu@math@rw@@ABUMatrix44@567@M@Z"},
   {"artist": "82283B60", "artist_size": 172, "name": "BrnParticle::Native::SparkArray::SparkBank::FreeUnusedBuckets", "score": 100.0, "size": 172, "status": "exact", "symbol": "?FreeUnusedBuckets@SparkBank@SparkArray@Native@BrnParticle@@QAAXMM@Z"},
-  {"artist": "82283C10", "artist_size": 2132, "first_diff": 12, "name": "BrnParticle::Native::SparkFrameDataSet::Update", "score": 17.8, "size": 428, "status": "nonmatching", "symbol": "?Update@SparkFrameDataSet@Native@BrnParticle@@QAAXABUMatrix44Affine@vpu@math@rw@@ABUMatrix44@567@M@Z"},
+  {"artist": "82283C10", "artist_size": 2132, "first_diff": 24, "name": "BrnParticle::Native::SparkFrameDataSet::Update", "score": 20.2, "size": 2152, "status": "nonmatching", "symbol": "?Update@SparkFrameDataSet@Native@BrnParticle@@QAAXABUMatrix44Affine@vpu@math@rw@@ABUMatrix44@567@M@Z"},
   {"artist": "82285460", "artist_size": 220, "name": "BrnParticle::FXBucket<BrnParticle::Native::BrnSpark,4>::GetNewParticle", "score": 100.0, "size": 220, "status": "exact", "symbol": "?GetNewParticle@?$FXBucket@UBrnSpark@Native@BrnParticle@@$03@BrnParticle@@QAAPAUBrnSpark@Native@2@M@Z"},
   {"artist": "822869C8", "artist_size": 72, "data_unchecked": 1, "name": "BrnParticle::FXBucket<BrnParticle::Native::BrnSpark,4>::Clear", "score": 100.0, "size": 72, "status": "exact", "symbol": "?Clear@?$FXBucket@UBrnSpark@Native@BrnParticle@@$03@BrnParticle@@QAAXXZ"},
   {"artist": "8228E470", "artist_size": 128, "name": "BrnParticle::FXBucketManager::AllocateBucket<BrnParticle::FXBucket<BrnParticle::Native::BrnSpark,4> >", "score": 100.0, "size": 128, "status": "exact", "symbol": "??$AllocateBucket@U?$FXBucket@UBrnSpark@Native@BrnParticle@@$03@BrnParticle@@@FXBucketManager@BrnParticle@@QAAPAU?$FXBucket@UBrnSpark@Native@BrnParticle@@$03@1@XZ"},
   {"artist": "82295478", "artist_size": 360, "first_diff": 68, "name": "BrnParticle::Native::SparkArray::SparkBank::GetNewSpark", "score": 93.3, "size": 360, "status": "nonmatching", "symbol": "?GetNewSpark@SparkBank@SparkArray@Native@BrnParticle@@QAAPAUBrnSpark@34@M@Z"},
-  {"artist": "822955E0", "artist_size": 844, "first_diff": 16, "name": "BrnParticle::Native::SparkArray::SpawnSpark", "score": 30.7, "size": 748, "status": "nonmatching", "symbol": "?SpawnSpark@SparkArray@Native@BrnParticle@@QAAXVVector3@vpu@math@rw@@0MMMMM_N@Z"}
+  {"artist": "822955E0", "artist_size": 844, "first_diff": 16, "name": "BrnParticle::Native::SparkArray::SpawnSpark", "score": 30.7, "size": 748, "status": "nonmatching", "symbol": "?SpawnSpark@SparkArray@Native@BrnParticle@@QAAXVVector3@vpu@math@rw@@0MMMMM_N@Z"},
+  {"artist": "825B2628", "artist_size": 464, "first_diff": 0, "name": "rw::math::vpu::Inverse", "score": 4.6, "size": 236, "status": "nonmatching", "symbol": "?Inverse@vpu@math@rw@@YA?AUMatrix44Affine@123@ABU4123@@Z"}
  ]
 }
