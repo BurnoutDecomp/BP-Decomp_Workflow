@@ -1,13 +1,13 @@
 {
- "blob": "f2d9273e4f548234a1920bcb75515103a192950b",
- "commit": "ec444124b899894bd166f88fce78f67c163f98f5",
+ "blob": "d385addb34550b185935aeca6b5ddfa1b63b5bfa",
+ "commit": "814b428c659551c056618111222cc6e8222c917d",
  "compiled": true,
- "measured": "2026-12-24T20:09:08Z",
+ "measured": "2026-12-24T22:18:12Z",
  "schema": 1,
  "source": "src/GameSource/GameState/Offences/BrnDriveThruManager.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 109,
+ "unpaired": 143,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -25,6 +25,7 @@
   {"artist": "82203E98", "artist_size": 76, "first_diff": 0, "name": "CgsDev::StrStreamBase::operator<<", "score": 9.5, "size": 8, "status": "nonmatching", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@W4PrintMode@1@@Z"},
   {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "82211400", "artist_size": 728, "data_unchecked": 14, "name": "CgsModule::VariableEventQueue<13312,16>::GetNextEvent", "score": 100.0, "size": 728, "status": "exact", "symbol": "?GetNextEvent@?$VariableEventQueue@$0DEAA@$0BA@@CgsModule@@QBAHPBUEvent@2@PAPBU32@PAH@Z"},
+  {"artist": "822188C8", "artist_size": 100, "name": "BrnResource::VehicleList::GetVehicleIndex", "score": 100.0, "size": 100, "status": "exact", "symbol": "?GetVehicleIndex@VehicleList@BrnResource@@QBAH_K@Z"},
   {"artist": "82233A28", "artist_size": 88, "name": "BrnResource::VehicleList::GetVehicleData", "score": 100.0, "size": 88, "status": "exact", "symbol": "?GetVehicleData@VehicleList@BrnResource@@QBAPBUVehicleListEntry@2@_K@Z"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
   {"artist": "82277B90", "artist_size": 104, "name": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::IsPlayerCarActive", "score": 100.0, "size": 104, "status": "exact", "symbol": "?IsPlayerCarActive@RCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@QBA_NXZ"},
@@ -37,13 +38,13 @@
   {"artist": "8233FAE8", "artist_size": 652, "data_unchecked": 8, "name": "CgsModule::VariableEventQueue<13312,16>::AddEvent", "score": 100.0, "size": 652, "status": "exact", "symbol": "?AddEvent@?$VariableEventQueue@$0DEAA@$0BA@@CgsModule@@QAA_NPBUEvent@2@HH@Z"},
   {"artist": "82356468", "artist_size": 100, "data_unchecked": 1, "name": "BrnGameState::DriveThruManager::GetTotalDriveThrusOfType", "score": 100.0, "size": 100, "status": "exact", "symbol": "?GetTotalDriveThrusOfType@DriveThruManager@BrnGameState@@QAAHW4Type@GenericRegion@BrnTrigger@@@Z"},
   {"artist": "8236E2E8", "artist_size": 216, "name": "BrnGameState::DriveThruManager::Construct", "score": 100.0, "size": 216, "status": "exact", "symbol": "?Construct@DriveThruManager@BrnGameState@@QAAXPAVCarSelectManager@2@PAVTrainingManager@2@PAVModeManager@2@PAVGameStateModule@2@PAVProgressionManager@BrnProgression@@@Z"},
-  {"artist": "8236E3C0", "artist_size": 868, "first_diff": 28, "name": "BrnGameState::DriveThruManager::Prepare", "score": 70.3, "size": 680, "status": "nonmatching", "symbol": "?Prepare@DriveThruManager@BrnGameState@@QAA_NPBUTriggerData@BrnTrigger@@U?$ResourcePtr@UGlobalColourPalette@BrnWorld@@@CgsResource@@@Z"},
+  {"artist": "8236E3C0", "artist_size": 868, "first_diff": 224, "name": "BrnGameState::DriveThruManager::Prepare", "score": 96.3, "size": 868, "status": "nonmatching", "symbol": "?Prepare@DriveThruManager@BrnGameState@@QAA_NPBUTriggerData@BrnTrigger@@U?$ResourcePtr@UGlobalColourPalette@BrnWorld@@@CgsResource@@@Z"},
   {"artist": "82378848", "artist_size": 548, "first_diff": 8, "name": "BrnGameState::DriveThruManager::PlayAutoRepairTraining", "score": 43.8, "size": 256, "status": "nonmatching", "symbol": "?PlayAutoRepairTraining@DriveThruManager@BrnGameState@@AAAXPBURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@PBUVehicleList@BrnResource@@@Z"},
-  {"artist": "823867A0", "artist_size": 160, "first_diff": 28, "name": "BrnGameState::DriveThruManager::SetPlayerCarDriver", "score": 87.5, "size": 160, "status": "nonmatching", "symbol": "?SetPlayerCarDriver@DriveThruManager@BrnGameState@@AAAXPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@PBUBoxRegion@BrnTrigger@@_NM@Z"},
-  {"artist": "82386840", "artist_size": 596, "first_diff": 8, "name": "BrnGameState::DriveThruManager::UnlockCarChallengeForCar", "score": 43.7, "size": 540, "status": "nonmatching", "symbol": "?UnlockCarChallengeForCar@DriveThruManager@BrnGameState@@AAAX_KPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@@Z"},
-  {"artist": "8239B010", "artist_size": 1748, "first_diff": 12, "name": "BrnGameState::DriveThruManager::HandleDriveThru", "score": 37.4, "size": 1692, "status": "nonmatching", "symbol": "?HandleDriveThru@DriveThruManager@BrnGameState@@QAAXPBUGenericRegion@BrnTrigger@@PBURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@PBUVehicleList@BrnResource@@PAUOutputBuffer@GameStateModuleIO@2@@Z"},
-  {"artist": "8239B6E8", "artist_size": 2200, "first_diff": 8, "name": "BrnGameState::DriveThruManager::ProcessDriveThru", "score": 16.6, "size": 988, "status": "nonmatching", "symbol": "?ProcessDriveThru@DriveThruManager@BrnGameState@@AAAXW4Type@GenericRegion@BrnTrigger@@PAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@PAURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@_NPA_N@Z"},
-  {"artist": "8239EEF0", "artist_size": 1748, "first_diff": 16, "name": "BrnGameState::DriveThruManager::Update", "score": 41.3, "size": 1524, "status": "nonmatching", "symbol": "?Update@DriveThruManager@BrnGameState@@QAAXPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@MPAURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@_N33333PBUVehicleList@BrnResource@@@Z"},
-  {"artist": "82C4D730", "artist_size": 32, "data_unchecked": 3, "name": "BrnGameState::`dynamic initializer for 'KF_DRIVE_THRU_JUST_ARMED_BOUND''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKF_DRIVE_THRU_JUST_ARMED_BOUND@BrnGameState@@YAXXZ"}
+  {"artist": "823867A0", "artist_size": 160, "data_unchecked": 1, "name": "BrnGameState::DriveThruManager::SetPlayerCarDriver", "score": 100.0, "size": 160, "status": "exact", "symbol": "?SetPlayerCarDriver@DriveThruManager@BrnGameState@@AAAXPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@PBUBoxRegion@BrnTrigger@@_NM@Z"},
+  {"artist": "82386840", "artist_size": 596, "first_diff": 12, "name": "BrnGameState::DriveThruManager::UnlockCarChallengeForCar", "score": 58.9, "size": 532, "status": "nonmatching", "symbol": "?UnlockCarChallengeForCar@DriveThruManager@BrnGameState@@AAAX_KPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@@Z"},
+  {"artist": "8239B010", "artist_size": 1748, "first_diff": 196, "name": "BrnGameState::DriveThruManager::HandleDriveThru", "score": 96.3, "size": 1756, "status": "nonmatching", "symbol": "?HandleDriveThru@DriveThruManager@BrnGameState@@QAAXPBUGenericRegion@BrnTrigger@@PBURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@PBUVehicleList@BrnResource@@PAUOutputBuffer@GameStateModuleIO@2@@Z"},
+  {"artist": "8239B6E8", "artist_size": 2200, "first_diff": 12, "name": "BrnGameState::DriveThruManager::ProcessDriveThru", "score": 54.7, "size": 1588, "status": "nonmatching", "symbol": "?ProcessDriveThru@DriveThruManager@BrnGameState@@AAAXW4Type@GenericRegion@BrnTrigger@@PAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@PAURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@_NPA_N@Z"},
+  {"artist": "8239EEF0", "artist_size": 1748, "first_diff": 16, "name": "BrnGameState::DriveThruManager::Update", "score": 61.6, "size": 1432, "status": "nonmatching", "symbol": "?Update@DriveThruManager@BrnGameState@@QAAXPAV?$BaseGameActionQueue@$0DEAA@@GameStateModuleIO@2@PAUTimerRequestInterface@CgsSystem@@MPAURCEntityActiveRaceCarOutputInterface@RaceCarEntityModuleIO@BrnWorld@@_N33333PBUVehicleList@BrnResource@@@Z"},
+  {"artist": "82C4D730", "artist_size": 32, "data_unchecked": 2, "name": "BrnGameState::`dynamic initializer for 'KF_DRIVE_THRU_JUST_ARMED_BOUND''", "score": 100.0, "size": 32, "status": "exact", "symbol": "??__EKF_DRIVE_THRU_JUST_ARMED_BOUND@BrnGameState@@YAXXZ"}
  ]
 }

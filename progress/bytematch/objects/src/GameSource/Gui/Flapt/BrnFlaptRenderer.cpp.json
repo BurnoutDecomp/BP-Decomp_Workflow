@@ -1,13 +1,13 @@
 {
- "blob": "0e882167c1d478d22d881ca32282895bf805009f",
- "commit": "a050fc855e61df92662dcb2085bfac3d51bfc3c5",
+ "blob": "69688f2ac92cba911c5c697872b5d6decbdaa23e",
+ "commit": "814b428c659551c056618111222cc6e8222c917d",
  "compiled": true,
- "measured": "2026-12-24T18:40:03Z",
+ "measured": "2026-12-24T22:18:12Z",
  "schema": 1,
  "source": "src/GameSource/Gui/Flapt/BrnFlaptRenderer.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 42,
+ "unpaired": 94,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -17,7 +17,12 @@
   {"artist": "821F0DB0", "artist_size": 36, "name": "rw::math::vpu::Vector2::Vector2", "score": 100.0, "size": 36, "status": "exact", "symbol": "??0Vector2@vpu@math@rw@@QAA@MM@Z"},
   {"artist": "821F0DD8", "artist_size": 40, "name": "rw::math::vpu::Vector3::Vector3", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0Vector3@vpu@math@rw@@QAA@MMM@Z"},
   {"artist": "821F0E00", "artist_size": 32, "name": "rw::math::vpu::Vector4::Vector4", "score": 100.0, "size": 32, "status": "exact", "symbol": "??0Vector4@vpu@math@rw@@QAA@MMMM@Z"},
+  {"artist": "821F0E50", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@H@Z"},
   {"artist": "821FB8D0", "artist_size": 12, "first_diff": 0, "name": "rw::math::fpu::Vector2Template<float>::Vector2Template<float>", "score": 50.0, "size": 4, "status": "nonmatching", "symbol": "??0?$Vector2Template@M@fpu@math@rw@@QAA@XZ"},
+  {"artist": "821FB8E0", "artist_size": 16, "name": "rw::math::fpu::Vector3Template<float>::Vector3Template<float>", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0?$Vector3Template@M@fpu@math@rw@@QAA@MMM@Z"},
+  {"artist": "8231A5C8", "artist_size": 112, "name": "rw::math::fpu::IsValid<float>", "score": 100.0, "size": 112, "status": "exact", "symbol": "??$IsValid@M@fpu@math@rw@@YA_NABV?$Vector3Template@M@012@@Z"},
+  {"artist": "823DB448", "artist_size": 500, "data_unchecked": 1, "name": "CgsGraphics::Im2dTransform::TransformByAspectRatio", "score": 100.0, "size": 500, "status": "exact", "symbol": "?TransformByAspectRatio@Im2dTransform@CgsGraphics@@QAAXXZ"},
+  {"artist": "82459E90", "artist_size": 496, "first_diff": 16, "name": "rw::math::fpu::Mult<float>", "score": 8.6, "size": 252, "status": "nonmatching", "symbol": "??$Mult@M@fpu@math@rw@@YA?AV?$Matrix33Template@M@012@ABV3012@0@Z"},
   {"artist": "8246D748", "artist_size": 8, "name": "BrnFlapt::FlaptRenderer::SetSpecialTextureShaderProgram", "score": 100.0, "size": 8, "status": "exact", "symbol": "?SetSpecialTextureShaderProgram@FlaptRenderer@BrnFlapt@@QAAXH@Z"},
   {"artist": "8246D8F8", "artist_size": 168, "name": "CgsContainers::Stack<unsigned short,2>::operator[]", "score": 100.0, "size": 168, "status": "exact", "symbol": "??A?$Stack@G$01@CgsContainers@@QAAAAGH@Z"},
   {"artist": "8246E438", "artist_size": 232, "name": "CgsContainers::Stack<CgsGraphics::Im2dTransform,33>::Push", "score": 100.0, "size": 232, "status": "exact", "symbol": "?Push@?$Stack@UIm2dTransform@CgsGraphics@@$0CB@@CgsContainers@@QAAXABUIm2dTransform@CgsGraphics@@@Z"},
@@ -25,13 +30,13 @@
   {"artist": "8246E738", "artist_size": 192, "name": "CgsContainers::Stack<unsigned short,2>::Push", "score": 100.0, "size": 192, "status": "exact", "symbol": "?Push@?$Stack@G$01@CgsContainers@@QAAXABG@Z"},
   {"artist": "8246E7F8", "artist_size": 172, "name": "CgsContainers::Stack<unsigned short,2>::Pop", "score": 100.0, "size": 172, "status": "exact", "symbol": "?Pop@?$Stack@G$01@CgsContainers@@QAAXXZ"},
   {"artist": "8246E8A8", "artist_size": 176, "name": "CgsContainers::Stack<unsigned short,2>::Peek", "score": 100.0, "size": 176, "status": "exact", "symbol": "?Peek@?$Stack@G$01@CgsContainers@@QBAABGXZ"},
-  {"artist": "8246F900", "artist_size": 1052, "first_diff": 8, "name": "BrnFlapt::FlaptRenderer::RenderMask", "score": 34.6, "size": 1240, "status": "nonmatching", "symbol": "?RenderMask@FlaptRenderer@BrnFlapt@@QAAXPBUMesh@2@PBUFlaptFile@2@PBVTexture@renderengine@@@Z"},
+  {"artist": "8246F900", "artist_size": 1052, "first_diff": 740, "name": "BrnFlapt::FlaptRenderer::RenderMask", "score": 92.4, "size": 1052, "status": "nonmatching", "symbol": "?RenderMask@FlaptRenderer@BrnFlapt@@QAAXPBUMesh@2@PBUFlaptFile@2@PBVTexture@renderengine@@@Z"},
   {"artist": "8246FD20", "artist_size": 348, "data_unchecked": 8, "name": "BrnFlapt::FlaptRenderer::StartDrawingMask", "score": 100.0, "size": 348, "status": "exact", "symbol": "?StartDrawingMask@FlaptRenderer@BrnFlapt@@QAAXXZ"},
   {"artist": "8246FE80", "artist_size": 280, "data_unchecked": 5, "name": "BrnFlapt::FlaptRenderer::PopMask", "score": 100.0, "size": 280, "status": "exact", "symbol": "?PopMask@FlaptRenderer@BrnFlapt@@QAAXXZ"},
   {"artist": "82470698", "artist_size": 124, "data_unchecked": 1, "name": "BrnFlapt::FlaptRenderer::StartRenderingFrame", "score": 100.0, "size": 124, "status": "exact", "symbol": "?StartRenderingFrame@FlaptRenderer@BrnFlapt@@QAAXXZ"},
   {"artist": "82470718", "artist_size": 88, "name": "BrnFlapt::FlaptRenderer::SetShader", "score": 100.0, "size": 88, "status": "exact", "symbol": "?SetShader@FlaptRenderer@BrnFlapt@@QAAXH@Z"},
-  {"artist": "82470770", "artist_size": 668, "first_diff": 8, "name": "BrnFlapt::FlaptRenderer::RenderMesh", "score": 41.8, "size": 652, "status": "nonmatching", "symbol": "?RenderMesh@FlaptRenderer@BrnFlapt@@QAAXPBUMesh@2@PBUFlaptFile@2@@Z"},
+  {"artist": "82470770", "artist_size": 668, "data_unchecked": 1, "name": "BrnFlapt::FlaptRenderer::RenderMesh", "score": 100.0, "size": 668, "status": "exact", "symbol": "?RenderMesh@FlaptRenderer@BrnFlapt@@QAAXPBUMesh@2@PBUFlaptFile@2@@Z"},
   {"artist": "82470A10", "artist_size": 248, "name": "BrnFlapt::FlaptRenderer::RenderTextField", "score": 100.0, "size": 248, "status": "exact", "symbol": "?RenderTextField@FlaptRenderer@BrnFlapt@@QAAXPBUTextObject@CgsGraphics@@@Z"},
-  {"artist": "82472270", "artist_size": 524, "first_diff": 12, "name": "BrnFlapt::FlaptRenderer::Construct", "score": 32.3, "size": 492, "status": "nonmatching", "symbol": "?Construct@FlaptRenderer@BrnFlapt@@QAAXPAUImRendererSet@CgsGui@@PAX1PBX@Z"}
+  {"artist": "82472270", "artist_size": 524, "data_unchecked": 4, "name": "BrnFlapt::FlaptRenderer::Construct", "score": 100.0, "size": 524, "status": "exact", "symbol": "?Construct@FlaptRenderer@BrnFlapt@@QAAXPAUImRendererSet@CgsGui@@PAX1PBX@Z"}
  ]
 }

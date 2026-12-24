@@ -1,17 +1,18 @@
 {
- "blob": "ecd4f446a13cf71dc500b6cf068ce3f1206fb039",
- "commit": "a050fc855e61df92662dcb2085bfac3d51bfc3c5",
+ "blob": "dbd0eb846279157c663ded43ae49f37cea4ab0c5",
+ "commit": "814b428c659551c056618111222cc6e8222c917d",
  "compiled": true,
- "measured": "2026-12-24T18:40:03Z",
+ "measured": "2026-12-24T22:18:12Z",
  "schema": 1,
  "source": "src/GameSource/Physics/VehicleManager/VehiclePhysics/Wheel.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 88,
+ "unpaired": 137,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0D78", "artist_size": 36, "name": "rw::math::vpu::MaskScalar::GetBool", "score": 100.0, "size": 36, "status": "exact", "symbol": "?GetBool@MaskScalar@vpu@math@rw@@QBA_NXZ"},
   {"artist": "821F0DA0", "artist_size": 16, "name": "rw::math::vpu::VecFloat::VecFloat", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0VecFloat@vpu@math@rw@@QAA@ABM@Z"},
+  {"artist": "821F0DD8", "artist_size": 40, "first_diff": 0, "name": "rw::math::vpu::Vector3::Vector3", "score": 18.2, "size": 4, "status": "nonmatching", "symbol": "??0Vector3@vpu@math@rw@@QAA@XZ"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
   {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
   {"artist": "825B82B0", "artist_size": 280, "name": "BrnPhysics::Vehicle::Wheel::TireGripCurve::GetCoefficient", "score": 100.0, "size": 280, "status": "exact", "symbol": "?GetCoefficient@TireGripCurve@Wheel@Vehicle@BrnPhysics@@QBA?AVVecFloat@vpu@math@rw@@V5678@@Z"},
@@ -25,11 +26,10 @@
   {"artist": "825D66B8", "artist_size": 672, "data_unchecked": 1, "name": "BrnPhysics::Vehicle::Wheel::TireAttribs::PrepareFrontTireForDonutAI", "score": 100.0, "size": 672, "status": "exact", "symbol": "?PrepareFrontTireForDonutAI@TireAttribs@Wheel@Vehicle@BrnPhysics@@QAAXXZ"},
   {"artist": "825D6958", "artist_size": 688, "data_unchecked": 1, "name": "BrnPhysics::Vehicle::Wheel::TireAttribs::PrepareRearTireForDonutAI", "score": 100.0, "size": 688, "status": "exact", "symbol": "?PrepareRearTireForDonutAI@TireAttribs@Wheel@Vehicle@BrnPhysics@@QAAXXZ"},
   {"artist": "825D6C08", "artist_size": 304, "name": "BrnPhysics::Vehicle::Wheel::SetRoadContact", "score": 100.0, "size": 304, "status": "exact", "symbol": "?SetRoadContact@Wheel@Vehicle@BrnPhysics@@QAAX_N0VVector3@vpu@math@rw@@1GGM@Z"},
-  {"artist": "825D6D38", "artist_size": 332, "first_diff": 4, "name": "BrnPhysics::Vehicle::Wheel::SwitchAttribs", "score": 19.4, "size": 244, "status": "nonmatching", "symbol": "?SwitchAttribs@Wheel@Vehicle@BrnPhysics@@QAAXVVector3@vpu@math@rw@@MMMMPBUTireAttribs@123@@Z"},
+  {"artist": "825D6D38", "artist_size": 332, "name": "BrnPhysics::Vehicle::Wheel::SwitchAttribs", "score": 100.0, "size": 332, "status": "exact", "symbol": "?SwitchAttribs@Wheel@Vehicle@BrnPhysics@@QAAXVVector3@vpu@math@rw@@MMMMPBUTireAttribs@123@@Z"},
   {"artist": "825D6E88", "artist_size": 220, "name": "BrnPhysics::Vehicle::Wheel::Clear", "score": 100.0, "size": 220, "status": "exact", "symbol": "?Clear@Wheel@Vehicle@BrnPhysics@@QAAXXZ"},
-  {"artist": "825D7008", "artist_size": 392, "first_diff": 0, "name": "BrnPhysics::Vehicle::Wheel::UpdateVelocity", "score": 1.5, "size": 672, "status": "nonmatching", "symbol": "?UpdateVelocity@Wheel@Vehicle@BrnPhysics@@QAAXVVecFloat@vpu@math@rw@@0000_N1@Z"},
-  {"artist": "825D7190", "artist_size": 252, "first_diff": 0, "name": "BrnPhysics::Vehicle::Wheel::Reset", "score": 4.7, "size": 264, "status": "nonmatching", "symbol": "?Reset@Wheel@Vehicle@BrnPhysics@@QAAXVVector3@vpu@math@rw@@@Z"},
-  {"artist": "825FEBE8", "artist_size": 324, "first_diff": 4, "name": "BrnPhysics::Vehicle::Wheel::Prepare", "score": 29.2, "size": 224, "status": "nonmatching", "symbol": "?Prepare@Wheel@Vehicle@BrnPhysics@@QAA_NVVector3@vpu@math@rw@@MMMMPBUTireAttribs@123@@Z"},
-  {"artist": "82C130D0", "artist_size": 8, "name": "fabs", "score": 100.0, "size": 8, "status": "exact", "symbol": "?fabs@@YAMM@Z"}
+  {"artist": "825D7008", "artist_size": 392, "first_diff": 28, "name": "BrnPhysics::Vehicle::Wheel::UpdateVelocity", "score": 75.8, "size": 368, "status": "nonmatching", "symbol": "?UpdateVelocity@Wheel@Vehicle@BrnPhysics@@QAAXVVecFloat@vpu@math@rw@@0000_N1@Z"},
+  {"artist": "825D7190", "artist_size": 252, "data_unchecked": 1, "name": "BrnPhysics::Vehicle::Wheel::Reset", "score": 100.0, "size": 252, "status": "exact", "symbol": "?Reset@Wheel@Vehicle@BrnPhysics@@QAAXVVector3@vpu@math@rw@@@Z"},
+  {"artist": "825FEBE8", "artist_size": 324, "name": "BrnPhysics::Vehicle::Wheel::Prepare", "score": 100.0, "size": 324, "status": "exact", "symbol": "?Prepare@Wheel@Vehicle@BrnPhysics@@QAA_NVVector3@vpu@math@rw@@MMMMPBUTireAttribs@123@@Z"}
  ]
 }

@@ -1,13 +1,13 @@
 {
- "blob": "4b1bab03d2d97f7fcd64be303d67529c54c51b9d",
- "commit": "755af7231f1d0651b2e891d025a02677e18776dd",
+ "blob": "2ae028732459aef552a5575fbd27926f870de841",
+ "commit": "814b428c659551c056618111222cc6e8222c917d",
  "compiled": true,
- "measured": "2026-12-14T18:23:19Z",
+ "measured": "2026-12-24T22:18:12Z",
  "schema": 1,
  "source": "src/GameShared/GameClasses/Graphics/CgsCamera.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 124,
+ "unpaired": 153,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0788", "artist_size": 292, "data_unchecked": 3, "name": "XMVectorTan", "score": 100.0, "size": 292, "status": "exact", "symbol": "?XMVectorTan@@YA?AU__vector4@@U1@@Z"},
@@ -16,8 +16,11 @@
   {"artist": "821F0DD8", "artist_size": 40, "name": "rw::math::vpu::Vector3::Vector3", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0Vector3@vpu@math@rw@@QAA@MMM@Z"},
   {"artist": "821F0E00", "artist_size": 32, "name": "rw::math::vpu::Vector4::Vector4", "score": 100.0, "size": 32, "status": "exact", "symbol": "??0Vector4@vpu@math@rw@@QAA@MMMM@Z"},
   {"artist": "821F13B0", "artist_size": 328, "name": "CgsGraphics::Camera::SetFovHorizontal", "score": 100.0, "size": 328, "status": "exact", "symbol": "?SetFovHorizontal@Camera@CgsGraphics@@QAAXM@Z"},
+  {"artist": "821FB918", "artist_size": 16, "name": "rw::math::fpu::Vector3Template<double>::Vector3Template<double>", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0?$Vector3Template@N@fpu@math@rw@@QAA@NNN@Z"},
+  {"artist": "821FB928", "artist_size": 20, "name": "rw::math::fpu::Vector4Template<double>::Vector4Template<double>", "score": 100.0, "size": 20, "status": "exact", "symbol": "??0?$Vector4Template@N@fpu@math@rw@@QAA@NNNN@Z"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVector3@012@V3012@0@Z"},
   {"artist": "82277298", "artist_size": 148, "name": "CgsGraphics::Camera::GetFrustum", "score": 100.0, "size": 148, "status": "exact", "symbol": "?GetFrustum@Camera@CgsGraphics@@QBAXAAUCameraRwFrustum@2@@Z"},
+  {"artist": "824058A0", "artist_size": 220, "first_diff": 0, "name": "rw::math::fpu::Mult<double>", "score": 30.8, "size": 40, "status": "nonmatching", "symbol": "??$Mult@N@fpu@math@rw@@YA?AV?$Vector3Template@N@012@ABV3012@N@Z"},
   {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVector3@012@V3012@0@Z"},
   {"artist": "825B2628", "artist_size": 464, "first_diff": 0, "name": "rw::math::vpu::Inverse", "score": 4.6, "size": 236, "status": "nonmatching", "symbol": "?Inverse@vpu@math@rw@@YA?AUMatrix44Affine@123@ABU4123@@Z"},
   {"artist": "827E7018", "artist_size": 20, "name": "CgsGraphics::Camera::Clone", "score": 100.0, "size": 20, "status": "exact", "symbol": "?Clone@Camera@CgsGraphics@@QAAXPAV12@@Z"},
@@ -31,7 +34,7 @@
   {"artist": "827F0AD8", "artist_size": 1740, "first_diff": 0, "name": "CgsGraphics::Camera::GetFrustumPerspective", "score": 1.3, "size": 100, "status": "nonmatching", "symbol": "?GetFrustumPerspective@Camera@CgsGraphics@@QBAABUFrustum@CgsGeometric@@XZ"},
   {"artist": "827F11A8", "artist_size": 1656, "first_diff": 0, "name": "CgsGraphics::Camera::GetFrustumParallel", "score": 7.6, "size": 1200, "status": "nonmatching", "symbol": "?GetFrustumParallel@Camera@CgsGraphics@@QBAXAAUCameraRwFrustum@2@@Z"},
   {"artist": "827F94E8", "artist_size": 36, "data_unchecked": 3, "name": "CgsGraphics::Camera::Construct", "score": 100.0, "size": 36, "status": "exact", "symbol": "?Construct@Camera@CgsGraphics@@QAAXXZ"},
-  {"artist": "827F9510", "artist_size": 612, "first_diff": 8, "name": "CgsGraphics::Camera::LookAt", "score": 20.0, "size": 628, "status": "nonmatching", "symbol": "?LookAt@Camera@CgsGraphics@@QAAXVVector3@vpu@math@rw@@00@Z"},
+  {"artist": "827F9510", "artist_size": 612, "first_diff": 52, "name": "CgsGraphics::Camera::LookAt", "score": 75.8, "size": 612, "status": "nonmatching", "symbol": "?LookAt@Camera@CgsGraphics@@QAAXVVector3@vpu@math@rw@@00@Z"},
   {"artist": "827F9778", "artist_size": 60, "name": "CgsGraphics::Camera::GetCgsFrustum", "score": 100.0, "size": 60, "status": "exact", "symbol": "?GetCgsFrustum@Camera@CgsGraphics@@QBAXAAUFrustum@CgsGeometric@@@Z"},
   {"artist": "827F97B8", "artist_size": 60, "name": "CgsGraphics::Camera::GetCgsFrustumParallel", "score": 100.0, "size": 60, "status": "exact", "symbol": "?GetCgsFrustumParallel@Camera@CgsGraphics@@QBAXAAUFrustum@CgsGeometric@@@Z"}
  ]

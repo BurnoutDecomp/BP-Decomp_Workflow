@@ -2781,6 +2781,210 @@
     }
   },
   "functions": {
+    "BrnWor": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetAudioCarLoadedDataQueue",
+      "x360_address": "0x822B5368",
+      "byte_match": true,
+      "evidence": "The body asserts BrnRaceCarEntityModuleIO.h line 306 and returns this+0xF5258, the member at that offset; DWARF declares the getter at :306; called by RaceCarAudioStreamer::Update 0x822ECC00."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::InputBuffer_Po": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PostScene::GetCrashInterface",
+      "x360_address": "0x822B5410",
+      "byte_match": true,
+      "evidence": "The body asserts BrnRaceCarEntityModuleIO.h line 352 and returns this+8, the member at that offset; called by ProcessRaceCarCrashCompleteEvents 0x822F3FE0."
+    },
+    "BrnWorld:": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetSceneFineLineTestQueue",
+      "x360_address": "0x822B5560",
+      "byte_match": true,
+      "evidence": "The body asserts BrnRaceCarEntityModuleIO.h line 386 and returns this+0x4020, the member at that offset; called by PlaceOnTrackManager::PostSceneUpdate 0x822D3168."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::InputBuffer_Gene": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_GenerateDispatchLists::GetBlobbyShadowBuffer",
+      "x360_address": "0x822B6B20",
+      "byte_match": true,
+      "evidence": "The body asserts BrnRaceCarEntityModuleIO.h line 645 and returns this+0x8184 (the pointer there), the member at that offset; called by RaceCarEntityModule::GenerateDispatchLists 0x822E79F8."
+    },
+    "BrnWorld::RaceCarEntityModuleIO::InputBuffer_GenerateD": {
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_GenerateDispatchLists::GetCoronaSubmissionInterface",
+      "x360_address": "0x822B6BD0",
+      "byte_match": true,
+      "evidence": "The body asserts BrnRaceCarEntityModuleIO.h line 648 and returns this+0x8188 (the pointer there), the member at that offset; called by RaceCarEntityModule::GenerateDispatchLists 0x822E79F8."
+    },
+    "BrnResource::GameDataIO::InputBuffer::Ge": {
+      "symbol": "BrnResource::GameDataIO::InputBuffer::GetRequestInterface",
+      "x360_address": "0x82663F90",
+      "byte_match": true,
+      "evidence": "Read-locked getter asserting BrnGameDataModuleIO.h:211, returns this+4; called by GameDataModule::Update 0x82674670."
+    },
+    "CgsResource::LiveUpdateIO::OutputBuffe": {
+      "symbol": "CgsResource::LiveUpdateIO::OutputBuffer::GetOutputQueue",
+      "x360_address": "0x826642D8",
+      "byte_match": true,
+      "evidence": "Read-locked getter asserting CgsLiveUpdateModuleIO.h:111, returns this+4; called by GameDataModule::Update 0x82674670."
+    },
+    "BrnPhys": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyQueue<BrnPhysics::ContactSpy::RaceCarContact,300>::GetBaseContact",
+      "x360_address": "0x82373BC0",
+      "byte_match": true,
+      "evidence": "Asserts BrnContactSpyQueue.h:157, element stride 96 from +16; called by RumbleManager::UpdateImpacts 0x82379370."
+    },
+    "BrnPhysics::ContactSpy::ContactSpyRunList<8>::G": {
+      "symbol": "BrnPhysics::ContactSpy::ContactSpyRunList<8>::GetRunDataWithEntityID",
+      "x360_address": "0x82373C38",
+      "byte_match": true,
+      "evidence": "Scan of 80-byte runs with GetRunData assert BrnContactSpyRunList.h:389; called by RumbleManager::UpdateImpacts 0x82379370."
+    },
+    "BrnGameState::GameStateModuleIO::FlybyDat": {
+      "symbol": "BrnGameState::GameStateModuleIO::FlybyData::GetFlybyRivalData",
+      "x360_address": "0x821F2A90",
+      "byte_match": true,
+      "evidence": "Asserts BrnGameStateSharedIO.h:1110 / 1111, stride 196 from +4; called by MainDirector::ProcessInputQueue 0x822372F8."
+    },
+    "BrnGameState::ScoringSystem::GetPlayerScoring": {
+      "symbol": "BrnGameState::ScoringSystem::GetPlayerScoringIndex",
+      "x360_address": "0x8231DE38",
+      "byte_match": true,
+      "evidence": "Asserts lNetworkPlayerID (BrnScoringSystem.h:2906) and scans the eight car records; DWARF :1085."
+    },
+    "BrnPhysics::Vehicle::ArticulatedJointCreateBu": {
+      "symbol": "BrnPhysics::Vehicle::ArticulatedJointCreateBuffer::GetCreateJointEvent",
+      "x360_address": "0x825C26F0",
+      "byte_match": true,
+      "evidence": "Asserts BrnPhysicalTrafficManagerIO.h:210 / 211, stride 192 from +16; called by ArticulatedJointPool::SendCreateRemoveJointEvents 0x826013C0."
+    },
+    "BrnPhysics::Vehicle::ArticulatedJointCreat": {
+      "symbol": "BrnPhysics::Vehicle::ArticulatedJointCreateBuffer::GetRemoveJointEvent",
+      "x360_address": "0x825C2860",
+      "byte_match": true,
+      "evidence": "Asserts BrnPhysicalTrafficManagerIO.h:221 / 222, stride 8 from +0x790; called by ArticulatedJointPool::SendCreateRemoveJointEvents 0x826013C0."
+    },
+    "BrnSound::Logic::Collision::R": {
+      "symbol": "BrnSound::Logic::Collision::RaceCarCache::GetRaceCar",
+      "x360_address": "0x82683068",
+      "byte_match": true,
+      "evidence": "Asserts BrnCollisionStateManager.h:144, stride 192; called by MapPositionToOrientation 0x8269F418."
+    },
+    "BrnSound::Logic::Collision::HingeStateC": {
+      "symbol": "BrnSound::Logic::Collision::HingeStateCache::Insert",
+      "x360_address": "0x826831A8",
+      "byte_match": true,
+      "evidence": "First free of 32 28-byte nodes takes the event; DWARF BrnCollisionStateManager.h:214; called by UpdateHingingBodyParts 0x826D44D0."
+    },
+    "BrnSound::Logic::Streaming::StreamingEffect:": {
+      "symbol": "BrnSound::Logic::Streaming::StreamingEffect::GetRequest",
+      "x360_address": "0x82683B40",
+      "byte_match": true,
+      "evidence": "Asserts lpState at BrnStreamingEffect.cpp:267 (DWARF :264) and IsAttached at BrnStreamingState.h:168."
+    },
+    "int>::GetCommand": {
+      "symbol": "CgsSound::Playback::CommandQueue<255,unsigned int>::GetCommand",
+      "x360_address": "0x826A78D0",
+      "byte_match": true,
+      "evidence": "Asserts lpuFirstCommmandOut at CgsCommandQueue.h:119 (DWARF :117); called by AemsFactory::DoUpdate 0x826C2358."
+    },
+    "short,65536>::Update": {
+      "symbol": "CgsSound::Utils::SelectionHistory<512,unsigned short,unsigned short,65536>::Update",
+      "x360_address": "0x826C6800",
+      "byte_match": true,
+      "evidence": "Asserts lSelection < KU_SIZE at CgsSoundUtils.h:756; called by GetRandomSampleID 0x82703838 / 0x82703A28."
+    },
+    "CgsSound::Playbac": {
+      "symbol": "CgsSound::Playback::GenericRwacFactory::Create",
+      "x360_address": "0x826C7AD0",
+      "byte_match": true,
+      "evidence": "Allocates \"GenericRwacFactory\" and calls its constructor 0x826C17A0; called by Module::Prepare 0x826E90C0."
+    },
+    "BrnSound::Logic::Collision::CollisionControl::CreateObjec": {
+      "symbol": "BrnSound::Logic::Collision::CollisionControl::CreateObject",
+      "x360_address": "0x826D34B0",
+      "byte_match": true,
+      "evidence": "Allocates 176 bytes with the CollisionControl type name and stores its vtables 0x820B26C8 / 0x820B2694."
+    },
+    "??$AddEvent@V?$Message@VGuiEventAudioTraxPlayOrder@BrnGui@@@Io@CgsSound@@@?$VariableEventQueue@$0CAAA@$0BA@@CgsModule@@": {
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnGui::GuiEventAudioTraxPlayOrder> >",
+      "x360_address": "0x826DF440",
+      "byte_match": true,
+      "evidence": "IDA kept a cut decorated name; ours is its full spelling, record size li r6,0x14."
+    },
+    "??$AddEvent@V?$Message@VGuiEventAudioEventIntros@BrnGui@@@Io@CgsSound@@@?$VariableEventQueue@$0CAAA@$0BA@@CgsModule@@QA": {
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnGui::GuiEventAudioEventIntros> >",
+      "x360_address": "0x826DF698",
+      "byte_match": true,
+      "evidence": "IDA kept a cut decorated name; ours is its full spelling, record size li r6,0x28."
+    },
+    "char,254,c": {
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion> >::operator[]",
+      "x360_address": "0x822AA4C0",
+      "byte_match": true,
+      "evidence": "PropSerialiserFrame::GetPropTransform 0x822BB920 reads its orientation array through this copy (0x822BB940) and its position array through 0x822AA348, the Vector3,254 copy."
+    },
+    "char,128,c": {
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion> >::operator[]",
+      "x360_address": "0x822AA928",
+      "byte_match": true,
+      "evidence": "PropSerialiserFrame::GetPartTransform 0x822BBA18 reads its orientation array through this copy (0x822BBA38) and its position array through 0x822AA7B0, the Vector3,128 copy."
+    },
+    "*>": {
+      "symbol": "AptValueSet<AptValue *>::AptValueSet<AptValue *>",
+      "x360_address": "0x82AE15F8",
+      "byte_match": true,
+      "evidence": "Every word is equal outside relocated operands. Constructor of the listener set (+0x10): called at 0x82AFF674 with r3 = this + 0x10."
+    },
+    "AptValue>": {
+      "symbol": "AptValuePtrStack<AptValue>::AptValuePtrStack<AptValue>",
+      "x360_address": "0x82AE1548",
+      "byte_match": true,
+      "evidence": "Every word is equal outside relocated operands. Called at the aligned site of AptIntervalTimer::AptIntervalTimer (0x82AE2580)."
+    },
+    "AptSingleLis": {
+      "symbol": "CommonSense::SingleList::SingleList<AptSharedPtr<AptLinkerThingy>,AptSingleListPolicy>::PushFront",
+      "x360_address": "0x82AF4F88",
+      "byte_match": true,
+      "evidence": "All 152 bytes are equal once relocated operands are masked. Body-equal callers in this checkout branch here: 0x82B06660, 0x82B06660, 0x82B06660."
+    },
+    "AptSingleL": {
+      "symbol": "CommonSense::SingleList::SingleList<AptSharedPtr<AptLinkerThingy>,AptSingleListPolicy>::Node::`scalar deleting destructor'",
+      "x360_address": "0x82AF5020",
+      "byte_match": true,
+      "evidence": "All 148 bytes are equal once relocated operands are masked. Body-equal callers in this checkout branch here: 0x82AF50B8."
+    },
+    "??$Copy@PBV?$AptSharedPtr@UAptFile@@@@UDbgIterator@?$BasicString@U?$StringAsVectorEncoding@V?$AptSharedPtr@UAptFile@@@@": {
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile>>,StringAsVectorPolicy>::Copy",
+      "x360_address": "0x82AFD7E0",
+      "byte_match": true,
+      "evidence": "All 108 bytes are equal once relocated operands are masked. No body-equal caller was found, so the name rests on the body alone."
+    },
+    "StringAsVec": {
+      "symbol": "AptFileSavedInputStateVector::~AptFileSavedInputStateVector",
+      "x360_address": "0x82AF83F8",
+      "byte_match": true,
+      "evidence": "Every word is equal outside relocated operands. Destructor of the saved-input vector."
+    },
+    "??$Mult@N@fpu@math@rw@@YA?AV?$Matrix44Template@N@012@ABV3012@0@Z": {
+      "symbol": "rw::math::fpu::Mult<double>",
+      "x360_address": "0x82405690",
+      "byte_match": true,
+      "evidence": "Built on the DWARF overload Mult(Vector4, Matrix44)<double> at 0x823FF708, which it calls once per row."
+    },
+    "BrnSound::Vehicles::Engines::Physic": {
+      "symbol": "BrnSound::Vehicles::Engines::PhysicsControl::GetRandomEngineDataSet",
+      "x360_address": "0x82684510",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut to \"Physic\". DWARF declares PhysicsControl::GetRandomEngineDataSet (cpp:1093, const); 0x826CC274 calls it where our source does."
+    },
+    "BrnSound::Vehicles::Engines::PhysicsC": {
+      "symbol": "BrnSound::Vehicles::Engines::PhysicsControl::EngRevDataSet::GetEntry",
+      "x360_address": "0x826C8708",
+      "name_evidence": true,
+      "evidence": "ARTIST's exported name is cut to \"PhysicsC\". DWARF h:222 declares PhysicsControl::EngRevDataSet::GetEntry; 0x826CC2A4 calls it where our source does."
+    },
+    "rw::audio::core::Delay::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::Delay::`scalar deleting destructor'",
+      "x360_address": "0x82B9DDE8",
+      "byte_match": true,
+      "evidence": "The scalar deleting destructor of rw::audio::core::Delay: it calls the destructor and frees on bit 0."
+    },
     "*,25>::Insert": {
       "symbol": "CgsContainers::HashTable<unsigned int,renderengine::TextureState *,25>::Insert",
       "x360_address": "0x82856448",
@@ -8845,11 +9049,11 @@
       "evidence": "The definition's ARTIST annotation is at src/GameSource/GameState/FlybyManager/BrnGameStateFlybyManager.cpp:109. The existing native body compares exact across the full 48-byte ARTIST extent."
     },
     "rw::audio::core::DelayFilter::DelayFilter": {
-      "symbol": "rw::audio::core::DelayFilter::DelayFilter_ctor",
+      "symbol": "rw::audio::core::DelayFilter::DelayFilter",
       "file": "vendor/renderware/src/rw/audio/core/DelayFilter.cpp",
       "x360_address": "0x82B67D10",
       "byte_match": true,
-      "evidence": "The definition's ARTIST annotation is at vendor/renderware/src/rw/audio/core/DelayFilter.cpp:33. The existing native body compares exact across the full 44-byte ARTIST extent."
+      "evidence": "The constructor of rw::audio::core::DelayFilter; our source now defines the real constructor, 0x82B67D10, exact."
     },
     "AptCIH::PreDestroy": {
       "symbol": "AptCIH_PreDestroyHook",
@@ -25436,10 +25640,10 @@
       "file": "vendor/renderware/src/rw/audio/core/plugins/SndPlayer1.cpp"
     },
     "Strin": {
-      "symbol": "AptLinker::PendingFileVector::~PendingFileVector",
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile> >,StringAsVectorPolicy>::~BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile> >,StringAsVectorPolicy>",
       "x360_address": "0x82AFFB08",
       "byte_match": true,
-      "evidence": "ARTIST's name for 0x82AFFB08 is truncated to `Strin`. Its callers are AptLinker::`scalar deleting destructor' 0x82B00D50 (`addi r3,r31,4 ; bl 0x82AFFB08`, destroying the member at +4 before the deleting-destructor's pool Deallocate of 0x18 bytes) and AptLinker::Update 0x82B0CC68. Our AptLinker::PendingFileVector::~PendingFileVector (src/SDKs/EATech/Apt/BB_runtime.Apt.cpp) is byte-identical (156 B, 2 calls checked, no wrong calls) and our AptLinker's destructor chain calls it at the same member offset.",
+      "evidence": "The destructor of the linker's pending file vector, whose type is EA::String::BasicString over StringAsVectorEncoding (PS3 names the policy and the encoding). The BB_runtime.Apt.cpp body equals ARTIST's 156 bytes at 0x82AFFB08.",
       "file": "SDKs/EATech/Apt/BB_runtime.Apt.cpp"
     },
     "BrnPhysics::Vehicle::ShuntEffect::IsActive": {
@@ -31060,6 +31264,783 @@
     }
   },
   "identified_functions": {
+    "0x82B12B70": {
+      "exported_name": "sub_82B12B70",
+      "symbol": "NetConnX360CloseWorker",
+      "size": 152,
+      "tu": "vendor/dirtysdk/src/x360/netconn_friends_x360.cpp",
+      "evidence": "Our object compiles the same 152 bytes; thread procedure NetConnStartup takes at 0x82B12E34. Xbox-only (tree name)."
+    },
+    "0x82B1ECB8": {
+      "exported_name": "sub_82B1ECB8",
+      "symbol": "_GameManagerLobbyEventCallback",
+      "size": 412,
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "evidence": "DWARF lobbygamemanager.c:912; exact GameManagerCreate takes its address at 0x82B1F744."
+    },
+    "0x82B20E40": {
+      "exported_name": "sub_82B20E40",
+      "symbol": "_LobbyLoginAcctCallback",
+      "size": 340,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DWARF lobbylogin.c:1549; exact _LobbyLoginCreateAccount takes its address at 0x82B214CC."
+    },
+    "0x82B21A08": {
+      "exported_name": "sub_82B21A08",
+      "symbol": "_LobbyLoginDoLogin",
+      "size": 360,
+      "tu": "vendor/dirtysdk/src/x360/lobbylogin.c",
+      "evidence": "DWARF lobbylogin.c:1404; three exact functions call it (0x82B21108, 0x82B21C08, 0x82B21EDC)."
+    },
+    "0x82B27C00": {
+      "exported_name": "sub_82B27C00",
+      "symbol": "HLBApiDebugPrintf",
+      "size": 152,
+      "tu": "vendor/dirtysdk/src/x360/hlbudapi.c",
+      "evidence": "Four exact functions of hlbudapi.c call it (0x82B27E24, 0x82B27E7C, 0x82B2803C, 0x82B28170). Tree name; PS3's sibling is _HLBPrintfCode."
+    },
+    "0x82B356A0": {
+      "exported_name": "sub_82B356A0",
+      "symbol": "_GenerateRandom",
+      "size": 180,
+      "tu": "vendor/dirtysdk/src/x360/protossl_random_x360.cpp",
+      "evidence": "DWARF protossl.c:461; NetTick, CryptArc4Init, CryptArc4Apply; called by _ResetState, the client key update and ProtoSSLUpdate."
+    },
+    "0x82B3CE78": {
+      "exported_name": null,
+      "symbol": "_CommSRPProcessInitRequest",
+      "size": 188,
+      "tu": "vendor/dirtysdk/src/x360/commsrp_native_x360.cpp",
+      "evidence": "DWARF commsrp.c:430; sends control 0x10 / 0x11 for states 1 and 2 after 1000 ticks, first call of _CommSRPEvent0."
+    },
+    "0x82B3D048": {
+      "exported_name": "sub_82B3D048",
+      "symbol": "_CommSRPProcessData",
+      "size": 448,
+      "tu": "vendor/dirtysdk/src/x360/commsrp_native_x360.cpp",
+      "evidence": "DWARF commsrp.c:633; called by _CommSRPProcessRecvQueue at 0x82B3D324."
+    },
+    "0x82B3D208": {
+      "exported_name": "sub_82B3D208",
+      "symbol": "_CommSRPProcessRecvQueue",
+      "size": 404,
+      "tu": "vendor/dirtysdk/src/x360/commsrp_native_x360.cpp",
+      "evidence": "DWARF commsrp.c:764; SocketRecvfrom loop, second call of _CommSRPEvent0."
+    },
+    "0x82B3D3A0": {
+      "exported_name": "sub_82B3D3A0",
+      "symbol": "_CommSRPEvent0",
+      "size": 308,
+      "tu": "vendor/dirtysdk/src/x360/commsrp_native_x360.cpp",
+      "evidence": "DWARF commsrp.c:941; exact CommSRPSocketCallback calls it at 0x82B3D508."
+    },
+    "0x82B543F0": {
+      "exported_name": "sub_82B543F0",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageClear@RealmcCore@@@Z",
+      "size": 112,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x44 (0x821486FC) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54460": {
+      "exported_name": "sub_82B54460",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageShowAutosaveIcon@2@@Z",
+      "size": 116,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x40 (0x821486F8) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B544D8": {
+      "exported_name": "sub_82B544D8",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageBootupDone@2@@Z",
+      "size": 116,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x3C (0x821486F4) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54550": {
+      "exported_name": "sub_82B54550",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageLoadDone@2@@Z",
+      "size": 128,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x30 (0x821486E8) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B545D0": {
+      "exported_name": "sub_82B545D0",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAUMessageFindEntriesDonePayload@2@@Z",
+      "size": 120,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x28 (0x821486E0) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54648": {
+      "exported_name": "sub_82B54648",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAUMessageFoundEntryPayload@2@@Z",
+      "size": 116,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x24 (0x821486DC) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B546C0": {
+      "exported_name": "sub_82B546C0",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAUMessageCallback3CPayload@2@@Z",
+      "size": 124,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x20 (0x821486D8) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54740": {
+      "exported_name": "sub_82B54740",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageSetActiveCardDone@2@@Z",
+      "size": 120,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x4 (0x821486BC) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54860": {
+      "exported_name": null,
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageSetAutosaveDone@2@@Z",
+      "size": 124,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x18 (0x821486D0) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B548E0": {
+      "exported_name": "sub_82B548E0",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAUMessageClearEntriesPayload@2@@Z",
+      "size": 112,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x14 (0x821486CC) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54B60": {
+      "exported_name": "sub_82B54B60",
+      "symbol": "?ProcessMessage@GameCallbackProcessor@RealmcIface@@UAAXPAVMessageSaveDone@2@@Z",
+      "size": 124,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot +0x34 (0x821486EC) of the GameCallbackProcessor vtable at 0x821486B8; our vtable has this overload there, and the interface slot it calls agrees."
+    },
+    "0x82B54D80": {
+      "exported_name": null,
+      "symbol": "?ProcessMessage@XenonMessageFilter@RealmcIface@@UAAXPAVMessageClear@RealmcCore@@@Z",
+      "size": 436,
+      "tu": "src/SDKs/Realmc/RealmcIfaceXenonMessageFilter.cpp",
+      "evidence": "Slot +0x44 (0x8214876C) of the XenonMessageFilter vtable at 0x82148728, just before the MessageTrc handler; our vtable has this overload there."
+    },
+    "0x82B7D1D8": {
+      "exported_name": null,
+      "symbol": "Snd::CSign24bIntDecS16::`scalar deleting destructor'",
+      "size": 80,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "evidence": "Our object compiles the same 80 bytes; vtable slot 0x8215657C, last of the vtable whose Decode is CSign24bIntDecS16::Decode."
+    },
+    "0x82B80B50": {
+      "exported_name": null,
+      "symbol": "Snd::CMpegLayer3Base::`scalar deleting destructor'",
+      "size": 76,
+      "tu": "src/SDKs/EATech/include/snd/BB_runtime.rwaudiocore_9.cpp",
+      "evidence": "Our object compiles the same 76 bytes and the call to ~CMpegLayer3Base verifies; slot 0 of the vtable that destructor installs (0x821565BC)."
+    },
+    "0x821FB0C8": {
+      "exported_name": "sub_821FB0C8",
+      "symbol": "BrnDirector::Camera::BehaviourRoadRunner::SetParameters",
+      "size": 100,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x82007788, next to BrnDirector::Camera::BehaviourIceAnim::SetupTweaker and BrnDirector::Camera::BehaviourRoadRunner::GetName. Strings: \"..\\..\\..\\GameSource\\Director/Camera/Behaviours/BrnBehaviourRoadRunner.cpp\" | \"lpParameters->GetType() == eBehaviourRoadRunner\". Between BrnDirector::Camera::TrafficLaneTruck::PickSplitToTakeBackwards 0x821FAF90 and BrnDirector::Camera::BehaviourRoadRunner::GetName 0x821FB130. Our 100 bytes match."
+    },
+    "0x821FB420": {
+      "exported_name": "sub_821FB420",
+      "symbol": "BrnDirector::Camera::BehaviourRotateAboutVehicle::SetParameters",
+      "size": 100,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x8200A660, next to BrnDirector::Camera::BehaviourIceAnim::SetupTweaker and BrnDirector::Camera::BehaviourRotateAboutVehicle::GetName. Strings: \"..\\..\\..\\GameSource\\Director/Camera/Behaviours/BrnBehaviourRotateAboutVehicle.cpp\" | \"lpParameters->GetType() == eBehaviourRotateAboutVehicle\". Between BrnDirector::Camera::BehaviourRotateAboutVehicle::GetParameters 0x821FB418 and BrnDirector::Camera::BehaviourRotateAboutVehicle::GetName 0x821FB488. Our 100 bytes match."
+    },
+    "0x821FB598": {
+      "exported_name": "sub_821FB598",
+      "symbol": "BrnDirector::Camera::BehaviourSpirallingDeathcam::SetParameters",
+      "size": 100,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x8200A688, next to BrnDirector::Camera::BehaviourIceAnim::SetupTweaker and BrnDirector::Camera::BehaviourSpirallingDeathcam::GetName. Strings: \"..\\..\\..\\GameSource\\Director/Camera/Behaviours/BrnBehaviourSpirallingDeathCam.cpp\" | \"lpParameters->GetType() == eBehaviourSpirallingDeathcam\". Between BrnDirector::Camera::BehaviourSpirallingDeathcam::GetParameters 0x821FB590 and BrnDirector::Camera::BehaviourSpirallingDeathcam::GetName 0x821FB600. Our 100 bytes match."
+    },
+    "0x82219030": {
+      "exported_name": "sub_82219030",
+      "symbol": "BrnTraffic::Section::CalcTransformAtParameter",
+      "size": 244,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "evidence": "BrnDirector::Camera::TrafficLaneTruck::MoveAlongTrafficLaneForwards calls it at 0x8222AF78, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\sharedclasses\\traffic\\BrnTrafficSection.h\" | \"lpaGlobalRungs != NULL\". Between CgsGraphics::Camera::operator= 0x82218ED0 and BrnDirector::WorldMap::GetTrafficData 0x82219128."
+    },
+    "0x8222E140": {
+      "exported_name": "sub_8222E140",
+      "symbol": "BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourRoadRunner>::Release",
+      "size": 88,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "BrnDirector::ArbStateRoaming::Update calls it at 0x822648C8. Between BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourLooseAttachment>::Relea 0x8222E0E8 and CgsContainers::ObjectPool<BrnDirector::ICEMoviePlaylist::DebugMenuRemoveData,20,int>::Find 0x8222E198. Our 88 bytes match."
+    },
+    "0x8223EA08": {
+      "exported_name": "sub_8223EA08",
+      "symbol": "BrnDirector::Camera::CameraReference::Setup",
+      "size": 116,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "BrnDirector::Camera::BehaviourInterpolate::Setup calls it at 0x8224EF50. Strings: \"..\\..\\..\\GameSource\\Director/Camera/BrnCameraReference.cpp\" | \"meType == E_TYPE_INVALID\". Between BrnDirector::Camera::CameraReference::Setup 0x8223E990 and BrnDirector::Camera::CameraReference::GetCamera 0x8223EA80. Our 116 bytes match."
+    },
+    "0x8224EEE0": {
+      "exported_name": "sub_8224EEE0",
+      "symbol": "BrnDirector::Camera::BehaviourInterpolate::Setup",
+      "size": 144,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "BrnDirector::DestructionPathTakedownPlayer::Prepare calls it at 0x8226CCE8, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Director/Camera/Behaviours/BrnBehaviourInterpolate.h\". Between BrnDirector::Camera::BehaviourInterpolate::Setup 0x8224EE58 and BrnDirector::DirectorIO::OutputBuffer::SetCameraOutput 0x8224EF70. Our 144 bytes match."
+    },
+    "0x82276F88": {
+      "exported_name": "sub_82276F88",
+      "symbol": "CgsGraphics::ImRendererBase::SetTexture",
+      "size": 112,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "evidence": "BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray calls it at 0x8228B16C, where our code calls that symbol. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Graphics/ImmediateMode/CgsImRenderer.h\" | \"mgpActiveRenderer == this\". Between CgsGraphics::ImRendererBase::SetTexture 0x82276EE8 and BrnParticle::ParticleDescription::HashString 0x82276FF8. Our 112 bytes match."
+    },
+    "0x822B4B88": {
+      "exported_name": "sub_822B4B88",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PreScene::GetPlayerVehicleControls",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::RaceCarEntityModule::PreSceneUpdate calls it at 0x8230E264, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::InputBuffer_PreScene::GetCameraInput 0x822B4AE0 and BrnWorld::RaceCarEntityModuleIO::InputBuffer_PreScene::GetGameActionQueue 0x822B4C30. Our 164 bytes match."
+    },
+    "0x822B4E28": {
+      "exported_name": "sub_822B4E28",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::InputBuffer_PreScene::GetAudioCarLoadedDataQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::RaceCarAudioStreamer::Update calls it at 0x822ECC20. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::InputBuffer_PreScene::GetActivePaybackAggressor 0x822B4D80 and BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetVehicleInputInterface 0x822B4ED0. Our 164 bytes match."
+    },
+    "0x822BD088": {
+      "exported_name": "sub_822BD088",
+      "symbol": "BrnWorld::TriggerEntityModuleIO::OutputBuffer_PostScene::GetSceneFineQueryQueue",
+      "size": 164,
+      "tu": "",
+      "evidence": "BrnWorld::TriggerEntityModule::ProcessTriggerQueryEvents calls it at 0x82306D44. Strings: \"Not locked for writing\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\triggerentitymodule\\BrnTrig\". Between BrnWorld::TriggerEntityModuleIO::InputBuffer_PostScene::GetQueryInputInterface 0x822BCFE0 and BrnWorld::TriggerEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue 0x822BD130. Our 164 bytes match."
+    },
+    "0x822CDA28": {
+      "exported_name": "sub_822CDA28",
+      "symbol": "BrnWorld::PropZoneManager::GetProp",
+      "size": 360,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::PropEntityModule::ProcessPotentialContactWithProp calls it at 0x822DB058, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropZoneManager.h\" | \"!lEntityId.IsPart()\" | \"mEntityId.GetOwner() == E_ENTITYTYPE_PROP\". Between BrnReplays::PropSerialiserFrame::WasPropPreviouslyHit 0x822CD920 and BrnWorld::PropZoneManager::GetPart 0x822CDB90. Our 360 bytes match."
+    },
+    "0x822CDB90": {
+      "exported_name": "sub_822CDB90",
+      "symbol": "BrnWorld::PropZoneManager::GetPart",
+      "size": 320,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::PropEntityModule::ProcessPotentialContactWithPart calls it at 0x822EEDC8, where our code calls that symbol. Strings: \"mEntityId.GetOwner() == E_ENTITYTYPE_PROP\" | \"..\\..\\..\\SharedClasses\\Physics/Props/BrnPropEntityID.h\" | \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropZoneManager.h\". Between BrnWorld::PropZoneManager::GetProp 0x822CDA28 and BrnWorld::PropZoneManager::RecordHitProp 0x822CDCD0. Our 320 bytes match."
+    },
+    "0x822CDCD0": {
+      "exported_name": "sub_822CDCD0",
+      "symbol": "BrnWorld::PropZoneManager::RecordHitProp",
+      "size": 120,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::PropEntityModule::ProcessContacts calls it at 0x822FAD5C, where our code calls that symbol. Strings: \"..\\..\\..\\SharedClasses\\Physics/Props/BrnPropEntityID.h\" | \"mEntityId.GetOwner() == E_ENTITYTYPE_PROP\". Between BrnWorld::PropZoneManager::GetPart 0x822CDB90 and BrnWorld::PropZoneManager::HasPropBeenHit 0x822CDD48. Our 120 bytes match."
+    },
+    "0x822CDD48": {
+      "exported_name": "sub_822CDD48",
+      "symbol": "BrnWorld::PropZoneManager::HasPropBeenHit",
+      "size": 152,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnWorld::PropEntityModule::ProcessContacts calls it at 0x822FAD40, where our code calls that symbol. Strings: \"..\\..\\..\\SharedClasses\\Physics/Props/BrnPropEntityID.h\" | \"mEntityId.GetOwner() == E_ENTITYTYPE_PROP\". Between BrnWorld::PropZoneManager::RecordHitProp 0x822CDCD0 and BrnWorld::PropZoneManager::SendTrafficLightRestoreEvents 0x822CDDE0. Our 152 bytes match."
+    },
+    "0x823104E8": {
+      "exported_name": "sub_823104E8",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetCurrentInAirRotations",
+      "size": 132,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "BrnGameState::StuntModeScoring::UpdateAirStunts calls it at 0x8232C97C. Strings: \"..\\..\\..\\GameSource\\World/EntityModules/RaceCarEntityModule/SharedIO/BrnRaceCarEntityModul\" | \"leActiveRaceCarIndex >= E_ACTIVE_RACE_CAR_INDEX_0\". Between BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::GetPlayerLinearVelo 0x82310440 and BrnWorld::RaceCarEntityModuleIO::RCEntityGlobalRaceCarOutputInterface::GetGlobalRaceCarInd 0x82310570. Our 132 bytes match."
+    },
+    "0x82336738": {
+      "exported_name": "sub_82336738",
+      "symbol": "BrnStreetData::ChallengeHighScoreEntry::Construct",
+      "size": 172,
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp",
+      "evidence": "BrnGameState::BurnoutSkillzManager::ProcessNewRoadScore calls it at 0x82345580, where our code calls that symbol. Strings: \"LCL_PLAY_NM\" | \"leEnumIndex <= E_SCORE_TYPE_COUNT\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\sharedclasses\\streetdata\\BrnChallengeData.h\". Between BrnGameState::StreetManager::FillInRoadRulesQuery 0x823365A8 and BrnStreetData::ChallengeHighScoreEntry::UpdateEntry 0x823367E8. Our 172 bytes match."
+    },
+    "0x823633A0": {
+      "exported_name": "sub_823633A0",
+      "symbol": "BrnGameState::ScoringSystem::GetCarData",
+      "size": 176,
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp",
+      "evidence": "BrnGameState::OnlineFlybyManager::CalculateTeamRating calls it at 0x8236476C, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\gamestate\\modemanager\\Scoring/BrnScoringSystem.\" | \"lNetworkPlayerID != CgsNetwork::K_INVALID_PLAYER_ID\". Between BrnGameState::GameStateModuleIO::PreWorldInputBuffer::GetControllerInput 0x823632F8 and BrnGameState::ScoringSystem::GetPlayerScoringIndex 0x82363450. Our 176 bytes match."
+    },
+    "0x8237B610": {
+      "exported_name": "sub_8237B610",
+      "symbol": "BrnProgression::ProgressionManager::GetProgressionRankNormalised",
+      "size": 160,
+      "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp",
+      "evidence": "BrnGameState::ModeManager::SetupOpponentData calls it at 0x82329654, where our code calls that symbol. Between BrnProgression::ProgressionManager::GetProgressionRankForGameMode 0x8237B4E8 and BrnProgression::ProgressionManager::GetStuntRunScoreTarget 0x8237B6B0. Our 160 bytes match."
+    },
+    "0x823A89B8": {
+      "exported_name": "sub_823A89B8",
+      "symbol": "BrnMassive::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnGameUnity.cpp",
+      "evidence": "BrnMassive::System360HWMassive::Release calls it at 0x823AB508, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\x360\\BrnSystemHWX360Massive.h\" | \"leEnumIndex <= System360HWMassive::E_RELEASESTAGE_DONE\". Between BrnMassive::operator++ 0x823A8958 and BrnHW::operator++ 0x823A8A18. Our 92 bytes match."
+    },
+    "0x823F3758": {
+      "exported_name": "sub_823F3758",
+      "symbol": "BrnEffects::VignetteData::SetToBlend",
+      "size": 760,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "BrnGraphics::EvalEffectData<BrnEffects::VignetteData> calls it at 0x823F9F6C. Between BrnEffects::VignetteData::SetToBlend 0x823F35B8 and BrnEffects::BlurData::SetToBlend 0x823F3A50. Our 760 bytes match."
+    },
+    "0x823F3C30": {
+      "exported_name": "sub_823F3C30",
+      "symbol": "BrnEffects::BlurData::SetToBlend",
+      "size": 868,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "evidence": "BrnGraphics::EvalEffectData<BrnEffects::BlurData> calls it at 0x823FA540. Between BrnEffects::BlurData::SetToBlend 0x823F3A50 and BrnResource::GameDataIO::AllocatorList::GetRWGeneralResourceAllocator 0x823F3F98. Our 868 bytes match."
+    },
+    "0x823F9170": {
+      "exported_name": "sub_823F9170",
+      "symbol": "rw::graphics::postfx::Target::Resolve",
+      "size": 224,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "evidence": "BrnRendererModule::EndRenderEnvironmentMapFace calls it at 0x823FC668, where our code calls that symbol. Between rw::graphics::postfx::Target::Resolve 0x823F9118 and rw::graphics::postfx::RenderTarget::Begin 0x823F9250. Our 224 bytes match."
+    },
+    "0x823FABF0": {
+      "exported_name": "sub_823FABF0",
+      "symbol": "CgsGraphics::ImRendererBase::SetState",
+      "size": 100,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "evidence": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::Han calls it at 0x827E1A24, where our code calls that symbol. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Graphics/ImmediateMode/CgsImRenderer.h\" | \"mgpActiveRenderer == this\". Between ??$Determinant@N@fpu@math@rw@@YANABV?$Matrix44Template@N@012@@Z 0x823FAAE8 and BrnResource::LinearResourceAllocator::GetCapacity 0x823FAC58. Our 100 bytes match."
+    },
+    "0x82416750": {
+      "exported_name": "sub_82416750",
+      "symbol": "BrnGui::GuiCursor::SetDelta",
+      "size": 356,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "evidence": "BrnGui::OnlineSelectRoute::HandleControllerAxis calls it at 0x8248666C, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Gui/Flow/Screen/Components/BrnCursor.cpp\" | \"Invalid x delta send to GuiCursor::SetDelta\" | \"Invalid y delta send to GuiCursor::SetDelta\". Between BrnGui::GuiCursor::Construct 0x82416690 and BrnGui::GuiCursor::FindClosestSnapIndex 0x824168B8. Our 356 bytes match."
+    },
+    "0x8242DAE8": {
+      "exported_name": "sub_8242DAE8",
+      "symbol": "BrnGui::FlaptRoadSignIconComponent::DisplayRoad",
+      "size": 228,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "evidence": "BrnGui::FlaptRoadSignIconComponent::DisplayRoadFromCgsID calls it at 0x8242DC70, where our code calls that symbol. Strings: \"Unable to find a valid icon name\" | \"..\\..\\..\\GameSource\\Gui/Flow/Shared/FlaptComponents/BrnGuiFlaptRoadSignIconComponent.cpp\" | \"%s%s\". Between BrnGui::ChallengeListComponent::GetFilteredChallenge 0x8242DA38 and BrnGui::FlaptRoadSignIconComponent::DisplayRoadFromCgsID 0x8242DBD0. Our 228 bytes match."
+    },
+    "0x82430888": {
+      "exported_name": "sub_82430888",
+      "symbol": "BrnGui::RivalMapPanel::SetRivalData",
+      "size": 1252,
+      "tu": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+      "evidence": "BrnGui::CrashNavPanel::SetRivalPanelData calls it at 0x8243AB4C, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Gui/Flow/Screen/Components/BrnRivalMapPanel.cpp\" | \"E_RIVAL_TYPE_ONLINE_RIVAL == meCurrentRivalType\" | \"kCGSID_NULL != lRivalCarId\". Between BrnGui::RivalMapPanel::SetRivalData 0x82430430 and BrnGui::EventPanel::SetEventData 0x82430D70. Our 1252 bytes match."
+    },
+    "0x8244B450": {
+      "exported_name": "sub_8244B450",
+      "symbol": "BrnGui::BoostBarRenderer::ForceSetBoostBarColours",
+      "size": 144,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "evidence": "BrnGui::GuiCustRendererDebugComponent::SetBoostColourDangerCallback calls it at 0x824FC9A0, where our code calls that symbol. Between BrnGui::BoostBarRenderer::CalculateBoostShardAlpha 0x8244B3B0 and BrnGui::InGameMessageRenderer::ClearAllMessages 0x8244B4E0. Our 144 bytes match."
+    },
+    "0x8246C560": {
+      "exported_name": "sub_8246C560",
+      "symbol": "BrnFlapt::MovieClipInstance::GetNthChild",
+      "size": 172,
+      "tu": "src/GameSource/Unity/BrnGuiFlaptUnity.cpp",
+      "evidence": "BrnFlapt::FlaptFileInstance::FindComponent calls it at 0x8246EBE4, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Gui/Flapt/BrnFlaptMovieClipInstance.cpp\" | \"mpMovieClip\" | \"mpaChildInstances\". Between BrnFlapt::MovieClipInstance::GetNthChild 0x8246C450 and BrnFlapt::MovieClipInstance::GetTriggerParameters 0x8246C610. Our 172 bytes match."
+    },
+    "0x824ECF10": {
+      "exported_name": "sub_824ECF10",
+      "symbol": "BrnGui::HudMessageAnalyzer::GetOnlineName",
+      "size": 172,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "evidence": "BrnGui::HudMessageAnalyzer::HandleRemotePlayerDisconnect calls it at 0x8251ECCC, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Gui/BrnGuiHudMessageAnalyzer.h\" | \"lPlayerID != CgsNetwork::K_INVALID_PLAYER_ID\" | \"mpGuiCache\". Between BrnGui::HudMessageAnalyzer::GetOnlineName 0x824ECE10 and BrnGui::PFXHookNodeBlender::IsActive 0x824ECFC0. Our 172 bytes match."
+    },
+    "0x824F75E0": {
+      "exported_name": "sub_824F75E0",
+      "symbol": "CgsGui::ModelIO::OutputBuffer::GetLoadNotifications",
+      "size": 168,
+      "tu": "",
+      "evidence": "BrnGui::GuiModule::Update calls it at 0x82529034, where our code calls that symbol. Strings: \"Not locked for writing\\n\" | \"..\\..\\..\\GameShared\\GameClasses\\Gui/Model/CgsModelModuleIO.h\". Between CgsGui::ModelIO::OutputBuffer::GetLoadNotifications 0x824F7538 and BrnGameState::GameStateModuleIO::SetUpAllEventStartsInterface::GetEventStart 0x824F7688. Our 168 bytes match."
+    },
+    "0x824FB9A8": {
+      "exported_name": "sub_824FB9A8",
+      "symbol": "BrnGui::GuiAudioTriggerEvent::Construct",
+      "size": 584,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "evidence": "BrnGui::GuiModule::FlaptSoundTriggerCallback calls it at 0x825113D0, where our code calls that symbol. Strings: \"..\\..\\..\\GameSource\\Gui/Events/BrnGuiAudioEvent.cpp\" | \"lpActionName\" | \"\\nGUI AUDIO TRIGGERS: \". Between BrnGui::PFXHookNodeBlender::Update 0x824FB598 and CgsResource::ResourcePtr<CgsResource::VideoDataResource>::operator-> 0x824FBBF0. Our 584 bytes match."
+    },
+    "0x8250BA98": {
+      "exported_name": "sub_8250BA98",
+      "symbol": "BrnGui::GuiEventRoadRuleUpcomingRoads::Construct",
+      "size": 328,
+      "tu": "src/GameSource/Gui/Events/BrnGuiEventRoadRuleUpcomingRoads.cpp",
+      "evidence": "BrnGame::BrnGameModule::TranslateGameActionsToGuiEvents calls it at 0x823EC708. Strings: \"..\\..\\..\\GameSource\\Gui/BrnGuiEventTypeDefs.cpp\" | \"lpGamePlayAction\". Between BrnGui::GuiEventRoadRuleUpdateTargetScores::Construct 0x8250BA40 and BrnResource::GameDataIO::RequestInterface<32768>::GetFreeburnChallengeList 0x8250BBE0. Our 328 bytes match."
+    },
+    "0x8251F7E8": {
+      "exported_name": "sub_8251F7E8",
+      "symbol": "BrnGui::HudMessageAnalyzer::HandleStuntsComplete",
+      "size": 200,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "evidence": "BrnGui::HudMessageAnalyzer::Update calls it at 0x825266A0. Strings: \"..\\..\\..\\GameSource\\Gui/BrnGuiHudMessageAnalyzer.cpp\" | \"lpStuntAllCompleteEvent\" | \"lpStuntAllCompleteEvent->meStuntElementType < E_STUNTTYPE_COUNT\". Between BrnGui::HudMessageAnalyzer::HandleStuntsComplete 0x8251F6E8 and BrnGui::HudMessageAnalyzer::HandleTrophyCarUnlocked 0x8251F8B0. Our 200 bytes match."
+    },
+    "0x825BADE0": {
+      "exported_name": null,
+      "symbol": "BrnPhysics::Props::PropDebugComponent::RenderWorld",
+      "size": 268,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "Vtable slot in the table at 0x820CDF64, next to CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destr and CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destr. Between BrnPhysics::Props::PropDebugComponent::GetName 0x825BADD0 and BrnPhysics::Props::PropDebugComponent::OnChangeGravityScale 0x825BAEF0. Our 268 bytes match."
+    },
+    "0x825D5450": {
+      "exported_name": null,
+      "symbol": "BrnPhysics::Vehicle::VehiclePhysics::ClearCrashing",
+      "size": 176,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "Vtable slot in the table at 0x820D0C6C, next to BrnDirector::ArbStateCrashNav::GetName and BrnPhysics::Vehicle::VehiclePhysics::GetSteeringAngle. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../Physics/VehicleManager/VehiclePhysics/\" | \"IsCrashing()\". Between BrnPhysics::Vehicle::VehiclePhysics::GetSurfaceRoughness 0x825D5328 and BrnPhysics::Vehicle::Wheel::TireAttribs::PrepareDefaultFrontTire 0x825D5500. Our 176 bytes match."
+    },
+    "0x825DA4A8": {
+      "exported_name": "sub_825DA4A8",
+      "symbol": "BrnPhysics::Vehicle::DebugComponent::Update",
+      "size": 512,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "Vtable slot in the table at 0x820CF988, next to CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destr and BrnGui::InGameMessageRenderer::RenderComponent. Between BrnPhysics::Vehicle::DebugComponent::RenderTireFrictions 0x825D9BE8 and BrnPhysics::Vehicle::DebugComponent::DrawSuspensionForces 0x825DA6A8. Our 512 bytes match."
+    },
+    "0x825E73D0": {
+      "exported_name": "sub_825E73D0",
+      "symbol": "BrnPhysics::PhysicsModuleIO::PotentialContactInterface::AddEvent",
+      "size": 176,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "BrnPhysics::Vehicle::VehicleManager::AddContactResultsToQueue calls it at 0x825EB68C. Strings: \"..\\..\\..\\GameSource\\Physics/BrnPhysicsModuleIO.h\" | \"luQueueID < (uint32_t)E_NUM_CUSTOM_QUEUE_TYPES\" | \"PHYSICS WARNING: Run out of space in contact queue \". Between BrnPhysics::PhysicsModuleIO::PotentialContactInterface::AddEvent 0x825E72F0 and BrnPhysics::Deformation::TagPoint::Construct 0x825E7480. Our 176 bytes match."
+    },
+    "0x825E8308": {
+      "exported_name": "sub_825E8308",
+      "symbol": "BrnPhysics::Deformation::DetachedWheelManager::GetWheel",
+      "size": 792,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "BrnPhysics::Deformation::DeformableObject::OutputWheelData calls it at 0x82608F74, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gameshared\\gameclasses\\containers\\./CgsBitArray.h\". Between BrnPhysics::Deformation::PhysicalWheel::RemoveFromScene 0x825E8258 and BrnPhysics::Deformation::DeformableObject::GetBoundingBox 0x825E8620. Our 792 bytes match."
+    },
+    "0x82620498": {
+      "exported_name": "sub_82620498",
+      "symbol": "BrnPhysics::Vehicle::SimpleVehiclePhysics::SetAttributes",
+      "size": 568,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "BrnPhysics::Vehicle::VehiclePhysics::SetAttributes calls it at 0x8262DE70, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../Physics/VehicleManager/VehiclePhysics/\" | \"mSimpleAttribs.IsValid()\". Between BrnPhysics::Vehicle::SimpleVehiclePhysics::Construct 0x826203E8 and BrnPhysics::Vehicle::SimpleVehiclePhysics::Destruct 0x826206D0. Our 568 bytes match."
+    },
+    "0x8262E140": {
+      "exported_name": "sub_8262E140",
+      "symbol": "BrnPhysics::Vehicle::VehiclePhysics::SetAttributes",
+      "size": 192,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "BrnPhysics::Vehicle::VehiclePhysics::Prepare calls it at 0x82637DC8, where our code calls that symbol. Strings: \"lpAttribs\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../Physics/VehicleManager/VehiclePhysics/\". Between BrnPhysics::Vehicle::VehiclePhysics::SetAttributes 0x8262DE58 and BrnPhysics::Vehicle::VehiclePhysics::UpdateDrift 0x8262E200. Our 192 bytes match."
+    },
+    "0x82635B78": {
+      "exported_name": "sub_82635B78",
+      "symbol": "BrnPhysics::Vehicle::VehicleManager::ForceRaceCarCrash",
+      "size": 136,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "BrnPhysics::Vehicle::VehicleManager::UpdateVehiclePhysics calls it at 0x82645260, where our code calls that symbol. Between BrnPhysics::Vehicle::VehicleManager::ForceRaceCarCrash 0x82635B00 and BrnPhysics::Vehicle::VehicleManager::UpdateVehicleImpacts 0x82635C00. Our 136 bytes match."
+    },
+    "0x826646E0": {
+      "exported_name": null,
+      "symbol": "BrnResource::LinearResourceAllocator::`scalar deleting destructor'",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x820A09F0, next to BrnResource::HeapResourceAllocator::DoFree and BrnResource::HeapResourceAllocator::DoFreeDisposable. Between BrnResource::HeapResourceAllocator::`scalar deleting destructor' 0x82664698 and BrnResource::Allocators::InitMemoryMap 0x82664728. Our 72 bytes match."
+    },
+    "0x82665A58": {
+      "exported_name": null,
+      "symbol": "BrnResource::DLCManager::X360DLCEnumerationThreadProc",
+      "size": 880,
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp",
+      "evidence": "Strings: \"Creating DLC enumerator\\n\" | \"Failed to create enumerator with error: \" | \"..\\..\\..\\GameSource\\Resource/BrnDLCManager.cpp\". Between BrnResource::DLCManager::Construct 0x826659E8 and CgsModule::IOHelper<CgsResource::ResourceIO::InputBuffer>::IOHelper<CgsResource::ResourceI 0x82665DC8. Our 880 bytes match."
+    },
+    "0x82681CD0": {
+      "exported_name": "sub_82681CD0",
+      "symbol": "CgsSound::Playback::Module::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsSound::Playback::Module::Module::Release calls it at 0x826C101C, where our code calls that symbol. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/Module/CgsSoundPlaybackModule.h\" | \"leEnumIndex <= Module::E_RELEASESTAGE_DONE\". Between CgsSound::Playback::Module::operator++ 0x82681C70 and CgsSound::Logic::operator++ 0x82681D30. Our 92 bytes match."
+    },
+    "0x82681D90": {
+      "exported_name": "sub_82681D90",
+      "symbol": "CgsSound::Logic::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "CgsSound::Logic::Module::Release calls it at 0x826C4508, where our code calls that symbol. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Sound/Logic/CgsSoundLogicModule.h\" | \"leEnumIndex <= Module::eModuleReleaseDone\". Between CgsSound::Logic::operator++ 0x82681D30 and BrnWorld::RaceCarEntityModuleIO::RCEntityActiveRaceCarOutputInterface::IsRaceCarPlayer 0x82681DF0. Our 92 bytes match."
+    },
+    "0x82686488": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Environment::ReverbEffect::AttachController",
+      "size": 136,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x820B2120, next to ??_EReverbEffect@Environment@Vehicles@BrnSound@@W3AAPAXI@Z and BrnSound::Vehicles::Environment::ReverbEffect::GetController. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../Sound/Vehicles/Environment/BrnReverbEf\" | \"Unexpected control.\". Between BrnSound::Vehicles::Environment::ReverbEffect::GetController 0x82686460 and BrnSound::Vehicles::Environment::CarStereoEffect::GetTypeInfo 0x82686510. Our 136 bytes match."
+    },
+    "0x82688A58": {
+      "exported_name": "sub_82688A58",
+      "symbol": "BrnSound::Logic::Collision::CollisionStateManager::FindOldestScrapeInHistory",
+      "size": 196,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Logic::Collision::CollisionStateManager::UpdateScrapes calls it at 0x826D446C. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../Sound/Collision/BrnCollisionStateManag\" | \"liOldestIndex >= 0 && liOldestIndex < E_MAX_SCRAPE_HISTORY\". Between BrnSound::Logic::Collision::CollisionStateManager::FindInScrapeHistory 0x826889E0 and BrnSound::Logic::Collision::CollisionStateManager::UniqueScrape 0x82688B20. Our 196 bytes match."
+    },
+    "0x8268D228": {
+      "exported_name": null,
+      "symbol": "CgsSound::Logic::DynamicMixer::GetStateCount",
+      "size": 120,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x820CDC48, next to CgsSound::Logic::DynamicMixer::`scalar deleting destructor' and CgsSound::Logic::DynamicMixer::ConnectDMixIO. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Sound/Logic/CgsEnvironment.cpp\" | \"liStateManId < KI_MAX_NUMBER_OF_STATES\". Between CgsSound::Logic::Environment::GetStateManager 0x8268D1C0 and CgsSound::Logic::DynamicMixer::DMixPrintf 0x8268D2A0. Our 120 bytes match."
+    },
+    "0x8268E228": {
+      "exported_name": "sub_8268E228",
+      "symbol": "CgsSound::Playback::Handle<CgsSound::Playback::Voice>::operator*",
+      "size": 88,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Factory::CreateVoice dereferences its voice handle there; other Handle<T> instantiations share the bytes. CgsSound::Playback::Factory::CreateVoice<CgsSound::Playback::Voice> calls it at 0x826C60FC. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsHandle.h\" | \"mpObject\". Between CgsSound::Playback::Handle<CgsSound::Playback::Voice>::operator-> 0x8268E1D0 and CgsSound::Playback::Environmen 0x8268E280. Our 88 bytes match."
+    },
+    "0x8268E330": {
+      "exported_name": "sub_8268E330",
+      "symbol": "CgsSound::Playback::Handle<CgsSound::Playback::GenericRwacFactory>::operator->",
+      "size": 88,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "AddRegistry calls it at 0x826C7C64 on the factory handle; other Handle<T> instantiations share the bytes. CgsSound::Playback::Module::Module::AddRegistry calls it at 0x826C7C64. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Sound/Playback/CgsHandle.h\" | \"mpObject\". Between CgsSound::Playback: 0x8268E2D8 and ??$GetEntity@VGenericRwacFeatureImplementation@Playback@CgsSound@@@Registry@Playback@CgsSo 0x8268E388. Our 88 bytes match."
+    },
+    "0x826946A0": {
+      "exported_name": "sub_826946A0",
+      "symbol": "BrnSound::Module::Io::RootInputBuffer::GetAudioCarLoadedDataQueue",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Module::SoundLogicModule::Update calls it at 0x82702C90. Strings: \"Not locked for reading\\n\" | \"..\\..\\..\\GameSource\\Sound/Module/BrnRootSoundModuleIo.h\". Between BrnSound::Module::Io::RootInputBuffer::GetGameModeInterface 0x826945F8 and BrnSound::Module::Io::RootInputBuffer::GetScoringInterface 0x82694748. Our 168 bytes match."
+    },
+    "0x82694BE0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Module::Io::RootInputBuffer::GetContactSpyQueueInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Logic::Collision::CollisionStateManager::UpdateResolver calls it at 0x826F8F54. Strings: \"Not locked for reading\\n\" | \"..\\..\\..\\GameSource\\Sound/Module/BrnRootSoundModuleIo.h\". Between BrnSound::Module::Io::RootInputBuffer::GetDirectorCamera 0x82694B38 and BrnSound::Module::Io::RootInputBuffer::GetGameActionQueue 0x82694C88. Our 164 bytes match."
+    },
+    "0x826953C8": {
+      "exported_name": null,
+      "symbol": "BrnSound::Module::Io::LogicOutputBuffer::GetReplayRequestInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The non-const overload (write lock, line 164-byte form). BrnSound::Module::SoundLogicModule::Update calls it at 0x82702DA0. Strings: \"Not locked for writing\\n\" | \"..\\..\\..\\GameSource\\Sound/Module/LogicModule/BrnSoundLogicModuleIo.h\". Between BrnSound::Module::Io::LogicOutputBuffer::GetReplayRequestInterface 0x82695320 and BrnSound::Module::Io::LogicOutputBuffer::GetResourceRequestInterface 0x82695470. Our 164 bytes match."
+    },
+    "0x826967E8": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::BrnEffectControl::ResourcesAreReady",
+      "size": 100,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x820AEA6C, next to BrnSound::Logic::BrnEffectControl::GetTypeInfo and BrnSound::Logic::BrnEffectControl::GetTypeName. Strings: \"..\\..\\..\\GameSource\\Sound/Module/LogicModule/BrnEffectControl.h\" | \"GetAttachState() == E_ATTACH_STATE_WAITING_FOR_DATA\". Between BrnSound::Logic::BrnEffectObject::`vector deleting destructor'`adjustor{4}' 0x826967E0 and BrnSound::Logic::BrnEffectObject::GetResourceRegistrar 0x82696850. Our 100 bytes match."
+    },
+    "0x826975C8": {
+      "exported_name": "sub_826975C8",
+      "symbol": "BrnSound::Logic::Passby::PassbyStateManager::DynamicPropByCache::Insert",
+      "size": 192,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Logic::Passby::PassbyStateManager::UpdateDynamicPropBys calls it at 0x826A10F8. Strings: \"..\\..\\..\\GameSource\\Sound/Passby/BrnPassbyStateManager.h\" | \"Find( lEntity ) == 0\". Between BrnSound::Logic::MusicEffect::EaTraxData::Prepare 0x82697538 and Attrib::Gen::passbybin::passbybin 0x82697688. Our 192 bytes match."
+    },
+    "0x8269E638": {
+      "exported_name": "sub_8269E638",
+      "symbol": "Attrib::Gen::languagestreamcollection::languagestreamcollection",
+      "size": 140,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Logic::SpeechEffect::Notify calls it at 0x826E7D04. Between Attrib::Gen::languagestreamcollection::languagestreamcollection 0x8269E5A8 and BrnSound::Logic::SpeechEffect::IsOneOnOne 0x8269E6C8. Our 140 bytes match."
+    },
+    "0x826BB440": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::CameraControl::`scalar deleting destructor'",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Logic::CameraControl::`vector deleting destructor'`adjustor{4}' calls it at 0x826BB43C. Between BrnSound::Logic::CameraControl::`vector deleting destructor'`adjustor{4}' 0x826BB438 and BrnSound::Logic::SpeechEffect::SpeechEffect 0x826BB4E8. Our 168 bytes match."
+    },
+    "0x826BF998": {
+      "exported_name": "sub_826BF998",
+      "symbol": "CgsSound::Utils::Slope::Slope",
+      "size": 120,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Vehicles::Engines::PhysicsC calls it at 0x826C87C0. Between BrnSound::Debug::DebugComponent::Render3dControl 0x826BF8F8 and CgsSound::Playback::Environment::GetFactory 0x826BFA10. Our 120 bytes match."
+    },
+    "0x826E8938": {
+      "exported_name": null,
+      "symbol": "BrnSound::Logic::Collision::CollisionEffect::Prepare",
+      "size": 236,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Vtable slot in the table at 0x820B1368, next to BrnSound::Logic::MusicEffect::GetController and BrnSound::Logic::Collision::CollisionEffect::AttachControlle. Strings: \"SplicerVoiceSpec\". Between BrnSound::Logic::Collision::Collision3DControl::Collision3DControl 0x826E88D0 and BrnSound::Logic::Collision::ScrapeEffect::`scalar deleting destructor' 0x826E8A28. Our 236 bytes match."
+    },
+    "0x82751088": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::Fuzzy::_FindStringInList",
+      "size": 176,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "BrnTraffic::Fuzzy::FuzzyBehaviourLogic::ReloadBehaviours calls it at 0x8275D2D0, where our code calls that symbol. Strings: \"lpcString\" | \"lpacStringList\". Between BrnTraffic::Fuzzy::FuzzyBehaviourLogic::ProcessParamRules 0x82750C28 and BrnTraffic::Fuzzy::FuzzyBehaviourLogic::SetConstantValue 0x82751138. Our 176 bytes match."
+    },
+    "0x8275DBF0": {
+      "exported_name": null,
+      "symbol": "BrnTraffic::TrafficLightManager::RenderLightsForHull",
+      "size": 608,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "evidence": "BrnTraffic::TrafficEntityModule::RenderTrafficLightCoronas calls it at 0x8271EE88, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../World/EntityModules/TrafficEntityModul\" | \"lpHull\" | \"lpTrafficLightData\". Between BrnTraffic::Fuzzy::FuzzyBehaviourLogic::ResetToDefaults 0x8275D500 and BrnTraffic::TrafficLightManager::RenderAllLightsToBeInStateForHull 0x8275DE50. Our 608 bytes match."
+    },
+    "0x82765A70": {
+      "exported_name": "sub_82765A70",
+      "symbol": "BrnAI::operator++",
+      "size": 92,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAI::AIModule::Release calls it at 0x8276E2D8, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\ai\\BrnAIModule.h\" | \"leEnumIndex <= AIModule::E_RELEASESTAGE_DONE\". Between BrnAI::operator++ 0x82765A10 and BrnAI::AIModule::GetAICar 0x82765AD0. Our 92 bytes match."
+    },
+    "0x8278C210": {
+      "exported_name": "sub_8278C210",
+      "symbol": "BrnAI::AStar::BuildRoute",
+      "size": 208,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "BrnAI::RouteMapModule::ProcessRaceRoute calls it at 0x8278C4A0, where our code calls that symbol. Strings: \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\unity\\../World/AI/Route/BrnAStar.cpp\" | \"meRouteStatus != Route::E_STATUS_UNINITIALISED\" | \"!mbInProgress\". Between BrnAI::AIDebugComponent::DrawChevrons 0x8278BBE0 and BrnAI::RouteMapModule::ProcessRaceRoute 0x8278C2E0. Our 208 bytes match."
+    },
+    "0x8279D458": {
+      "exported_name": null,
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetSceneInputInterface",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeEntityModulesToSceneModule_PreScene calls it at 0x827AB590, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetVehicleInputInterface 0x8279D3B0 and BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetActiveRaceCarOutputInterface 0x8279D500. Our 168 bytes match."
+    },
+    "0x8279D8F8": {
+      "exported_name": "sub_8279D8F8",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetSceneCoarseQueryQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeRaceCarModuleToSceneModule_PostScene calls it at 0x827ADE30, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetAudioCarLoadedDataQueue 0x8279D850 and BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetSceneFineLineTestQueue 0x8279D9A0. Our 164 bytes match."
+    },
+    "0x8279D9A0": {
+      "exported_name": "sub_8279D9A0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetSceneFineLineTestQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeRaceCarModuleToSceneModule_PostScene calls it at 0x827ADE4C, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetSceneCoarseQueryQueue 0x8279D8F8 and BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetAIModuleRequestInterface 0x8279DA48. Our 164 bytes match."
+    },
+    "0x8279DAF0": {
+      "exported_name": "sub_8279DAF0",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetRaceCarToTrafficInterface",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeRaceCarModuleToTrafficModule_PostScene calls it at 0x827AD890. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PostScene::GetAIModuleRequestInterface 0x8279DA48 and BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::GetSceneResultQueue 0x8279DB98. Our 168 bytes match."
+    },
+    "0x8279DFC8": {
+      "exported_name": "sub_8279DFC8",
+      "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PrePhysics::GetVehicleInputInterface",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeEntityModulesToPhysicsModule_PrePhysics calls it at 0x827AB0E8. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\racecarentitymodule\\BrnRace\". Between BrnWorld::RaceCarEntityModuleIO::InputBuffer_PrePhysics::SetInHardStopCamera 0x8279DF18 and BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PrePhysics::GetVehicleDriverInterface 0x8279E070. Our 164 bytes match."
+    },
+    "0x827A1380": {
+      "exported_name": "sub_827A1380",
+      "symbol": "BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropGraphicsLoadedQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeWorldModuleToPropModule_PreScene calls it at 0x827AAD38, where our code calls that symbol. Strings: \"Not locked for writing\\n\" | \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h\". Between BrnWorld::PropEntityIO::InputBuffer_Dispatch::SetCoronaSubmissionInterface 0x827A12D0 and BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropGraphicsUnloadedQueue 0x827A1428. Our 164 bytes match."
+    },
+    "0x827A1428": {
+      "exported_name": "sub_827A1428",
+      "symbol": "BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropGraphicsUnloadedQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeWorldModuleToPropModule_PreScene calls it at 0x827AAD54, where our code calls that symbol. Strings: \"Not locked for writing\\n\" | \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h\". Between BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropGraphicsLoadedQueue 0x827A1380 and BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropInstancesNeededForZoneQueue 0x827A14D0. Our 164 bytes match."
+    },
+    "0x827A14D0": {
+      "exported_name": "sub_827A14D0",
+      "symbol": "BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropInstancesNeededForZoneQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeWorldModuleToPropModule_PreScene calls it at 0x827AAD1C, where our code calls that symbol. Strings: \"Not locked for writing\\n\" | \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h\". Between BrnWorld::PropEntityIO::InputBuffer_PreScene::GetPropGraphicsUnloadedQueue 0x827A1428 and BrnWorld::PropEntityIO::InputBuffer_PreScene::SetReplayStatusInterface 0x827A1578. Our 164 bytes match."
+    },
+    "0x827A1D60": {
+      "exported_name": null,
+      "symbol": "BrnWorld::PropEntityIO::OutputBuffer_PostPhysics::GetHitOverheadSignQueue",
+      "size": 164,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeEntityModulesToOutput_PostPhysics calls it at 0x827AF084, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"..\\..\\..\\GameSource\\World/EntityModules/PropEntityModule/BrnPropEntityModuleIO.h\". Between BrnWorld::PropEntityIO::OutputBuffer_PostPhysics::GetSceneInputInterface 0x827A1CB8 and BrnWorld::PropEntityIO::OutputBuffer_PostPhysics::GetPropVFXLocatorQueue 0x827A1E08. Our 164 bytes match."
+    },
+    "0x827A29E0": {
+      "exported_name": "sub_827A29E0",
+      "symbol": "BrnWorld::WorldEntityIO::OutputBuffer_PreScene::GetGameEventQueue",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "WorldModule::BridgeWorldEntityInfoToOutput calls it at 0x827ADD90, where our code calls that symbol. Strings: \"Not locked for reading\\n\" | \"d:\\p4\\b5_main\\burnout\\main\\code\\gamesource\\world\\entitymodules\\worldentitymodule\\BrnWorldE\". Between BrnWorld::WorldEntityIO::OutputBuffer_PreScene::GetSceneInputInterface 0x827A2938 and BrnWorld::WorldEntityIO::OutputBuffer_PreScene::GetPropGraphicsLoadedQueue 0x827A2A88. Our 168 bytes match."
+    },
+    "0x827D52A0": {
+      "exported_name": null,
+      "symbol": "std::_Sort<BrnWorld::CandidateViewVolumePlane*,int>",
+      "size": 268,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "evidence": "std::_Sort<BrnWorld::CandidateViewVolumePlane*,int> calls it at 0x827D5320. Between BrnWorld::EnvironmentSettings::EnvironmentManager::SetupBlend 0x827D4FE8 and WorldModule::Prepare 0x827D53B0. Our 268 bytes match."
+    },
+    "0x827DB558": {
+      "exported_name": "sub_827DB558",
+      "symbol": "CgsGraphics::ImRendererBase::SetState",
+      "size": 128,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "evidence": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::Han calls it at 0x827E19A4, where our code calls that symbol. Strings: \"..\\..\\..\\GameShared\\GameClasses\\Graphics/ImmediateMode/CgsImRenderer.h\" | \"mgpActiveRenderer == this\". Between BrnGame::AutoTestManager::AutoTestManager 0x827DB4C0 and CgsGraphics::ImRendererBase::SetState 0x827DB5D8. Our 128 bytes match."
+    },
+    "0x82B9EA98": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::SampleCapture::`scalar deleting destructor'",
+      "size": 92,
+      "tu": "vendor/renderware/src/rw/audio/core/plugins/SampleCapture.cpp",
+      "evidence": "Slot +0x0C of the SampleCapture vtable 0x8217F334 holds 82B9EA98; it destroys the TimerHandle at +0x24 (mTimerHandle) and stores the PlugIn vtable 0x820AA810."
+    },
+    "0x82AE1708": {
+      "exported_name": "sub_82AE1708",
+      "symbol": "AptValueSet<AptCIH *>::AptValueSet<AptCIH *>",
+      "size": 120,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Every word is equal outside relocated operands. Constructor of the input set (+0x18): called at 0x82AFF680 with r3 = this + 0x18."
+    },
+    "0x82AE1670": {
+      "exported_name": "sub_82AE1670",
+      "symbol": "AptValueSet<AptValue *>::~AptValueSet<AptValue *>",
+      "size": 148,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Every word is equal outside relocated operands. Called at 0x82AFF814 of the exact ~AptAnimationTarget with r3 = this + 0x10."
+    },
+    "0x82AE1780": {
+      "exported_name": "sub_82AE1780",
+      "symbol": "AptValueSet<AptCIH *>::~AptValueSet<AptCIH *>",
+      "size": 148,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Every word is equal outside relocated operands. Called at 0x82AFF80C of the exact ~AptAnimationTarget with r3 = this + 0x18."
+    },
+    "0x82AE0EB8": {
+      "exported_name": null,
+      "symbol": "AptValueGC_PoolManager::GetAllAllocatedAptValues",
+      "size": 412,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Every word is equal outside relocated operands. Called by the exact AptAnimationTarget::CleanRemList (0x82AEAB08)."
+    },
+    "0x82B0D5B8": {
+      "exported_name": null,
+      "symbol": "AptCIHNativeFunctionHelper::sMethod_prevFrame",
+      "size": 80,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Every word is equal outside relocated operands. The exact AptCIH::objectMemberLookup creates the native function from this address for \"prevFrame\"."
+    },
+    "0x82AF50B8": {
+      "exported_name": "sub_82AF50B8",
+      "symbol": "CommonSense::SingleList::SingleList<AptSharedPtr<AptLinkerThingy>,AptSingleListPolicy>::PopFront",
+      "size": 76,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "All 76 bytes are equal once relocated operands are masked. No body-equal caller was found, so the name rests on the body alone."
+    },
+    "0x82B00498": {
+      "exported_name": "sub_82B00498",
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile>>,StringAsVectorPolicy>::PushBack",
+      "size": 88,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "All 88 bytes are equal once relocated operands are masked. No body-equal caller was found, so the name rests on the body alone."
+    },
+    "0x82AEF678": {
+      "exported_name": "sub_82AEF678",
+      "symbol": "AptRenderItemDynamicText::AptRenderItemDynamicText",
+      "size": 472,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "All 472 bytes are equal once relocated operands are masked. Body-equal callers in this checkout branch here: 0x82AEFE38. PS3 External names the copy constructor at 8103BC (C1EPS_ib)."
+    },
+    "0x8269E368": {
+      "exported_name": "sub_8269E368",
+      "symbol": "BrnSound::Logic::PresentationEffect::Resolve",
+      "size": 172,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "Called at 0x826FF840 with a PresentationEntry reference and the audio trigger event, where our source calls PresentationEffect::Resolve."
+    },
+    "0x8276CFF0": {
+      "exported_name": null,
+      "symbol": "BrnAI::AIModuleIO::RaceCarAIInterface::IsActiveRaceCarDataValid",
+      "size": 300,
+      "tu": "src/GameSource/World/AI/SharedIO/BrnRaceCarAIInterfaces.cpp",
+      "evidence": "The AI interface's validity test, called where our source calls RaceCarAIInterface::IsActiveRaceCarDataValid."
+    },
     "0x82C49C60": {
       "exported_name": null,
       "symbol": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_REACT_TO_PLAYER_CONE_COS_ANGLE''",
@@ -70296,7 +71277,7 @@
       "evidence": "DWARF BrnEngineControl.h declares `bool ShouldTurnOnClutch(float32_t)` on EngineControl and the PS3 line table (BrnEngineControl.cpp:662) calls it from UpdateRPM right after the control-state chain, passing the current RPM in f1. ARTIST's UpdateRPM calls 0x82699238 at 0x8269939C with r3 = this (`mr r3,r31`) and tests the returned bool (`clrlwi r11,r3,24 ; cmplwi`) before it sets mbClutchStateOn (+0xA0). The 124-byte leaf (no frame) reads mpClutchControl (+0x44) state (+0x60), mpShiftControl (+0x40) state (+0x58: 3 or non-zero, then != 7), mfAudioRpm.GetCurrent (+0x50) against KF_CLUTCH_MODEL_RPM_THRESHOLD (0x82F2CC2C), and mpPhysicsControl (+0x3C) gear (+0x44) == 1 through addi -1 / cntlzw / rlwinm. Frameless leaf with no .pdata record: it runs from 0x82699238 through its blr at 0x826992B0 (124 bytes; the next function starts at 0x826992B8), so it is catalogued as a native leaf rather than an identity of an unwind extent (conductor, 2026-12-14)."
     },
     "0x82AF83A0": {
-      "symbol": "?ListErase@@YAXPAPAUAptSingleListNode@@0@Z",
+      "symbol": "CommonSense::SingleList::SingleList<AptSharedPtr<AptLinkerThingy>,AptSingleListPolicy>::Erase",
       "name": "ListErase",
       "tu": "src/SDKs/EATech/include/Apt/AptLinker.cpp",
       "size": 84,
@@ -70304,7 +71285,7 @@
       "call_site": "0x82AFAE58",
       "name_evidence": true,
       "byte_match": false,
-      "evidence": "Frameless, no .pdata record: 21 words from 0x82AF83A0 to its last instruction, the tail branch `b 0x82AF5020` at 0x82AF83F0 (0x82AF83F4 is a separate 4-byte `blr`). Body: r9 = *r4 (the node to erase), r11 = *r3 (the list head); if equal, tail-call 0x82AF50B8 (pop front, 0x82AF83B0); otherwise walk r11 until r11->next == r9 (0x82AF83BC..0x82AF83CC), then r3 = r11->next, r11->next = r3->next (0x82AF83D0..0x82AF83E0) and, when r3 is non-null, tail-call 0x82AF5020(r3, 1) (the node's deleting destructor: releases the counted thingy, frees the 8-byte node). The same single-list Erase for the AptFile list is the named ARTIST function CommonSense::SingleList::SingleList<AptFile*,AptSingleListPolicy>::Erase at 0x82AEC470 (84 B, same walk, its tail is DOGMA_PoolManager::Deallocate); this one is the instance for the linker's counted AptLinkerThingy list (AptLinker::mpThingyListHead). Called by `bl` from AptLinker::CancelLoad 0x82AFAE58, 0x82B00AF8 (AptLinker::ConvertToZombie), 0x82B068BC (AptLinker::Load) and 0x82B0CE50 (AptLinker::Update); the tree's ListErase is called at the same four sites. Our hand-expanded body is 192 B, so this is a name only."
+      "evidence": "AptLinker::CancelLoad 0x82AFAE18 calls it to take a request out of its list of AptSharedPtr<AptLinkerThingy>; PS3 names the list class and Erase."
     },
     "0x82B32D58": {
       "symbol": "_LobbyApiAsyncProcess_ses",
