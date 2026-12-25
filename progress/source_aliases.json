@@ -2923,6 +2923,30 @@
     }
   },
   "functions": {
+    "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicleTypeRunti": {
+      "symbol": "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicleTypeRuntime",
+      "x360_address": "0x82918298",
+      "name_evidence": true,
+      "evidence": "the exported name is cut (GetCurrentVehicleTypeRunti); the body asserts mpCurrentVehicleTypeRuntime at UpdateVehiclesJob.cpp line 302 and returns it; our function of this name has the same 464 bytes"
+    },
+    "BrnTraffic::PhysicalRequestInfo,25>::Append": {
+      "symbol": "CgsContainers::Array<BrnTraffic::PhysicalRequestInfo,25>::Append",
+      "x360_address": "0x82918B98",
+      "name_evidence": true,
+      "evidence": "the exported name is cut (BrnTraffic::PhysicalRequestInfo,25>::Append); CgsArray.h lines 225 and 226 in the job form, capacity 25, stride 8; called by RequestNewPhysicalVehicle at 0x8291CF08"
+    },
+    "??$Determinant@N@fpu@math@rw@@YANABV?$Matrix44Template@N@012@@Z": {
+      "symbol": "rw::math::fpu::Determinant<double>",
+      "x360_address": "0x823FAAE8",
+      "name_evidence": true,
+      "evidence": "registered symbol ??$Determinant@N@fpu@math@rw@@YANABV?$Matrix44Template@N@012@@Z names Matrix44Template as a class (V?$); DWARF (rw/math/fpu/matrix44_operation.h, vec_float.h:37 `struct Matrix44Template<double>`) and our objects declare a struct (U?$), so the two mangled names never pair: same function, same template and argument"
+    },
+    "??$Inverse@N@fpu@math@rw@@YA?AV?$Matrix44Template@N@012@ABV3012@AAN@Z": {
+      "symbol": "rw::math::fpu::Inverse<double>",
+      "x360_address": "0x82405210",
+      "name_evidence": true,
+      "evidence": "registered symbol ??$Inverse@N@fpu@math@rw@@YA?AV?$Matrix44Template@N@012@ABV3012@AAN@Z names Matrix44Template as a class (V?$); DWARF (rw/math/fpu/matrix44_operation.h, vec_float.h:37 `struct Matrix44Template<double>`) and our objects declare a struct (U?$), so the two mangled names never pair: same function, same template and argument"
+    },
     "??$Write@VVector4@vpu@math@rw@@VRGBA8@renderengine@@V1234@@?$VertexIterator3@VVertexTypeFloat4@renderengine@@VVertexTyp": {
       "symbol": "renderengine::VertexIterator3<renderengine::VertexTypeFloat4,renderengine::VertexTypePS3Color,renderengine::VertexTypeFloat4>::Write<rw::math::vpu::Vector4,renderengine::RGBA8,rw::math::vpu::Vector4>",
       "x360_address": "0x8227C2E8",
@@ -31878,6 +31902,34 @@
     }
   },
   "identified_functions": {
+    "0x82920F10": {
+      "exported_name": null,
+      "symbol": "ContactGeneratorEntry",
+      "size": 316,
+      "tu": "GameShared/Jobs/ContactGenerator/ContactGenerator.cpp",
+      "evidence": "the job entry of ContactGenerator.cpp: same body as the nine other job entries (thread handle to worker index, assert text 'SPU Id out of range', file ContactGenerator.cpp line 55), calls ContactGeneratorJob::Execute"
+    },
+    "0x82843E98": {
+      "exported_name": "sub_82843E98",
+      "symbol": "CgsGeometric::PolygonSoupListSpatialMap::RunQuery",
+      "size": 2020,
+      "tu": "GameShared/GameClasses/Geometric/Primitives/PolygonSoup/CgsPolygonSoupListSpatialMap.cpp",
+      "evidence": "the Line overload (PS3 _ZN12CgsGeometric25PolygonSoupListSpatialMap8RunQueryERKNS_4LineE): the line tests 0x82812AE0, 0x828131C0 and 0x82813978 call it where our source calls RunQuery(Line)"
+    },
+    "0x82BDF7B8": {
+      "exported_name": "sub_82BDF7B8",
+      "symbol": "CgsSceneManager::FrustumTestJob::GetEntityNode",
+      "size": 144,
+      "tu": "GameShared/Jobs/FrustumTest/FrustumTest.cpp",
+      "evidence": "assert 'luIndex < KI_MAX_NUM_ENTITIES', FrustumTestJob.h line 317; the frustum job's walks call it with a list index. The class is certain, the method name is inferred (no DWARF for this SPU unit)"
+    },
+    "0x82917FD8": {
+      "exported_name": "sub_82917FD8",
+      "symbol": "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicle",
+      "size": 352,
+      "tu": "GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "evidence": "no name in the export; the const overload of 0x82917E78: same assertions at UpdateVehiclesJob.cpp lines 244, 245 and 250; our const overload has the same 352 bytes"
+    },
     "0x82844680": {
       "exported_name": "sub_82844680",
       "symbol": "CgsGeometric::PolygonSoupListSpatialMap::RunJobQuery",
@@ -54834,6 +54886,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C6C718": {
+      "symbol": "CgsGraphics::`dynamic initializer for 'K_32767''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "crt_slot": "0x82CD2B84",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2B84 registers this 40-byte initializer; DecFIGS CgsDispatcherCommands.cpp:1256 declares K_32767. The object of CgsGraphicsUnity.cpp at b5-x360 61f0f63c6d30 registers ??__EK_32767@CgsGraphics@@YAXXZ at .CRT$XCU+0x80; its 40 bytes and every literal it loads equal ARTIST's (32767). It writes 0x83011230, which CgsGraphics::DrawRenderable::Interpret (0x827FCDA0) reads; our body of the same function reads this global."
+    },
     "0x82C6F740": {
       "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEPSILON_VecFloat''",
       "size": 40,
