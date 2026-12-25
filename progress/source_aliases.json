@@ -16,6 +16,20 @@
     }
   },
   "folded_functions": {
+    "0x82916FA8": {
+      "exported_name": "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDe",
+      "evidence": "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetDataStreamProducer compares exact across 44 bytes, and ARTIST's PolygonSoupTesterJob::ExecuteFillTriangleCacheStream at 0x82915D88 calls this address where our source calls it.",
+      "aliases": {
+        "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetDataStreamProducer": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp"
+      }
+    },
+    "0x82614A78": {
+      "exported_name": "char,50>::Construct",
+      "evidence": "CgsModule::EventQueue<signed char,50>::Construct compares exact across 112 bytes, and ARTIST's BrnPhysics::Vehicle::PhysicalTrafficManager::Construct at 0x82636CA8 calls this address where our source calls it.",
+      "aliases": {
+        "CgsModule::EventQueue<signed char,50>::Construct": "src/GameShared/GameClasses/Module/EventQueue_char_50.cpp"
+      }
+    },
     "0x82BBC488": {
       "exported_name": "rw::LinearResourceAllocator::GetLinearHeapBase",
       "evidence": "PS3 0x82270C names the callee; RootSoundModule::PrepareOnEnteringGameplay calls it at 0x827042B4; same `addi r3,r3,4 ; blr`.",
@@ -2907,6 +2921,36 @@
     }
   },
   "functions": {
+    "ProtoMangleEncodeSession_0": {
+      "symbol": "_ProtoMangleEncodeSession",
+      "x360_address": "0x82B165F0",
+      "byte_match": true,
+      "evidence": "Our body compares exact (100.0) with ARTIST in protomanglexenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does."
+    },
+    "j_GetTickCount": {
+      "symbol": "_NetTickSystem",
+      "x360_address": "0x82B29968",
+      "byte_match": true,
+      "evidence": "Our body compares exact (100.0) with ARTIST in dirtylibxenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does."
+    },
+    "NFSMixMap::SETSFXID": {
+      "symbol": "NFSMixMap::SETSFXID",
+      "x360_address": "0x82B481C0",
+      "byte_match": true,
+      "evidence": "NFSMixMap::ConnectMixMap at 0x82B4A910 calls it where our source calls it. Our body has the same 236 bytes outside its relocations."
+    },
+    "SNDVOICEI_free": {
+      "symbol": "SNDVOICEI_free",
+      "x360_address": "0x82B72E70",
+      "byte_match": true,
+      "evidence": "SNDPLATFORM_stop at 0x82B7D580 calls it where our source calls it; SNDPKTPLAY_start at 0x82B82558 calls it where our source calls it. Our body has the same 312 bytes outside its relocations."
+    },
+    "MIX_create": {
+      "symbol": "MIX_create",
+      "x360_address": "0x82B85A40",
+      "byte_match": true,
+      "evidence": "SNDSYSI_init at 0x82B85E5C calls it where our source calls it; rw::audio::core::Snd9Service::UpdateSnd9SampleRate at 0x82B9BC20 calls it where our source calls it. Our body has the same 724 bytes outside its relocations."
+    },
     "CgsSound::Playback::FeatureSchema>::DoResolve": {
       "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::FeatureSchema>::DoResolve",
       "x360_address": "0x826AC018",
@@ -31802,6 +31846,216 @@
     }
   },
   "identified_functions": {
+    "0x82217C08": {
+      "exported_name": "sub_82217C08",
+      "symbol": "BrnDirector::Camera::Utils::DirectionPreservingSLerp",
+      "size": 2004,
+      "tu": "GameSource/Director/Camera/Utils/CameraUtils.cpp",
+      "evidence": "The Matrix44Affine overload beside the Matrix33 one at 0x82205558: DecFIGS declares both, its assert names CameraUtils.h:821, and CameraInterpolationController::Update calls it at 0x822515D4 with two camera transforms, the interpolater's axis and its flag. Our body matches all 2,004 bytes."
+    },
+    "0x82B11DF0": {
+      "exported_name": "sub_82B11DF0",
+      "symbol": "NetConnX360DiscoverServices",
+      "size": 292,
+      "tu": "vendor/dirtysdk/src/x360/netconnxenon.c",
+      "evidence": "Reads the service information and passes the port to SocketControl; called at 0x82B12858. Our body compares exact (100.0) with ARTIST in netconnxenon.c. DWARF has no entry for it (Xbox-only file)."
+    },
+    "0x82B11F18": {
+      "exported_name": "sub_82B11F18",
+      "symbol": "NetConnX360FinishUserInfo",
+      "size": 332,
+      "tu": "vendor/dirtysdk/src/x360/netconnxenon.c",
+      "evidence": "Ends the account information request and prints its fields; called at 0x82B121B0. Our body compares exact (100.0) with ARTIST in netconnxenon.c. DWARF has no entry for it (Xbox-only file)."
+    },
+    "0x82B12068": {
+      "exported_name": null,
+      "symbol": "_NetConnUpdateAccountInfo",
+      "size": 352,
+      "tu": "vendor/dirtysdk/src/x360/netconnxenon.c",
+      "evidence": "Runs the account information states: starts _XAccountGetUserInfo (the inlined _NetConnGetAccountInfoStart) and calls _NetConnGetAccountInfoProcess at 0x82B121B0; called at 0x82B12728 and 0x82B12ABC. Our body compares exact (100.0) with ARTIST in netconnxenon.c. DWARF has no entry for it (Xbox-only file)."
+    },
+    "0x82B122F0": {
+      "exported_name": "sub_82B122F0",
+      "symbol": "NetConnX360RefreshFriends",
+      "size": 924,
+      "tu": "vendor/dirtysdk/src/x360/netconnxenon.c",
+      "evidence": "XFriendsCreateEnumerator / XEnumerate; called at 0x82B126F8, just before _NetConnUpdate. Our body compares exact (100.0) with ARTIST in netconnxenon.c. DWARF has no entry for it (Xbox-only file)."
+    },
+    "0x82B12690": {
+      "exported_name": "sub_82B12690",
+      "symbol": "_NetConnUpdate",
+      "size": 1248,
+      "tu": "vendor/dirtysdk/src/x360/netconnxenon.c",
+      "evidence": "Exact NetConnQuery calls it at 0x82B12EC8. DWARF netconnps3.c:535 names it _NetConnUpdate. Our body compares exact (100.0) with ARTIST in netconnxenon.c."
+    },
+    "0x82B164B0": {
+      "exported_name": "sub_82B164B0",
+      "symbol": "_ProtoMangleEncode7",
+      "size": 224,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): 7-bit encoder ProtoMangleEncodeSession calls three times (0x82B16668..0x82B16690). Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B16808": {
+      "exported_name": null,
+      "symbol": "_ProtoMangleAsyncPoll",
+      "size": 164,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): polls the overlapped StartResult began; called by ProtoMangleUpdate in every state. Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B168B0": {
+      "exported_name": "sub_82B168B0",
+      "symbol": "_ProtoMangleMigrate",
+      "size": 304,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): the only caller of XSessionMigrateHost; called by ProtoMangleControl at 0x82B17B00. Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B169E0": {
+      "exported_name": "sub_82B169E0",
+      "symbol": "_ProtoMangleCreateSession",
+      "size": 380,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): the only caller of XSessionCreate; called by ProtoMangleControl at 0x82B178A0. Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B16B60": {
+      "exported_name": "sub_82B16B60",
+      "symbol": "_ProtoMangleSearch",
+      "size": 472,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): XSessionSearch; called by ProtoMangleControl at 0x82B178C4. Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B16D38": {
+      "exported_name": "sub_82B16D38",
+      "symbol": "_ProtoMangleUpdateArbitration",
+      "size": 740,
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Xbox-only (tree name): XSessionArbitrationRegister; called by ProtoMangleUpdate at 0x82B17364. Our body compares exact (100.0) with ARTIST in protomanglexenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B22390": {
+      "exported_name": "sub_82B22390",
+      "symbol": "DispListExpand",
+      "size": 372,
+      "tu": "vendor/dirtysdk/src/lobbydisplist.c",
+      "evidence": "DWARF lobbydisplist.c:112; exact DispListCreate and DispListAdd call it (0x82B22580, 0x82B22698). Our body compares exact (100.0) with ARTIST in lobbydisplist.c."
+    },
+    "0x82B25828": {
+      "exported_name": "sub_82B25828",
+      "symbol": "_LobbyRankFindSymbol",
+      "size": 128,
+      "tu": "vendor/dirtysdk/src/x360/lobbyrank.c",
+      "evidence": "DWARF lobbyrank.c:182; called three times by the category callback only, just before it. Our body compares exact (100.0) with ARTIST in lobbyrank.c."
+    },
+    "0x82B258A8": {
+      "exported_name": "sub_82B258A8",
+      "symbol": "_LobbyRankCategoryCb",
+      "size": 1192,
+      "tu": "vendor/dirtysdk/src/x360/lobbyrank.c",
+      "evidence": "DWARF lobbyrank.c:248; exact LobbyRankCategoryFetch takes its address at 0x82B26630. Our body compares exact (100.0) with ARTIST in lobbyrank.c."
+    },
+    "0x82B298B8": {
+      "exported_name": "sub_82B298B8",
+      "symbol": "_NetLibThread",
+      "size": 92,
+      "tu": "vendor/dirtysdk/src/x360/dirtylibxenon.c",
+      "evidence": "DWARF dirtylibps3.c:87; NetIdleCall / Sleep loop whose address NetLibCreate takes at 0x82B29CBC. Our body compares exact (100.0) with ARTIST in dirtylibxenon.c."
+    },
+    "0x82B314A8": {
+      "exported_name": "sub_82B314A8",
+      "symbol": "_LobbyApiXenonApplyFilter",
+      "size": 400,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Xbox-only (tree name): ProtoFilterApplyFilter user, called by the filter queue and LobbyApiXenonUpdate. Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B31638": {
+      "exported_name": "sub_82B31638",
+      "symbol": "_LobbyApiXenonQueueFilter",
+      "size": 296,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Xbox-only (tree name): the ProtoFilterRequest user both snoop request handlers call. Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B31760": {
+      "exported_name": "sub_82B31760",
+      "symbol": "_LobbyApiXenonSearch",
+      "size": 884,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Exact LobbyApiXenonSnoopRequest calls it at 0x82B31FD8. Xbox-only (tree name). Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B31AD8": {
+      "exported_name": "sub_82B31AD8",
+      "symbol": "_LobbyApiXenonSnoopMessageRequest",
+      "size": 244,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Exact LobbyApiXenonSnoopRequest calls it at 0x82B31FAC. Xbox-only (tree name). Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B31BD0": {
+      "exported_name": "sub_82B31BD0",
+      "symbol": "_LobbyApiXenonSnoopRoomRequest",
+      "size": 256,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Exact LobbyApiXenonSnoopRequest calls it at 0x82B31FC4. Xbox-only (tree name). Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B31CD0": {
+      "exported_name": "sub_82B31CD0",
+      "symbol": "_LobbyApiXenonSnoopMessageResponse",
+      "size": 300,
+      "tu": "vendor/dirtysdk/src/x360/lobbyapixenon.c",
+      "evidence": "Xbox-only (tree name): LobbyApiXenonSnoopResponse (0x82B31FE0) tail-calls it at 0x82B31FF8 for '+msg'; checks the mute list and traces \"muting message from user\". Our body compares exact (100.0) with ARTIST in lobbyapixenon.c. No build has a name for it: the name is ours, after what the code does."
+    },
+    "0x82B34C50": {
+      "exported_name": "sub_82B34C50",
+      "symbol": "_LobbyLocalizePickCurrency",
+      "size": 192,
+      "tu": "vendor/dirtysdk/src/x360/lobbylocalize.c",
+      "evidence": "DWARF lobbylocalize.c:172; called only by _LobbyLocalizeSetup, as on PS3. Our body compares exact (100.0) with ARTIST in lobbylocalize.c."
+    },
+    "0x82B34D10": {
+      "exported_name": "sub_82B34D10",
+      "symbol": "_LobbyLocalizeFormatTime",
+      "size": 400,
+      "tu": "vendor/dirtysdk/src/x360/lobbylocalize.c",
+      "evidence": "DWARF lobbylocalize.c:210; called by _LobbyLocalizeFormatDate and LobbyLocalizeData. Our body compares exact (100.0) with ARTIST in lobbylocalize.c."
+    },
+    "0x82B34EA0": {
+      "exported_name": "sub_82B34EA0",
+      "symbol": "_LobbyLocalizeFormatDate",
+      "size": 408,
+      "tu": "vendor/dirtysdk/src/x360/lobbylocalize.c",
+      "evidence": "DWARF lobbylocalize.c:295; ds_secstotime, then the time formatter. Our body compares exact (100.0) with ARTIST in lobbylocalize.c."
+    },
+    "0x82B35038": {
+      "exported_name": "sub_82B35038",
+      "symbol": "_LobbyLocalizeFormatNum",
+      "size": 388,
+      "tu": "vendor/dirtysdk/src/x360/lobbylocalize.c",
+      "evidence": "DWARF lobbylocalize.c:364; third formatter LobbyLocalizeData calls (0x82B353E8). Our body compares exact (100.0) with ARTIST in lobbylocalize.c."
+    },
+    "0x82B351C0": {
+      "exported_name": "sub_82B351C0",
+      "symbol": "_LobbyLocalizeSetup",
+      "size": 200,
+      "tu": "vendor/dirtysdk/src/x360/lobbylocalize.c",
+      "evidence": "DWARF lobbylocalize.c:450; exact LobbyLocalizeCreate calls it at 0x82B352E0. Our body compares exact (100.0) with ARTIST in lobbylocalize.c."
+    },
+    "0x82B3B348": {
+      "exported_name": "sub_82B3B348",
+      "symbol": "_ProtoAdvtCallback",
+      "size": 1308,
+      "tu": "vendor/dirtysdk/src/x360/protoadvt_x360.c",
+      "evidence": "DWARF protoadvt.c:274; exact ProtoAdvtDestroy calls it at 0x82B3BF08. Our body compares exact (100.0) with ARTIST in protoadvt_x360.c."
+    },
+    "0x82916EC0": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetSpatialMapPointer",
+      "size": 44,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "evidence": "PolygonSoupTesterJob::ExecuteFillTriangleCache at 0x82915B74 calls it where our source calls it; PolygonSoupTesterJob::ExecuteFillTriangleCache at 0x82915CC8 calls it where our source calls it. Our body has the same 44 bytes outside its relocations."
+    },
+    "0x82C75708": {
+      "exported_name": "sub_82C75708",
+      "symbol": "CgsSceneManager::`dynamic atexit destructor for 'maJobs''",
+      "size": 84,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "evidence": "CgsSceneManager::`dynamic initializer for 'maJobs'' takes its address at 0x82C6F8E8. Our body has the same 84 bytes outside its relocations."
+    },
     "0x82B101F8": {
       "exported_name": "sub_82B101F8",
       "symbol": "_TelemetryApiNumEvents",
@@ -31895,10 +32149,10 @@
     },
     "0x82B14550": {
       "exported_name": "sub_82B14550",
-      "symbol": "`anonymous namespace'::ConnApiCheckGameServerFallback",
+      "symbol": "_ConnApiCheckGameServerFallback",
       "size": 184,
-      "tu": "vendor/dirtysdk/src/x360/connapi_x360.cpp",
-      "evidence": "`anonymous namespace'::ConnApiCheckGameServerFallback in vendor/dirtysdk/src/x360/connapi_x360.cpp at b5-x360 2a9bd4c9a005 compares exact across 184 bytes, calls and literals included; ConnApi's update functions 0x82B14608 and 0x82B14A60 call it at 0x82B149CC and 0x82B14CAC."
+      "tu": "vendor/dirtysdk/src/x360/connapixenon.c",
+      "evidence": "_ConnApiUpdateGameClient at 0x82B149CC calls it where our source calls it; _ConnApiUpdateVoipClient at 0x82B14CAC calls it where our source calls it. Our body has the same 184 bytes outside its relocations."
     },
     "0x82B14608": {
       "exported_name": null,
@@ -41216,9 +41470,10 @@
     },
     "0x82B16590": {
       "exported_name": "sub_82B16590",
-      "symbol": "`anonymous namespace'::DecodeAddress",
+      "symbol": "_ProtoMangleDecode7",
       "size": 92,
-      "evidence": "The native `anonymous namespace'::DecodeAddress compiled from vendor/dirtysdk/src/x360/protomangle_lifecycle_x360.cpp equals this 92-byte body word for word outside its relocation fields, and the pairing is unique both ways among unpaired native bodies and unnamed ARTIST bodies of that size. ProtoMangleComplete branches here at 0x82B1746C, and its native counterpart references `anonymous namespace'::DecodeAddress."
+      "evidence": "Our body compares exact (100.0) with ARTIST in protomanglexenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does.",
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c"
     },
     "0x82B1B388": {
       "exported_name": "sub_82B1B388",
@@ -41247,9 +41502,10 @@
     },
     "0x82B26288": {
       "exported_name": "sub_82B26288",
-      "symbol": "RankFlushList",
+      "symbol": "_LobbyRankFlushList",
       "size": 168,
-      "evidence": "The native RankFlushList compiled from vendor/dirtysdk/src/x360/lobbyrank.cpp equals this 168-byte body word for word outside its relocation fields, and the pairing is unique both ways among unpaired native bodies and unnamed ARTIST bodies of that size. 3 named call targets agree. LobbyRankCancelCB branches here at 0x82B275B4, and its native counterpart references RankFlushList."
+      "evidence": "DWARF lobbyrank.c:753 names it. Our body compares exact (100.0) with ARTIST in lobbyrank.c. Replaces the ledger name of this address.",
+      "tu": "vendor/dirtysdk/src/x360/lobbyrank.c"
     },
     "0x82B27DF8": {
       "exported_name": null,
@@ -41265,9 +41521,10 @@
     },
     "0x82B29918": {
       "exported_name": "sub_82B29918",
-      "symbol": "`anonymous namespace'::CounterTick",
+      "symbol": "_NetTickCounter",
       "size": 76,
-      "evidence": "The native `anonymous namespace'::CounterTick compiled from vendor/dirtysdk/src/x360/dirtylib_x360.cpp equals this 76-byte body word for word outside its relocation fields, and the pairing is unique both ways among unpaired native bodies and unnamed ARTIST bodies of that size. NetLibCreate loads this address at 0x82B29D20, and its native counterpart references `anonymous namespace'::CounterTick."
+      "evidence": "Our body compares exact (100.0) with ARTIST in dirtylibxenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does.",
+      "tu": "vendor/dirtysdk/src/x360/dirtylibxenon.c"
     },
     "0x82B2CE58": {
       "exported_name": "sub_82B2CE58",
@@ -43244,10 +43501,10 @@
     },
     "0x82B261E0": {
       "exported_name": "sub_82B261E0",
-      "symbol": "RankSelectIndex",
+      "symbol": "_LobbyRankSelectIndex",
       "size": 168,
-      "tu": "vendor/dirtysdk/src/x360/lobbyrank.cpp",
-      "evidence": "DecFIGS DirtySDK 5.5.3 lobbyrank.c:709 declares _LobbyRankSelectIndex(LobbyRankT*,u32,s32,u32). The exact LobbyRankSelect calls the typed helper at 0x82B26AA8, 0x82B26AD8 and 0x82B26B00. All 168 code bytes and both relocated operands match ARTIST. The table at 0x821465D8 and its same-body base at 0x82B26214 send -91, -92 and -93 to the shared -1 return."
+      "tu": "vendor/dirtysdk/src/x360/lobbyrank.c",
+      "evidence": "DWARF lobbyrank.c:709 names it. Our body compares exact (100.0) with ARTIST in lobbyrank.c. Replaces the ledger name of this address."
     },
     "0x82267C40": {
       "symbol": "BrnDirector::BehaviourCollection<BrnDirector::Camera::BehaviourBystanderCam,BrnDirector::Camera::BehaviourBystanderCam::Parameters,2>::Prepare",
@@ -43641,24 +43898,24 @@
     },
     "0x82B166D0": {
       "exported_name": "sub_82B166D0",
-      "symbol": "`anonymous namespace'::DecodeSession",
+      "symbol": "_ProtoMangleDecodeSession",
       "size": 136,
-      "tu": "vendor/dirtysdk/src/x360/protomangle_lifecycle_x360.cpp",
-      "evidence": "ARTIST call at 0x82B16994. The original ProtoMangle session-migration function copies the serialized session string into its instance and calls this typed two-argument decoder before XSessionMigrateHost. Three DecodeAddress calls with sizes 36, 16, and 8 target the host, key, and session ID in XSESSION_INFO. Exact unpooled diagnostics hostAddress, keyExchangeKey, and sessionID corroborate the native X360 implementation. The complete typed COFF is exact across 136 bytes, 8 named branches and 1 data operands."
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Our body compares exact (100.0) with ARTIST in protomanglexenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does."
     },
     "0x82B16758": {
       "exported_name": "sub_82B16758",
-      "symbol": "`anonymous namespace'::StartResult",
+      "symbol": "_ProtoMangleAsyncStart",
       "size": 176,
-      "tu": "vendor/dirtysdk/src/x360/protomangle_lifecycle_x360.cpp",
-      "evidence": "ARTIST call at 0x82B17230. Named ProtoMangleUpdate passes the XSessionJoinLocal result, success/pending/failure states 0/5/17 and SDK operation label. The callee implements the XDK DWORD result handling for success and the 996/997 pending codes, updates the shared instance state and pending flag, and logs the same three operation outcomes. Its call sites from the other original XSession operations use the same typed result dispatcher. The complete typed COFF is exact across 176 bytes, 6 named branches and 3 data operands."
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Our body compares exact (100.0) with ARTIST in protomanglexenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does."
     },
     "0x82B17548": {
       "exported_name": "sub_82B17548",
-      "symbol": "`anonymous namespace'::WaitForAsync",
+      "symbol": "_ProtoMangleWaitAsync",
       "size": 160,
-      "tu": "vendor/dirtysdk/src/x360/protomangle_lifecycle_x360.cpp",
-      "evidence": "ARTIST call at 0x82B17880. Named ProtoMangleControl passes its own ProtoMangleRef and zero timeout before its sess/srch/async dispatch. The callee loads the instance default timeout at +0xB8 for this zero, then loops through the original named ProtoMangleUpdate and NetConnSleep. Both folded blocking/completed diagnostics match. The complete typed COFF is exact across 160 bytes, 9 named branches and 1 data operands."
+      "tu": "vendor/dirtysdk/src/x360/protomanglexenon.c",
+      "evidence": "Our body compares exact (100.0) with ARTIST in protomanglexenon.c. Replaces the ledger name of this address. No build has a name for it: the name is ours, after what the code does."
     },
     "0x82B10250": {
       "exported_name": null,
@@ -54404,6 +54661,46 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C4ACB0": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for '_gaDebrisArrayParams''",
+      "size": 404,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0328",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0328 registers this 404-byte initializer; DecFIGS BrnDebrisRenderer.cpp:86 declares _gaDebrisArrayParams. The object of BrnEffectsUnity.cpp at b5-x360 3a5c980d672e registers ??__E_gaDebrisArrayParams@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x150; its 404 bytes and every literal it loads equal ARTIST's (0.5, 1, 0.9, 0.8). It writes 0x82CDB250, which BrnParticle::Native::BrnDebrisArray::Construct reads at 0x8227A428; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4BFC8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KA_CAR_SELECT_NORMAL_RANDOMISE''",
+      "size": 144,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD0494",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0494 registers this 144-byte initializer; DecFIGS BrnPlaceOnTrackManager.cpp:41 declares KA_CAR_SELECT_NORMAL_RANDOMISE. The object of BrnEntityModuleUnity.cpp at b5-x360 3a5c980d672e registers ??__EKA_CAR_SELECT_NORMAL_RANDOMISE@BrnWorld@@YAXXZ at .CRT$XCU+0x144; its 144 bytes and every literal it loads equal ARTIST's (0, 0.05, 0.1). It writes 0x82FAD560, which BrnWorld::PlaceOnTrackManager::GetValuesForCarSelect (0x822D3470) reads; our body of the same function reads this global."
+    },
+    "0x825C56D8": {
+      "symbol": "BrnPhysics::Vehicle::VehicleManager::CheckForVerticalTakedownSituation",
+      "size": 216,
+      "tu": "src/GameSource/Physics/VehicleManager/BrnVehicleManager_ImpactHelpers.cpp",
+      "caller": "0x8263D728",
+      "call_site": "0x8263D7AC",
+      "evidence": "VehicleManager::CheckForVerticalTakedown calls it at 0x8263D7AC and 0x8263D85C, where our source does; DWARF BrnVehicleManager.cpp:5321 declares it. All 54 words equal our compiled body."
+    },
+    "0x82C5CE88": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1828",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1828 registers this 32-byte initializer; DecFIGS TrafficPhysics.cpp:42 declares KF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING. The object of BrnPhysicsUnity2.cpp at b5-x360 aa6e0813162a registers ??__EKF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x300; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 120). It writes 0x82FB9144, which the initializer at 0x82C5CEA8 (BrnPhysics::Vehicle::`dynamic initializer for 'KF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING_SQ''), itself proven by a reader, loads at +0x4; ours loads the same global there."
+    },
+    "0x82C5CEA8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING_SQ''",
+      "size": 24,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD182C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD182C registers this 24-byte initializer; DecFIGS TrafficPhysics.cpp:43 declares KF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING_SQ. The object of BrnPhysicsUnity2.cpp at b5-x360 aa6e0813162a registers ??__EKF_FREAKOUT_MIN_CLOSING_MPS_FOR_ROLLING_SQ@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x304; its 24 bytes and every literal it loads equal ARTIST's (0). It writes 0x82FB8384, which BrnPhysics::Vehicle::TrafficPhysics::SetFreakedOut reads at 0x825B8950; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C73E30": {
       "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
       "size": 32,
