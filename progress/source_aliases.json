@@ -16,6 +16,43 @@
     }
   },
   "folded_functions": {
+    "0x82B89A28": {
+      "exported_name": "Snd::ReorderForVectoring",
+      "evidence": "The linker keeps one copy of the three identical ReorderForVectoring bodies: ARTIST's HELPER_CEALayer3::DecodeStereo 0x82B92AF0, EALayer3Core::Decode 0x82B93718 and Layer3Dec::Decode 0x82B919C0 call 0x82B89A28, the address exported as Snd::ReorderForVectoring.",
+      "aliases": [
+        "rw::audio::core::HELPER_ReorderForVectoring",
+        "rw::audio::core::ReorderForVectoring"
+      ]
+    },
+    "0x82B8A9B0": {
+      "exported_name": "Snd::ReorderForFPolySynth",
+      "evidence": "The linker keeps one copy of the three identical ReorderForFPolySynth bodies: ARTIST's HELPER_CEALayer3::DecodeStereo 0x82B92AF0, EALayer3Core::Decode 0x82B93718 and Layer3Dec::Decode 0x82B919C0 call 0x82B8A9B0, the address exported as Snd::ReorderForFPolySynth.",
+      "aliases": [
+        "rw::audio::core::HELPER_ReorderForFPolySynth",
+        "rw::audio::core::ReorderForFPolySynth"
+      ]
+    },
+    "0x82683058": {
+      "exported_name": "Attrib::Gen::propscrashbin::mNumCollisionsSmall",
+      "evidence": "The linker keeps one copy of the identical accessors of crashbin and propscrashbin (`+0x160` of the layout block): ARTIST's BrnSound::Logic::Collision::CollisionStateManager::GetRandomSampleID<Attrib::Gen::crashbin> 0x82703838 loads this address at 0x827038D8 where our instantiation takes Attrib::Gen::crashbin::mNumCollisionsSmall.",
+      "aliases": [
+        "Attrib::Gen::crashbin::mNumCollisionsSmall"
+      ]
+    },
+    "0x82683048": {
+      "exported_name": "Attrib::Gen::crashbin::mNumCollisionsMedium",
+      "evidence": "The linker keeps one copy of the identical accessors of crashbin and propscrashbin (`+0x164` of the layout block): ARTIST's BrnSound::Logic::Collision::CollisionStateManager::GetRandomSampleID<Attrib::Gen::propscrashbin> 0x82703A28 loads this address at 0x82703ADC where our instantiation takes Attrib::Gen::propscrashbin::mNumCollisionsMedium.",
+      "aliases": [
+        "Attrib::Gen::propscrashbin::mNumCollisionsMedium"
+      ]
+    },
+    "0x82682F18": {
+      "exported_name": "Attrib::Gen::crashbin::mNumCollisionsLarge",
+      "evidence": "The linker keeps one copy of the identical accessors of crashbin and propscrashbin (`+0x168` of the layout block): ARTIST's BrnSound::Logic::Collision::CollisionStateManager::GetRandomSampleID<Attrib::Gen::propscrashbin> 0x82703A28 loads this address at 0x82703AF0 where our instantiation takes Attrib::Gen::propscrashbin::mNumCollisionsLarge.",
+      "aliases": [
+        "Attrib::Gen::propscrashbin::mNumCollisionsLarge"
+      ]
+    },
     "0x821F0E48": {
       "exported_name": "CgsContainers::BaseLinkedList::CountElements",
       "evidence": "CgsDev::StrStream::GetBuffer compares exact across 8 bytes, and ARTIST's PolygonSoupTesterEntry at 0x829157B8 calls this address where our source calls it. BrnPhysics::Props::PropGraphicsList::GetNumberOfPropModels compares exact across 8 bytes, and ARTIST's BrnWorld::PropEntityModule::CachePropGraphicsLists at 0x822DBF28 calls this address where our source calls it.",
@@ -1864,9 +1901,10 @@
     },
     "0x82B0F1B8": {
       "exported_name": "MassiveAdClient3::CMassiveAdObject::GetBestImpression",
-      "evidence": "ICF fold of a `return 0` body: 0x82B0F1B8 is exactly `li r3,0; blr` (8 B). ARTIST CgsNetwork::BuddyManagerBase::IsBuddyBlocked 0x8287D5A8 calls it at 0x8287D5CC with r3 = the HLBListGetBuddyByName result, where our IsBuddyBlocked (CgsBuddyManagerDirtySock.cpp, unity CgsNetworkUnity.cpp) calls HLBBudIsBlocked; the X360 hlbudapi.c HLBBudIsBlocked returns 0 and is byte-identical to 0x82B0F1B8 (net_cmpaddr: exact 100.0, 8 B). D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function.",
+      "evidence": "ICF fold of a `return 0` body: 0x82B0F1B8 is exactly `li r3,0; blr` (8 B). ARTIST CgsNetwork::BuddyManagerBase::IsBuddyBlocked 0x8287D5A8 calls it at 0x8287D5CC with r3 = the HLBListGetBuddyByName result, where our IsBuddyBlocked (CgsBuddyManagerDirtySock.cpp, unity CgsNetworkUnity.cpp) calls HLBBudIsBlocked; the X360 hlbudapi.c HLBBudIsBlocked returns 0 and is byte-identical to 0x82B0F1B8 (net_cmpaddr: exact 100.0, 8 B). D7 condition met: an ARTIST caller lands on the shared address where our counterpart names the folded function. Csis::System::SetAbortMessage's `return 0` body is byte-identical; ARTIST CgsSound::Playback::AemsFactory::AemsFactory 0x826DAAD0 calls 0x82B0F1B8 at 0x826DAB90 with CsisPrint where the PS3 constructor calls Csis::System::SetAbortMessage(void (*)(char const*)) (0x867954 -> 0x81F64C). 0x82B0F1B8 lies directly before Csis::System::SetAllocator.",
       "aliases": {
-        "HLBBudIsBlocked": "vendor/dirtysdk/src/x360/hlbudapi.c"
+        "HLBBudIsBlocked": "vendor/dirtysdk/src/x360/hlbudapi.c",
+        "Csis::System::SetAbortMessage": "src/GameSource/Unity/BrnSoundUnity.cpp"
       },
       "call_evidence": {
         "HLBBudIsBlocked": "ARTIST CgsNetwork::BuddyManagerBase::IsBuddyBlocked 0x8287D5A8 calls 0x82B0F1B8 at 0x8287D5CC where our IsBuddyBlocked calls HLBBudIsBlocked; HLBBudIsBlocked's `return 0` body is byte-identical to 0x82B0F1B8 (li r3,0; blr)."
@@ -2843,6 +2881,192 @@
     }
   },
   "functions": {
+    "BrnDirector::DirectorIO::InputBuffer::GetControll": {
+      "symbol": "BrnDirector::DirectorIO::InputBuffer::GetControllerInfo",
+      "x360_address": "0x822070E8",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF BrnDirectorModuleIO.h GetControllerInfo() const; returns this+0x3260, the snapshot SetControllerInfo stores. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOInputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetReplayRequestI": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetReplayRequestInterface",
+      "x360_address": "0x82206A58",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. write-lock getter of this+0x724; not in DecFIGS, named as the effects, sound and world output buffers name theirs. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetReplayRe": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetReplayRequestInterface",
+      "x360_address": "0x823B2548",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. read-lock getter of this+0x724; not in DecFIGS, named as the effects, sound and world output buffers name theirs. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetResour": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetResourceRequestInterface",
+      "x360_address": "0x822077A0",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetResourceRequestInterface(), write lock, this+0x2E0. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::Get": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetResourceRequestInterface",
+      "x360_address": "0x823B33B0",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetResourceRequestInterface() const, read lock, this+0x2E0. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOutputIn": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetDirectorOutputInterface",
+      "x360_address": "0x82207848",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetDirectorOutputInterface(), write lock, this+0x4F0. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetTimerRequestInterfac": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetTimerRequestInterface",
+      "x360_address": "0x822078F0",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetTimerRequestInterface(), write lock, this+0x500. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetTimerRequestIn": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetTimerRequestInterface",
+      "x360_address": "0x823B3500",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetTimerRequestInterface() const, read lock, this+0x500. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "BrnDirector::DirectorIO::OutputBuffer::GetDir": {
+      "symbol": "BrnDirector::DirectorIO::OutputBuffer::GetDirectorProfileData",
+      "x360_address": "0x823B23F8",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name is cut. DWARF GetDirectorProfileData() const, read lock, this+0x720. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
+    },
+    "Burnout_X360_Artist_01af": {
+      "symbol": "AptString::cat",
+      "x360_address": "0x82AECD18",
+      "byte_match": true,
+      "evidence": "ARTIST's entry table lists this address by ordinal, in the order of the decorated names (export 0x1AF (const char*); replaces Burnout_X360_Artist_01af); our body has the same code."
+    },
+    "AptRenderItemSprite::`vector deleting destructor'": {
+      "symbol": "AptRenderItemSprite::`scalar deleting destructor'",
+      "x360_address": "0x82AEC8E0",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "AptRenderItem::`vector deleting destructor'": {
+      "symbol": "AptRenderItem::`scalar deleting destructor'",
+      "x360_address": "0x82AEF2B0",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "AptRenderItemDynamicText::`vector deleting destructor'": {
+      "symbol": "AptRenderItemDynamicText::`scalar deleting destructor'",
+      "x360_address": "0x82AF4E78",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "AptArray::`vector deleting destructor'": {
+      "symbol": "AptArray::`scalar deleting destructor'",
+      "x360_address": "0x82AF5C88",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "AptXml::`vector deleting destructor'": {
+      "symbol": "AptXml::`scalar deleting destructor'",
+      "x360_address": "0x82AF8E80",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "AptCharacterSpriteInstBase::`vector deleting destructor'": {
+      "symbol": "AptCharacterSpriteInstBase::`scalar deleting destructor'",
+      "x360_address": "0x82B00110",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name says vector, but the body tests only bit 0 of its flags and has no array branch: it is the class's scalar deleting destructor, equal to ours."
+    },
+    "NFSMixMap::`vector deleting destructor'": {
+      "symbol": "NFSMixMap::`scalar deleting destructor'",
+      "x360_address": "0x82B4C1F0",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GNFSMixMap@@UAAPAXI@Z, object NFSMixMap-afa57245.obj) compares exact with ARTIST 82B4C1F0; the export calls the same function a vector deleting destructor."
+    },
+    "RealmcIface::MessageCardRemoved::`vector deleting destructor'": {
+      "symbol": "RealmcIface::MessageCardRemoved::`scalar deleting destructor'",
+      "x360_address": "0x82B52010",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GMessageCardRemoved@RealmcIface@@UAAPAXI@Z, object RealmcMemcardInterfaceImpl-a79245ba.obj) compares exact with ARTIST 82B52010; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::PacketPlayer::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::PacketPlayer::`scalar deleting destructor'",
+      "x360_address": "0x82B9E8D8",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GPacketPlayer@core@audio@rw@@UAAPAXI@Z, object PacketPlayer-3a4e2110.obj) compares exact with ARTIST 82B9E8D8; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::Snd9Service::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::Snd9Service::`scalar deleting destructor'",
+      "x360_address": "0x82BA00D0",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GSnd9Service@core@audio@rw@@UAAPAXI@Z, object Snd9Service-2ce7fd6a.obj) compares exact with ARTIST 82BA00D0; the export calls the same function a vector deleting destructor."
+    },
+    "Snd::CEALayer3::`vector deleting destructor'": {
+      "symbol": "Snd::CEALayer3::`scalar deleting destructor'",
+      "x360_address": "0x82B82590",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GCEALayer3@Snd@@UAAPAXI@Z, object BB_runtime.rwaudiocore_9-c31511fa.obj) compares exact with ARTIST 82B82590; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::Layer3Dec::`scalar deleting destructor'": {
+      "symbol": "rw::audio::core::Layer3Dec::`scalar deleting destructor'",
+      "x360_address": "0x82B93FE0",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GLayer3Dec@core@audio@rw@@UAAPAXI@Z, object BB_runtime.rwaudiocore_decoders-a053dbed.obj) compares exact with ARTIST 82B93FE0; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::HELPER_CMpegLayer3Base::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::HELPER_CMpegLayer3Base::`scalar deleting destructor'",
+      "x360_address": "0x82B94B20",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GHELPER_CMpegLayer3Base@core@audio@rw@@UAAPAXI@Z, object BB_runtime.rwaudiocore_decoders-a053dbed.obj) compares exact with ARTIST 82B94B20; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::HELPER_CEALayer3::`scalar deleting destructor'": {
+      "symbol": "rw::audio::core::HELPER_CEALayer3::`scalar deleting destructor'",
+      "x360_address": "0x82B952F8",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GHELPER_CEALayer3@core@audio@rw@@UAAPAXI@Z, object BB_runtime.rwaudiocore_decoders-a053dbed.obj) compares exact with ARTIST 82B952F8; the export calls the same function a vector deleting destructor."
+    },
+    "EA::Allocator::IAllocator::`vector deleting destructor'": {
+      "symbol": "EA::Allocator::IAllocator::`scalar deleting destructor'",
+      "x360_address": "0x82277E80",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GIAllocator@Allocator@EA@@MAAPAXI@Z, object BrnEffectsUnity-0027f642.obj) compares exact with ARTIST 82277E80; the export calls the same function a vector deleting destructor."
+    },
+    "BrnNetwork::EventScoreUploadData::`vector deleting destructor'": {
+      "symbol": "BrnNetwork::EventScoreUploadData::`scalar deleting destructor'",
+      "x360_address": "0x8254B468",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GEventScoreUploadData@BrnNetwork@@UAAPAXI@Z, object BrnEventScoresManager-332e0d18.obj) compares exact with ARTIST 8254B468; the export calls the same function a vector deleting destructor."
+    },
+    "CgsNetwork::ServerInterfaceConnection::`vector deleting destructor'": {
+      "symbol": "CgsNetwork::ServerInterfaceConnection::`scalar deleting destructor'",
+      "x360_address": "0x827DE118",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GServerInterfaceConnection@CgsNetwork@@UAAPAXI@Z, object BrnNetworkManager-eebaabb2.obj) compares exact with ARTIST 827DE118; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::EaXmaDec::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::EaXmaDec::`scalar deleting destructor'",
+      "x360_address": "0x82B93ED0",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GEaXmaDec@core@audio@rw@@UAAPAXI@Z, object EaXmaDec-9891262b.obj) compares exact with ARTIST 82B93ED0; the export calls the same function a vector deleting destructor."
+    },
+    "rw::audio::core::TimeStretch::`vector deleting destructor'": {
+      "symbol": "rw::audio::core::TimeStretch::`scalar deleting destructor'",
+      "x360_address": "0x82BA1E30",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GTimeStretch@core@audio@rw@@UAAPAXI@Z, object TimeStretch-ea2cbe1c.obj) compares exact with ARTIST 82BA1E30; the export calls the same function a vector deleting destructor."
+    },
+    "rw::core::atom::FixupAtoms::`vector deleting destructor'": {
+      "symbol": "rw::core::atom::FixupAtoms::`scalar deleting destructor'",
+      "x360_address": "0x82BA7DD8",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GFixupAtoms@atom@core@rw@@UAAPAXI@Z, object FixupAtoms-b846b0fb.obj) compares exact with ARTIST 82BA7DD8; the export calls the same function a vector deleting destructor."
+    },
+    "rw::core::atom::UnfixRefixAtoms::`vector deleting destructor'": {
+      "symbol": "rw::core::atom::UnfixRefixAtoms::`scalar deleting destructor'",
+      "x360_address": "0x82BA7E20",
+      "byte_match": true,
+      "evidence": "The body our compiler generates from the virtual destructor (??_GUnfixRefixAtoms@atom@core@rw@@UAAPAXI@Z, object UnfixRefixAtoms-beaf71c1.obj) compares exact with ARTIST 82BA7E20; the export calls the same function a vector deleting destructor."
+    },
     "BrnGraphics::Im3dSkyDomeVertex>::Construct": {
       "symbol": "CgsGraphics::ImRenderer<BrnGraphics::Im3dSkyDomeVertex>::Construct",
       "x360_address": "0x82404CF8",
@@ -31386,6 +31610,55 @@
     }
   },
   "identified_functions": {
+    "0x825E1320": {
+      "exported_name": null,
+      "symbol": "BrnPhysics::Deformation::DeformationSensor::ApplyLocalImpulse",
+      "size": 1128,
+      "tu": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnDeformationSensor.cpp",
+      "evidence": "DWARF BrnDeformationSensor.cpp:268, whose asserts at :319 and :348 ARTIST fires here. BrnPhysicsUnity2.cpp compiles the body to the same 1128 bytes outside relocated words."
+    },
+    "0x82639CB8": {
+      "exported_name": null,
+      "symbol": "BrnPhysics::Vehicle::RaceCarPhysics::Prepare",
+      "size": 164,
+      "tu": "src/GameSource/Physics/VehicleManager/VehiclePhysics/RaceCarPhysics.cpp",
+      "evidence": "DWARF RaceCarPhysics.cpp:179; RaceCarPhysics vtable 0x820D1034 slot +0x30; assert lu8StrengthStat < KU8_MAX_STRENGTH at line 192. BrnPhysicsUnity2.cpp compiles the body to the same 164 bytes outside relocated words."
+    },
+    "0x82AF1840": {
+      "exported_name": null,
+      "symbol": "AptTextFormat::`vector deleting destructor'",
+      "size": 160,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's entry table lists this address by ordinal, in the order of the decorated names (the class of export 0x014, calls 0x82AF17A0 AptTextFormat::operator delete); our body has the same code."
+    },
+    "0x82B92940": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::HELPER_CEALayer3::DecodeMono",
+      "size": 428,
+      "tu": "vendor/renderware/src/rw/audio/core/HELPER_CEALayer3.cpp",
+      "evidence": "X360 audio PDB declares it in this class with this signature; ARTIST's callers and data flow at 82B92940 are its body (vendor/renderware/src/rw/audio/core/HELPER_CEALayer3.cpp, compare nonmatching 96.3)."
+    },
+    "0x82B8F350": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::CMpegBase::DecodeHeader",
+      "size": 160,
+      "tu": "vendor/renderware/src/rw/audio/core/CMpegBase.cpp",
+      "evidence": "X360 audio PDB declares it in this class with this signature; ARTIST's callers and data flow at 82B8F350 are its body (vendor/renderware/src/rw/audio/core/CMpegBase.cpp, compare exact 100.0)."
+    },
+    "0x82B95070": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::Layer3Dec::DecodeEvent",
+      "size": 324,
+      "tu": "vendor/renderware/src/rw/audio/core/Layer3Dec.cpp",
+      "evidence": "X360 audio PDB declares it in this class with this signature; ARTIST's callers and data flow at 82B95070 are its body (vendor/renderware/src/rw/audio/core/Layer3Dec.cpp, compare nonmatching 96.9)."
+    },
+    "0x82B94418": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::EaLayer3Dec::CreateInstanceEvent",
+      "size": 92,
+      "tu": "vendor/renderware/src/rw/audio/core/DecEaLayer3.cpp",
+      "evidence": "X360 audio PDB declares it in this class with this signature; ARTIST's callers and data flow at 82B94418 are its body (vendor/renderware/src/rw/audio/core/DecEaLayer3.cpp, compare exact 100.0)."
+    },
     "0x8289A890": {
       "exported_name": null,
       "symbol": "CgsNetwork::PlayerManager::CheckForNack",
@@ -49614,7 +49887,10 @@
       "exported_name": "sub_82C6BE80",
       "symbol": "`dynamic initializer for 'MATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH''",
       "size": 52,
-      "evidence": "The ARTIST CRT slot at 0x82CD2B04 contains 0x82C6BE80. The body hashes the 11-byte AnimPrivate literal at 0x820D8754 and stores to 0x83011114, the address Execute loads at 0x827EC368. DecFIGS CgsMaterialAnimation.h:114 names the hash. cmpaddr.py compares ??__EMATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH@@YAXXZ exact for 52 bytes."
+      "evidence": "The ARTIST CRT slot at 0x82CD2B04 contains 0x82C6BE80. The body hashes the 11-byte AnimPrivate literal at 0x820D8754 and stores to 0x83011114, the address Execute loads at 0x827EC368. DecFIGS CgsMaterialAnimation.h:114 names the hash. cmpaddr.py compares ??__EMATERIAL_VERTEX_SHADER_CONSTANT_NAME_HASH@@YAXXZ exact for 52 bytes.",
+      "object_local": true,
+      "crt_slot": "0x82CD2B04",
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp"
     },
     "0x82C627F8": {
       "exported_name": "sub_82C627F8",
@@ -51984,77 +52260,99 @@
       "size": 52,
       "evidence": "ARTIST CRT slot 0x82CD16C4 registers this 52-byte initializer. Its destination operand at 0x82C5BF5C addresses 0x82FB80B0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CBE0C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269C1E0 has the same KVF_EPSILON COFF relocation as the initializer to 0x83072DE0. This physics-unity copy is the epsilon vector read by Engine::Update. Its header cites the 0x82FB80B0 address. The retained call builds the float vector before the destination store. The declaration is in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:40. 0x82C5BF50 reads 34000000 at 0x8208F620 and linked 0x820D8068. 0x82C5BF54 calls CgsNumeric::CreateFloatVector at 0x8289CE20 and linked 0x823CEBB0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_EPSILON@CgsNumeric@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B648F8 via slot 0x82BD16A0. The full COFF extent compares exact.",
       "exported_name": "sub_82C5BF40",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16C4"
     },
     "0x82C5BF78": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_QUARTER''",
       "size": 52,
       "evidence": "ARTIST CRT slot 0x82CD16C8 registers this 52-byte initializer. Its destination operand at 0x82C5BF94 addresses 0x82FB80C0, the same object independently referenced by BrnPhysics::Vehicle::Engine::Update (0x825CB288) at 0x825CE89C. The linked reader from brnphysicsunity2-64482b26.obj at 0x8269ED4C has the same KVF_QUARTER COFF relocation as the initializer to 0x83072DF0. This physics-unity copy is the quarter vector read by Engine::Update. Its header cites the 0x82FB80C0 address. The retained call builds the float vector before the destination store. The declaration is in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:41. 0x82C5BF88 reads 3e800000 at 0x8208F834 and linked 0x82003890. 0x82C5BF8C calls CgsNumeric::CreateFloatVector at 0x8289CE20 and linked 0x823CEBB0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_QUARTER@CgsNumeric@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64930 via slot 0x82BD16A4. The full COFF extent compares exact.",
       "exported_name": "sub_82C5BF78",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16C8"
     },
     "0x82C5BD38": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KV_FALSE_TRUE_TRUE_TRUE''",
       "size": 60,
       "evidence": "This is the KV_FALSE_TRUE_TRUE_TRUE declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:30. The four argument registers r3-r6 at the call encode (00000000 FFFFFFFF FFFFFFFF FFFFFFFF) and the four-argument helper returns those lanes in v1. The call at 0x82C5BD54 selects CgsNumeric::CreateIntegerVector at 0x8289CDE0 and the native ?CreateIntegerVector@CgsNumeric@@YA?AU__vector4@@IIII@Z at 0x8227CBF0. The stvx128 at 0x82C5BD60 writes the complete vector to 0x82FB8100 and the relocated native store selects 0x83072E30. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A0 and the linked CRT slot 0x82BD167C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKV_FALSE_TRUE_TRUE_TRUE@CgsNumeric@@YAXXZ at 0x82B646F0 from brnphysicsunity2-64482b26.obj. The full 60-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BD38",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16A0"
     },
     "0x82C5BD78": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KV_TRUE_FALSE_TRUE_TRUE''",
       "size": 60,
       "evidence": "This is the KV_TRUE_FALSE_TRUE_TRUE declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:31. The four argument registers r3-r6 at the call encode (FFFFFFFF 00000000 FFFFFFFF FFFFFFFF) and the four-argument helper returns those lanes in v1. The call at 0x82C5BD94 selects CgsNumeric::CreateIntegerVector at 0x8289CDE0 and the native ?CreateIntegerVector@CgsNumeric@@YA?AU__vector4@@IIII@Z at 0x8227CBF0. The stvx128 at 0x82C5BDA0 writes the complete vector to 0x82FB80D0 and the relocated native store selects 0x83072E00. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A4 and the linked CRT slot 0x82BD1680 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKV_TRUE_FALSE_TRUE_TRUE@CgsNumeric@@YAXXZ at 0x82B64730 from brnphysicsunity2-64482b26.obj. The full 60-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BD78",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16A4"
     },
     "0x82C5BDB8": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_RADIANS_TO_DEGREES''",
       "size": 52,
       "evidence": "This is the KVF_RADIANS_TO_DEGREES declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:33. The load into f1 at 0x82C5BDC8 reads 42652EE1 from 0x8208F5F8 and native 0x820D8140. The scalar-splat helper returns (42652EE1 42652EE1 42652EE1 42652EE1). The call at 0x82C5BDCC selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BDD8 writes the complete vector to 0x82FB82D0 and the relocated native store selects 0x83072E50. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16A8 and the linked CRT slot 0x82BD1684 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_RADIANS_TO_DEGREES@CgsNumeric@@YAXXZ at 0x82B64770 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BDB8",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16A8"
     },
     "0x82C5BDF0": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_DEGREES_TO_RADIANS''",
       "size": 52,
       "evidence": "This is the KVF_DEGREES_TO_RADIANS declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:34. The load into f1 at 0x82C5BE00 reads 3C8EFA35 from 0x8208F5F4 and native 0x820D9F50. The scalar-splat helper returns (3C8EFA35 3C8EFA35 3C8EFA35 3C8EFA35). The call at 0x82C5BE04 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE10 writes the complete vector to 0x82FB8250 and the relocated native store selects 0x83072E40. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16AC and the linked CRT slot 0x82BD1688 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_DEGREES_TO_RADIANS@CgsNumeric@@YAXXZ at 0x82B647A8 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": null,
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16AC"
     },
     "0x82C5BE28": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_90''",
       "size": 52,
       "evidence": "This is the KVF_90 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:35. The load into f1 at 0x82C5BE38 reads 42B40000 from 0x82004F64 and native 0x82025AE0. The scalar-splat helper returns (42B40000 42B40000 42B40000 42B40000). The call at 0x82C5BE3C selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE48 writes the complete vector to 0x82FB80F0 and the relocated native store selects 0x83072E20. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B0 and the linked CRT slot 0x82BD168C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_90@CgsNumeric@@YAXXZ at 0x82B647E0 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BE28",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16B0"
     },
     "0x82C5BE60": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_180''",
       "size": 52,
       "evidence": "This is the KVF_180 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:36. The load into f1 at 0x82C5BE70 reads 43340000 from 0x820025FC and native 0x820DCD98. The scalar-splat helper returns (43340000 43340000 43340000 43340000). The call at 0x82C5BE74 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BE80 writes the complete vector to 0x82FB80E0 and the relocated native store selects 0x83072E10. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B4 and the linked CRT slot 0x82BD1690 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_180@CgsNumeric@@YAXXZ at 0x82B64818 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BE60",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16B4"
     },
     "0x82C5BE98": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_270''",
       "size": 52,
       "evidence": "This is the KVF_270 declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:37. The load into f1 at 0x82C5BEA8 reads 43870000 from 0x82058984 and native 0x82025AE8. The scalar-splat helper returns (43870000 43870000 43870000 43870000). The call at 0x82C5BEAC selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BEB8 writes the complete vector to 0x82FB9B50 and the relocated native store selects 0x83073810. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16B8 and the linked CRT slot 0x82BD1694 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_270@CgsNumeric@@YAXXZ at 0x82B64850 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BE98",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16B8"
     },
     "0x82C5BED0": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_PI''",
       "size": 52,
       "evidence": "This is the KVF_PI declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:38. The load into f1 at 0x82C5BEE0 reads 40490FDB from 0x8208F5FC and native 0x82025AEC. The scalar-splat helper returns (40490FDB 40490FDB 40490FDB 40490FDB). The call at 0x82C5BEE4 selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BEF0 writes the complete vector to 0x82FB80A0 and the relocated native store selects 0x83072DD0. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16BC and the linked CRT slot 0x82BD1698 register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_PI@CgsNumeric@@YAXXZ at 0x82B64888 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BED0",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16BC"
     },
     "0x82C5BF08": {
       "symbol": "CgsNumeric::`dynamic initializer for 'KVF_2PI''",
       "size": 52,
       "evidence": "This is the KVF_2PI declaration in src/GameShared/GameClasses/Numeric/CgsVPUConstantInitializers.h:39. The load into f1 at 0x82C5BF18 reads 40C90FDB from 0x82001C94 and native 0x820D8294. The scalar-splat helper returns (40C90FDB 40C90FDB 40C90FDB 40C90FDB). The call at 0x82C5BF1C selects CgsNumeric::CreateFloatVector at 0x8289CE20 and the native ?CreateFloatVector@CgsNumeric@@YA?AU__vector4@@M@Z at 0x823CEBB0. The stvx128 at 0x82C5BF28 writes the complete vector to 0x82FB8090 and the relocated native store selects 0x83072DC0. This eleven-registration physics-unity group is independently anchored by the Engine::Update loads of its epsilon and quarter vectors at 0x825CBE0C and 0x825CE89C. The linked COFF reader selects their same destinations, 0x83072DE0 and 0x83072DF0. ARTIST CRT slot 0x82CD16C0 and the linked CRT slot 0x82BD169C register the same initializer within that group. The 48bbde7971a2 map selects ??__EKVF_2PI@CgsNumeric@@YAXXZ at 0x82B648C0 from brnphysicsunity2-64482b26.obj. The full 52-byte COFF extent compares exact.",
       "exported_name": "sub_82C5BF08",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true,
+      "crt_slot": "0x82CD16C0"
     },
     "0x82C47BB0": {
       "symbol": "Attrib::`dynamic initializer for 'Attrib_RefSpec_singleton''",
@@ -73287,7 +73585,8 @@
       "size": 40,
       "evidence": "ARTIST CRT slot 0x82CD1624 registers this 40-byte initializer. Its destination operand at 0x82C5B820 addresses 0x82FB92D0, the same object independently referenced by BrnPhysics::Vehicle::PhysicalTrafficManager::CheckForTrafficHittingWater (0x8261DDF0) at 0x8261DF64. The linked reader from brnphysicsunity2-64482b26.obj at 0x826F237C has the same ?KVF_RESET_ON_WATER_HEIGHT@Vehicle@BrnPhysics@@3VVecFloat@vpu@math@rw@@B COFF relocation as the initializer to 0x83072FE0. CheckForTrafficHittingWater subtracts the 0.25 height threshold in the vehicle reset test. The declaration is in src/GameSource/Physics/VehicleManager/BrnVehicleManager.cpp:2992. 0x82C5B810 reads 3e800000 at 0x8208F834 and linked 0x82003890. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKVF_RESET_ON_WATER_HEIGHT@Vehicle@BrnPhysics@@YAXXZ from brnphysicsunity2-64482b26.obj at 0x82B64628 via slot 0x82BD1668. The full COFF extent compares exact.",
       "crt_slot": "0x82CD1624",
-      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp"
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "object_local": true
     },
     "0x82C4C180": {
       "symbol": "BrnWorld::`dynamic initializer for 'K_WORLD_Y_AXIS''",
@@ -74752,21 +75051,24 @@
       "size": 40,
       "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
       "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:59 defines KVF_MIN_IMPULSE_FOR_DETACHMENT. The literal at 0x8200A034 and linked 0x8206E2E4 contains 43FA0000 in both images. The initialized storage at operand 0x82C5B738 is 0x82FB9670. The native COFF destination at 0x82B65A98 is BrnPhysics::Deformation::KVF_MIN_IMPULSE_FOR_DETACHMENT at 0x83073AE0. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C19A4 in ARTIST and at 0x826B42A0 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1798 in ARTIST and at 0x826B47B4 in the pinned native link. ARTIST CRT slot 0x82CD1610 and linked 0x82BD17A4 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MIN_IMPULSE_FOR_DETACHMENT@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65A80 in brnphysicsunity2-64482b26.obj.",
-      "crt_slot": "0x82CD1610"
+      "crt_slot": "0x82CD1610",
+      "object_local": true
     },
     "0x82C5B748": {
       "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MAX_IMPULSE_FOR_DETACHMENT''",
       "size": 40,
       "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
       "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:60 defines KVF_MAX_IMPULSE_FOR_DETACHMENT. The ARTIST operand at 0x82C5B750 and linked operand at 0x82B65AB0 read the same payload from 0x82019638 and 0x820D8128 (+0x0=459C4000). The initialized storage at operand 0x82C5B760 is 0x82FB9730. The native COFF destination at 0x82B65AC0 is BrnPhysics::Deformation::KVF_MAX_IMPULSE_FOR_DETACHMENT at 0x83073B00. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C19B8 in ARTIST and at 0x826B42B0 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1760 in ARTIST and at 0x826B4780 in the pinned native link. ARTIST CRT slot 0x82CD1614 and linked 0x82BD17A8 register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_IMPULSE_FOR_DETACHMENT@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65AA8 in brnphysicsunity2-64482b26.obj.",
-      "crt_slot": "0x82CD1614"
+      "crt_slot": "0x82CD1614",
+      "object_local": true
     },
     "0x82C5B770": {
       "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH''",
       "size": 40,
       "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
       "evidence": "src/GameSource/Physics/DeformationManager/DeformationPhysics/BrnIKBodyPart.cpp:61 defines KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH. The ARTIST operand at 0x82C5B778 and linked operand at 0x82B65AD8 read the same payload from 0x82020A6C and 0x820E4C04 (+0x0=44960000). The initialized storage at operand 0x82C5B788 is 0x82FB9630. The native COFF destination at 0x82B65AE8 is BrnPhysics::Deformation::KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH at 0x83073980. The same typed data is consumed by BrnPhysics::Deformation::IKBodyPart::CheckSensorForcesForJointDetachment at 0x825C1998 in ARTIST and at 0x826B4298 in the pinned native link and BrnPhysics::Deformation::IKBodyPart::CheckForDetachment at 0x825C1754 in ARTIST and at 0x826B4774 in the pinned native link. ARTIST CRT slot 0x82CD1618 and linked 0x82BD17AC register these bodies. The pinned COFF .CRT$XCU relocation also selects this initializer. The complete 40-byte COFF body for ??__EKVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH@Deformation@BrnPhysics@@YAXXZ compares exact and agrees with the d3a6a9d57b0a PE and map at 0x82B65AD0 in brnphysicsunity2-64482b26.obj.",
-      "crt_slot": "0x82CD1618"
+      "crt_slot": "0x82CD1618",
+      "object_local": true
     },
     "0x82C5E830": {
       "symbol": "BrnPhysics::Props::`dynamic initializer for 'KVF_MAX_LINEAR_ACCELERATION''",
