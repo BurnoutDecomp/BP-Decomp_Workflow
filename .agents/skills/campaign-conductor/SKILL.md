@@ -119,6 +119,42 @@ the conductor alone gating, reviewing (one reviewer agent per batch), committing
 Astra's 2026-12-16 run, made about twice the exact functions per worker-hour of 60-100 minute
 lanes reading the long common brief.
 
+## Size it to the machine, and publish as you go
+
+Rules from the 2026-12-24 byte-match swarm: 60 matching lanes and 50 reviewers on one 24-thread PC
+spent 62% of their time waiting for it, one compile and measure went from 60 to 160 seconds, and
+finished work waited hours to be published. Check these before every launch, also when the
+maintainer says "as many agents as you want": then say what the machine can feed, and why.
+
+1. **The compiler is local, so the machine sets the cap.** On the maintainer's PC that is 20-25
+   agents in total, reviewers included. Time one compile alone first. When the median is twice
+   that, launch nothing more until it drops.
+2. **Publish in a rolling way.** First landing within the first hour or two, then one for about
+   every ten finished lanes. While more than ten finished lanes wait for a review or a landing,
+   start no new matching lane.
+3. **One light review per batch, not a review swarm.** One reviewer for several lanes, about 20
+   minutes, inside the cap, only on what the gate cannot see: masked globals, constants and callees
+   of functions claimed exact, invented names, private source text. Reviewers never repeat the
+   regression check, which the landing gate runs on every object.
+4. **A finished lane never queues behind unstarted ones.** A workflow that runs match, review and a
+   second pass from one pool starves its own reviews. Keep separate slots for reviews and landings.
+5. **Settle shared things before the launch:** compiler flags per library, shared headers and
+   helpers (one lane owns each), and which private reference folders are forbidden as text. A wrong
+   flag or a helper written twice costs every lane.
+6. **Spend the quota on results.** That day used a whole weekly quota for 1,366 published functions.
+   - Read the usage limits before the launch and at every landing. Tell the maintainer at 25%, 50%
+     and 75%, and keep enough to publish everything that is finished.
+   - At each landing, compare published functions with quota used. When a landing yields clearly
+     less than the one before, stop launching and say so.
+   - Waiting costs quota: each tool call reads the agent's whole context again, so usage still rose
+     from 91% to 99% while every compile was paused. An agent never polls. It makes one blocking
+     wait, or commits and ends.
+   - Script what a script can do (start-up rows, names, scans, merges). Use an agent only for a
+     judgment, with a short brief and a stated end.
+   - No second pass, second review or repeated check without a reason from the first.
+7. **Never lower the priority of compiles on Windows.** It treats them as background work and
+   leaves the performance cores idle. Pin compiles to those cores and leave the others to the shells.
+
 ## 5. Launch with bounded concurrency
 
 - **A worker pool, never a list:** at most the maintainer's cap of agents alive at once, each
