@@ -16,6 +16,13 @@
     }
   },
   "folded_functions": {
+    "0x82B6FC80": {
+      "exported_name": "CryptRSAInitSignature",
+      "evidence": "The 4 bytes `b memcpy` (0x82C0A630) are the whole body of CryptRSAInitSignature, which _ParseCertificate 0x82B360D8 (exact) calls at 0x82B36D4C, and of the sound library's CopySamples(void*, const void*, unsigned int), whose address MIX_create 0x82B85A40 stores in Snd::Coda::gpMemCpy (0x82B85A64 lis, 0x82B85A88 addi r10,r9,-0x380). One address serves both: the linker folded them.",
+      "aliases": [
+        "CopySamples"
+      ]
+    },
     "0x82916FA8": {
       "exported_name": "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDe",
       "evidence": "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetDataStreamProducer compares exact across 44 bytes, and ARTIST's PolygonSoupTesterJob::ExecuteFillTriangleCacheStream at 0x82915D88 calls this address where our source calls it.",
@@ -2286,9 +2293,10 @@
     "0x829170E8": {
       "exported_name": "CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData",
       "aliases": [
-        "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData"
+        "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData",
+        "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData"
       ],
-      "evidence": "The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetSpatialMapPointer at 0x8291703C reaches 0x829170E8; its corresponding COFF operand is at 0x8231197C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream at 0x8291706C reaches 0x829170E8; its corresponding COFF operand is at 0x823119AC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestNearest at 0x8291709C reaches 0x829170E8; its corresponding COFF operand is at 0x823119DC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestDoubleSided at 0x829170CC reaches 0x829170E8; its corresponding COFF operand is at 0x82311A0C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetSpatialMapPointer at 0x82916F8C reaches 0x829170E8; its corresponding COFF operand is at 0x82311174 in the linked image. Both declared symbols CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData and CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData are folded into one entry in ARTIST and in the native link. "
+      "evidence": "The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetSpatialMapPointer at 0x8291703C reaches 0x829170E8; its corresponding COFF operand is at 0x8231197C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetStream at 0x8291706C reaches 0x829170E8; its corresponding COFF operand is at 0x823119AC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestNearest at 0x8291709C reaches 0x829170E8; its corresponding COFF operand is at 0x823119DC in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetTestDoubleSided at 0x829170CC reaches 0x829170E8; its corresponding COFF operand is at 0x82311A0C in the linked image. The direct branch in the exact CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetSpatialMapPointer at 0x82916F8C reaches 0x829170E8; its corresponding COFF operand is at 0x82311174 in the linked image. Both declared symbols CgsSceneManager::CgsCollision::LineWithPolySoupStreamJobDesc::GetData and CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData are folded into one entry in ARTIST and in the native link.  FillTriangleCacheJobDesc::GetSpatialMapPointer 0x82916EC0 calls 0x829170E8 at 0x82916ED4, where ours calls FillTriangleCacheJobDesc::GetData; that body is the same 12 bytes (stw r3,0x14(r1); lwz r3,0x14(r1); blr). The address already folds the GetData of the two stream descriptions."
     },
     "0x82AE5ED8": {
       "exported_name": "AptFloat::DeleteThis",
@@ -31871,6 +31879,13 @@
     }
   },
   "identified_functions": {
+    "0x82A7DDD0": {
+      "exported_name": null,
+      "symbol": "CLocalHuffmanEncoder::CLocalHuffmanEncoder",
+      "size": 276,
+      "tu": "src/SDKs/EATech/rwmovie/CLocalHuffmanEncoder.cpp",
+      "evidence": "CAltTablesEncoder's constructor 0x82A7ECD0 allocates 0x4C bytes and calls it at 0x82A7EDB8 with (table, this, error), as ours does. It calls CLocalHuffman's constructor 0x82AC1920 first. All 276 bytes match outside the relocated fields."
+    },
     "0x82BB3470": {
       "exported_name": null,
       "symbol": "rw::collision::VolumeLineQuery::GetIntersections",
@@ -54791,6 +54806,30 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C6AC60": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_DIST_TO_ALLOW_CLEANUP_BEHIND''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD29B8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD29B8 registers this 40-byte initializer; DecFIGS BrnCrashModule.cpp:1773 declares KVF_DIST_TO_ALLOW_CLEANUP_BEHIND. The object of BrnWorldUnity.cpp at b5-x360 1cc76a703bec registers ??__EKVF_DIST_TO_ALLOW_CLEANUP_BEHIND@BrnWorld@@YAXXZ at .CRT$XCU+0x130; its 40 bytes and every literal it loads equal ARTIST's (5). It writes 0x8300E9C0, which BrnWorld::CrashModule::ClearupCrashes (0x827CDE98) reads; our body of the same function reads this global."
+    },
+    "0x82C6AC88": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_MIN_DIST_TO_RESPORN_AI''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD29BC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD29BC registers this 40-byte initializer; DecFIGS BrnCrashModule.cpp:1774 declares KVF_MIN_DIST_TO_RESPORN_AI. The object of BrnWorldUnity.cpp at b5-x360 1cc76a703bec registers ??__EKVF_MIN_DIST_TO_RESPORN_AI@BrnWorld@@YAXXZ at .CRT$XCU+0x134; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x8300EA30, which the initializer at 0x82C6ACB0 (BrnWorld::`dynamic initializer for 'KVF_MIN_DIST_TO_RESPORN_AI_SQ''), itself proven by a reader, loads at +0x4; ours loads the same global there."
+    },
+    "0x82C6ACB0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_MIN_DIST_TO_RESPORN_AI_SQ''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnWorldUnity.cpp",
+      "crt_slot": "0x82CD29C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD29C0 registers this 32-byte initializer; DecFIGS BrnCrashModule.cpp:1775 declares KVF_MIN_DIST_TO_RESPORN_AI_SQ. The object of BrnWorldUnity.cpp at b5-x360 1cc76a703bec registers ??__EKVF_MIN_DIST_TO_RESPORN_AI_SQ@BrnWorld@@YAXXZ at .CRT$XCU+0x138; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x8300F3B0, which BrnWorld::CrashModule::ClearupCrashes (0x827CDE98) reads; our body of the same function reads this global."
+    },
     "0x82C66CC8": {
       "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_IS_SIMILAR_TOLLERANCE''",
       "size": 40,
