@@ -1796,7 +1796,7 @@
       "evidence": "The three overrides share CgsNetworkUnity.cpp in DecFIGS. With the same compilation scope, XDK emits both 20-byte derived bodies as three identical zero stores and the same Message::GetPackedMessageSize tail as ARTIST. The ReadyMessage base delegate at 0x827DE0F8 and the related ReliableMessage subclasses call that entry."
     },
     "0x82ADBB58": {
-      "exported_name": "AptValueVector::SafePop",
+      "exported_name": "AptValuePtrStack<AptValue>::SafePop",
       "aliases": {
         "AptActionInterpreter::stackSafePop": "src/SDKs/EATech/include/Apt/AptActionInterpreter.cpp"
       },
@@ -1967,13 +1967,6 @@
       "call_evidence": {
         "CgsNetwork::ServerInterfaceComponent::GetLastError": "ICF fold of `lwz r3,0xC(r3); blr` (8 B; 0x82836DC8 is an export hole, ppcdis). ServerInterfaceComponent::GetLastError (DWARF CgsServerInterfaceComponent.h:144, body in the CgsNetworkUnity CU before ClearLastError) returns miLastError at +0xC: the same 8 bytes. ARTIST callers outside the network unity call 0x82836DC8 where our source calls GetLastError on a component: BrnNetwork::ScoreboardManager::ProcessBeforeSimulation 0x825688F8 (r3 = mpRankings, the 'Downloading of scoreboard failed: ' assert), BrnNetwork::BuddyManagerBase::_GetFriendsListFromServerComplete 0x82549C58 (custom-commands component), BrnNetwork::NetworkGamerCardManagerX360::PlayerInfoIdle 0x8254CED0. The other callers of 0x82836DC8 are GameTalk handlers (the real GetNumKeys). D7 condition met."
       }
-    },
-    "0x82ADBBD0": {
-      "exported_name": "AptValueVector::pop",
-      "aliases": {
-        "AptValuePtrStack<AptValue>::pop": "src/SDKs/EATech/include/Apt/AptValue/AptValueVector.cpp"
-      },
-      "evidence": "Both operand and scoped stacks use the same ARTIST 88-byte Release-then-decrement pop at 0x82ADBBD0. The typed scoped provider matches every instruction and the virtual Release at slot +4. This alias does not add an ARTIST address."
     },
     "0x827DBAC0": {
       "exported_name": "CgsGraphics::MoviePlayerCoreAllocator::`scalar deleting destructor'",
@@ -2930,6 +2923,12 @@
     }
   },
   "functions": {
+    "??$Write@VVector4@vpu@math@rw@@VRGBA8@renderengine@@V1234@@?$VertexIterator3@VVertexTypeFloat4@renderengine@@VVertexTyp": {
+      "symbol": "renderengine::VertexIterator3<renderengine::VertexTypeFloat4,renderengine::VertexTypePS3Color,renderengine::VertexTypeFloat4>::Write<rw::math::vpu::Vector4,renderengine::RGBA8,rw::math::vpu::Vector4>",
+      "x360_address": "0x8227C2E8",
+      "name_evidence": true,
+      "evidence": "ARTIST's exported name is cut inside the second element type; DWARF vertexiterator.h:80 / :83 has one instance with this prefix and only LionBlendVertex::VertexIterator::Write 0x8227E568 calls it. The second type's name is DWARF's (the PS3 build's); ARTIST's own spelling is not known. Same length and instructions, the ."
+    },
     "BrnPhysics::Deformation::StreamedDeformationSpec::GetW": {
       "symbol": "BrnPhysics::Deformation::StreamedDeformationSpec::GetWheelSpec",
       "x360_address": "0x822A0328",
@@ -3435,10 +3434,10 @@
       "evidence": "Scan of 80-byte runs with GetRunData assert BrnContactSpyRunList.h:389; called by RumbleManager::UpdateImpacts 0x82379370."
     },
     "BrnGameState::GameStateModuleIO::FlybyDat": {
-      "symbol": "BrnGameState::GameStateModuleIO::FlybyData::GetFlybyRivalData",
+      "symbol": "BrnGameState::GameStateModuleIO::FlybyData::GetCarFlybyData",
       "x360_address": "0x821F2A90",
       "byte_match": true,
-      "evidence": "Asserts BrnGameStateSharedIO.h:1110 / 1111, stride 196 from +4; called by MainDirector::ProcessInputQueue 0x822372F8."
+      "evidence": "Rename of GetFlybyRivalData. DWARF BrnGameStateSharedIO.h:156 declares `const FlybyRivalData * GetCarFlybyData(int32_t) const`; the asserts of MainDirector::ProcessInputQueue (0x822379D0, 0x82237A00) print `lpIntroAction->mFlybyData.GetCarFlybyData(luRivalIndex)->meRaceCarIndex` beside the calls to this address."
     },
     "BrnGameState::ScoringSystem::GetPlayerScoring": {
       "symbol": "BrnGameState::ScoringSystem::GetPlayerScoringIndex",
@@ -19951,16 +19950,16 @@
       "evidence": "ARTIST const Array::GetItem has the CgsArray.h:538/539 assertions, stride 4, and the original array receiver at 0x828534AC. The const specialization compiled from src/GameShared/GameClasses/Gui/View/AptInterface/CgsAptAnimDataAnimatorChannelArray6.cpp matches all 264 bytes outside relocation fields, with matching call and diagnostic data relocations."
     },
     "AptValue>::pop": {
-      "symbol": "AptValueVector::pop",
+      "symbol": "AptValuePtrStack<AptValue>::pop",
       "x360_address": "0x82ADBBD0",
       "byte_match": true,
-      "evidence": "ARTIST's 88-byte pop releases the top operand, then decrements the vector's depth. Eleven direct callers, including AptIntervalTimer::CleanParams at 0x82ADF148, discard r3. The void XDK COFF copy matches exactly without relocations."
+      "evidence": "The interpreter's operand stack has the count at +0 and the capacity at +4, the layout of AptValuePtrStack<AptValue> (0x82AE1548 stores them so); AptValueVector (0x82AE32F0) has them the other way round. ARTIST's cut export `AptValue>::pop` names the template. The body compares exact."
     },
     "AptValue>::SafePop": {
-      "symbol": "AptValueVector::SafePop",
+      "symbol": "AptValuePtrStack<AptValue>::SafePop",
       "x360_address": "0x82ADBB58",
       "byte_match": true,
-      "evidence": "The existing native AptValueVector::SafePop matches ARTIST's 120-byte guarded multi-pop extent, including CRT calls and no data relocations. The truncated export name ends in the same method."
+      "evidence": "The interpreter's operand stack has the count at +0 and the capacity at +4, the layout of AptValuePtrStack<AptValue> (0x82AE1548 stores them so); AptValueVector (0x82AE32F0) has them the other way round. ARTIST's cut export `AptValue>::SafePop` names the template. The body compares exact."
     },
     "CgsSceneManager::SceneM": {
       "symbol": "CgsSceneManager::SceneManagerIO::OutputBuffer::GetResultsQueue",
@@ -21169,10 +21168,10 @@
       "evidence": "ARTIST compares unsigned bytes (lbz/lbzx then cmplw at 0x8270D6E0, no extsb); DWARF _compile/BrnTrafficUnity.cpp:15167..15179 instantiates CgsContainers::Array<uint8_t,16u> (Construct/Contains/FindFirstInstanceOf) for TrafficEntityModule::AddVehiclesToTargetList's asset-id set; ours is Array<char,16> (signed: extsb + cmpw). Re-pointed with the world lane's retype to Array<unsigned char,16> (CR-14); previous evidence: The original Array::Contains body 0x8271B6F8 branches to this clipped export at 0x8271B748. The exact native caller relocates this branch to ?FindFirstInstanceOf@?$Array@D$0BA@@CgsContainers@@QBAIABD@Z. The original and the candidate agree on the specialization. The native callee body retains differences."
     },
     "AptValue>::PopAndPush": {
-      "symbol": "AptValueVector::PopAndPush",
+      "symbol": "AptValuePtrStack<AptValue>::PopAndPush",
       "x360_address": "0x82ADBAB8",
       "byte_match": true,
-      "evidence": "The same truncated AptValue> operand-stack family owns ARTIST's SafePop and pop. The stackPopAndPush thunk at 0x82ADC110 and each bitwise handler pass a live AptValue as the replacement. The body calls its AddRef at virtual slot 0, releases popped entries at slot +4, and stores that same value in the existing typed stack triple. The matching SDK stack declaration corroborates the operation and type. Native COFF matches all 160 bytes and both CRT branches."
+      "evidence": "The interpreter's operand stack has the count at +0 and the capacity at +4, the layout of AptValuePtrStack<AptValue> (0x82AE1548 stores them so); AptValueVector (0x82AE32F0) has them the other way round. ARTIST's cut export `AptValue>::PopAndPush` names the template. The body compares exact."
     },
     "CgsResource::RwShaderProgramBufferResourceType::GetSerialisedResou": {
       "x360_address": "0x828A9910",
@@ -24101,10 +24100,10 @@
       "evidence": "ARTIST AptRenderHandler::Render calls GetLength from 0x828597B4 and 0x828598F4 between the existing exact Append and GetItem specializations on the same receiver. Its native ResolveTextureState has the same typed boundaries and inlines the same GetLength count at +0x1000 and assertion at CgsArray.h:336, with matching instructions and diagnostic symbols. DecFIGS CgsGuiUnity.cpp:5499 declares this precise specialization. The 88-byte .pdata body matches with all three calls and two diagnostic data references verified."
     },
     "AptValue>::Shutdown": {
-      "symbol": "AptValueVector::Shutdown",
+      "symbol": "AptValuePtrStack<AptValue>::Shutdown",
       "x360_address": "0x82AE14F0",
       "byte_match": true,
-      "evidence": "The original call at 0x82AE3AA4 uses the operand stack at offset zero. The 88-byte body calls the typed allocation pool and clears the same three stack fields. All native XDK instructions and address operands match."
+      "evidence": "The interpreter's operand stack has the count at +0 and the capacity at +4, the layout of AptValuePtrStack<AptValue> (0x82AE1548 stores them so); AptValueVector (0x82AE32F0) has them the other way round. ARTIST's cut export `AptValue>::Shutdown` names the template. The body compares exact."
     },
     "AptValue>::shutdown": {
       "symbol": "AptValuePtrStack<AptValue>::shutdown",
@@ -31879,6 +31878,34 @@
     }
   },
   "identified_functions": {
+    "0x82844680": {
+      "exported_name": "sub_82844680",
+      "symbol": "CgsGeometric::PolygonSoupListSpatialMap::RunJobQuery",
+      "size": 1264,
+      "tu": "src/GameShared/GameClasses/Geometric/CgsGeometricUnity.cpp",
+      "evidence": "The AxisAlignedBox overload (DWARF CgsPolygonSoupListSpatialMap.cpp:556..:626, assert line 614). Every word is equal outside relocated operands. It returns nothing: r3 is not set at 0x82844B40..0x82844B4C."
+    },
+    "0x82AF6B68": {
+      "exported_name": "sub_82AF6B68",
+      "symbol": "AptRegisterBuiltInClasses",
+      "size": 1820,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "No build names it. AptValueInitialize (0x82B02800) calls it at 0x82B02A64; it stores nine native class functions in the global object under the names Object, Array, Color, Date, TextFormat, MovieClip, XML, Error and String, gives each a prototype, and makes Object.registerClass (0x82AF6A38). Every instruction matches."
+    },
+    "0x82AE4058": {
+      "exported_name": "sub_82AE4058",
+      "symbol": "AptActionInterpreter::HasMember",
+      "size": 260,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "No build names it. _FunctionAptActionCallMethod calls it twice (0x82B04D6C, 0x82B04D8C) with a value and a member name; it tests the value for a prototype, a clip or an object and looks the name up in the prototype's hash."
+    },
+    "0x82AE0378": {
+      "exported_name": "sub_82AE0378",
+      "symbol": "AptRandRegenerate",
+      "size": 376,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "No build names it. AptRand (0x82AE04F0) branches here when its countdown is below zero; it seeds the 624-word state 0x8324D838 through AptSeedRand (0x82ADA4B0) when it was never seeded, and twists it (227, 396 and one words). Every instruction matches; the distance between the state and the cursor (0xA68) needs ARTIST's order of the unit's zero-initialised data."
+    },
     "0x82A7DDD0": {
       "exported_name": null,
       "symbol": "CLocalHuffmanEncoder::CLocalHuffmanEncoder",
@@ -40433,10 +40460,11 @@
     },
     "0x82ADBA48": {
       "exported_name": "Burnout_X360_Artist_01e3_0",
-      "symbol": "AptValueVector::Pop",
+      "symbol": "AptValuePtrStack<AptValue>::Pop",
       "size": 112,
       "file": "SDKs/EATech/include/Apt/AptActionInterpreter.cpp",
-      "evidence": "stackPop(int)'s export 0x1E3 (0x82ADC120) only branches here; no build names it, it sits beside PopAndPush, SafePop and pop. (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
+      "evidence": "The interpreter's operand stack is AptValuePtrStack<AptValue> (count at +0, capacity at +4), not AptValueVector; stackPop's exports only branch here and no build names it. The body compares exact.",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp"
     },
     "0x82B46D20": {
       "exported_name": null,
@@ -42342,10 +42370,10 @@
     },
     "0x82ADB9E8": {
       "exported_name": null,
-      "symbol": "AptValueVector::Pop",
+      "symbol": "AptValuePtrStack<AptValue>::Pop",
       "size": 96,
-      "tu": "class:AptActionInterpreter",
-      "evidence": "stackPop's export 0x1E4 (0x82ADC118) only branches here and the opcodes call it with the operand stack; no build names it, it sits beside PopAndPush, SafePop and pop. (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The interpreter's operand stack is AptValuePtrStack<AptValue> (count at +0, capacity at +4), not AptValueVector; stackPop's exports only branch here and no build names it. The body compares exact."
     },
     "0x82369310": {
       "exported_name": "sub_82369310",
@@ -54806,6 +54834,22 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C5B650": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEPSILON_VecFloat''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD15FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD15FC registers this 40-byte initializer; DecFIGS trianglequery.h:80 declares RTINTSECEPSILON_VecFloat. The object of BrnPhysicsUnity2.cpp at b5-x360 b9ef50737d0d registers ??__ERTINTSECEPSILON_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0xD4; its 40 bytes and every literal it loads equal ARTIST's (1e-08). It writes 0x82FB9F10, which BrnPhysics::Vehicle::VehicleManager::DoPlayerStuckLineTests reads at 0x825C44A0; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5B678": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEDGEEPS_VecFloat''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1600",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1600 registers this 40-byte initializer; DecFIGS trianglequery.h:81 declares RTINTSECEDGEEPS_VecFloat. The object of BrnPhysicsUnity2.cpp at b5-x360 b9ef50737d0d registers ??__ERTINTSECEDGEEPS_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0xD8; its 40 bytes and every literal it loads equal ARTIST's (1e-05). It writes 0x82FB9EF0, which BrnPhysics::Vehicle::VehicleManager::DoPlayerStuckLineTests reads at 0x825C44A4; our body of that function refers to the same global at the aligned instruction."
+    },
     "0x82C6AC60": {
       "symbol": "BrnWorld::`dynamic initializer for 'KVF_DIST_TO_ALLOW_CLEANUP_BEHIND''",
       "size": 40,
@@ -68599,10 +68643,10 @@
     "0x82C73E10": {
       "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
       "size": 32,
-      "tu": "src/vendor/renderware/collision/Feature.cpp",
+      "tu": "src/vendor/renderware/collision/GPTriangle.cpp",
       "crt_slot": "0x82CD3C80",
       "object_local": true,
-      "evidence": "ARTIST CRT slot 0x82CD3C80 registers this 32-byte initializer; DecFIGS volume.h:37 declares VEC_EPSILON. The object of Feature.cpp at b5-x360 7da8b5e9d3f2 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x8327EFD0, which rw::collision::Feature::BuildEdgePlanes (0x82BB9D68) reads; our body of the same function reads this global."
+      "evidence": "ARTIST CRT slot 0x82CD3C80 registers this 32-byte initializer; DecFIGS volume.h:37 declares VEC_EPSILON. The object of Feature.cpp at b5-x360 7da8b5e9d3f2 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x8327EFD0, which rw::collision::Feature::BuildEdgePlanes (0x82BB9D68) reads; our body of the same function reads this global. Since then its source is src/vendor/renderware/collision/GPTriangle.cpp: The existing row names Feature.cpp, which is gone: Feature::BuildEdgePlanes (0x82BB9D68), the reader of 0x8327EFD0, is a header inline that GPTriangle.cpp emits, and that object registers the same initializer. Change the row's tu."
     },
     "0x82C73BD0": {
       "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
