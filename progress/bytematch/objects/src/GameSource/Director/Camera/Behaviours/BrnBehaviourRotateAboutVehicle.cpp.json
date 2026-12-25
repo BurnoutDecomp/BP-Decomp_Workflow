@@ -1,13 +1,13 @@
 {
- "blob": "a768d304988d00d33e1a75f97e838c47d5e808c1",
- "commit": "b9ef50737d0dbf317efe4866300354cb67a6957a",
+ "blob": "393e6cc441c274c4c41506c03f4c825316b58c60",
+ "commit": "8c963f3fc144ca463b5b4a51105d7071459725ba",
  "compiled": true,
- "measured": "2026-12-25T12:56:58Z",
+ "measured": "2026-12-25T15:20:47Z",
  "schema": 1,
  "source": "src/GameSource/Director/Camera/Behaviours/BrnBehaviourRotateAboutVehicle.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 168,
+ "unpaired": 188,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -21,6 +21,7 @@
   {"artist": "821F0DD8", "artist_size": 40, "name": "rw::math::vpu::Vector3::Vector3", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0Vector3@vpu@math@rw@@QAA@MMM@Z"},
   {"artist": "821F0E00", "artist_size": 32, "name": "rw::math::vpu::Vector4::Vector4", "score": 100.0, "size": 32, "status": "exact", "symbol": "??0Vector4@vpu@math@rw@@QAA@MMMM@Z"},
   {"artist": "821F0E20", "artist_size": 24, "name": "rw::math::vpu::operator<", "score": 100.0, "size": 24, "status": "exact", "symbol": "??Mvpu@math@rw@@YA_NVVecFloat@012@0@Z"},
+  {"artist": "821F0E38", "artist_size": 12, "name": "rw::math::vpu::GetVecFloat_Two", "score": 100.0, "size": 12, "status": "exact", "symbol": "?GetVecFloat_Two@vpu@math@rw@@YA?AVVecFloat@123@XZ"},
   {"artist": "821F0E50", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@I@Z"},
   {"artist": "821F1E18", "artist_size": 52, "name": "CgsResource::BaseResourcePtr::~BaseResourcePtr", "score": 100.0, "size": 52, "status": "exact", "symbol": "??1BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "821F26B8", "artist_size": 104, "name": "BrnDirector::Camera::Camera::SetFOV", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetFOV@Camera@1BrnDirector@@QAAXM@Z"},
@@ -29,6 +30,7 @@
   {"artist": "821FB418", "artist_size": 8, "name": "BrnDirector::Camera::BehaviourRotateAboutVehicle::GetParameters", "score": 100.0, "size": 8, "status": "exact", "symbol": "?GetParameters@BehaviourRotateAboutVehicle@Camera@BrnDirector@@UBAPBVParameters@Behaviour@23@XZ"},
   {"artist": "821FB420", "artist_size": 100, "name": "BrnDirector::Camera::BehaviourRotateAboutVehicle::SetParameters", "score": 100.0, "size": 100, "status": "exact", "symbol": "?SetParameters@BehaviourRotateAboutVehicle@Camera@BrnDirector@@UAAXPBVParameters@Behaviour@23@@Z"},
   {"artist": "821FF4E0", "artist_size": 272, "data_unchecked": 5, "name": "CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem", "score": 100.0, "size": 272, "status": "exact", "symbol": "?GetItem@?$Array@UNearestCarInfo@AllVehicleData@BrnDirector@@$07@CgsContainers@@QAAAAUNearestCarInfo@AllVehicleData@BrnDirector@@I@Z"},
+  {"artist": "822034B0", "artist_size": 176, "name": "XMMatrixRotationX", "score": 100.0, "size": 176, "status": "exact", "symbol": "?XMMatrixRotationX@@YA?AU_XMMATRIX@@M@Z"},
   {"artist": "82203560", "artist_size": 176, "name": "XMMatrixRotationY", "score": 100.0, "size": 176, "status": "exact", "symbol": "?XMMatrixRotationY@@YA?AU_XMMATRIX@@M@Z"},
   {"artist": "82203768", "artist_size": 392, "first_diff": 4, "name": "rw::math::vpu::QueryRotateDegenerateUnitAxis", "score": 25.7, "size": 416, "status": "nonmatching", "symbol": "?QueryRotateDegenerateUnitAxis@vpu@math@rw@@YA?AVVector3@123@ABVMatrix33@123@@Z"},
   {"artist": "822038F0", "artist_size": 568, "first_diff": 8, "name": "rw::math::vpu::QueryRotate", "score": 32.0, "size": 884, "status": "nonmatching", "symbol": "?QueryRotate@vpu@math@rw@@YAXABUMatrix44Affine@123@AAVVector3@123@AAVVecFloat@123@1@Z"},
@@ -41,9 +43,10 @@
   {"artist": "8222D8F8", "artist_size": 156, "name": "CgsAlgorithms::BubbleSort<BrnDirector::AllVehicleData::NearestCarInfo,8>", "score": 100.0, "size": 156, "status": "exact", "symbol": "??$BubbleSort@UNearestCarInfo@AllVehicleData@BrnDirector@@$07@CgsAlgorithms@@YAXAAV?$Array@UNearestCarInfo@AllVehicleData@BrnDirector@@$07@CgsContainers@@@Z"},
   {"artist": "82233380", "artist_size": 264, "first_diff": 16, "name": "BrnDirector::AllVehicleData::GetNearestRaceCarIndexToPlayer", "score": 78.8, "size": 264, "status": "nonmatching", "symbol": "?GetNearestRaceCarIndexToPlayer@AllVehicleData@BrnDirector@@QBA?AW4EActiveRaceCarIndex@@I@Z"},
   {"artist": "822335A0", "artist_size": 264, "data_unchecked": 1, "name": "BrnDirector::VehicleRef::Get", "score": 100.0, "size": 264, "status": "exact", "symbol": "?Get@VehicleRef@BrnDirector@@QBAPBUVehicleInfo@Camera@2@PBX@Z"},
-  {"artist": "822493C0", "artist_size": 3980, "first_diff": 8, "name": "BrnDirector::Camera::BehaviourRotateAboutVehicle::Update", "score": 36.8, "size": 4336, "status": "nonmatching", "symbol": "?Update@BehaviourRotateAboutVehicle@Camera@BrnDirector@@UAA_NAAU223@ABUBehaviourSharedInfo@23@@Z"},
+  {"artist": "822493C0", "artist_size": 3980, "first_diff": 8, "name": "BrnDirector::Camera::BehaviourRotateAboutVehicle::Update", "score": 77.7, "size": 4056, "status": "nonmatching", "symbol": "?Update@BehaviourRotateAboutVehicle@Camera@BrnDirector@@UAA_NAAU223@ABUBehaviourSharedInfo@23@@Z"},
   {"artist": "8224A350", "artist_size": 468, "first_diff": 16, "name": "BrnDirector::Camera::BehaviourRotateAboutVehicle::BecomeSimilarTo", "score": 46.2, "size": 432, "status": "nonmatching", "symbol": "?BecomeSimilarTo@BehaviourRotateAboutVehicle@Camera@BrnDirector@@QAAXABU223@ABUAllVehicleData@3@@Z"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
-  {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"}
+  {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
+  {"artist": "82C130D0", "artist_size": 8, "name": "fabs", "score": 100.0, "size": 8, "status": "exact", "symbol": "?fabs@@YAMM@Z"}
  ]
 }
