@@ -31610,6 +31610,69 @@
     }
   },
   "identified_functions": {
+    "0x82C6D508": {
+      "exported_name": null,
+      "symbol": "CgsGameTalk::`dynamic initializer for 'sLogWindow''",
+      "size": 68,
+      "tu": "src/GameShared/GameClasses/System/GameTalk/CgsGameTalkUnity.cpp",
+      "crt_slot": "0x82CD2CAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2CAC registers this 68-byte initializer; DecFIGS CgsAttribSysDebugComponent.cpp:36 declares sLogWindow. The object of CgsGameTalkUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EsLogWindow@CgsGameTalk@@YAXXZ at .CRT$XCU+0x0; its 68 bytes and every literal it loads equal ARTIST's. It writes 0x82F32FD4, which CgsGameTalk::GameTalkDebugComponent::OnActivate reads at 0x82836C34; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C51D18": {
+      "exported_name": "sub_82C51D18",
+      "symbol": "CgsNumeric::`dynamic initializer for 'KV_FALSE_TRUE_TRUE_TRUE''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AF0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AF0 registers this 60-byte initializer; DecFIGS CgsVPUConstantInitializers.h:55 declares KV_FALSE_TRUE_TRUE_TRUE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKV_FALSE_TRUE_TRUE_TRUE@CgsNumeric@@YAXXZ at .CRT$XCU+0x154; its 60 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB33D0. It lies between slot 0x82CD0AEC and slot 0x82CD0AFC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 1 on both."
+    },
+    "0x82C51D58": {
+      "exported_name": "sub_82C51D58",
+      "symbol": "CgsNumeric::`dynamic initializer for 'KV_TRUE_FALSE_TRUE_TRUE''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AF4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AF4 registers this 60-byte initializer; DecFIGS CgsVPUConstantInitializers.h:56 declares KV_TRUE_FALSE_TRUE_TRUE. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKV_TRUE_FALSE_TRUE_TRUE@CgsNumeric@@YAXXZ at .CRT$XCU+0x158; its 60 bytes and every literal it loads equal ARTIST's. Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB33A0. It lies between slot 0x82CD0AEC and slot 0x82CD0AFC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 2 on both."
+    },
+    "0x82C51D98": {
+      "exported_name": "sub_82C51D98",
+      "symbol": "CgsNumeric::`dynamic initializer for 'KVF_RADIANS_TO_DEGREES''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnGuiCustomRendererUnity.cpp",
+      "crt_slot": "0x82CD0AF8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0AF8 registers this 52-byte initializer; DecFIGS CgsVPUConstantInitializers.h:58 declares KVF_RADIANS_TO_DEGREES. The object of BrnGuiCustomRendererUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_RADIANS_TO_DEGREES@CgsNumeric@@YAXXZ at .CRT$XCU+0x15C; its 52 bytes and every literal it loads equal ARTIST's (57.2958). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB3480. It lies between slot 0x82CD0AEC and slot 0x82CD0AFC, proven initializers, and ours lies between the same two; both sides hold 3 entries there and this is number 3 on both."
+    },
+    "0x82C60928": {
+      "exported_name": "sub_82C60928",
+      "symbol": "`dynamic initializer for 'BrnResource::VehicleList::KAPC_SPONSOR_CAR''",
+      "size": 376,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CA0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CA0 registers this 376-byte initializer; DecFIGS VehicleList.h:85 declares KAPC_SPONSOR_CAR. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?KAPC_SPONSOR_CAR@VehicleList@BrnResource@@2PAUSponsorCarSlot@2@A@@YAXXZ at .CRT$XCU+0xC0; its 376 bytes and every literal it loads equal ARTIST's. It writes 0x82FFB290, which BrnResource::VehicleList::Construct reads at 0x8267791C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C69210": {
+      "exported_name": "sub_82C69210",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ANGLE_TO_JOIN_FROM_SIDE_ROAD''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2778",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2778 registers this 76-byte initializer; DecFIGS BrnResetOnTrackManager.cpp:58 declares KF_ANGLE_TO_JOIN_FROM_SIDE_ROAD. The object of BrnWorldAIUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_ANGLE_TO_JOIN_FROM_SIDE_ROAD@BrnAI@@YAXXZ at .CRT$XCU+0x234; its 76 bytes and every literal it loads equal ARTIST's (0.349066). It writes 0x8300D7A8, which BrnAI::ResetOnTrackManager::ScanForwardsAndAlongJunction (0x827852C0) reads; our body of the same function reads this global."
+    },
+    "0x82C69260": {
+      "exported_name": "sub_82C69260",
+      "symbol": "BrnAI::`dynamic initializer for 'KF_ASSUMED_FOV_FOR_RESET_AHEAD''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD277C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD277C registers this 76-byte initializer; DecFIGS BrnResetOnTrackManager.cpp:60 declares KF_ASSUMED_FOV_FOR_RESET_AHEAD. The object of BrnWorldAIUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_ASSUMED_FOV_FOR_RESET_AHEAD@BrnAI@@YAXXZ at .CRT$XCU+0x238; its 76 bytes and every literal it loads equal ARTIST's (0.698132). It writes 0x8300D780, which BrnAI::ResetOnTrackManager::ScanForwardsAndAlongJunction (0x827852C0) reads; our body of the same function reads this global."
+    },
     "0x825E1320": {
       "exported_name": null,
       "symbol": "BrnPhysics::Deformation::DeformationSensor::ApplyLocalImpulse",
@@ -53096,6 +53159,525 @@
     }
   },
   "native_leaf_functions": {
+    "0x82AD4880": {
+      "symbol": "_DOGMA_MemPool::SetupPool",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 402,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 402; the ordinals follow the order of the decorated names, and the 20 bytes equal our body's."
+    },
+    "0x82AD49B0": {
+      "symbol": "AptValue::getRefCount",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 443,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 443; the ordinals follow the order of the decorated names, and the 12 bytes equal our body's."
+    },
+    "0x82AD4AC0": {
+      "symbol": "AptValue::isBoolean",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 451,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 451; the ordinals follow the order of the decorated names, and the 40 bytes equal our body's."
+    },
+    "0x82AD4CA8": {
+      "symbol": "AptValue::isScriptColour",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 469,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 469; the ordinals follow the order of the decorated names, and the 40 bytes equal our body's."
+    },
+    "0x82846940": {
+      "symbol": "AptValue::isUndefined",
+      "size": 16,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 475,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 475; the ordinals follow the order of the decorated names, and the 16 bytes equal our body's."
+    },
+    "0x82AD4FB8": {
+      "symbol": "AptTarget::GetRenderManager",
+      "size": 8,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 312,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 312; the ordinals follow the order of the decorated names, and the 8 bytes equal our body's."
+    },
+    "0x82AD5068": {
+      "symbol": "AptPseudoDisplayList::GetFirstItem",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 133,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 133; the ordinals follow the order of the decorated names, and the 12 bytes equal our body's."
+    },
+    "0x82AD5158": {
+      "symbol": "AptCIH::GetZombieCount",
+      "size": 16,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 259,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 259; the ordinals follow the order of the decorated names, and the 16 bytes equal our body's."
+    },
+    "0x82AD5210": {
+      "symbol": "AptNativeHash::GetAt",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 79,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 79; the ordinals follow the order of the decorated names, and the 20 bytes equal our body's."
+    },
+    "0x82AD5350": {
+      "symbol": "AptValueVector::PopValue",
+      "size": 28,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 317,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 317; the ordinals follow the order of the decorated names, and the 28 bytes equal our body's."
+    },
+    "0x82AD5458": {
+      "symbol": "EAStringC::operator!=",
+      "size": 64,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 25,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 25; the ordinals follow the order of the decorated names, and the 64 bytes equal our body's."
+    },
+    "0x82AD56F0": {
+      "symbol": "EAStringC::MemInitialize",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 315,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 315; the ordinals follow the order of the decorated names, and the 12 bytes equal our body's."
+    },
+    "0x82AD57C0": {
+      "symbol": "AptCharacterInst::GetIsMask",
+      "size": 16,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 154,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 154; the ordinals follow the order of the decorated names, and the 16 bytes equal our body's."
+    },
+    "0x82AD58A0": {
+      "symbol": "AptCharacterTextInst::GetBoxAlignment",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 87,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 87; the ordinals follow the order of the decorated names, and the 20 bytes equal our body's."
+    },
+    "0x82AD5940": {
+      "symbol": "AptCharacterTextInst::GetStateFlags",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 230,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 230; the ordinals follow the order of the decorated names, and the 12 bytes equal our body's."
+    },
+    "0x82AD5A70": {
+      "symbol": "AptCIH::IsStaticTextInst",
+      "size": 32,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 293,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 293; the ordinals follow the order of the decorated names, and the 32 bytes equal our body's."
+    },
+    "0x82AD5BE8": {
+      "symbol": "AptCIH::GetDepth",
+      "size": 16,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 115,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 115; the ordinals follow the order of the decorated names, and the 16 bytes equal our body's."
+    },
+    "0x82AD5D28": {
+      "symbol": "AptMath::ClipStackIsEmpty",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 45,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 45; the ordinals follow the order of the decorated names, and the 20 bytes equal our body's."
+    },
+    "0x82AD5F80": {
+      "symbol": "AptAnimationTarget::GetATriggers",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 72,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 72; the ordinals follow the order of the decorated names, and the 20 bytes equal our body's."
+    },
+    "0x82AD85D0": {
+      "symbol": "AptNativeHash::Get__Proto__",
+      "size": 8,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 260,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 260; the ordinals follow the order of the decorated names, and the 8 bytes equal our body's."
+    },
+    "0x82ADC128": {
+      "symbol": "AptActionInterpreter::stackSafePop",
+      "size": 4,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 489,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 489; the ordinals follow the order of the decorated names, and the 4 bytes equal our body's."
+    },
+    "0x82ADC2D0": {
+      "symbol": "AptCharacterInst::GetColorMatrixConst",
+      "size": 32,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 105,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 105; the ordinals follow the order of the decorated names, and the 32 bytes equal our body's."
+    },
+    "0x82AE1C30": {
+      "symbol": "AptCharacterInst::ItemNextSiblingChanged",
+      "size": 28,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 300,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 300; the ordinals follow the order of the decorated names, and the 28 bytes equal our body's."
+    },
+    "0x82AE5A98": {
+      "symbol": "AptRenderItemCustomControl::SetTargetStr",
+      "size": 8,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 388,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 388; the ordinals follow the order of the decorated names, and the 8 bytes equal our body's."
+    },
+    "0x82AF0740": {
+      "symbol": "AptGlobalExtensionObject::~AptGlobalExtensionObject",
+      "size": 16,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "export_ordinal": 13,
+      "evidence": "ARTIST's export table (0x82C76DFC) lists this address as ordinal 13; the ordinals follow the order of the decorated names, and the 16 bytes equal our body's."
+    },
+    "0x82C6FAE0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "crt_slot": "0x82CD2FCC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2FCC registers this 40-byte initializer; DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of CgsSystemUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x24; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x830EA620, which BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP'' reads at 0x82C6FB10; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C6FE80": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "crt_slot": "0x82CD3024",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3024 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of CgsSystemUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x7C; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x830EA540, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C7004C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C6FEA8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "crt_slot": "0x82CD3028",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3028 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of CgsSystemUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x830EA5D0, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C7006C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C6FF28": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "crt_slot": "0x82CD3034",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3034 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of CgsSystemUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x8C; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x830EA610, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C6FFA0; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C6FF60": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
+      "crt_slot": "0x82CD3038",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3038 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of CgsSystemUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x90; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x830EA580, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C6FFAC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C48438": {
+      "symbol": "BrnDirector::`anonymous namespace'::`dynamic initializer for 'KF_MAX_ROAMING_PIC_PARADISE_OUTER_DISTANCE_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00E0 registers this 40-byte initializer; DecFIGS BrnArbStateRoaming.cpp:40 declares KF_MAX_ROAMING_PIC_PARADISE_OUTER_DISTANCE_SQ. The object of BrnDirectorUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MAX_ROAMING_PIC_PARADISE_OUTER_DISTANCE_SQ@?A0x440d272e@BrnDirector@@YAXXZ at .CRT$XCU+0xBC; its 40 bytes and every literal it loads equal ARTIST's (160000). It writes 0x82FAAC00, which BrnDirector::ArbStateRoaming::Update reads at 0x82264EC0; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C48460": {
+      "symbol": "BrnDirector::`anonymous namespace'::`dynamic initializer for 'KF_MAX_ROAMING_PIC_PARADISE_INNER_DISTANCE_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "crt_slot": "0x82CD00E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD00E4 registers this 40-byte initializer; DecFIGS BrnArbStateRoaming.cpp:41 declares KF_MAX_ROAMING_PIC_PARADISE_INNER_DISTANCE_SQ. The object of BrnDirectorUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MAX_ROAMING_PIC_PARADISE_INNER_DISTANCE_SQ@?A0x440d272e@BrnDirector@@YAXXZ at .CRT$XCU+0xC0; its 40 bytes and every literal it loads equal ARTIST's (122500). It writes 0x82FAAAC0, which BrnDirector::ArbStateRoaming::Update reads at 0x822650EC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4B4A0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD03C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD03C0 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnEntityModuleUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FAD620, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C4B66C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4B4C8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD03C4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD03C4 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnEntityModuleUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x82FAD6A0, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C4B68C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4B548": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD03D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD03D0 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnEntityModuleUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x82FAD6E0, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C4B5C0; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4B580": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD03D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD03D4 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnEntityModuleUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x84; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x82FAD650, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C4B5CC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C55588": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0F74",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0F74 registers this 40-byte initializer; DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x20; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FB53A0, which BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP'' reads at 0x82C555B8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C557E0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0FAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0FAC registers this 32-byte initializer; DecFIGS Engine.h:34 declares KR_RPM_TO_RADS. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x58; its 32 bytes and every literal it loads equal ARTIST's (1, 9.5493). It writes 0x82FB53D8, which BrnPhysics::Vehicle::`dynamic initializer for 'KVR_RPM_TO_RADS'' reads at 0x82C55824; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C558A8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0FC4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0FC4 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FB52D0, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C55A74; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C558D0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0FC8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0FC8 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x82FB5350, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C55A94; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C55950": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0FD4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0FD4 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x82FB5390, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C559C8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C55988": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "crt_slot": "0x82CD0FD8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0FD8 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnGuiUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x84; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x82FB5300, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C559D4; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5B148": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1594",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1594 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x6C; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FB8110, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C5B314; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5B170": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1598",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1598 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x82FB8190, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C5B334; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5B1F0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD15A4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD15A4 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x7C; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x82FB81D0, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C5B268; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5B228": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD15A8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD15A8 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x82FB8140, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C5B274; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5CC40": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_WHEEL_INERTIA''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17F4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17F4 registers this 40-byte initializer; DecFIGS Wheel.cpp:27 declares KF_WHEEL_INERTIA. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_WHEEL_INERTIA@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x2C8; its 40 bytes and every literal it loads equal ARTIST's (30). It writes 0x82FB9F60, which BrnPhysics::Vehicle::`dynamic initializer for 'KF_WHEEL_INVERSE_INERTIA'' reads at 0x82C5CC70; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5CCB0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_WHEEL_BURNOUT_INERTIA''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD17FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD17FC registers this 40-byte initializer; DecFIGS Wheel.cpp:31 declares KVF_WHEEL_BURNOUT_INERTIA. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_WHEEL_BURNOUT_INERTIA@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x2D0; its 40 bytes and every literal it loads equal ARTIST's (200). It writes 0x82FB9BB0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheelInertia reads at 0x825F6778; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C5CCD8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_WHEEL_BURNOUT_INVERSE_INERTIA''",
+      "size": 68,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1800",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1800 registers this 68-byte initializer; DecFIGS Wheel.cpp:32 declares KVF_WHEEL_BURNOUT_INVERSE_INERTIA. The object of BrnPhysicsUnity2.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_WHEEL_BURNOUT_INVERSE_INERTIA@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x2D4; its 68 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FB9CD0, which BrnPhysics::Vehicle::VehiclePhysics::UpdateWheelInertia reads at 0x825F6794; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C60478": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1C38",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1C38 registers this 32-byte initializer; DecFIGS Engine.h:34 declares KR_RPM_TO_RADS. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x58; its 32 bytes and every literal it loads equal ARTIST's (1, 9.5493). It writes 0x82FFB140, which BrnPhysics::Vehicle::`dynamic initializer for 'KVR_RPM_TO_RADS'' reads at 0x82C604BC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60540": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1C50",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1C50 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:63 declares KF_MIN_SPAWNING_DISTANCE. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x70; its 40 bytes and every literal it loads equal ARTIST's (100). It writes 0x82FFAEF0, which BrnTraffic::`dynamic initializer for 'KF_MIN_SPAWNING_DISTANCE_SQ'' reads at 0x82C6070C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60568": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1C54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1C54 registers this 40-byte initializer; DecFIGS BrnTrafficTweakConstants.h:64 declares KF_MIN_STATIC_SPAWNING_DISTANCE. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKF_MIN_STATIC_SPAWNING_DISTANCE@BrnTraffic@@YAXXZ at .CRT$XCU+0x74; its 40 bytes and every literal it loads equal ARTIST's (40). It writes 0x82FFAF70, which BrnTraffic::`dynamic initializer for 'KF_MIN_STATIC_SPAWNING_DISTANCE_SQ'' reads at 0x82C6072C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C605E8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1C60",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1C60 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x80; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). It writes 0x82FFAFB0, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C60660; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60620": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1C64",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1C64 registers this 52-byte initializer; DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x84; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). It writes 0x82FFAF20, which BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP'' reads at 0x82C6066C; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60D00": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefSkyTopColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CCC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CCC registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:47 declares kv3DefSkyTopColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefSkyTopColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xEC; its 72 bytes and every literal it loads equal ARTIST's (0, 0.3, 0.9). It writes 0x82FFB170, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60D48": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefSkyHorColour''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CD0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CD0 registers this 64-byte initializer; DecFIGS BrnEnvironmentData.h:48 declares kv3DefSkyHorColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefSkyHorColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xF0; its 64 bytes and every literal it loads equal ARTIST's (0.9, 1). It writes 0x82FFB000, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60D88": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefSkySunColour''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CD4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CD4 registers this 56-byte initializer; DecFIGS BrnEnvironmentData.h:49 declares kv3DefSkySunColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefSkySunColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xF4; its 56 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FFB080, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60DC0": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefScattTopColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CD8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CD8 registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:57 declares kv3DefScattTopColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefScattTopColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xF8; its 72 bytes and every literal it loads equal ARTIST's (0, 0.1, 0.3). It writes 0x82FFB020, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60E08": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefScattHorColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CDC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CDC registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:58 declares kv3DefScattHorColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefScattHorColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0xFC; its 72 bytes and every literal it loads equal ARTIST's (0.7, 0.8, 0.9). It writes 0x82FFB200, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60E50": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::ScatteringData::kv3DefScattSunColour''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CE0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CE0 registers this 56-byte initializer; DecFIGS BrnEnvironmentData.h:59 declares kv3DefScattSunColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefScattSunColour@ScatteringData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x100; its 56 bytes and every literal it loads equal ARTIST's (1). It writes 0x82FFAE30, which BrnWorld::EnvironmentSettings::ScatteringData::Construct (0x82674FD0) reads; our body of the same function reads this global."
+    },
+    "0x82C60E88": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefKeyLightColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CE4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CE4 registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:127 declares kv3DefKeyLightColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefKeyLightColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x104; its 72 bytes and every literal it loads equal ARTIST's (1, 0.9, 0.95). It writes 0x82FFAEE0, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x826750E8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60ED0": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefSpecularColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CE8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CE8 registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:128 declares kv3DefSpecularColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefSpecularColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x108; its 72 bytes and every literal it loads equal ARTIST's (1, 0.95, 0.9). It writes 0x82FFB090, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675118; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60F18": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefKeyFillColour''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CEC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CEC registers this 56-byte initializer; DecFIGS BrnEnvironmentData.h:129 declares kv3DefKeyFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefKeyFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x10C; its 56 bytes and every literal it loads equal ARTIST's (1.2). It writes 0x82FFB1F0, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675128; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60F50": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefShadowFillColour''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CF0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CF0 registers this 64-byte initializer; DecFIGS BrnEnvironmentData.h:130 declares kv3DefShadowFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefShadowFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x110; its 64 bytes and every literal it loads equal ARTIST's (0.5, 0.55). It writes 0x82FFB040, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675138; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60F90": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefRightFillColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CF4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CF4 registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:131 declares kv3DefRightFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefRightFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x114; its 72 bytes and every literal it loads equal ARTIST's (0.96, 1, 0.9). It writes 0x82FFB050, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675148; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C60FD8": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefLeftFillColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CF8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CF8 registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:132 declares kv3DefLeftFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefLeftFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x118; its 72 bytes and every literal it loads equal ARTIST's (0.96, 1, 0.9). It writes 0x82FFB010, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675158; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61020": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefUpFillColour''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1CFC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1CFC registers this 72-byte initializer; DecFIGS BrnEnvironmentData.h:133 declares kv3DefUpFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefUpFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x11C; its 72 bytes and every literal it loads equal ARTIST's (0.3, 0.4, 0.48). It writes 0x82FFAE10, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675168; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C61068": {
+      "symbol": "`dynamic initializer for 'BrnWorld::EnvironmentSettings::LightingData::kv3DefDownFillColour''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnSharedClassesUnity.cpp",
+      "crt_slot": "0x82CD1D00",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1D00 registers this 64-byte initializer; DecFIGS BrnEnvironmentData.h:134 declares kv3DefDownFillColour. The object of BrnSharedClassesUnity.cpp at b5-x360 2a9bd4c9a005 registers ??__E?kv3DefDownFillColour@LightingData@EnvironmentSettings@BrnWorld@@2VVector3@vpu@math@rw@@B@@YAXXZ at .CRT$XCU+0x120; its 64 bytes and every literal it loads equal ARTIST's (0.95, 0.97). It writes 0x82FFAE40, which BrnWorld::EnvironmentSettings::LightingData::Construct reads at 0x82675178; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C47F98": {
       "symbol": "CgsGeometric::`dynamic initializer for 'K_TRIANGLE_NORMAL_TOLERANCE''",
       "size": 40,
