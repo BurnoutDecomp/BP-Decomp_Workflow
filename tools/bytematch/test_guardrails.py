@@ -105,6 +105,16 @@ def test_lint_blocks_directives_pragmas_asm_volatiles_casts_and_fakematch():
     } <= rules
 
 
+def test_lint_allows_assembly_only_with_its_artist_address():
+    path, body = "src/SDKs/Packages/Foo.cpp", "    __emit(0x7D8000A6);\n"
+    rules = lambda code, **k: {v.rule for v in lint.lint_file_diff(path, code, set(range(1, code.count("\n") + 1)), **k)}
+    cited = "    // ARTIST 0x82AD20F4: mfmsr, which the compiler never makes and has no intrinsic for.\n" + body
+    assert "inline_asm" in rules(body)
+    assert "inline_asm" in rules("    // a trap\n" + body)
+    assert "inline_asm" not in rules(cited)
+    assert "inline_asm" in rules(cited, profile="strict")
+
+
 def test_lint_allows_d13_exception_and_cited_directive_in_standard_mode():
     d13_code = "#define CGS_JOB_ASSERT_BREAK() do { __emit(0x7D8000A6); } while (0)\n"
     viols = lint.lint_file_diff(lint.D13_ALLOWED_PATH, d13_code, {1}, profile="standard")

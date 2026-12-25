@@ -688,9 +688,13 @@ def lint_file_diff(
         ctx = _context_comment(raw_lines, ln - 1, window=3)
         snippet = raw.strip()[:140]
 
-        if INLINE_ASM_RE.search(masked) and rel != D13_ALLOWED_PATH:
+        # Maintainer decision 2026-12-25: assembly is allowed where it is the only way, that is where
+        # ARTIST shows the original wrote it. The comment above it must say so and name the address.
+        if (INLINE_ASM_RE.search(masked) and rel != D13_ALLOWED_PATH
+                and (strict or not re.search(r"ARTIST.*0x8[0-9A-Fa-f]{7}|0x8[0-9A-Fa-f]{7}.*ARTIST", ctx, re.S))):
             violations.append(Violation(rel, ln, "inline_asm", "error",
-                                        "inline assembly / __emit is forbidden (D13 covers only CgsJobAssertBuffer.h)",
+                                        "inline assembly / __emit needs a comment above it that names the ARTIST address "
+                                        "and shows the original wrote assembly there",
                                         snippet))
 
         if PRAGMA_CODEGEN_RE.search(masked):
