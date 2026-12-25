@@ -2921,6 +2921,12 @@
     }
   },
   "functions": {
+    "BrnTraffic::StaticTrafficParam::Initialise": {
+      "symbol": "BrnTraffic::StaticTrafficParam::Initialise",
+      "x360_address": "0x82751F18",
+      "byte_match": true,
+      "evidence": "Census size 360 is wrong: the function ends with the blr at 0x82751F2C (24 bytes, all words equal). A second, unnamed function starts at 0x82751F30 (336 bytes, five vector arguments v1-v5, results through r3 and r4: a line against triangle test); it needs its own row, name unknown."
+    },
     "ProtoMangleEncodeSession_0": {
       "symbol": "_ProtoMangleEncodeSession",
       "x360_address": "0x82B165F0",
@@ -31846,6 +31852,76 @@
     }
   },
   "identified_functions": {
+    "0x8274FB18": {
+      "exported_name": "sub_8274FB18",
+      "symbol": "BrnTraffic::Lerp",
+      "size": 340,
+      "tu": "GameSource/Unity/../World/EntityModules/TrafficEntityModule/BrnTrafficDebugComponent.cpp",
+      "evidence": "DWARF BrnTrafficDebugComponent.cpp:128 (lfR1..lfA2); called by DrawVehicleSwervingDebugging at 0x8275534C. All 85 words equal outside the four relocated operands (constants 0x82010C1C = 1/255, 0x82010C20 = 255)."
+    },
+    "0x826BDCB8": {
+      "exported_name": "sub_826BDCB8",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 680,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by ImportContactSpies<PhysicalCarPartContact> 0x826DD388; DWARF BrnCollisionStateManager.h declares this overload (PhysicalCarPartContact)."
+    },
+    "0x826BDF60": {
+      "exported_name": "sub_826BDF60",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 420,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by UpdateHingingBodyParts; DWARF BrnCollisionStateManager.h declares this overload (EBodyParts, EntityId, GenericEntity, eAction, float)."
+    },
+    "0x826BE108": {
+      "exported_name": "sub_826BE108",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 328,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by ImportContactSpies<BrokenJointNotificationEvent> 0x826DD258; DWARF BrnCollisionStateManager.h declares this overload (BrokenJointNotificationEvent)."
+    },
+    "0x826BE250": {
+      "exported_name": "sub_826BE250",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 328,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by ImportContactSpies<DetachedPartNotificationEvent> 0x826DD2F0; DWARF BrnCollisionStateManager.h declares this overload (DetachedPartNotificationEvent)."
+    },
+    "0x826BE398": {
+      "exported_name": "sub_826BE398",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 584,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by UpdateGlass 0x826D4850; holds the assert on lEvent.meNewState; DWARF BrnCollisionStateManager.h declares this overload (GlassSmashOrCrackEvent, GenericEntity)."
+    },
+    "0x826D3850": {
+      "exported_name": "sub_826D3850",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 1180,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by ImportContactSpies<RaceCarContact> 0x826DD090 and <TrafficContact> 0x826DD128; DWARF BrnCollisionStateManager.h declares this overload (InputContactSpy)."
+    },
+    "0x826E8B20": {
+      "exported_name": "sub_826E8B20",
+      "symbol": "BrnSound::Logic::Collision::InputCollision::InputCollision",
+      "size": 760,
+      "tu": "GameSource/Unity/../Sound/Collision/BrnCollisionStateManager.cpp",
+      "evidence": "Called by ImportContactSpies<PropContact> 0x826EB490; DWARF BrnCollisionStateManager.h declares this overload (InputPropSpy)."
+    },
+    "0x826C9330": {
+      "exported_name": null,
+      "symbol": "BrnSound::Module::SoundLogicModule::Construct",
+      "size": 1148,
+      "tu": "GameSource/Unity/../Sound/Module/LogicModule/BrnSoundLogicModule.cpp",
+      "evidence": "Slot 0 of the SoundLogicModule vtable. It calls CgsSound::Logic::Module::Construct, ResourceRegistrar::Construct and SoundSerialiser::Construct in DWARF's order, and our body compares exact."
+    },
+    "0x826FC448": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Engines::ClutchControl::UpdateParams",
+      "size": 896,
+      "tu": "GameSource/Unity/../Sound/Vehicles/Engines/BrnClutchControl.cpp",
+      "evidence": "It calls ClutchControl's ShouldBeginClutchAttack, ShouldBeginIdleClutch, BoostAttack and InfiniteGearRise tests, prints the \"meClutchState:\" strings and calls 0x826CD830. Our body compares exact."
+    },
     "0x82217C08": {
       "exported_name": "sub_82217C08",
       "symbol": "BrnDirector::Camera::Utils::DirectionPreservingSLerp",
@@ -54661,6 +54737,54 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C4ABF0": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_LIFETIME_60HZ_SCALE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD031C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD031C registers this 48-byte initializer; DecFIGS BrnDebrisRenderer.cpp:59 declares K_VECTOR4_LIFETIME_60HZ_SCALE. The object of BrnEffectsUnity.cpp at b5-x360 5b2aa7eae821 registers ??__EK_VECTOR4_LIFETIME_60HZ_SCALE@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x144; its 48 bytes and every literal it loads equal ARTIST's (0.2). It writes 0x82FAB8F0, which BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray (0x8228B078) reads; our body of the same function reads this global."
+    },
+    "0x82C4AC20": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_DEBRIS_LIFETIMES''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0320",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0320 registers this 72-byte initializer; DecFIGS BrnDebrisRenderer.cpp:64 declares K_VECTOR4_DEBRIS_LIFETIMES. The object of BrnEffectsUnity.cpp at b5-x360 5b2aa7eae821 registers ??__EK_VECTOR4_DEBRIS_LIFETIMES@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x148; its 72 bytes and every literal it loads equal ARTIST's (7, 9, 8, 10). It writes 0x82FAB910, which BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray (0x8228B078) reads; our body of the same function reads this global."
+    },
+    "0x82C4AC68": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_INITIALINDICES''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD0324",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0324 registers this 72-byte initializer; DecFIGS BrnDebrisRenderer.cpp:69 declares K_VECTOR4_INITIALINDICES. The object of BrnEffectsUnity.cpp at b5-x360 5b2aa7eae821 registers ??__EK_VECTOR4_INITIALINDICES@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x14C; its 72 bytes and every literal it loads equal ARTIST's (0.5, 1.5, 2.5, 3.5). It writes 0x82FAB8E0, which BrnParticle::Native::BrnDebrisRenderer::RenderDebrisArray (0x8228B078) reads; our body of the same function reads this global."
+    },
+    "0x82C5BAC8": {
+      "symbol": "`dynamic initializer for 'KF_VERTICAL_TAKEDOWN_BOX_OVERLAP''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1664",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1664 registers this 40-byte initializer; DecFIGS BrnVehicleManager.cpp:5248 declares KF_VERTICAL_TAKEDOWN_BOX_OVERLAP. The object of BrnPhysicsUnity2.cpp at b5-x360 5b2aa7eae821 registers ??__EKF_VERTICAL_TAKEDOWN_BOX_OVERLAP@@YAXXZ at .CRT$XCU+0x13C; its 40 bytes and every literal it loads equal ARTIST's (0.8). It writes 0x82FB9F70, which BrnPhysics::Vehicle::VehicleManager::CheckForVerticalTakedownSituation reads at 0x825C56E8; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5BBB0": {
+      "symbol": "`dynamic initializer for 'KVF_CAR_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD167C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD167C registers this 40-byte initializer; DecFIGS BrnVehicleManager.cpp:6177 declares KVF_CAR_SCALE. The object of BrnPhysicsUnity2.cpp at b5-x360 5b2aa7eae821 registers ??__EKVF_CAR_SCALE@@YAXXZ at .CRT$XCU+0x154; its 40 bytes and every literal it loads equal ARTIST's (0.85). It writes 0x82FB7FD0, which BrnPhysics::Vehicle::VehicleManager::PredictCarCarIntersection reads at 0x825C5A7C; our body of that function refers to the same global at the aligned instruction."
+    },
+    "0x82C679C0": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "crt_slot": "0x82CD2530",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2530 registers this 72-byte initializer; DecFIGS BrnDeformableObject.h:998 declares KVF_CAR_BBOX_SHRINK. The object of BrnTrafficUnity2.cpp at b5-x360 5b2aa7eae821 registers ??__EKVF_CAR_BBOX_SHRINK@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0xDC; its 72 bytes and every literal it loads equal ARTIST's (0.1, 0.3, 0.05). Proof by position: no ARTIST function or initializer was found reading its destination 0x8300D370. It lies between slot 0x82CD252C and slot 0x82CD2534, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
     "0x82C4ACB0": {
       "symbol": "BrnParticle::Native::`dynamic initializer for '_gaDebrisArrayParams''",
       "size": 404,
