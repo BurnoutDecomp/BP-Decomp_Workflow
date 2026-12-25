@@ -1,13 +1,13 @@
 {
  "blob": "c99d55af744545df12bb32d2b9684d90f581469e",
- "commit": "814b428c659551c056618111222cc6e8222c917d",
+ "commit": "a4d13f03e35993224da1a1cfaf5b7f1ba66f2e4e",
  "compiled": true,
- "measured": "2026-12-24T22:18:12Z",
+ "measured": "2026-12-25T00:07:51Z",
  "schema": 1,
  "source": "src/SDKs/EATech/include/Apt/AptSavedInputCheckpoints.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags e6e641e1e786",
- "unpaired": 15,
+ "unpaired": 14,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "first_diff": 12, "name": "`vector constructor iterator'", "score": 70.6, "size": 64, "status": "nonmatching", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "828468D8", "artist_size": 16, "data_unchecked": 1, "name": "EAStringC::EAStringC", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0EAStringC@@QAA@XZ"},
@@ -15,12 +15,13 @@
   {"artist": "8284D158", "artist_size": 80, "first_diff": 40, "name": "AptSharedPtr<AptFile>::Dispose", "score": 80.0, "size": 80, "status": "nonmatching", "symbol": "?Dispose@?$AptSharedPtr@UAptFile@@@@SAXPAUAptFile@@@Z"},
   {"artist": "82AD5C30", "artist_size": 12, "data_unchecked": 1, "name": "GetTargetSim", "score": 100.0, "size": 12, "status": "exact", "symbol": "?GetTargetSim@@YAPAUAptTarget@@XZ"},
   {"artist": "82AE83C0", "artist_size": 100, "first_diff": 16, "name": "EAStringC::EAStringC", "score": 61.5, "size": 56, "status": "nonmatching", "symbol": "??0EAStringC@@QAA@ABV0@@Z"},
+  {"artist": "82AEC4C8", "artist_size": 428, "first_diff": 8, "name": "AptFileSavedInputStateVector::Swap", "score": 35.5, "size": 360, "status": "nonmatching", "symbol": "?Swap@AptFileSavedInputStateVector@@QAAXAAU1@@Z"},
   {"artist": "82AEC728", "artist_size": 132, "first_diff": 56, "name": "AptFileSavedInputState::`vector deleting destructor'", "score": 84.8, "size": 132, "status": "nonmatching", "symbol": "??_EAptFileSavedInputState@@QAAPAXI@Z"},
   {"artist": "82AEE938", "artist_size": 72, "first_diff": 12, "name": "AptSavedInputCheckpoints::CanLinkPendingFiles", "score": 40.0, "size": 68, "status": "nonmatching", "symbol": "?CanLinkPendingFiles@AptSavedInputCheckpoints@@YA_NABUAptFileSavedInputStateVector@@@Z"},
   {"artist": "82AEE980", "artist_size": 72, "first_diff": 12, "name": "AptSavedInputCheckpoints::CanContinueSavedInputs", "score": 40.0, "size": 68, "status": "nonmatching", "symbol": "?CanContinueSavedInputs@AptSavedInputCheckpoints@@YA_NABUAptFileSavedInputStateVector@@@Z"},
-  {"artist": "82AEFC00", "artist_size": 368, "first_diff": 288, "name": "StringAsVectorPolicy::ReAlloc<AptFileSavedInputState>", "score": 93.5, "size": 368, "status": "nonmatching", "symbol": "??$ReAlloc@UAptFileSavedInputState@@@StringAsVectorPolicy@@SAPAUAptFileSavedInputState@@PBU1@HH@Z"},
+  {"artist": "82AEFC00", "artist_size": 368, "calls_wrong": [{"artist": "operator new[]", "at": 80, "ours": "operatornew"}, {"artist": "operator new[]", "at": 208, "ours": "operatornew"}], "data_unchecked": 2, "first_diff": 80, "name": "StringAsVectorPolicy::ReAlloc<AptFileSavedInputState>", "score": 97.8, "size": 368, "status": "nonmatching", "symbol": "??$ReAlloc@UAptFileSavedInputState@@@StringAsVectorPolicy@@SAPAUAptFileSavedInputState@@PBU1@HH@Z"},
   {"artist": "82AF83F8", "artist_size": 104, "first_diff": 64, "name": "AptFileSavedInputStateVector::~AptFileSavedInputStateVector", "score": 88.5, "size": 104, "status": "nonmatching", "symbol": "??1AptFileSavedInputStateVector@@QAA@XZ"},
-  {"artist": "82AFADB0", "artist_size": 100, "calls_wrong": [{"artist": "String", "at": 72, "ours": "AptFileSavedInputStateVector::Swap"}], "data_unchecked": 1, "first_diff": 72, "name": "AptSavedInputCheckpoints::AllLinked", "score": 96.0, "size": 100, "status": "nonmatching", "symbol": "?AllLinked@AptSavedInputCheckpoints@@YAXAAUAptFileSavedInputStateVector@@@Z"},
+  {"artist": "82AFADB0", "artist_size": 100, "data_unchecked": 1, "name": "AptSavedInputCheckpoints::AllLinked", "score": 100.0, "size": 100, "status": "exact", "symbol": "?AllLinked@AptSavedInputCheckpoints@@YAXAAUAptFileSavedInputStateVector@@@Z"},
   {"artist": "82AFD318", "artist_size": 180, "first_diff": 8, "name": "AptSavedInputCheckpoints::updateState", "score": 14.5, "size": 152, "status": "nonmatching", "symbol": "?updateState@AptSavedInputCheckpoints@@YAXAAUAptFileSavedInputStateVector@@ABVEAStringC@@W4E_APT_SAVED_INPUT_STATE@@22@Z"},
   {"artist": "82AFD3D0", "artist_size": 372, "first_diff": 12, "name": "AptSavedInputCheckpoints::Checkpoint", "score": 19.0, "size": 260, "status": "nonmatching", "symbol": "?Checkpoint@AptSavedInputCheckpoints@@YAXAAUAptFileSavedInputStateVector@@ABVEAStringC@@@Z"}
  ]

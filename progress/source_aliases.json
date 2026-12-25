@@ -16,6 +16,56 @@
     }
   },
   "folded_functions": {
+    "0x821F0E48": {
+      "exported_name": "CgsContainers::BaseLinkedList::CountElements",
+      "evidence": "CgsDev::StrStream::GetBuffer compares exact across 8 bytes, and ARTIST's PolygonSoupTesterEntry at 0x829157B8 calls this address where our source calls it. BrnPhysics::Props::PropGraphicsList::GetNumberOfPropModels compares exact across 8 bytes, and ARTIST's BrnWorld::PropEntityModule::CachePropGraphicsLists at 0x822DBF28 calls this address where our source calls it.",
+      "aliases": {
+        "CgsDev::StrStream::GetBuffer": "src/GameShared/GameClasses/Geometric/CgsGeometricUnity.cpp",
+        "BrnPhysics::Props::PropGraphicsList::GetNumberOfPropModels": "src/GameSource/Unity/BrnSharedClassesUnity.cpp"
+      }
+    },
+    "0x82916EB0": {
+      "exported_name": "CgsSceneManager::CgsCollision::CollisionJobD",
+      "evidence": "CgsSceneManager::CgsCollision::CollisionJobDescription::GetResultsList compares exact across 16 bytes, and ARTIST's PolygonSoupTesterJob::ExecuteFillTriangleCache at 0x82915AE0 calls this address where our source calls it.",
+      "aliases": {
+        "CgsSceneManager::CgsCollision::CollisionJobDescription::GetResultsList": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp"
+      }
+    },
+    "0x828E3658": {
+      "exported_name": "sub_828E3658",
+      "evidence": "CgsResource::operator<< compares exact across 104 bytes, and ARTIST's BrnResource::GameDataModule::PrepareVehicleList at 0x8266C410 calls this address where our source calls it.",
+      "aliases": {
+        "CgsResource::operator<<": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp"
+      }
+    },
+    "0x8268E718": {
+      "exported_name": "CgsSound::Playback::AemsFactor",
+      "evidence": "CgsSound::Playback::Handle<CgsSound::Playback::AemsFactory>::operator-> compares exact across 88 bytes, and ARTIST's CgsSound::Playback::Module::Module::AddRegistry at 0x826C7BE8 calls this address where our source calls it.",
+      "aliases": {
+        "CgsSound::Playback::Handle<CgsSound::Playback::AemsFactory>::operator->": "src/GameSource/Unity/BrnSoundUnity.cpp"
+      }
+    },
+    "0x826A82A8": {
+      "exported_name": "BrnSound::Vehicles::E",
+      "evidence": "CgsResource::ResourcePtr<BrnSound::Vehicles::Engines::LoopModelData>::operator-> compares exact across 160 bytes, and ARTIST's BrnSound::Vehicles::Engines::DualGinsuEffect::UpdateLoopModelParams at 0x826F1F00 calls this address where our source calls it.",
+      "aliases": {
+        "CgsResource::ResourcePtr<BrnSound::Vehicles::Engines::LoopModelData>::operator->": "src/GameSource/Unity/BrnSoundUnity.cpp"
+      }
+    },
+    "0x82BCADD0": {
+      "exported_name": "EA::Jobs::Event,16>::Add",
+      "evidence": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add compares exact across 236 bytes, and ARTIST's EA::Jobs::LocalBackend::LocalBackend::AddEvent at 0x82BCC1D8 calls this address where our source calls it.",
+      "aliases": {
+        "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add": "src/SDKs/EATech/eajobs/BB_runtime.job_manager.cpp"
+      }
+    },
+    "0x82BD2560": {
+      "exported_name": "MassiveAdClient3::CMassiveSystem::`scalar deleting destructor'",
+      "evidence": "MassiveAdClient3::CMassiveSystem::ScalarDeletingDestructor compares exact across 96 bytes, and ARTIST's MassiveAdClient3::CMassiveSystem::Shutdown at 0x82BD26B8 calls this address where our source calls it.",
+      "aliases": {
+        "MassiveAdClient3::CMassiveSystem::ScalarDeletingDestructor": "src/SDKs/Packages/MassiveAd/MassiveAdClient3.cpp"
+      }
+    },
     "0x82B51C00": {
       "exported_name": "RealmcIface::MemcardInterface::MemcardInterface",
       "aliases": {
@@ -707,7 +757,7 @@
     },
     "0x8284CB38": {
       "exported_name": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it.",
       "aliases": {
         "CTwoPassInfoList::~CTwoPassInfoList": "xmedia.lib:obj\\xbox\\twopass.obj",
         "CTwoPassStatsList::~CTwoPassStatsList": "xmedia.lib:obj\\xbox\\twopass.obj",
@@ -801,7 +851,14 @@
         "CgsDev::DebugComponent::RenderHUD": "src/GameShared/GameClasses/Development/DebugSystem/Core/CgsDebugComponent.cpp",
         "CgsResource::DebugDatabaseInterface::DebugDatabaseInterface": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
         "CgsResource::DebugDatabaseInterface::~DebugDatabaseInterface": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
-        "BrnTrigger::BoxRegion::Construct": "src/SharedClasses/Trigger/BrnRegion.cpp"
+        "BrnTrigger::BoxRegion::Construct": "src/SharedClasses/Trigger/BrnRegion.cpp",
+        "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData": "src/GameShared/GameClasses/SceneManager/Collision/ContactGenerator/JobDescription/CgsFillTriangleCacheJobDesc.cpp",
+        "BrnGameState::AchievementManagerBase::OnStuntRunMultiplier": "src/GameSource/Unity/BrnGameStateUnity.cpp",
+        "BrnGui::EventInfoComponent::HandleTrigger": "src/GameSource/Unity/BrnGuiComponentUnity.cpp",
+        "BrnReplays::GuiModuleSerialiser::Destruct": "src/GameSource/Unity/BrnReplayUnity.cpp",
+        "CgsGui::SaveLoadSystem::Destruct": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+        "BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+        "NFSLiveLink::~NFSLiveLink": "src/SDKs/EATech/include/NFSMix/NFSLiveLink.cpp"
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -898,7 +955,7 @@
     },
     "0x82AD5078": {
       "exported_name": "STUB",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr. ClearSysState_C compares exact across 4 bytes, and ARTIST's InitVPUtil at 0x82B59520 calls this address where our source calls it. htonll compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteU64 at 0x82BD01B8 calls this address where our source calls it. htonf compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteFloat at 0x82BD0220 calls this address where our source calls it.",
       "aliases": {
         "MassiveAdClient3::CLog::Log": "xmassiveadclient.lib:obj\\xbox\\massiveadobject.obj",
         "MassiveAdClient3::CRequestObject::DumpByteArray": "xmassiveadclient.lib:obj\\xbox\\requestobject.obj",
@@ -913,7 +970,10 @@
         "HLBBudGetPresence": "vendor/dirtysdk/src/x360/hlbudapi.c",
         "RealmcIface::SaveReq::~SaveReq": "src/SDKs/Realmc/RealmcSaveReq.cpp",
         "AptLoaderMutexLock": "src/SDKs/EATech/include/Apt/AptLoader.cpp",
-        "AptLoaderMutexUnlock": "src/SDKs/EATech/include/Apt/AptLoader.cpp"
+        "AptLoaderMutexUnlock": "src/SDKs/EATech/include/Apt/AptLoader.cpp",
+        "ClearSysState_C": "src/SDKs/EATech/include/Common/vp6/vp6_bitstream.cpp",
+        "htonll": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp",
+        "htonf": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp"
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
@@ -1901,9 +1961,10 @@
     },
     "0x82586578": {
       "exported_name": "BrnNetwork::EventScoresManagerDebugComponent::Destruct",
-      "evidence": "Our BrnNetwork::RoadRulesManagerDebugComponent::Destruct (src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp) is byte-exact against 0x82586578 (12 B; net_r8_bodyeq.py). ARTIST names the same address EventScoresManagerDebugComponent::Destruct (exact in BrnNetworkEventScoresManagerDebugComponent.cpp). NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 where ours calls the RoadRulesManagerDebugComponent version, so with the alias it is the only difference left in that 95.8 caller (the other callee, 0x8257B988, is already aliased).",
+      "evidence": "Our BrnNetwork::RoadRulesManagerDebugComponent::Destruct (src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp) is byte-exact against 0x82586578 (12 B; net_r8_bodyeq.py). ARTIST names the same address EventScoresManagerDebugComponent::Destruct (exact in BrnNetworkEventScoresManagerDebugComponent.cpp). NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 where ours calls the RoadRulesManagerDebugComponent version, so with the alias it is the only difference left in that 95.8 caller (the other callee, 0x8257B988, is already aliased). BrnTraffic::DebugComponent::Destruct compares exact across 12 bytes, and ARTIST's BrnTraffic::TrafficEntityModule::Destruct at 0x827149F8 calls this address where our source calls it.",
       "aliases": {
-        "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp"
+        "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "src/GameSource/Network/Debug Components/BrnNetworkRoadRulesManagerDebugComponent.cpp",
+        "BrnTraffic::DebugComponent::Destruct": "src/GameSource/Unity/BrnTrafficUnity2.cpp"
       },
       "call_evidence": {
         "BrnNetwork::RoadRulesManagerDebugComponent::Destruct": "NetworkRoadRulesManager::Destruct 0x8255C928 calls 0x82586578 (12 B, our body exact at the address); ours calls RoadRulesManagerDebugComponent::Destruct there. Expected after the fold: Destruct becomes exact (95.8 now, callee name line only)."
@@ -2039,9 +2100,10 @@
     "0x825487C0": {
       "exported_name": "Nicotine::IDynamicMixer::SetCameraState",
       "aliases": [
-        "BrnNetwork::NetworkNotificationManagerBase::Construct"
+        "BrnNetwork::NetworkNotificationManagerBase::Construct",
+        "Nicotine::DMixIO::SetDMixID"
       ],
-      "evidence": "ICF fold of the 8-byte setter `stw r4,4(r3); blr` ARTIST names Nicotine::IDynamicMixer::SetCameraState. BrnNetworkManager::Construct 0x8258C6C0 calls 0x825487C0 at 0x8258D370 with r3 = this+0x3D108 (mNetworkNotificationManager) and r4 = the network module, where our Construct calls NetworkNotificationManagerBase::Construct(BrnNetworkModule*); that body (store mpNetworkModule at +4) is byte-identical to this address (net lane round 23, msgs/net-r23-requests.json)."
+      "evidence": "ICF fold of the 8-byte setter `stw r4,4(r3); blr` ARTIST names Nicotine::IDynamicMixer::SetCameraState. BrnNetworkManager::Construct 0x8258C6C0 calls 0x825487C0 at 0x8258D370 with r3 = this+0x3D108 (mNetworkNotificationManager) and r4 = the network module, where our Construct calls NetworkNotificationManagerBase::Construct(BrnNetworkModule*); that body (store mpNetworkModule at +4) is byte-identical to this address (net lane round 23, msgs/net-r23-requests.json). Nicotine::DMixIO::SetDMixID compares exact across 8 bytes, and ARTIST's NFSMixMap::SETSFXID at 0x82B481C0 calls this address where our source calls it."
     },
     "0x827DE160": {
       "exported_name": "CgsNetwork::ServerInterfacePlayerInfo::`vector deleting destructor'",
@@ -2781,6 +2843,66 @@
     }
   },
   "functions": {
+    "BrnGraphics::Im3dSkyDomeVertex>::Construct": {
+      "symbol": "CgsGraphics::ImRenderer<BrnGraphics::Im3dSkyDomeVertex>::Construct",
+      "x360_address": "0x82404CF8",
+      "name_evidence": true,
+      "evidence": "ARTIST's exported name is cut. 0x824065E4 calls it where our source constructs the ImRenderer of Im3dSkyDomeVertex."
+    },
+    "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetCacheSph": {
+      "symbol": "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetCacheSphere",
+      "x360_address": "0x82916EF0",
+      "name_evidence": true,
+      "evidence": "0x82915AE0 calls it where our source calls FillTriangleCacheJobDesc::GetCacheSphere."
+    },
+    "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetTriangleLis": {
+      "symbol": "CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetTriangleListMainMemoryDestination",
+      "x360_address": "0x82916F18",
+      "name_evidence": true,
+      "evidence": "0x82915AE0 calls it where our source calls FillTriangleCacheJobDesc::GetTriangleListMainMemoryDestination."
+    },
+    "BrnGameState::RichPresenceManagerBase:": {
+      "symbol": "BrnGameState::RichPresenceManagerBase::EGameModeTypeToERichPresenceState",
+      "x360_address": "0x8235A820",
+      "name_evidence": true,
+      "evidence": "ARTIST's exported name is cut. 0x8237F108 calls it where our source calls RichPresenceManagerBase::EGameModeTypeToERichPresenceState."
+    },
+    "String": {
+      "symbol": "AptFileSavedInputStateVector::Swap",
+      "x360_address": "0x82AEC4C8",
+      "name_evidence": true,
+      "evidence": "ARTIST's exported name is cut to \"String\". 0x82AFADB0 AptSavedInputCheckpoints::AllLinked calls it where our source swaps the saved input state vector."
+    },
+    "??$Insert@PBV?$AptSharedPtr@UAptFile@@@@@?$BasicString@U?$StringAsVectorEncoding@V?$AptSharedPtr@UAptFile@@@@@@UStringA": {
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile> >,StringAsVectorPolicy>::Insert<AptSharedPtr<AptFile> const *>",
+      "x360_address": "0x82AFFBA8",
+      "name_evidence": true,
+      "evidence": "0x82B00498 calls it where our source inserts into the linker's pending file vector, a BasicString over StringAsVectorEncoding."
+    },
+    "Attrib::EditRecord>,s": {
+      "symbol": "eastl::rbtree<Attrib::EditSpecifier,eastl::pair<Attrib::EditSpecifier const ,Attrib::EditRecord>,eastl::less<Attrib::EditSpecifier>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_first<eastl::pair<Attrib::EditSpecifier const ,Attrib::EditRecord> >,1,1>::find",
+      "x360_address": "0x828071D0",
+      "name_evidence": true,
+      "evidence": "0x8280FD10 calls it where our source looks an edit up in the rbtree of Attrib::EditSpecifier and EditRecord."
+    },
+    ",class": {
+      "symbol": "eastl::rbtree<Attrib::EditSpecifier,eastl::pair<Attrib::EditSpecifier const ,Attrib::EditRecord>,eastl::less<Attrib::EditSpecifier>,CgsAttribSys::AttribSysPackageAllocator,eastl::use_first<eastl::pair<Attrib::EditSpecifier const ,Attrib::EditRecord> >,1,1>::DoInsertValue",
+      "x360_address": "0x8280F328",
+      "name_evidence": true,
+      "evidence": "0x8280FD10 calls it where our source inserts an edit into the rbtree of Attrib::EditSpecifier and EditRecord."
+    },
+    "BrnReplays::PropSerialis": {
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::PushBack",
+      "x360_address": "0x822AA5B8",
+      "byte_match": true,
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WriteProp calls it at 0x822BB6FC with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
+    "BrnReplays::DefaultAreDifferentFunctor>::": {
+      "symbol": "BrnReplays::BrnReplayArray<unsignedshort,254,BrnReplays::DefaultAreDifferentFunctor<unsignedshort>>::PushBack",
+      "x360_address": "0x822AA730",
+      "byte_match": true,
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WriteProp calls it at 0x822BB70C with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
     "BrnWor": {
       "symbol": "BrnWorld::RaceCarEntityModuleIO::OutputBuffer_PreScene::GetAudioCarLoadedDataQueue",
       "x360_address": "0x822B5368",
@@ -31264,6 +31386,48 @@
     }
   },
   "identified_functions": {
+    "0x8289A890": {
+      "exported_name": null,
+      "symbol": "CgsNetwork::PlayerManager::CheckForNack",
+      "size": 200,
+      "tu": "src/GameShared/GameClasses/Network/CgsNetworkUnity.cpp",
+      "evidence": "The nack test of CgsNetwork::PlayerManager, called where our source calls CheckForNack."
+    },
+    "0x8276AC48": {
+      "exported_name": "sub_8276AC48",
+      "symbol": "BrnMath::IsNormal",
+      "size": 232,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "evidence": "The two-component unit length test. The exact caller 0x82790C40 asserts \"BrnMath::IsNormal\" on a Vector2 there."
+    },
+    "0x822AA440": {
+      "exported_name": "sub_822AA440",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,254,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::PushBack",
+      "size": 124,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WriteProp calls it at 0x822BB548 with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
+    "0x822AA8A8": {
+      "exported_name": "sub_822AA8A8",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Vector3,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Vector3>>::PushBack",
+      "size": 124,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WritePart calls it at 0x822BB73C with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
+    "0x822AAA20": {
+      "exported_name": "sub_822AAA20",
+      "symbol": "BrnReplays::BrnReplayArray<rw::math::vpu::Quaternion,128,BrnReplays::DefaultAreDifferentFunctor<rw::math::vpu::Quaternion>>::PushBack",
+      "size": 124,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WritePart calls it at 0x822BB8F0 with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
+    "0x822AAB98": {
+      "exported_name": "sub_822AAB98",
+      "symbol": "BrnReplays::BrnReplayArray<unsignedshort,128,BrnReplays::DefaultAreDifferentFunctor<unsignedshort>>::PushBack",
+      "size": 124,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "evidence": "Our instantiation compiles to the same 124 bytes outside its relocations and matches nowhere else in ARTIST text; BrnReplays::PropSerialiserFrame::WritePart calls it at 0x822BB900 and 0x822BB910 with that member array; assert BrnReplayArray.h:98 with the capacity as its bound."
+    },
     "0x82B12B70": {
       "exported_name": "sub_82B12B70",
       "symbol": "NetConnX360CloseWorker",
