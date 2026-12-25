@@ -771,9 +771,10 @@
     },
     "0x82BDD2D0": {
       "exported_name": "rw::audio::core::SndPlayer1::GetPpuTicksEvent",
-      "evidence": "The XDK CRequestDownloadBinary constructor matches at 0x82BDD280 and installs the table at 0x82187AD0. The deleting destructor and Parse slots agree. The getter slot at 0x82187AD8 points to this body, and the complete eight-byte XDK getter matches with no relocations.",
+      "evidence": "The XDK CRequestDownloadBinary constructor matches at 0x82BDD280 and installs the table at 0x82187AD0. The deleting destructor and Parse slots agree. The getter slot at 0x82187AD8 points to this body, and the complete eight-byte XDK getter matches with no relocations. Second word (m_GetSize, 0x82F91978) of the clustered mesh's table 0x82F91974; the two instructions return the word at +0x50, the mesh's mSizeOfThis (DWARF clusteredmeshbase.h:254).",
       "aliases": {
-        "MassiveAdClient3::CRequestDownloadBinary::GetRequestURL": "xmassiveadclient.lib:obj\\xbox\\requestdownloadbinary.obj"
+        "MassiveAdClient3::CRequestDownloadBinary::GetRequestURL": "xmassiveadclient.lib:obj\\xbox\\requestdownloadbinary.obj",
+        "rw::collision::ClusteredMesh::GetSizeThis": ""
       }
     },
     "0x825011B0": {
@@ -2921,6 +2922,24 @@
     }
   },
   "functions": {
+    "BrnPhysics::Deformation::StreamedDeformationSpec::GetW": {
+      "symbol": "BrnPhysics::Deformation::StreamedDeformationSpec::GetWheelSpec",
+      "x360_address": "0x822A0328",
+      "name_evidence": true,
+      "evidence": "The current name GetW is a cut one. DWARF declares GetWheelSpec(int32_t) const in BrnStreamedDeformationSpec.h; the body asserts the wheel index at line 257 of that header and returns the 0x30 byte wheel record."
+    },
+    "BrnWorld::PlaceOnTrackManager::ComputeBestPlaceOnT": {
+      "symbol": "BrnWorld::PlaceOnTrackManager::ComputeBestPlaceOnTrackIntersection",
+      "x360_address": "0x822BE238",
+      "byte_match": true,
+      "evidence": "ARTIST's exported name (ComputeBestPlaceOnT) is cut. DWARF BrnPlaceOnTrackManager.cpp:283 / .h:79 declares it with (const OutEventLineTestFineResult*, Vector3, bool); sole caller PrePhysicsUpdate 0x822F7118. The body gives ARTIST's 288 bytes under the cut name."
+    },
+    "??$Insert@PBUAptFileSavedInputState@@@?$BasicString@U?$StringAsVectorEncoding@UAptFileSavedInputState@@@@UStringAsVecto": {
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptFileSavedInputState>,StringAsVectorPolicy>::Insert<AptFileSavedInputState const *>",
+      "x360_address": "0x82AF8460",
+      "name_evidence": true,
+      "evidence": "The ledger's name is cut. PushBack 0x82AFB0D0 calls it, and it calls Reserve 0x82AF5108 and itself (0x82AF8610) with the same iterators. Our body is 440 bytes against 444: ARTIST keeps the copy destination in a register of its own (0x82AF84C8)."
+    },
     "BrnTraffic::StaticTrafficParam::Initialise": {
       "symbol": "BrnTraffic::StaticTrafficParam::Initialise",
       "x360_address": "0x82751F18",
@@ -31852,6 +31871,41 @@
     }
   },
   "identified_functions": {
+    "0x82BB3470": {
+      "exported_name": null,
+      "symbol": "rw::collision::VolumeLineQuery::GetIntersections",
+      "size": 940,
+      "tu": "",
+      "evidence": "VolumeLineQuery::GetAllIntersections 0x82BB3820 (exact) sets the result set and the limit and branches here; DWARF volumelinequery.h:245 / :248 declare the pair."
+    },
+    "0x82814AB8": {
+      "exported_name": "sub_82814AB8",
+      "symbol": "CgsSceneManager::CgsCollision::PrimitivePairListBuilder::AddPrimitive",
+      "size": 560,
+      "tu": "src/GameShared/GameClasses/SceneManager/Collision/CgsCollisionUnity.cpp",
+      "evidence": "Switches on a volume's type and appends a box, capsule, sphere or cylinder through the four named AddPrimitive overloads (0x82814570, 0x82814600, 0x82814508, 0x82814678); its assert at 0x82814CAC names CgsPrimitivePairListBuilder.cpp line 319 and says 'Tried to add a RW volume that wasn't a box, capsule, sphere or cylinder'. DWARF declares AddPrimitive(const Volume *, Matrix44Affine, float32_t, uint16_t). Both prop contact generators call it (0x82611F44, 0x826124A0)."
+    },
+    "0x826DF828": {
+      "exported_name": null,
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<int>>",
+      "size": 196,
+      "tu": "GameSource/Sound/Module/LogicModule/BrnSoundLogicModule.cpp",
+      "evidence": "Called by SoundLogicModule::ProcessGuiEvents (0x826EE22C) with the message vtable 0x820ABE1C and the int rank; DWARF lists a Message<int32_t> local at BrnSoundLogicModule.cpp:2026."
+    },
+    "0x8269CA60": {
+      "exported_name": "sub_8269CA60",
+      "symbol": "Attrib::Gen::languagestreamconfiguration::languagestreamconfiguration",
+      "size": 124,
+      "tu": "GameSource/Sound/Global/BrnSpeechEffect.cpp",
+      "evidence": "Key constructor: FindCollection(class 0xE0E111DBD50CC1F0, key) then the Attrib::Instance constructor; overload of the row at 0x8269C9B8. Called by SpeechEffect::Notify."
+    },
+    "0x826BCD58": {
+      "exported_name": "sub_826BCD58",
+      "symbol": "BrnSound::Logic::SpeechEffect::PlaySpeech",
+      "size": 212,
+      "tu": "GameSource/Sound/Global/BrnSpeechEffect.cpp",
+      "evidence": "The languagestreamconfiguration overload in DWARF; called by SpeechEffect::Notify at 0x826E7C0C and 0x826E80D4; asserts at BrnSpeechEffect.cpp:952 and :953."
+    },
     "0x8274FB18": {
       "exported_name": "sub_8274FB18",
       "symbol": "BrnTraffic::Lerp",
@@ -54574,11 +54628,11 @@
       "evidence": "The Nicotine::IDynamicMixer::~IDynamicMixer export's incoming code xref names Nicotine::IDynamicMixer::`scalar deleting destructor'. The branch at 0x82B44E9C independently confirms that caller start and identity. The wrapper calls the same-class destructor and tests the low bit of its original r4 flags before invoking operator delete, then returns this. The scalar and vector deleting names resolve to one native linked address. Nicotine::IDynamicMixer::~IDynamicMixer resolves to 0x82B44DD0 at the ARTIST branch at 0x82B44E9C and to 0x828BDDC8 at the linked branch at 0x828BDE9C. operator delete resolves to 0x82C08FB0 at the ARTIST branch at 0x82B44EB0 and to 0x829B8380 at the linked branch at 0x828BDEB0. The complete 80-byte COFF comparison is exact."
     },
     "0x826DEEC8": {
-      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<int> >",
+      "symbol": "CgsModule::VariableEventQueue<8192,16>::AddEvent<CgsSound::Io::Message<BrnSound::Logic::FxMessage_OnlineRivalSweep>>",
       "size": 196,
       "exported_name": null,
-      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "evidence": "The direct call in SoundLogicModule::ProcessCameraFlags at 0x826ED5B0 and linked 0x82795CEC passes mMessageQueue from this+0x2C74, the stack message from r1+0x50, and event type 4 in r5. Both build the same online rival sweep message with destination effect 3 and a signed 32-bit payload of 9, given by static_cast<s32>(9) in the source. Its implementation passes 0x14 serialized bytes to the named non-template AddEvent. The assertion has the same line 688, path, and message. CgsDev::StrStreamBase::`vftable' at 0x82000D00 and linked 0x82000D20 is also read by CgsDev::StrStream::StrStream at 0x821F016C and 0x821B00E4. CgsDev::Assert::giMessageBufferSize at 0x82F32264 and linked 0x82BD2C80 is also read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF548 and 0x821B01D8. CgsDev::Assert::gpcMessageBuffer at 0x82F32260 and linked 0x82BD2C7C is also read by CgsContainers::Array<BrnDirector::AllVehicleData::NearestCarInfo,8>::GetItem at 0x821FF550 and 0x821B01E0. CgsDev::StrStream::`vftable' at 0x82000D08 and linked 0x82000D38 is also read by CgsDev::StrStream::StrStream at 0x821F0190 and 0x821B0108. All 196 bytes agree after resolving the independently witnessed COFF symbols and linked operands."
+      "tu": "GameSource/Sound/Module/LogicModule/BrnSoundLogicModule.cpp",
+      "evidence": "Called only by SoundLogicModule::ProcessCameraFlags (0x826ED5B0) with the message vtable 0x820ABDEC, FX type 9 and event id 4; DWARF BrnFxEffect.h declares FxMessage_OnlineRivalSweep. The current row says Message<int>, which is 0x826DF828."
     },
     "0x82C62908": {
       "symbol": "BrnWorld::`dynamic initializer for 'K_SURFACE_LIST_KEY''",
@@ -54737,6 +54791,32 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C66CC8": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_IS_SIMILAR_TOLLERANCE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2418",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2418 registers this 40-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:339 declares KF_IS_SIMILAR_TOLLERANCE. The object of BrnTrafficUnity.cpp at b5-x360 698c884f8bdd registers ??__EKF_IS_SIMILAR_TOLLERANCE@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x168; its 40 bytes and every literal it loads equal ARTIST's (0.001). It writes 0x8300C980, which BrnTraffic::TrafficEntityModule::UpdateCollidableVehicles (0x827302C8) reads; our body of the same function reads this global."
+    },
+    "0x82BB1558": {
+      "symbol": "rw::collision::ClusteredMesh::UpdateThis",
+      "size": 44,
+      "tu": "src/vendor/renderware/collision/ClusteredMeshQuery.cpp",
+      "data_table_slot": {
+        "address": "0x82F91974",
+        "offset": 16
+      },
+      "evidence": "Fifth word (m_Update, 0x82F91984) of the clustered mesh's function table 0x82F91974, which ClusteredMesh::Fixup 0x82BB31B8 (exact) installs. DWARF names the slot and the method. All 44 bytes equal our compiled body."
+    },
+    "0x827521E8": {
+      "symbol": "BrnTraffic::VehicleTypeRuntime::Construct",
+      "size": 176,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "caller": "0x82740220",
+      "call_site": "0x82741430",
+      "evidence": "TrafficEntityModule::Construct calls it at 0x82741430 for each entry of its vehicle type table. DWARF declares the method. All 44 words equal our compiled body outside relocated operands."
+    },
     "0x82C4ABF0": {
       "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_LIFETIME_60HZ_SCALE''",
       "size": 48,
