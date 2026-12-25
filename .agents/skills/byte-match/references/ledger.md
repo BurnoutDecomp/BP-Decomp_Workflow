@@ -185,6 +185,8 @@ previous summary, dropped on a regression) and `recent`.
   A virtual leaf can use `vtable_slots` instead of a caller and branch. Establish the ARTIST table
   owner and slot, check the pointer and native vtable relocation, and record that evidence with
   the symbol. The catalogue requires each listed slot to contain the leaf address in `.rdata`.
+  A leaf of the Apt library that nothing calls can use `export_ordinal`, its ordinal in ARTIST's export
+  table (0x82C76DFC, 490 entries in the order of the decorated names).
   A named CRT initializer uses `crt_slot` to bind a native leaf to its registration and exact
   extent. Check that the compiled `.CRT$XCU` slot registers the same object symbol, then verify
   its literals and data relocations against ARTIST. Record how independent readers confirm the

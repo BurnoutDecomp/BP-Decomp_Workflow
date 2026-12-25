@@ -44,11 +44,14 @@ CRT_LEAF_EXTENDED_OPS = {0x7C00040E, 0x7C00044E, 0x7C0000A6, 0x7C000164,
                          0x7C000028, 0x7C00012D, 0x7C0003A6}
 BLR = 0x4E800020
 BCTR = 0x4E800420
+# The table imagexex writes at the end of .text: an 11-word header (magic, zeros, image base >> 16, count, first ordinal), then one
+# image offset per ordinal. ARTIST exports 490 functions, all of the Apt library.
+EXPORT_TABLE, EXPORT_TABLE_MAGIC = 0x82C76DFC, (0x48000000, 0x00485645, 0x48000000)
 # The two handlers whose `.long handler, .long table` header the XDK places right before a function.
 EXCEPTION_HANDLER_NAMES = frozenset({"__C_specific_handler", "__CxxFrameHandler"})
 # Witness fields of a native leaf that a `native_leaf_splits` part may not carry.
 NATIVE_SPLIT_FOREIGN_KEYS = frozenset({
-    "crt_slot", "vtable_slots", "function_table_slots", "fallthrough", "table_entry",
+    "crt_slot", "vtable_slots", "function_table_slots", "fallthrough", "table_entry", "export_ordinal",
     "previous_size", "fragments", "archive_unwind_records", "archive_switch_case",
 })
 
@@ -627,7 +630,8 @@ class Artist:
         while pending:
             deferred = []
             for start, address, kind, proof in pending:
-                if (not {"crt_slot", "vtable_slots", "function_table_slots", "data_table_slot", "fallthrough"}
+                if (not {"crt_slot", "vtable_slots", "function_table_slots", "data_table_slot", "fallthrough",
+                         "export_ordinal"}
                         & proof.keys() and int(proof["caller"], 16) not in occupied):
                     deferred.append((start, address, kind, proof))
                     continue
@@ -682,6 +686,9 @@ class Artist:
             if kind == "native_leaf" and not (
                     RDATA_START <= table_start <= slot <= RDATA_END - 4 or TEXT_END <= table_start):
                 raise ValueError(f"{label} {address:08X} has a table slot in a code or header range")
+        elif "export_ordinal" in proof:
+            if kind != "native_leaf" or start != address or self.exported(proof["export_ordinal"]) != address:
+                raise ValueError(f"{label} {address:08X} has no matching export table witness")
         elif "fallthrough" in proof:
             if (kind != "native_leaf" or start == address
                     or not self._falls_into_tail(occupied, address, start, address + size)):
@@ -705,6 +712,14 @@ class Artist:
         if "tu" in proof:
             self.identified_tus[address] = proof["tu"]
         occupied[address] = size
+
+    def exported(self, ordinal):
+        """The address ARTIST's XEX export table lists for an ordinal; None without a valid table or for an ordinal outside it."""
+        header = struct.unpack(">11I", self.bytes(EXPORT_TABLE, 44).ljust(44, b"\0"))
+        magic, base, count, first = header[:3], header[8], header[9], header[10]
+        if magic != EXPORT_TABLE_MAGIC or type(ordinal) is not int or not first <= ordinal < first + count:
+            return None
+        return (base << 16) + struct.unpack(">I", self.bytes(EXPORT_TABLE + 44 + 4 * (ordinal - first), 4))[0]
 
     def _matches_sdk_unwind_tail(self, address, tail, end, proof):
         """Bind a primary exception body and its complete attached funclets to ARTIST."""

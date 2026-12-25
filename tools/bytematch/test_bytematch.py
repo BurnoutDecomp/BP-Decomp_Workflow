@@ -1349,6 +1349,29 @@ def test_native_data_table_leaf_requires_a_data_slot_and_matching_pointer():
         load_claim()
 
 
+def test_native_exported_leaf_requires_its_own_ordinal_in_a_valid_export_table():
+    leaf, table = 0x821F1000, artist.EXPORT_TABLE
+    words = [*artist.EXPORT_TABLE_MAGIC, 0, 0, 0, 0, 0, 0x8200, 2, 1, leaf + 4 - 0x82000000, leaf - 0x82000000]
+    image = FakeArtist([(leaf, "Leaf", [BLR])],
+                       {table + 4 * i: struct.pack(">I", word) for i, word in enumerate(words)})
+    proof = {"symbol": "Leaf", "size": 4, "export_ordinal": 2}
+    pack = {f"0x{leaf:08X}": {"unlisted": True, "native_leaf": proof}}
+
+    def load_claim():
+        return Artist(pack=pack, read=lambda at, size: b"" if at == PDATA_START else image.bytes(at, size))
+
+    art = load_claim()
+    assert art.size(leaf) == (4, "native_leaf") and art.names[leaf] == "Leaf"
+    for wrong in (1, 0, 3, "2"):                      # another function's ordinal, below, above, not a number
+        proof["export_ordinal"] = wrong
+        with pytest.raises(ValueError, match="no matching export table witness"):
+            load_claim()
+    proof["export_ordinal"] = 2
+    image.memory[table] = struct.pack(">I", 0)
+    with pytest.raises(ValueError, match="no matching export table witness"):
+        load_claim()
+
+
 def native_split_fixture(witness="call"):
     """A 20-byte export row `Setup` that hides a second frameless function behind a zero word.
 
