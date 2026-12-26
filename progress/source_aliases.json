@@ -2933,6 +2933,12 @@
     }
   },
   "functions": {
+    "CgsGraphics::Basic2dColouredTexturedVertex>::SetClear": {
+      "symbol": "CgsGraphics::ImRenderBuffer<CgsGraphics::Basic2dColouredTexturedVertex>::SetClear",
+      "x360_address": "0x82458FB8",
+      "byte_match": true,
+      "evidence": "The export cuts the name to CgsGraphics::Basic2dColouredTexturedVertex>::SetClear. DWARF declares SetClear(ClearColorParameters) on this ImRenderBuffer instantiation (local lpCommand, CgsImRenderBuffer.h:1082); the body writes command type 13 with a 32-byte record and carries the assert lines 1216 and 1254 of AllocateCommand, as its named siblings SetTexture 0x82458AE0 and SetState 0x82458EC0 do. SatNavRenderer::RenderComponent and MainMapRenderer::RenderComponent call it with their clear colour."
+    },
     "??$Write@VVector4@vpu@math@rw@@VVector3@234@V1234@VRGBA8@renderengine@@@?$VertexIterator4@VVertexTypeFloat4@renderengin": {
       "symbol": "renderengine::VertexIterator4<renderengine::VertexTypeFloat4,renderengine::VertexTypeFloat3,renderengine::VertexTypeFloat4,renderengine::VertexTypePS3Color>::Write<rw::math::vpu::Vector4,rw::math::vpu::Vector3,rw::math::vpu::Vector4,renderengine::RGBA8>",
       "x360_address": "0x823FAA00",
@@ -54986,6 +54992,22 @@
     }
   },
   "native_leaf_functions": {
+    "0x82BA8818": {
+      "symbol": "rw::collision::rwcPlaneLineSegIntersect",
+      "size": 116,
+      "tu": "src/vendor/renderware/collision/BoxVolume.cpp",
+      "caller": "0x82BA9478",
+      "call_site": "0x82BA9850",
+      "evidence": "BoxVolume::LineSegIntersect (0x82BA9478) calls this 116-byte frameless leaf at 0x82BA9850, 0x82BA9A58, 0x82BA9B68 and 0x82BA9BD8 with a Fraction in r3 and position, direction, sign and distance in f1..f4. The PS3 build has the same test under this name at 0xDD49E4. Our body gives the same 29 words (relocated words apart: 0x82001CC0, 0x82001C98, 0x821801B0). IDA has no function here and .pdata no record."
+    },
+    "0x82C67A30": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KF_TRIANGLE_INTERSECT_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity2.cpp",
+      "crt_slot": "0x82CD2538",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2538 registers this 32-byte initializer; DecFIGS BrnTrafficVehicle.cpp:39 declares KF_TRIANGLE_INTERSECT_EPSILON. The object of BrnTrafficUnity2.cpp at b5-x360 6aa2bd54579f registers ??__EKF_TRIANGLE_INTERSECT_EPSILON@?A0x15874ecc@BrnTraffic@@YAXXZ at .CRT$XCU+0xE4; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x8300D1F0, which BrnTraffic::_TriangleLineSegIntersect reads at 0x82751F50; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82699AF0": {
       "symbol": "BrnSound::Vehicles::Engines::HybridExhaustControl::UpdateIdleVolume",
       "size": 168,
