@@ -2933,6 +2933,12 @@
     }
   },
   "functions": {
+    "??$Write@VVector4@vpu@math@rw@@VVector3@234@V1234@VRGBA8@renderengine@@@?$VertexIterator4@VVertexTypeFloat4@renderengin": {
+      "symbol": "renderengine::VertexIterator4<renderengine::VertexTypeFloat4,renderengine::VertexTypeFloat3,renderengine::VertexTypeFloat4,renderengine::VertexTypePS3Color>::Write<rw::math::vpu::Vector4,rw::math::vpu::Vector3,rw::math::vpu::Vector4,renderengine::RGBA8>",
+      "x360_address": "0x823FAA00",
+      "name_evidence": true,
+      "evidence": "The export cuts the decorated name after VertexTypeFloat4@renderengin; DWARF rwgcoronarenderer.h:269 declares the iterator CoronaRenderer::Dispatch writes through, and 0x82404F30 calls this function four times with those argument types."
+    },
     "??$DestroyIOBuffer@VPropRaceCarContactBuffer@Props@BrnPhysics@@@IOBufferStack@CgsModule@@QAA_NPAPAVPropRaceCarContactBu": {
       "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnPhysics::Props::PropRaceCarContactBuffer>",
       "x360_address": "0x825A8758",
@@ -54980,6 +54986,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82699AF0": {
+      "symbol": "BrnSound::Vehicles::Engines::HybridExhaustControl::UpdateIdleVolume",
+      "size": 168,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "caller": "0x826CC878",
+      "call_site": "0x826CCE5C",
+      "evidence": "HybridExhaustControl::UpdateMix (0x826CC878) calls this 168-byte leaf at 0x826CCE5C between the master gain and UpdateRpmVolume / UpdateRotationVolume. PS3 UpdateIdleVolume 0x82B6FC has the same body: the test of the physics control's gear (+0x38, +0x44), the clamp over the audio RPM and the scaled f32& argument; DWARF names the locals lfAudioRpm and lfFactor. IDA has no function here and .pdata no record (a frameless leaf); it fills the gap between UpdateRotationVolume and 0x82699B98."
+    },
     "0x82AE6268": {
       "symbol": "AptFile::AptFile",
       "size": 92,
@@ -79634,6 +79648,26 @@
     }
   },
   "native_leaf_splits": {
+    "0x82751F18": {
+      "exported_name": "BrnTraffic::StaticTrafficParam::Initialise",
+      "previous_size": 360,
+      "parts": [
+        {
+          "offset": 0,
+          "size": 24,
+          "symbol": "BrnTraffic::StaticTrafficParam::Initialise"
+        },
+        {
+          "offset": 24,
+          "size": 336,
+          "symbol": "BrnTraffic::_TriangleLineSegIntersect",
+          "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficVehicle.cpp",
+          "caller": "0x8275EB50",
+          "call_site": "0x8275EBB4"
+        }
+      ],
+      "evidence": "IDA merged an export hole into the 360-byte row of StaticTrafficParam::Initialise, which ends with its blr at 0x82751F2C (24 bytes, no .pdata record). 0x82751F30..0x82752080 (336 bytes) is a frameless leaf of its own: BrnTraffic::Axle::TryIntersectWithLane (0x8275EB50) calls it at 0x8275EBB4 and 0x8275EBD8, the two triangle tests of BrnTrafficVehicle.cpp, whose _TriangleLineSegIntersect DecFIGS lists in the same file; our body has the same words, two relocated ones aside."
+    },
     "0x82B6FCD0": {
       "exported_name": "Snd9::Aems::SetSamplePlayerFactory",
       "previous_size": 304,
