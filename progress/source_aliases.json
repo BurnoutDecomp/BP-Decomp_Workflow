@@ -2933,6 +2933,18 @@
     }
   },
   "functions": {
+    "??$NewBehaviour@VBehaviourDebugOrbitPlayer@Camera@BrnDirector@@@BehaviourManager@Camera@BrnDirector@@QAAXAAV?$Behaviour": {
+      "symbol": "BrnDirector::Camera::BehaviourManager::NewBehaviour<BrnDirector::Camera::BehaviourDebugOrbitPlayer>",
+      "x360_address": "0x82256528",
+      "byte_match": true,
+      "evidence": "the ledger holds the cut mangled name; called by Arbitrator::Update at 0x8226AE6C and calls BehaviourHandle<BehaviourDebugOrbitPlayer>::Prepare 0x82230468 at 0x82256A30; our instantiation is byte-exact"
+    },
+    "??$NewBehaviour@VBehaviourDebugFlyWorld@Camera@BrnDirector@@@BehaviourManager@Camera@BrnDirector@@QAAXAAV?$BehaviourHan": {
+      "symbol": "BrnDirector::Camera::BehaviourManager::NewBehaviour<BrnDirector::Camera::BehaviourDebugFlyWorld>",
+      "x360_address": "0x82256AB8",
+      "byte_match": true,
+      "evidence": "the ledger holds the cut mangled name; called by Arbitrator::Update at 0x8226AE88 and calls BehaviourHandle<BehaviourDebugFlyWorld>::Prepare 0x82230520 at 0x82256FC0; our instantiation is byte-exact"
+    },
     "CgsGraphics::Basic2dColouredTexturedVertex>::SetClear": {
       "symbol": "CgsGraphics::ImRenderBuffer<CgsGraphics::Basic2dColouredTexturedVertex>::SetClear",
       "x360_address": "0x82458FB8",
@@ -31966,6 +31978,27 @@
     }
   },
   "identified_functions": {
+    "0x82BB8050": {
+      "exported_name": "sub_82BB8050",
+      "symbol": "rw::collision::FaceConstrainPoint",
+      "size": 384,
+      "tu": "src/vendor/renderware/collision/FeaturePrism.cpp",
+      "evidence": "A leaf without a name in ARTIST, called three times by FindFaceEdgePrism (0x82BB859C, 0x82BB85B0, 0x82BB8754). The PS3 build has the same function under this name at 0xDE4FD4, with the same caller (0xDE524C). All 96 words agree but the five relocated ones, which read 0.0f (0x82001CC0), FLT_EPSILON (0x82180968) and call FeatureEdge::constrain_point (0x82BB7728)."
+    },
+    "0x82BB81D0": {
+      "exported_name": "sub_82BB81D0",
+      "symbol": "rw::collision::FindFaceEdgePrismInterval",
+      "size": 472,
+      "tu": "src/vendor/renderware/collision/FeaturePrism.cpp",
+      "evidence": "Without a name in ARTIST, called once by FindFaceEdgePrism (0x82BB83E8). All 118 words agree but the relocated ones, which read 0.0f (0x82001CC0) and the pair 0.05f / 0.001f (0x821809D0 / 0x821809D4). The name is ours: no build has one."
+    },
+    "0x822088E8": {
+      "exported_name": "sub_822088E8",
+      "symbol": "BrnDirector::Camera::TextFileWriteSerialiser::Serialise",
+      "size": 108,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "the overload for Utils::FOV: its one caller, BehaviourHeliCam::Parameters::Serialise<TextFileWriteSerialiser>, calls it last (0x8224E030) for the member mFOV; the body is the f32 leaf's 0x82208878 with the same words"
+    },
     "0x823F9AA8": {
       "exported_name": "sub_823F9AA8",
       "symbol": "BrnGraphics::`anonymous namespace'::EvalEffectData<BrnEffects::BloomData>",
@@ -54992,6 +55025,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C61860": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD1DAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1DAC registers this 72-byte initializer; DecFIGS BrnTrafficTweakConstants.h:240 declares kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W. The object of BrnSoundUnity.cpp at b5-x360 67e42535fb07 registers ??__EkfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W@BrnTraffic@@YAXXZ at .CRT$XCU+0x9C; its 72 bytes and every literal it loads equal ARTIST's (2500, 400, 3.40282e+38, 0). Proof by position: no ARTIST function or initializer was found reading its destination 0x830085B0. It lies between slot 0x82CD1DA8 and slot 0x82CD1DB0, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
     "0x82BA8818": {
       "symbol": "rw::collision::rwcPlaneLineSegIntersect",
       "size": 116,
