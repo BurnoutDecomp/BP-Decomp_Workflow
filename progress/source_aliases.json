@@ -844,7 +844,7 @@
     },
     "0x8284CB38": {
       "exported_name": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190) GuiModule::Update 0x8252A2BC calls the shared blr on the always-available manager + 0x10124, mSaveIconComponent; DWARF BrnSaveIconComponent.cpp:65 lists Update",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190) GuiModule::Update 0x8252A2BC calls the shared blr on the always-available manager + 0x10124, mSaveIconComponent; DWARF BrnSaveIconComponent.cpp:65 lists Update PhysicsModule::Update calls 0x8284CB38 at 0x825B0D5C with r3 = &mVehicleManager (this + 0x4AA0), f1 = the simulation time step and r5 = the potential contact interface, between UpdateDrivers and CheckState, where the PS3 build calls VehicleManager::ProcessWheelContacts (line :473). Our body is the single blr of the fold.",
       "aliases": {
         "CTwoPassInfoList::~CTwoPassInfoList": "xmedia.lib:obj\\xbox\\twopass.obj",
         "CTwoPassStatsList::~CTwoPassStatsList": "xmedia.lib:obj\\xbox\\twopass.obj",
@@ -949,7 +949,8 @@
         "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
         "CgsMemory::DataStreamResultReader::Destruct": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
         "shadow::InstancingPrototype::StartupInstancingSupport": "",
-        "BrnGui::BrnSaveIconComponent::Update": ""
+        "BrnGui::BrnSaveIconComponent::Update": "",
+        "BrnPhysics::Vehicle::VehicleManager::ProcessWheelContacts": ""
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -2932,6 +2933,12 @@
     }
   },
   "functions": {
+    "??$DestroyIOBuffer@VPropRaceCarContactBuffer@Props@BrnPhysics@@@IOBufferStack@CgsModule@@QAA_NPAPAVPropRaceCarContactBu": {
+      "symbol": "CgsModule::IOBufferStack::DestroyIOBuffer<BrnPhysics::Props::PropRaceCarContactBuffer>",
+      "x360_address": "0x825A8758",
+      "byte_match": true,
+      "evidence": "The exported name is the decorated name of this instance, cut at the exporter's length limit. PhysicsModule::Update calls it at 0x825B2534 on the buffer it made with CreateIOBuffer(&lpPropRaceCarContactBuffer, \"PropRaceCarContacts\"); DWARF BrnPhysicsModuleUpdateFunctions.cpp lists DestroyIOBuffer<BrnPhysics::Props::PropRaceCarContactBuffer> among Update's calls."
+    },
     "BrnPhysics::Deformation::DetachedPartManager::MakePar": {
       "symbol": "BrnPhysics::Deformation::DetachedPartManager::MakePartPhysical",
       "x360_address": "0x82626E30",
@@ -54973,6 +54980,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82AE6268": {
+      "symbol": "AptFile::AptFile",
+      "size": 92,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "caller": "0x82AEEA70",
+      "call_site": "0x82AEEB08",
+      "evidence": "AptLoader::Load (0x82AEEA70) calls this 92-byte leaf at 0x82AEEB08 on the 0x1C bytes it has just allocated, with the file name in r4; our exact body of that function constructs an AptFile there. It clears the count, copies the counted string, sets both states to 1 and clears the three data pointers. IDA has no function here and .pdata no record (a frameless leaf)."
+    },
     "0x82C4A398": {
       "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerWorldGrinding''",
       "size": 332,
