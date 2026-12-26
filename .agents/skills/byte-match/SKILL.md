@@ -163,10 +163,14 @@ unnamed or a recorded fold, is counted as unverified, not wrong. Read the
 
 ## Rules
 
-- **The bytes come from C++.** Never emit instruction words directly (inline assembly, an
-  `__emit`-style intrinsic, a code array), and never change `tools/bytematch/compare.py` to turn a
-  mismatch exact. A comparator fix needs a failing unit test in `tools/bytematch/test_bytematch.py`
-  first.
+- **The bytes come from C++.** Assembly (`__asm`, `__emit`) is allowed only where it is the only
+  way (maintainer, 2026-12-25): ARTIST shows that the original wrote it, by instructions the XDK
+  compiler never makes from C++ and has no intrinsic for, or by registers saved by hand around
+  them. A function that is only hard to match (registers, scheduling, operand order) is not such a
+  case. A comment above the block names the ARTIST address and what shows it. Any function that
+  holds an `__asm` block compiles without optimisation; `__emit` keeps it optimised. Never use a
+  code array for a function, and never change `tools/bytematch/compare.py` to turn a mismatch
+  exact: a comparator fix needs a failing unit test in `tools/bytematch/test_bytematch.py` first.
 - **Source fidelity and byte matching are both required.** Recover the supported declaration,
   semantics and abstraction before tuning the generated instructions. Use existing methods, types
   and SDK APIs when the evidence supports them: call the helper already on `x360` (or its `dev`
@@ -273,7 +277,7 @@ Mechanical checks enforce source fidelity before code is committed or pushed, al
 models to work safely on bounded `.cpp`-only slices:
 
 - **Fidelity lint (`work match lint`)**:
-  - **What it flags:** inline asm outside the D13 macro, codegen `#pragma`s, IDA placeholder
+  - **What it flags:** inline asm without a comment above it naming its ARTIST address, codegen `#pragma`s, IDA placeholder
     identifiers, retired or `__FILE__` assert forms, lone backslashes in path strings, uncited
     float constants, and locals or bare scopes that DecFIGS DWARF does not declare (D20), in
     member and free functions alike, every declarator of a statement included. It checks the
