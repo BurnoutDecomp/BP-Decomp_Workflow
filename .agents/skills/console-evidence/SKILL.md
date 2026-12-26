@@ -119,6 +119,11 @@ argument, vector arguments in `v1`, fused literals, VMX operand order, the VMX12
   its callees' `xrefs_to` and its callers' `xrefs_from`; `ppcdis.py` gives its body. Sorting
   the export addresses finds them: a gap between one function's last instruction and the
   next file's address is an unexported function.
+- **Ghidra fallback.** `work show` can display corroborating evidence from the separate
+  Ghidra cache when a function has no local IDA export. Check the function boundary
+  before using the assembly or decompiler hints. The
+  [Ghidra guide](../../../tools/ghidra/README.md) covers the exporter and shared
+  register-save repairs. Ghidra output stays outside parity and evidence audits.
 - **The exports carry no data.** A constant shows as `flt_`/`unk_`/`dword_8xxxxxxx` with no
   value: read it with `x360rd.py`. A `.bss` slot reads 0 **by definition** (a CRT thunk or a
   first-call cache fills it: `findinit.py`); a slot that reads non-zero is initialised `.data`

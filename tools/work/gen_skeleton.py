@@ -22,14 +22,56 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 IDENTITY = os.path.join(ROOT, "progress", "identity.json")
 TU_INDEX = os.path.join(ROOT, "progress", "tu_index.json")
 X360_EXPORTS = os.path.join(ROOT, ".ida-exports", "BURNOUT_X360_ARTIST.XEX")
+GHIDRA_EXPORTS = os.environ.get("BP_GHIDRA_EXPORTS") or os.path.join(
+    ROOT, ".ghidra-exports", "BURNOUT_X360_ARTIST.XEX")
 OUT_DIR = os.path.join(ROOT, "progress", "skeletons")
 
 
-def load_export(addr: str):
-    path = os.path.join(X360_EXPORTS, f"{addr}.json")
-    if not os.path.exists(path):
-        return None
-    return json.load(open(path, encoding="utf-8", errors="replace"))
+def is_ghidra_export(exp: dict) -> bool:
+    return (exp.get("schema") == "bp-ghidra-x360-function-v1"
+            or (exp.get("provenance") or {}).get("producer") == "Ghidra")
+
+
+def load_export(addr: str, *, allow_ghidra: bool = False):
+    """Load IDA evidence first. Dossiers and callee discovery can opt into Ghidra."""
+    roots = [(X360_EXPORTS, False)]
+    if allow_ghidra:
+        roots.append((GHIDRA_EXPORTS, True))
+    for root, ghidra in roots:
+        try:
+            with open(os.path.join(root, f"{addr}.json"), encoding="utf-8", errors="replace") as stream:
+                exp = json.load(stream)
+        except FileNotFoundError:
+            continue
+        if is_ghidra_export(exp) == ghidra:
+            return exp
+    return None
+
+
+def ghidra_prologue_only(exp: dict) -> bool:
+    """Detect a known Ghidra function-body truncation at shared X360 save helpers.
+
+    In the current imported program, many functions whose first instructions are
+    ``mfspr r12,LR; bl __savegprlr_N`` are bounded to those two instructions.
+    The helper's shared tail is outside that function body, so Ghidra decompiles
+    the call as non-returning and omits the actual function body. The bytes are
+    valid, but the exported analysis is not complete evidence for reconstruction.
+    """
+    if not is_ghidra_export(exp):
+        return False
+    if exp.get("analysis_status") == "incomplete_shared_savegpr_prologue":
+        return True
+    insns = exp.get("instructions") or []
+    refs = exp.get("references") or []
+    calls_save_helper = any(
+        str(ref.get("type", "")).endswith("CALL") and
+        str(ref.get("target_function", "")).lstrip("_").startswith("savegprlr_")
+        for ref in refs
+    )
+    return (
+        len(insns) == 2 and insns[0].get("mnemonic") == "mfspr"
+        and insns[1].get("mnemonic") == "bl" and calls_save_helper
+    )
 
 
 def signature_from_pseudocode(pseudo: str) -> str | None:

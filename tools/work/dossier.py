@@ -27,7 +27,7 @@ DECFIGS_DWARFDUMP = os.path.join(ROOT, "references", "DecFIGS", "dwarfdump")
 RW_INCLUDE = "b5-decomp/vendor/renderware/include"
 WIKI_TYPES = os.path.join(ROOT, "references", "Wiki", "types.json")
 
-import gen_skeleton  # same dir; provides load_export + signature_from_pseudocode
+import gen_skeleton  # same dir; provides load_export + signature_from_pseudocode + Ghidra quality checks
 load_export = gen_skeleton.load_export
 sig_of = gen_skeleton.signature_from_pseudocode
 
@@ -48,7 +48,7 @@ def _rel(path):
 
 def missing_inputs():
     """[(path relative to the repo, what the dossier loses without it)] for each absent input."""
-    inputs = ((X360_EXPORTS, "pseudocode, locals, asm and callee signatures"),
+    inputs = ((X360_EXPORTS, "IDA pseudocode, locals, asm and callee signatures"),
               (LEGACY_SRC, "the LegacySrc partial-source section"),
               (DECFIGS_DWARFDUMP, "the DecFIGS dwarfdump hints"),
               (WIKI_TYPES, "the burnout.wiki type section"))
@@ -383,7 +383,7 @@ def assemble(con, tu_row, funcs, with_asm=False):
     # per-function brief
     for f in funcs:
         addr = f["x360_addr"]
-        exp = load_export(addr) if addr else None
+        exp = load_export(addr, allow_ghidra=True) if addr else None
         tag = ""
         if executed:
             tag = "  [EXECUTED in goal trace]" if f["name"] in executed \
@@ -392,17 +392,32 @@ def assemble(con, tu_row, funcs, with_asm=False):
         if not exp:
             w("  (no export found)")
             continue
-        sig = sig_of(exp.get("pseudocode"))
-        if sig:
-            w(f"  signature: {sig}")
-        variables = exp.get("variables") or []
+        ghidra_source = gen_skeleton.is_ghidra_export(exp)
+        ghidra_prologue_only = ghidra_source and gen_skeleton.ghidra_prologue_only(exp)
+        sig = exp.get("prototype") if ghidra_source else sig_of(exp.get("pseudocode"))
+        if sig and not ghidra_prologue_only:
+            label = "Ghidra signature hint; verify from X360 instructions" if ghidra_source else "signature"
+            w(f"  {label}: {sig}")
+        variables = [] if ghidra_prologue_only else exp.get("variables") or []
         if variables:
-            w("  locals:")
+            w("  Ghidra local-variable hints:" if ghidra_source else "  locals:")
             for v in variables:
                 nm = v.get("name") or "(unnamed)"
                 w(f"    {v.get('type','?'):24s} {nm}  (size {v.get('size','?')}{', reg' if v.get('is_reg') else ''})")
-        w("  pseudocode:")
-        for pl in (exp.get("pseudocode") or "").splitlines():
+        pseudo = exp.get("pseudocode") or ""
+        if ghidra_source:
+            if ghidra_prologue_only:
+                w("  Ghidra analysis warning: function body is truncated after a shared __savegprlr_ prologue call; do not use its prototype/decompiler output as reconstruction evidence.")
+                pseudo = ""
+            else:
+                decompiler = exp.get("ghidra_decompiler") or {}
+                pseudo = decompiler.get("output") or ""
+                w("  Ghidra decompiler output (corroborating evidence only):")
+                if not pseudo:
+                    w(f"    (unavailable, status: {decompiler.get('status', 'unknown')})")
+        else:
+            w("  Hex-Rays pseudocode:")
+        for pl in pseudo.splitlines():
             w("    " + pl)
         # callees
         outs = exp.get("xrefs_from") or []
