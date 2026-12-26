@@ -16,6 +16,13 @@
     }
   },
   "folded_functions": {
+    "0x828B19E8": {
+      "exported_name": "CgsSceneManager::LooseOctree::NodeInsideFrustumVp",
+      "evidence": "FrustumTestJob::NodeInsideFrustumVp compares exact across 360 bytes, and ARTIST's FrustumTestJob::FrustumTestRecursive calls this address at 0x82BDFFFC and 0x82BE0138 where our source calls it.",
+      "aliases": {
+        "CgsSceneManager::FrustumTestJob::NodeInsideFrustumVp": "src/GameShared/Jobs/FrustumTest/FrustumTest.cpp"
+      }
+    },
     "0x82B6FC80": {
       "exported_name": "CryptRSAInitSignature",
       "evidence": "The 4 bytes `b memcpy` (0x82C0A630) are the whole body of CryptRSAInitSignature, which _ParseCertificate 0x82B360D8 (exact) calls at 0x82B36D4C, and of the sound library's CopySamples(void*, const void*, unsigned int), whose address MIX_create 0x82B85A40 stores in Snd::Coda::gpMemCpy (0x82B85A64 lis, 0x82B85A88 addi r10,r9,-0x380). One address serves both: the linker folded them.",
@@ -837,7 +844,7 @@
     },
     "0x8284CB38": {
       "exported_name": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190)",
       "aliases": {
         "CTwoPassInfoList::~CTwoPassInfoList": "xmedia.lib:obj\\xbox\\twopass.obj",
         "CTwoPassStatsList::~CTwoPassStatsList": "xmedia.lib:obj\\xbox\\twopass.obj",
@@ -940,7 +947,8 @@
         "BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
         "NFSLiveLink::~NFSLiveLink": "src/SDKs/EATech/include/NFSMix/NFSLiveLink.cpp",
         "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
-        "CgsMemory::DataStreamResultReader::Destruct": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp"
+        "CgsMemory::DataStreamResultReader::Destruct": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+        "shadow::InstancingPrototype::StartupInstancingSupport": ""
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -2923,6 +2931,36 @@
     }
   },
   "functions": {
+    "??$Matrix44AffineFromQuaternionTranslation@M@fpu@math@rw@@YA?AV?$Matrix44AffineTemplate@M@012@ABV?$QuaternionTemplate@M": {
+      "symbol": "rw::math::fpu::Matrix44AffineFromQuaternionTranslation<float>",
+      "x360_address": "0x82459DB8",
+      "byte_match": true,
+      "evidence": "DWARF rw/math/fpu/matrix44affine_operation.h:983 with its locals :985..:996; the exported symbol is the same name cut; our body compares exact across 212 bytes, called from BoostBarRenderer::RenderShatteredBar 0x82460930 and 0x82460E10."
+    },
+    "??$Mult@M@fpu@math@rw@@YA?AV?$Matrix44AffineTemplate@M@012@ABV3012@0@Z": {
+      "symbol": "rw::math::fpu::Mult<float>",
+      "x360_address": "0x82459E90",
+      "name_evidence": true,
+      "evidence": "The affine overload, Mult(const Matrix44AffineTemplate<float>&, const Matrix44AffineTemplate<float>&), DWARF rw/math/fpu/matrix44affine_operation.h:302: it reads twelve lanes of each operand and writes twelve; the exported symbol is that overload's mangled name, cut."
+    },
+    "rw::math::vpu::VecFloat,8>::GetItem": {
+      "symbol": "CgsContainers::Array<rw::math::vpu::VecFloat,8>::GetItem",
+      "x360_address": "0x82918EA8",
+      "byte_match": true,
+      "evidence": "The job-form copy (PrintStringed twice, MSR[SE]) of the const GetItem, CgsArray.h:538/:539 (li r5,0x21A at 0x82918ED4); our object's body is equal word for word, calls and strings checked. The ledger holds a cut name (rw::math::vpu::VecFloat,8>::GetItem). Called by FindInterestingRaceCar 0x8291B428 on mRaceCarSpeeds (+0x120)."
+    },
+    "BrnParticle::Native::SparkBatch,4>::Append": {
+      "symbol": "CgsContainers::Array<BrnParticle::Native::SparkBatch,4>::Append",
+      "x360_address": "0x8291FAD0",
+      "byte_match": true,
+      "evidence": "IDA kept only the tail of the template name. SparkVertexBufferBuilder::BuildDispatchData 0x82920D78 calls it at 0x82920EE4 on its Array<SparkBatch,4>; stride 12, count word at +0x30. CgsArray.h asserts at lines 225 and 226 in the job form; our copy equals ARTIST outside its relocation fields."
+    },
+    "BrnParticle::Native::SimpleParticleBatch,13>::Append": {
+      "symbol": "CgsContainers::Array<BrnParticle::Native::SimpleParticleBatch,13>::Append",
+      "x360_address": "0x8291DFA8",
+      "byte_match": true,
+      "evidence": "IDA kept only the tail of the template name. SimpleParticleVertexBufferBuilder::BuildDispatchData 0x8291F870 calls it at 0x8291FA1C on its Array<SimpleParticleBatch,13>; stride 16, count word at +0xD0. CgsArray.h asserts at lines 225 and 226 in the job form; our copy equals ARTIST outside its relocation fields."
+    },
     "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicleTypeRunti": {
       "symbol": "BrnTraffic::UpdateVehiclesJob::GetCurrentVehicleTypeRuntime",
       "x360_address": "0x82918298",
@@ -13530,18 +13568,18 @@
       "evidence": "IDA kept only part of the name BrnDirector::Camera::BehaviourHandle<BrnDirector::Camera::BehaviourRig>::AttachTweaker (`BrnDirector::Camera::BehaviourRig>::A`). It is the only compiled native function whose name contains it, and that body, compiled from src/GameSource/Director/Arbitrator/States/BrnArbStateTestbed.cpp, equals this 96-byte function word for word outside its relocation fields. 4 named call targets agree."
     },
     "BrnDirector::Camera::CameraEffects::GetStartHookNameS": {
-      "symbol": "BrnDirector::Camera::CameraEffects::GetStartHookNameString",
+      "symbol": "BrnDirector::Camera::CameraEffects::GetStartHookNameStringWrapper",
       "file": "GameSource/Game/GameBridgeDirectorToX.cpp",
       "x360_address": "0x821F1968",
       "byte_match": true,
-      "evidence": "The export truncates the name BrnDirector::Camera::CameraEffects::GetStartHookNameString. Of the 2 compiled native functions whose names extend it, only that one, compiled from src/GameSource/Game/GameBridgeDirectorToX.cpp, equals this 88-byte function word for word outside its relocation fields. 3 named call targets agree."
+      "evidence": "The exported name GetStartHookNameString is cut and shared with 0x821F1A18. DWARF BrnCameraEffects.h:178 is GetStartHookNameStringWrapper (assert line 178); h:497 is the const char* GetStartHookNameString (0x821F1A18)."
     },
     "BrnDirector::Camera::CameraEffects::GetStopHookNameSt": {
-      "symbol": "BrnDirector::Camera::CameraEffects::GetStopHookNameString",
+      "symbol": "BrnDirector::Camera::CameraEffects::GetStopHookNameStringWrapper",
       "file": "GameSource/Game/GameBridgeDirectorToX.cpp",
       "x360_address": "0x821F19C0",
       "byte_match": true,
-      "evidence": "The export truncates the name BrnDirector::Camera::CameraEffects::GetStopHookNameString. Of the 2 compiled native functions whose names extend it, only that one, compiled from src/GameSource/Game/GameBridgeDirectorToX.cpp, equals this 88-byte function word for word outside its relocation fields. 3 named call targets agree."
+      "evidence": "The exported name GetStopHookNameString is cut and shared with 0x821F1A70. DWARF BrnCameraEffects.h:194 is GetStopHookNameStringWrapper (assert line 194); h:524 is the const char* GetStopHookNameString (0x821F1A70)."
     },
     "BrnDirector::HookNameStringWrapper,100>::Append": {
       "symbol": "CgsContainers::Array<BrnDirector::HookNameStringWrapper,100>::Append",
@@ -31902,6 +31940,27 @@
     }
   },
   "identified_functions": {
+    "0x82918D30": {
+      "exported_name": null,
+      "symbol": "CgsContainers::Array<rw::math::vpu::Vector3,8>::GetItem",
+      "size": 372,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "evidence": "The job-form copy (PrintStringed twice, MSR[SE]) of the const GetItem, CgsArray.h:538/:539 (li r5,0x21A at 0x82918D5C); our object's body is equal word for word, calls and strings checked. Called by FindInterestingRaceCar 0x8291B37C / 0x8291B3E0 / 0x8291B404 on the three Vector3 lists of RaceCarStateData (+0x00, +0x90, +0x1B0)."
+    },
+    "0x823A7950": {
+      "exported_name": "sub_823A7950",
+      "symbol": "BrnDirector::BackgroundEffectRequest::GetBackgroundStartRequestHookName",
+      "size": 120,
+      "tu": "src/GameSource/Director/Utils/BrnDirectorEffectTrigger.h",
+      "evidence": "ARTIST has no name for it. It returns this after asserting HasBackgroundStartRequest() on BrnDirectorEffectTrigger.h line 246; DWARF BackgroundEffectRequest h:241 declares it between HasBackgroundStartRequest and GetBackgroundStartRequestBlendAmount (0x823A79C8, line 249). BridgeDirectorToGui 0x823DDA68 hands its result to SPrintf."
+    },
+    "0x823A7A40": {
+      "exported_name": "sub_823A7A40",
+      "symbol": "BrnDirector::BackgroundEffectRequest::GetBackgroundStopRequestHookName",
+      "size": 120,
+      "tu": "src/GameSource/Director/Utils/BrnDirectorEffectTrigger.h",
+      "evidence": "ARTIST has no name for it. It returns this after asserting HasBackgroundStopRequest() on BrnDirectorEffectTrigger.h line 255; DWARF BackgroundEffectRequest h:250. BridgeDirectorToGui 0x823DDAC4 hands its result to SPrintf."
+    },
     "0x82920F10": {
       "exported_name": null,
       "symbol": "ContactGeneratorEntry",
@@ -54886,6 +54945,46 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C4A398": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerWorldGrinding''",
+      "size": 332,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02D4 registers this 332-byte initializer; DecFIGS EffectsModule.cpp:229 declares gSparkShowerControllerWorldGrinding. The object of BrnEffectsUnity.cpp at b5-x360 008b40ca8779 registers ??__EgSparkShowerControllerWorldGrinding@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0xFC; its 332 bytes and every literal it loads equal ARTIST's (2, 4, 15, -10, 6). It writes 0x82CDB090, which BrnEffects::EffectsModule::ProcessRaceCarContacts reads at 0x82297D78; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4A4E8": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerVehicleGrinding''",
+      "size": 324,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02D8 registers this 324-byte initializer; DecFIGS EffectsModule.cpp:249 declares gSparkShowerControllerVehicleGrinding. The object of BrnEffectsUnity.cpp at b5-x360 008b40ca8779 registers ??__EgSparkShowerControllerVehicleGrinding@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x100; its 324 bytes and every literal it loads equal ARTIST's (-15, 4, 15, -10, 5). It writes 0x82CDB100, which BrnEffects::EffectsModule::HandleVehicleVehicleSparks reads at 0x822969BC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4A630": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerCrashing''",
+      "size": 352,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02DC registers this 352-byte initializer; DecFIGS EffectsModule.cpp:269 declares gSparkShowerControllerCrashing. The object of BrnEffectsUnity.cpp at b5-x360 008b40ca8779 registers ??__EgSparkShowerControllerCrashing@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x104; its 352 bytes and every literal it loads equal ARTIST's (2, 10, -180, 180, 5). It writes 0x82CDB170, which BrnEffects::EffectsModule::ProcessRaceCarContacts reads at 0x82297D44; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C4A790": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerJumpSparks''",
+      "size": 356,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02E0 registers this 356-byte initializer; DecFIGS EffectsModule.cpp:289 declares gSparkShowerControllerJumpSparks. The object of BrnEffectsUnity.cpp at b5-x360 008b40ca8779 registers ??__EgSparkShowerControllerJumpSparks@?A0xbb878207@BrnEffects@@YAXXZ at .CRT$XCU+0x108; its 356 bytes and every literal it loads equal ARTIST's (2, 10, 150, 210, 5). It writes 0x82CDB1E0, which BrnEffects::EffectsModule::FireJumpSparks reads at 0x82296BAC; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C5B7E0": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_PROJECTSPHERE_RADIUS_PADDING''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1620",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1620 registers this 40-byte initializer; DecFIGS BrnDeformationManager.h:752 declares KVF_PROJECTSPHERE_RADIUS_PADDING. The object of BrnPhysicsUnity2.cpp at b5-x360 008b40ca8779 registers ??__EKVF_PROJECTSPHERE_RADIUS_PADDING@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0xF8; its 40 bytes and every literal it loads equal ARTIST's (0.05). It writes 0x82FB9660, which BrnPhysics::Deformation::DeformationManager::FixUpVehicleContactWithBoxes reads at 0x825DC07C; our body of that function refers to the same global at the aligned instruction."
+    },
     "0x82C6C718": {
       "symbol": "CgsGraphics::`dynamic initializer for 'K_32767''",
       "size": 40,

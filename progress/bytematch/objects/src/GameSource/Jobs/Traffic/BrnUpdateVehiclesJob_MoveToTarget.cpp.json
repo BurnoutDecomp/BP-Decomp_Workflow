@@ -1,13 +1,13 @@
 {
- "blob": "e70a83813f27ba22b19a1d22f1374abc16a4b54b",
- "commit": "61f0f63c6d3098287e9805f2fd667cd58fb951b9",
+ "blob": "3f1a1b8be9617d70683230f280ee13eb4c9b9f71",
+ "commit": "008b40ca87794084f24f747d9c50aa065325bdd6",
  "compiled": true,
- "measured": "2026-12-25T17:20:02Z",
+ "measured": "2026-12-26T11:04:46Z",
  "schema": 1,
  "source": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob_MoveToTarget.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 113,
+ "unpaired": 150,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -15,17 +15,19 @@
   {"artist": "821F0DA0", "artist_size": 16, "name": "rw::math::vpu::VecFloat::VecFloat", "score": 100.0, "size": 16, "status": "exact", "symbol": "??0VecFloat@vpu@math@rw@@QAA@ABM@Z"},
   {"artist": "821F0DD8", "artist_size": 40, "name": "rw::math::vpu::Vector3::Vector3", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0Vector3@vpu@math@rw@@QAA@MMM@Z"},
   {"artist": "821F0E00", "artist_size": 32, "name": "rw::math::vpu::Vector4::Vector4", "score": 100.0, "size": 32, "status": "exact", "symbol": "??0Vector4@vpu@math@rw@@QAA@MMMM@Z"},
+  {"artist": "821F0E38", "artist_size": 12, "name": "rw::math::vpu::GetVecFloat_Two", "score": 100.0, "size": 12, "status": "exact", "symbol": "?GetVecFloat_Two@vpu@math@rw@@YA?AVVecFloat@123@XZ"},
   {"artist": "821F0E50", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@H@Z"},
+  {"artist": "821F0F40", "artist_size": 128, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 128, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@M@Z"},
   {"artist": "821F0FC0", "artist_size": 376, "data_unchecked": 1, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 376, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@ABUMatrix44Affine@vpu@math@rw@@@Z"},
   {"artist": "82203F70", "artist_size": 100, "data_unchecked": 1, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 100, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@VVector3@vpu@math@rw@@@Z"},
   {"artist": "82276868", "artist_size": 8, "name": "rw::math::vpu::operator-", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Gvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
-  {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVector3@012@V3012@0@Z"},
+  {"artist": "825B2620", "artist_size": 8, "name": "rw::math::vpu::operator+", "score": 100.0, "size": 8, "status": "exact", "symbol": "??Hvpu@math@rw@@YA?AVVecFloat@012@V3012@0@Z"},
   {"artist": "8270DC78", "artist_size": 120, "first_diff": 4, "name": "BrnTraffic::Vehicle::GetSpeed", "score": 22.9, "size": 160, "status": "nonmatching", "symbol": "?GetSpeed@Vehicle@BrnTraffic@@QBA?AVVecFloat@vpu@math@rw@@XZ"},
   {"artist": "8270E020", "artist_size": 116, "first_diff": 4, "name": "BrnTraffic::Vehicle::GetPitch_Roll_Steering_WheelRot", "score": 20.6, "size": 156, "status": "nonmatching", "symbol": "?GetPitch_Roll_Steering_WheelRot@Vehicle@BrnTraffic@@QBA?AVVector4@vpu@math@rw@@XZ"},
   {"artist": "827125D0", "artist_size": 204, "first_diff": 4, "name": "BrnTraffic::ParamTransform::GetDirection", "score": 53.6, "size": 244, "status": "nonmatching", "symbol": "?GetDirection@ParamTransform@BrnTraffic@@QBA?AVVector3@vpu@math@rw@@XZ"},
   {"artist": "827128E0", "artist_size": 136, "first_diff": 4, "name": "BrnTraffic::ParamTransform::GetSpeed", "score": 33.3, "size": 176, "status": "nonmatching", "symbol": "?GetSpeed@ParamTransform@BrnTraffic@@QBA?AVVecFloat@vpu@math@rw@@XZ"},
   {"artist": "82757768", "artist_size": 1752, "first_diff": 20, "name": "BrnTraffic::Vehicle::UpdateMatrix", "score": 63.3, "size": 2016, "status": "nonmatching", "symbol": "?UpdateMatrix@Vehicle@BrnTraffic@@QAAXPBUVehicleAxles@2@AAUMatrix44Affine@vpu@math@rw@@PBVVehicleTypeRuntime@2@VVector3@567@@Z"},
   {"artist": "829191E0", "artist_size": 384, "name": "BrnTraffic::Vehicle::SetPitch_Roll_Steering_WheelRot", "score": 100.0, "size": 384, "status": "exact", "symbol": "?SetPitch_Roll_Steering_WheelRot@Vehicle@BrnTraffic@@QAAXVVector4@vpu@math@rw@@@Z"},
-  {"artist": "8291BEE0", "artist_size": 3944, "first_diff": 8, "name": "BrnTraffic::UpdateVehiclesJob::MoveToTarget", "score": 29.9, "size": 3604, "status": "nonmatching", "symbol": "?MoveToTarget@UpdateVehiclesJob@BrnTraffic@@QAAXVVector3@vpu@math@rw@@_N@Z"}
+  {"artist": "8291BEE0", "artist_size": 3944, "first_diff": 288, "name": "BrnTraffic::UpdateVehiclesJob::MoveToTarget", "score": 97.9, "size": 3956, "status": "nonmatching", "symbol": "?MoveToTarget@UpdateVehiclesJob@BrnTraffic@@QAAXVVector3@vpu@math@rw@@_N@Z"}
  ]
 }
