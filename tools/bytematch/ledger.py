@@ -50,6 +50,15 @@ UNITY_ONLY_SOURCES = {
         "non-const internal-linkage floats of BrnPropManager.cpp (DWARF BrnPropManager.cpp:45..49, no external "
         "attribute; ARTIST .data 0x82F2A388..0x82F2A398), and the unity map has BrnPropManager.cpp directly before "
         "BrnPropDebugComponent.cpp (members 32 and 33), whose OnActivate registers their addresses."),
+    "src/GameSource/Effects/Particles/ParticleModule_SparkEvents.cpp": (
+        "BrnEffectsUnity: kvPositionOffset is a global-scope const of EffectsModule.cpp (DWARF EffectsModule.cpp:97), which "
+        "comes before ParticleModule.cpp in the unity; ParticleModule::HandleSpawnSparksAlongLineEvent reads it (PS3 "
+        "ParticleModule.cpp:1387; ARTIST 0x8229A32C loads 0x82FAB950, set by the start-up slot 0x82CD02CC)."),
+    "src/GameSource/Sound/BrnDebugComponent.cpp": (
+        "BrnSoundUnity: KI_DEBUG_PRINT_COLLISION_BINS, KI_SPEW_COLLISION_BIN_LOGIC_VERBOSE and their neighbours are internal "
+        "debug switches of BrnCollisionStateManager.cpp (DWARF BrnCollisionStateManager.cpp:79..122; ARTIST "
+        "0x82FFB8F0..0x82FFB92C), which comes before BrnDebugComponent.cpp in the unity; its OnActivate registers their "
+        "addresses (0x826D694C..0x826D6D00)."),
 }
 
 
