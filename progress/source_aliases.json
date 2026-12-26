@@ -844,7 +844,7 @@
     },
     "0x8284CB38": {
       "exported_name": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190)",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190) GuiModule::Update 0x8252A2BC calls the shared blr on the always-available manager + 0x10124, mSaveIconComponent; DWARF BrnSaveIconComponent.cpp:65 lists Update",
       "aliases": {
         "CTwoPassInfoList::~CTwoPassInfoList": "xmedia.lib:obj\\xbox\\twopass.obj",
         "CTwoPassStatsList::~CTwoPassStatsList": "xmedia.lib:obj\\xbox\\twopass.obj",
@@ -948,7 +948,8 @@
         "NFSLiveLink::~NFSLiveLink": "src/SDKs/EATech/include/NFSMix/NFSLiveLink.cpp",
         "CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
         "CgsMemory::DataStreamResultReader::Destruct": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
-        "shadow::InstancingPrototype::StartupInstancingSupport": ""
+        "shadow::InstancingPrototype::StartupInstancingSupport": "",
+        "BrnGui::BrnSaveIconComponent::Update": ""
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -2931,6 +2932,12 @@
     }
   },
   "functions": {
+    "BrnPhysics::Deformation::DetachedPartManager::MakePar": {
+      "symbol": "BrnPhysics::Deformation::DetachedPartManager::MakePartPhysical",
+      "x360_address": "0x82626E30",
+      "name_evidence": true,
+      "evidence": "IDA truncated the export name (53 characters). DWARF BrnDetachedPartManager.h:75 declares MakePartPhysical, the class's only member starting with MakePar (BrnDetachedPartManager.cpp:81). ARTIST asserts that file's lines 84 and 85 (li r5,0x54 / 0x55; path 0x820990E0), as the PS3 line table does, calls PhysicalBodyPartPool::CreatePart at 0x82627124 and is called from DeformableObject::DetachPart at 0x826309B4, where our source calls MakePartPhysical."
+    },
     "??$Matrix44AffineFromQuaternionTranslation@M@fpu@math@rw@@YA?AV?$Matrix44AffineTemplate@M@012@ABV?$QuaternionTemplate@M": {
       "symbol": "rw::math::fpu::Matrix44AffineFromQuaternionTranslation<float>",
       "x360_address": "0x82459DB8",
@@ -31940,6 +31947,27 @@
     }
   },
   "identified_functions": {
+    "0x823F9AA8": {
+      "exported_name": "sub_823F9AA8",
+      "symbol": "BrnGraphics::`anonymous namespace'::EvalEffectData<BrnEffects::BloomData>",
+      "size": 824,
+      "tu": "src/GameSource/Graphics/BrnEffectsArbitrator.cpp",
+      "evidence": "Assert text \"Invalid effects data weights summing up to %f for source %i\", as in the named VignetteData (0x823F9DE0) and BlurData (0x823FA390) instances. BrnRendererModule::Render calls it at 0x8240D728 after testing the frame byte +0 (mbUseBloom), and it calls BloomData::SetToBlend 0x823F34B0 at 0x823F9C04. Our body differs in the operand order of the two scalar blends."
+    },
+    "0x823FA060": {
+      "exported_name": "sub_823FA060",
+      "symbol": "BrnGraphics::`anonymous namespace'::EvalEffectData<BrnEffects::DepthOfFieldData>",
+      "size": 816,
+      "tu": "src/GameSource/Graphics/BrnEffectsArbitrator.cpp",
+      "evidence": "Assert text \"Invalid effects data weights summing up to %f for source %i\", as in the named VignetteData (0x823F9DE0) and BlurData (0x823FA390) instances. BrnRendererModule::Render calls it at 0x8240D8F8 after testing the frame byte +2 (mbUseDepthOfField); it blends the four floats at frame +0x90..+0x9C. Our body differs in operand and store order."
+    },
+    "0x823FA630": {
+      "exported_name": "sub_823FA630",
+      "symbol": "BrnGraphics::`anonymous namespace'::EvalEffectData<BrnEffects::TintData2d>",
+      "size": 820,
+      "tu": "src/GameSource/Graphics/BrnEffectsArbitrator.cpp",
+      "evidence": "Assert text \"Invalid effects data weights summing up to %f for source %i\", as in the named VignetteData (0x823F9DE0) and BlurData (0x823FA390) instances. BrnRendererModule::Render calls it at 0x8240DCBC after testing the frame byte +5 (mbUseTint2d). Our 820 bytes match, relocations aside."
+    },
     "0x82918D30": {
       "exported_name": null,
       "symbol": "CgsContainers::Array<rw::math::vpu::Vector3,8>::GetItem",
