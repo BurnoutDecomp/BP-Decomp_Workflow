@@ -1,13 +1,13 @@
 {
- "blob": "4e5ee72f940026f0384d5118cbf392533524972a",
- "commit": "8c963f3fc144ca463b5b4a51105d7071459725ba",
+ "blob": "f3c08d5c69119f75bb99e39a80695a2f7c96592f",
+ "commit": "685003f2bb39de698af3372e1389d4c131941721",
  "compiled": true,
- "measured": "2026-12-25T15:20:47Z",
+ "measured": "2026-12-26T21:10:38Z",
  "schema": 1,
  "source": "src/GameSource/World/AI/Route/BrnRouteMapModule.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 76,
+ "unpaired": 65,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -18,7 +18,13 @@
   {"artist": "821F0EC8", "artist_size": 116, "data_unchecked": 2, "name": "CgsDev::StrStreamBase::operator<<", "score": 100.0, "size": 116, "status": "exact", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@I@Z"},
   {"artist": "821F1E18", "artist_size": 52, "name": "CgsResource::BaseResourcePtr::~BaseResourcePtr", "score": 100.0, "size": 52, "status": "exact", "symbol": "??1BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "821FB8D0", "artist_size": 12, "name": "rw::math::fpu::Vector2Template<float>::Vector2Template<float>", "score": 100.0, "size": 12, "status": "exact", "symbol": "??0?$Vector2Template@M@fpu@math@rw@@QAA@MM@Z"},
+  {"artist": "82203E98", "artist_size": 76, "first_diff": 0, "name": "CgsDev::StrStreamBase::operator<<", "score": 9.5, "size": 8, "status": "nonmatching", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@W4PrintMode@1@@Z"},
+  {"artist": "82204A18", "artist_size": 416, "data_unchecked": 8, "name": "CgsModule::IOBuffer::LockForWrite", "score": 100.0, "size": 416, "status": "exact", "symbol": "?LockForWrite@IOBuffer@CgsModule@@QAAXXZ"},
+  {"artist": "82204BB8", "artist_size": 204, "name": "CgsModule::IOBuffer::UnlockForWrite", "score": 100.0, "size": 204, "status": "exact", "symbol": "?UnlockForWrite@IOBuffer@CgsModule@@QAAXXZ"},
+  {"artist": "82204C88", "artist_size": 200, "name": "CgsModule::IOBuffer::LockForRead", "score": 100.0, "size": 200, "status": "exact", "symbol": "?LockForRead@IOBuffer@CgsModule@@QBAXXZ"},
+  {"artist": "82204D50", "artist_size": 204, "name": "CgsModule::IOBuffer::UnlockForRead", "score": 100.0, "size": 204, "status": "exact", "symbol": "?UnlockForRead@IOBuffer@CgsModule@@QBAXXZ"},
   {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
+  {"artist": "8230F5D0", "artist_size": 256, "data_unchecked": 5, "name": "BrnAI::AISection::GetPortal", "score": 100.0, "size": 256, "status": "exact", "symbol": "?GetPortal@AISection@BrnAI@@QBAPBUPortal@2@E@Z"},
   {"artist": "8230F6D0", "artist_size": 116, "name": "BrnAI::AISectionsData::GetAISection", "score": 100.0, "size": 116, "status": "exact", "symbol": "?GetAISection@AISectionsData@BrnAI@@QBAPBUAISection@2@I@Z"},
   {"artist": "827642A0", "artist_size": 204, "name": "BrnAI::Route::AddNode", "score": 100.0, "size": 204, "status": "exact", "symbol": "?AddNode@Route@BrnAI@@QAA_NABURouteNode@2@@Z"},
   {"artist": "82767B28", "artist_size": 112, "first_diff": 0, "name": "BrnAI::Route::Construct", "score": 12.1, "size": 20, "status": "nonmatching", "symbol": "?Construct@Route@BrnAI@@QAAXXZ"},
@@ -29,13 +35,12 @@
   {"artist": "8276AEA8", "artist_size": 164, "data_unchecked": 5, "name": "BrnAI::RouteMapModuleIO::InputBuffer::GetRaceRouteRequestQueue", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetRaceRouteRequestQueue@InputBuffer@RouteMapModuleIO@BrnAI@@QBAPBV?$EventQueue@URaceRouteRequest@RouteMapModuleIO@BrnAI@@$00@CgsModule@@XZ"},
   {"artist": "8276AFF8", "artist_size": 164, "data_unchecked": 5, "name": "BrnAI::RouteMapModuleIO::InputBuffer::GetExtrapolatedRouteRequestQueue", "score": 100.0, "size": 164, "status": "exact", "symbol": "?GetExtrapolatedRouteRequestQueue@InputBuffer@RouteMapModuleIO@BrnAI@@QBAPBV?$EventQueue@UExtrapolatedRouteRequest@RouteMapModuleIO@BrnAI@@$0M@@CgsModule@@XZ"},
   {"artist": "827750D0", "artist_size": 108, "first_diff": 24, "name": "BrnAI::RouteMapModule::Destruct", "score": 55.0, "size": 52, "status": "nonmatching", "symbol": "?Destruct@RouteMapModule@BrnAI@@UAAXXZ"},
-  {"artist": "8277AE28", "artist_size": 84, "first_diff": 0, "name": "CgsResource::ResourcePtr<BrnAI::AISectionsData>::ResourcePtr<BrnAI::AISectionsData>", "score": 12.9, "size": 40, "status": "nonmatching", "symbol": "??0?$ResourcePtr@UAISectionsData@BrnAI@@@CgsResource@@QAA@XZ"},
   {"artist": "8277AE80", "artist_size": 160, "data_unchecked": 5, "data_wrong": [{"artist": "..\\..\\..\\GameShared\\GameClasses\\System/Resource/CgsResourcePtr.h", "at": 136, "ours": "d:\\p4\\b5_main\\burnout\\main\\code\\gameshared\\gameclasses\\system\\resource\\CgsResourcePtr.h", "symbol": "??_C@_0FI@GPHNEEAA@d?3?2p4?2b5_main?2burnout?2main?2code?2@"}], "first_diff": 136, "name": "CgsResource::ResourcePtr<BrnAI::AISectionsData>::GetMemoryResource", "score": 97.5, "size": 160, "status": "nonmatching", "symbol": "?GetMemoryResource@?$ResourcePtr@UAISectionsData@BrnAI@@@CgsResource@@QAAPAUAISectionsData@BrnAI@@XZ"},
   {"artist": "8277B090", "artist_size": 320, "data_unchecked": 5, "name": "CgsModule::BaseEventQueue<BrnAI::RouteMapModuleIO::RouteResponse>::AddEvent", "score": 100.0, "size": 320, "status": "exact", "symbol": "?AddEvent@?$BaseEventQueue@VRouteResponse@RouteMapModuleIO@BrnAI@@@CgsModule@@QAA_NABVRouteResponse@RouteMapModuleIO@BrnAI@@@Z"},
   {"artist": "8277FDE8", "artist_size": 104, "name": "BrnAI::RouteMapModule::Prepare", "score": 100.0, "size": 104, "status": "exact", "symbol": "?Prepare@RouteMapModule@BrnAI@@UAA_NUResourceHandle@CgsResource@@@Z"},
   {"artist": "8278C2E0", "artist_size": 484, "first_diff": 16, "name": "BrnAI::RouteMapModule::ProcessRaceRoute", "score": 75.3, "size": 504, "status": "nonmatching", "symbol": "?ProcessRaceRoute@RouteMapModule@BrnAI@@AAAXPBURaceRouteRequest@RouteMapModuleIO@2@PAV?$EventQueue@VRouteResponse@RouteMapModuleIO@BrnAI@@$0BA@@CgsModule@@@Z"},
   {"artist": "8278C4C8", "artist_size": 772, "first_diff": 20, "name": "BrnAI::RouteMapModule::ProcessExtrapolatedRoute", "score": 87.8, "size": 768, "status": "nonmatching", "symbol": "?ProcessExtrapolatedRoute@RouteMapModule@BrnAI@@AAAXPBUExtrapolatedRouteRequest@RouteMapModuleIO@2@PAV?$EventQueue@VRouteResponse@RouteMapModuleIO@BrnAI@@$0BA@@CgsModule@@@Z"},
   {"artist": "82793ED8", "artist_size": 452, "first_diff": 336, "name": "BrnAI::RouteMapModule::Update", "score": 97.4, "size": 460, "status": "nonmatching", "symbol": "?Update@RouteMapModule@BrnAI@@UAAXPAUIOBufferStack@CgsModule@@0PBUInputBuffer@RouteMapModuleIO@2@PAUOutputBuffer@62@@Z"},
-  {"artist": "827E23F0", "artist_size": 152, "data_unchecked": 3, "name": "BrnAI::RouteMapModule::RouteMapModule", "score": 100.0, "size": 152, "status": "exact", "symbol": "??0RouteMapModule@BrnAI@@QAA@XZ"}
+  {"artist": "82C758D0", "artist_size": 40, "first_diff": 0, "name": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''", "score": 8.0, "size": 60, "status": "nonmatching", "symbol": "??__FNULLResourcePtr@CgsResource@@YAXXZ"}
  ]
 }

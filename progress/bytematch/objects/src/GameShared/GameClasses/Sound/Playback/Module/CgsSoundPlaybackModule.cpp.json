@@ -1,13 +1,13 @@
 {
  "blob": "128aa240036c1265a91ead5f303d5cdccc0420a7",
- "commit": "67e42535fb07551c035665d4edb228400d067cd3",
+ "commit": "685003f2bb39de698af3372e1389d4c131941721",
  "compiled": true,
- "measured": "2026-12-26T19:58:57Z",
+ "measured": "2026-12-26T21:10:38Z",
  "schema": 1,
  "source": "src/GameShared/GameClasses/Sound/Playback/Module/CgsSoundPlaybackModule.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 151,
+ "unpaired": 156,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F0158", "artist_size": 80, "data_unchecked": 2, "name": "CgsDev::StrStream::StrStream", "score": 100.0, "size": 80, "status": "exact", "symbol": "??0StrStream@CgsDev@@QAA@PADH@Z"},
@@ -22,6 +22,10 @@
   {"artist": "821F1E18", "artist_size": 52, "name": "CgsResource::BaseResourcePtr::~BaseResourcePtr", "score": 100.0, "size": 52, "status": "exact", "symbol": "??1BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "82203E98", "artist_size": 76, "first_diff": 0, "name": "CgsDev::StrStreamBase::operator<<", "score": 9.5, "size": 8, "status": "nonmatching", "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@W4PrintMode@1@@Z"},
   {"artist": "82204690", "artist_size": 608, "data_unchecked": 11, "name": "CgsModule::BaseEventReceiverQueue::GetNextEvent", "score": 100.0, "size": 608, "status": "exact", "symbol": "?GetNextEvent@BaseEventReceiverQueue@CgsModule@@QBAHPBUEvent@2@PAPBU32@PAH@Z"},
+  {"artist": "82204A18", "artist_size": 416, "data_unchecked": 8, "name": "CgsModule::IOBuffer::LockForWrite", "score": 100.0, "size": 416, "status": "exact", "symbol": "?LockForWrite@IOBuffer@CgsModule@@QAAXXZ"},
+  {"artist": "82204BB8", "artist_size": 204, "name": "CgsModule::IOBuffer::UnlockForWrite", "score": 100.0, "size": 204, "status": "exact", "symbol": "?UnlockForWrite@IOBuffer@CgsModule@@QAAXXZ"},
+  {"artist": "82204C88", "artist_size": 200, "name": "CgsModule::IOBuffer::LockForRead", "score": 100.0, "size": 200, "status": "exact", "symbol": "?LockForRead@IOBuffer@CgsModule@@QBAXXZ"},
+  {"artist": "82204D50", "artist_size": 204, "name": "CgsModule::IOBuffer::UnlockForRead", "score": 100.0, "size": 204, "status": "exact", "symbol": "?UnlockForRead@IOBuffer@CgsModule@@QBAXXZ"},
   {"artist": "82204E20", "artist_size": 40, "name": "CgsResource::BaseResourcePtr::BaseResourcePtr", "score": 100.0, "size": 40, "status": "exact", "symbol": "??0BaseResourcePtr@CgsResource@@QAA@XZ"},
   {"artist": "8227CBE8", "artist_size": 160, "data_unchecked": 5, "name": "CgsModule::VariableEventQueue<4096,16>::GetLength", "score": 100.0, "size": 160, "status": "exact", "symbol": "?GetLength@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QBAHXZ"},
   {"artist": "8227CC88", "artist_size": 176, "data_unchecked": 5, "name": "CgsModule::VariableEventQueue<4096,16>::GetEventPaddingSize", "score": 100.0, "size": 176, "status": "exact", "symbol": "?GetEventPaddingSize@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@IBAHH@Z"},
@@ -76,9 +80,12 @@
   {"artist": "826C1268", "artist_size": 64, "name": "CgsSound::Playback::Module::Module::Destruct", "score": 100.0, "size": 64, "status": "exact", "symbol": "?Destruct@Module@1Playback@CgsSound@@UAAXXZ"},
   {"artist": "826C12A8", "artist_size": 564, "first_diff": 8, "name": "CgsSound::Playback::Module::Module::CreateContent", "score": 84.2, "size": 548, "status": "nonmatching", "symbol": "?CreateContent@Module@1Playback@CgsSound@@QAA?AU?$Handle@UContent@Playback@CgsSound@@@23@III@Z"},
   {"artist": "826C14E0", "artist_size": 460, "first_diff": 8, "name": "CgsSound::Playback::Module::Module::ConnectVoice", "score": 65.2, "size": 472, "status": "nonmatching", "symbol": "?ConnectVoice@Module@1Playback@CgsSound@@QAAXU?$Handle@VVoice@Playback@CgsSound@@@23@II@Z"},
+  {"artist": "826C60C0", "artist_size": 132, "first_diff": 52, "name": "CgsSound::Playback::Factory::CreateVoice<CgsSound::Playback::Voice>", "score": 77.3, "size": 168, "status": "nonmatching", "symbol": "??$CreateVoice@VVoice@Playback@CgsSound@@@Factory@Playback@CgsSound@@QAAIABUVoiceSpec@12@AAU?$Handle@VVoice@Playback@CgsSound@@@12@I@Z"},
   {"artist": "826C7AD0", "artist_size": 280, "data_unchecked": 1, "name": "CgsSound::Playback::GenericRwacFactory::Create", "score": 100.0, "size": 280, "status": "exact", "symbol": "?Create@GenericRwacFactory@Playback@CgsSound@@SA?AU?$Handle@VGenericRwacFactory@Playback@CgsSound@@@23@AAUEnvironment@23@UGenericRwacFactorySpec@23@@Z"},
-  {"artist": "826D7B00", "artist_size": 636, "first_diff": 20, "name": "CgsSound::Playback::Module::Module::CreateVoice", "score": 82.2, "size": 620, "status": "nonmatching", "symbol": "?CreateVoice@Module@1Playback@CgsSound@@QAA?AU?$Handle@VVoice@Playback@CgsSound@@@23@III@Z"},
+  {"artist": "826D7B00", "artist_size": 636, "first_diff": 20, "name": "CgsSound::Playback::Module::Module::CreateVoice", "score": 82.8, "size": 620, "status": "nonmatching", "symbol": "?CreateVoice@Module@1Playback@CgsSound@@QAA?AU?$Handle@VVoice@Playback@CgsSound@@@23@III@Z"},
   {"artist": "826D7D80", "artist_size": 256, "name": "CgsSound::Playback::Module::Module::AttachVoice", "score": 100.0, "size": 256, "status": "exact", "symbol": "?AttachVoice@Module@1Playback@CgsSound@@SAXU?$Handle@VVoice@Playback@CgsSound@@@23@U?$Handle@UContent@Playback@CgsSound@@@23@I@Z"},
+  {"artist": "826DAC28", "artist_size": 212, "name": "CgsSound::Playback::AemsFactory::Create", "score": 100.0, "size": 212, "status": "exact", "symbol": "?Create@AemsFactory@Playback@CgsSound@@SA?AU?$Handle@VAemsFactory@Playback@CgsSound@@@23@AAUEnvironment@23@ABUAemsFactorySpec@23@@Z"},
+  {"artist": "826DB130", "artist_size": 212, "first_diff": 12, "name": "CgsSound::Playback::SplicerFactory::Create", "score": 52.9, "size": 196, "status": "nonmatching", "symbol": "?Create@SplicerFactory@Playback@CgsSound@@SA?AU?$Handle@USplicerFactory@Playback@CgsSound@@@23@AAUEnvironment@23@ABUSplicerFactorySpec@23@@Z"},
   {"artist": "826DD420", "artist_size": 412, "data_unchecked": 11, "name": "CgsModule::VariableEventQueue<4096,16>::Append<1024,16>", "score": 100.0, "size": 412, "status": "exact", "symbol": "??$Append@$0EAA@$0BA@@?$VariableEventQueue@$0BAAA@$0BA@@CgsModule@@QAA_NABV?$VariableEventQueue@$0EAA@$0BA@@1@@Z"},
   {"artist": "826E90C0", "artist_size": 1600, "first_diff": 12, "name": "CgsSound::Playback::Module::Module::Prepare", "score": 75.5, "size": 1568, "status": "nonmatching", "symbol": "?Prepare@Module@1Playback@CgsSound@@UAA_NPAUIResourceAllocator@rw@@PAVLinearMalloc@CgsMemory@@@Z"},
   {"artist": "826E9700", "artist_size": 428, "first_diff": 8, "name": "CgsSound::Playback::Module::Module::Update", "score": 72.6, "size": 420, "status": "nonmatching", "symbol": "?Update@Module@1Playback@CgsSound@@UAAXPAUInputBuffer@Io@123@PAUOutputBuffer@5123@@Z"},
@@ -86,6 +93,7 @@
   {"artist": "826FA020", "artist_size": 664, "first_diff": 8, "name": "CgsSound::Playback::Module::Module::DoOpenStream", "score": 79.2, "size": 700, "status": "nonmatching", "symbol": "?DoOpenStream@Module@1Playback@CgsSound@@UAAPAUReadStream@CgsFileSystem@@AAUStreamSpec@IStreamProvider@23@@Z"},
   {"artist": "826FA2B8", "artist_size": 428, "data_unchecked": 6, "name": "CgsSound::Playback::Module::Module::DoCloseStream", "score": 100.0, "size": 428, "status": "exact", "symbol": "?DoCloseStream@Module@1Playback@CgsSound@@UAAXPBUReadStream@CgsFileSystem@@@Z"},
   {"artist": "827DFA98", "artist_size": 196, "data_unchecked": 6, "name": "CgsSound::Playback::Module::Module::Module", "score": 100.0, "size": 196, "status": "exact", "symbol": "??0Module@0Playback@CgsSound@@QAA@XZ"},
-  {"artist": "82C08DF0", "artist_size": 192, "first_diff": 0, "name": "operator new", "score": 4.0, "size": 8, "status": "nonmatching", "symbol": "??2@YAPAXIPAX@Z"}
+  {"artist": "82C08DF0", "artist_size": 192, "first_diff": 0, "name": "operator new", "score": 4.0, "size": 8, "status": "nonmatching", "symbol": "??2@YAPAXIPAX@Z"},
+  {"artist": "82C758D0", "artist_size": 40, "first_diff": 0, "name": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''", "score": 8.0, "size": 60, "status": "nonmatching", "symbol": "??__FNULLResourcePtr@CgsResource@@YAXXZ"}
  ]
 }

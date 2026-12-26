@@ -16,6 +16,20 @@
     }
   },
   "folded_functions": {
+    "0x822D8C20": {
+      "exported_name": "BrnWorld::PVSIO::InputBuffer::Prepare",
+      "evidence": "PVSModule's ReleaseDataStructures (0x827E4240, slot +0x34 of the vtable at 0x820D1190) calls 0x822D8C20 on the input buffer at 0x827E4258 and tests the result, as the same template of BrnGameModule does with Release. DWARF BrnPVSModuleIO.cpp defines InputBuffer::Prepare and InputBuffer::Release with the same body; the linker folded them.",
+      "aliases": {
+        "BrnWorld::PVSIO::InputBuffer::Release": "src/GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModuleIO.cpp"
+      }
+    },
+    "0x821F0E00": {
+      "exported_name": "rw::math::vpu::Vector4::Vector4",
+      "evidence": "The initializer at 0x82C70B70 (CRT slot 0x82CD3204, DWARF CgsDefaultValues.h:38 mkDefault_rw_RGBA32) calls 0x821F0E00 with four zeros; RGBA32's constructor from four floats has the same body as Vector4's, and the linker folded them.",
+      "aliases": {
+        "renderengine::RGBA32::RGBA32": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp"
+      }
+    },
     "0x828B19E8": {
       "exported_name": "CgsSceneManager::LooseOctree::NodeInsideFrustumVp",
       "evidence": "FrustumTestJob::NodeInsideFrustumVp compares exact across 360 bytes, and ARTIST's FrustumTestJob::FrustumTestRecursive calls this address at 0x82BDFFFC and 0x82BE0138 where our source calls it.",
@@ -31978,6 +31992,1103 @@
     }
   },
   "identified_functions": {
+    "0x82B89F30": {
+      "exported_name": "sub_82B89F30",
+      "symbol": "rw::audio::core::HELPER_Imdct36X1",
+      "size": 1408,
+      "tu": "vendor/renderware/src/rw/audio/core/BB_runtime.rwaudiocore_decoders.cpp",
+      "evidence": "rw::audio::core::HELPER_CMpegLayer3Base::Hybrid (0x82B8A6A0, exact) calls it at 0x82B8A760, where our body names ?HELPER_Imdct36X1@core@audio@rw@@YAXPAY03MPAY03MPBM@Z; the X360 audio PDB lists the function with this signature and 1408 bytes, and all 352 of our instructions equal ARTIST's with the relocated fields masked. Same body as its exact twins 0x82B78B18 and 0x82B8D840."
+    },
+    "0x82BB75B0": {
+      "exported_name": "sub_82BB75B0",
+      "symbol": "rw::collision::ChooseBestCandidate",
+      "size": 308,
+      "tu": "src/vendor/renderware/collision/SeparatingDirection.cpp",
+      "evidence": "Without a name in ARTIST, called by FindBestSepDirWithCylinder (0x82BB76E8). The PS3 build has the same function under this name at 0xDEA02C, with GPCylinder::GetIntervals as its first call as here (0x82BB7600 calls 0x82BAD938). All 77 words agree but the five relocated ones: 0.0f (0x82001CC0), GetIntervals and the register save helpers."
+    },
+    "0x82BB50E8": {
+      "exported_name": "sub_82BB50E8",
+      "symbol": "rw::collision::AddLineToEdgeCandidate",
+      "size": 780,
+      "tu": "src/vendor/renderware/collision/SeparatingDirection.cpp",
+      "evidence": "A leaf without a name in ARTIST, called eight times by the cylinder's candidate function 0x82BB64C0 (0x82BB7074 to 0x82BB758C). The PS3 build has the same function under this name and signature at 0xDE8988 (four Vector3 references, two floats, the array and the count by reference). All 195 words agree but the relocated ones, which read FLT_MIN (0x82180894)."
+    },
+    "0x8220C960": {
+      "exported_name": "sub_8220C960",
+      "symbol": "BrnDirector::Camera::Utils::CreateLookAt",
+      "size": 848,
+      "tu": "src/GameSource/Director/Camera/Utils/CameraUtils.cpp",
+      "evidence": "BrnWorld::ShadowMap::CalculateShadowMapCameras (0x827DA820) calls it at 0x827DA948, where our exact body of the same function names ?CreateLookAt@Utils@Camera@BrnDirector@@YA?AUMatrix44Affine@vpu@math@rw@@VVector3@567@00@Z."
+    },
+    "0x82216510": {
+      "exported_name": "sub_82216510",
+      "symbol": "rw::math::vpu::QueryRotate",
+      "size": 840,
+      "tu": "src/GameSource/Director/BrnMainDirector.cpp",
+      "evidence": "BrnDirector::Camera::Utils::DirectionPreservingSLerp (0x82217C08) calls it at 0x82217E24, where our exact body of the same function names ?QueryRotate@vpu@math@rw@@YAXABUMatrix44Affine@123@AAVVector3@123@AAVVecFloat@123@1@Z."
+    },
+    "0x82222598": {
+      "exported_name": "sub_82222598",
+      "symbol": "BrnDirector::Camera::Utils::GetSmallestDifferenceBetweenRadAngles",
+      "size": 228,
+      "tu": "src/GameSource/Director/Camera/Utils/CameraUtils.cpp",
+      "evidence": "BrnDirector::Camera::BehaviourGameplayExternal::Update (0x82240828) calls it at 0x822410BC, where our body of the same function names ?GetSmallestDifferenceBetweenRadAngles@Utils@Camera@BrnDirector@@YA?AVVector3@vpu@math@rw@@V4567@0@Z."
+    },
+    "0x8224AEA8": {
+      "exported_name": "sub_8224AEA8",
+      "symbol": "BrnDirector::Camera::BehaviourDebugOrbitPlayer::Update",
+      "size": 328,
+      "tu": "src/GameSource/Unity/BrnDirectorUnity.cpp",
+      "evidence": "Slot of the vtable ??_7BehaviourDebugOrbitPlayer@Camera@BrnDirector@@6B@ (word at 0x82005B68), which the paired body at 0x82214668 stores; our vtable holds this function there."
+    },
+    "0x825E5210": {
+      "exported_name": null,
+      "symbol": "CgsResource::ResourcePtr<BrnPhysics::Deformation::StreamedDeformationSpec>::GetMemoryResource",
+      "size": 160,
+      "tu": "src/GameSource/World/EntityModules/TrafficEntityModule/BrnTrafficEntityModule.cpp",
+      "evidence": "BrnPhysics::Deformation::DeformationManager::ProcessAddDeformationModelEvents (0x82644828) calls it at 0x82644AEC, where our exact body of the same function names ?GetMemoryResource@?$ResourcePtr@UStreamedDeformationSpec@Deformation@BrnPhysics@@@CgsResource@@QAAPAUStreamedDeformationSpec@Deformation@BrnPhysics@@XZ."
+    },
+    "0x82620A60": {
+      "exported_name": null,
+      "symbol": "BrnPhysics::Vehicle::DebugComponent::RenderWorld",
+      "size": 1840,
+      "tu": "src/GameSource/Physics/VehicleManager/VehiclePhysics/B5PhysicsHandlingDebugComponent.cpp",
+      "evidence": "Slot of the vtable ??_7DebugComponent@Vehicle@BrnPhysics@@6B@ (word at 0x820CF98C), which the paired body at 0x827E4D58 stores; our vtable holds this function there."
+    },
+    "0x826525A0": {
+      "exported_name": "sub_826525A0",
+      "symbol": "BrnReplays::BaseSerialiser::Write",
+      "size": 160,
+      "tu": "src/GameSource/Replays/Serialisers/BrnReplaySoundSerialiser.cpp",
+      "evidence": "BrnReplays::SoundSerialiser::WriteAsQuatPos (0x82658EC8) calls it at 0x826590CC, where our exact body of the same function names ?Write@BaseSerialiser@BrnReplays@@QAAHABV?$QuatPosTemplate@M@fpu@math@rw@@@Z."
+    },
+    "0x82652640": {
+      "exported_name": "sub_82652640",
+      "symbol": "BrnReplays::BaseSerialiser::Read",
+      "size": 160,
+      "tu": "src/GameSource/Replays/Serialisers/BrnReplaySoundSerialiser.cpp",
+      "evidence": "BrnReplays::SoundSerialiser::ReadAsQuatPos (0x826534E0) calls it at 0x826534F8, where our exact body of the same function names ?Read@BaseSerialiser@BrnReplays@@QAAHAAV?$QuatPosTemplate@M@fpu@math@rw@@@Z."
+    },
+    "0x82665918": {
+      "exported_name": null,
+      "symbol": "CgsResource::RegistryResourceType::FixDown",
+      "size": 60,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/CgsRegistryResourceType.cpp",
+      "evidence": "Slot of ARTIST's vtable of RegistryResourceType (word at 0x820A0FD0), after GetTypeID and GetSerialisedResourceDescriptor; CgsResource::Type declares FixDown there; our class still lacks the override."
+    },
+    "0x8266F060": {
+      "exported_name": null,
+      "symbol": "BrnResource::GameDataModule::ProcessLoadPropPhysicsRequest",
+      "size": 280,
+      "tu": "src/GameSource/Resource/BrnGameDataModule.cpp",
+      "evidence": "BrnResource::GameDataModule::ProcessLoadGameDataEvent (0x82671EA0) calls it at 0x82671FC4, where our exact body of the same function names ?ProcessLoadPropPhysicsRequest@GameDataModule@BrnResource@@AAAXPAUInputBuffer@ResourceIO@CgsResource@@PBUGameDataAssetEvent@GameDataIO@2@HH@Z."
+    },
+    "0x82675D48": {
+      "exported_name": "sub_82675D48",
+      "symbol": "BrnWorld::EnvironmentSettings::ConsumeFieldValue",
+      "size": 128,
+      "tu": "src/GameSource/World/EnvironmentSettings/BrnEnvironmentSettings.cpp",
+      "evidence": "The three-float overload: the Vector3 overload (0x82675E50) calls it."
+    },
+    "0x82675DC8": {
+      "exported_name": "sub_82675DC8",
+      "symbol": "BrnWorld::EnvironmentSettings::ConsumeFieldValue",
+      "size": 136,
+      "tu": "src/GameSource/World/EnvironmentSettings/BrnEnvironmentSettings.cpp",
+      "evidence": "??$ConsumeFieldValue@UBloomData@BrnEffects@@@EnvironmentSettings@BrnWorld@@YA_NAAUBloomData@BrnEffects@@PBDPAU_iobuf@@@ (0x82679160) calls it at 0x826794C4, where our exact body of the same function names ?ConsumeFieldValue@EnvironmentSettings@BrnWorld@@YA_NAAUVector2@vpu@math@rw@@PAU_iobuf@@@Z."
+    },
+    "0x82675E50": {
+      "exported_name": "sub_82675E50",
+      "symbol": "BrnWorld::EnvironmentSettings::ConsumeFieldValue",
+      "size": 148,
+      "tu": "src/GameSource/World/EnvironmentSettings/BrnEnvironmentSettings.cpp",
+      "evidence": "??$ConsumeFieldValue@UBloomData@BrnEffects@@@EnvironmentSettings@BrnWorld@@YA_NAAUBloomData@BrnEffects@@PBDPAU_iobuf@@@ (0x82679160) calls it at 0x8267939C, where our exact body of the same function names ?ConsumeFieldValue@EnvironmentSettings@BrnWorld@@YA_NAAVVector3@vpu@math@rw@@PAU_iobuf@@@Z."
+    },
+    "0x826823E0": {
+      "exported_name": null,
+      "symbol": "BrnReplays::SoundSerialiser::GetTrafficEntityByTrafficIndex",
+      "size": 164,
+      "tu": "src/GameSource/Replays/Serialisers/BrnReplaySoundSerialiser.cpp",
+      "evidence": "BrnSound::Logic::Collision::CollisionStateManager::FindEntity (0x826A0398) calls it at 0x826A046C, where our body of the same function names ?GetTrafficEntityByTrafficIndex@SoundSerialiser@BrnReplays@@QAAPBUTrafficSoundEntity@BrnTrafficIO@BrnTraffic@@G@Z."
+    },
+    "0x8268F020": {
+      "exported_name": null,
+      "symbol": "CgsSound::Utils::PathLine<3>::Update",
+      "size": 380,
+      "tu": "src/GameShared/GameClasses/Sound/CgsSoundUtils.cpp",
+      "evidence": "CgsSound::Utils::PathLine<3>::Update (0x826A81C0) calls it at 0x826A81EC, where our exact body of the same function names ?Update@?$PathLine@$02@Utils@CgsSound@@QAAXM@Z."
+    },
+    "0x82691918": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::SlotSchema::GetContentClass",
+      "size": 252,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/CgsVoice.cpp",
+      "evidence": "CgsSound::Playback::Voice::Voice (0x826C0990) calls it at 0x826C0B6C, where our exact body of the same function names ?GetContentClass@SlotSchema@Playback@CgsSound@@QBAABUContentClass@23@XZ."
+    },
+    "0x82693D00": {
+      "exported_name": "sub_82693D00",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::GenericRwacFeatureImplementation>::DoFixUp",
+      "size": 296,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/RWAC/CgsGenericRwacFactory.cpp",
+      "evidence": "Slot of ARTIST's vtable of EntityFixer<GenericRwacFeatureImplementation> (word at 0x820AD7D8), the slot of DoFixUp: DWARF orders DoGetTypeName, DoUnresolve, DoResolve, DoRelocate, DoFixUp, DoFixDown."
+    },
+    "0x82693E28": {
+      "exported_name": "sub_82693E28",
+      "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::GenericRwacFeatureImplementation>::DoFixDown",
+      "size": 296,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/RWAC/CgsGenericRwacFactory.cpp",
+      "evidence": "Slot of ARTIST's vtable of EntityFixer<GenericRwacFeatureImplementation> (word at 0x820AD7DC), the slot of DoFixDown: DWARF orders DoGetTypeName, DoUnresolve, DoResolve, DoRelocate, DoFixUp, DoFixDown."
+    },
+    "0x826AEB08": {
+      "exported_name": null,
+      "symbol": "CgsSound::TestBed::Allocator::DoFree",
+      "size": 988,
+      "tu": "src/GameShared/GameClasses/Sound/CgsTestBedAllocator.cpp",
+      "evidence": "Slot of the vtable ??_7Allocator@TestBed@CgsSound@@6B@ (word at 0x820AB840), which the paired body at 0x826ADE08 stores; our vtable holds this function there."
+    },
+    "0x826B9EB0": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Environment::CrashStreamEffect::UpdateVoiceParams",
+      "size": 488,
+      "tu": "src/GameSource/Sound/Vehicles/Environment/BrnCrashStreamEffect.cpp",
+      "evidence": "Slot of the vtable ??_7CrashStreamEffect@Environment@Vehicles@BrnSound@@6B@ (word at 0x820B2050), which the paired body at 0x826B9CB8 stores; our vtable holds this function there."
+    },
+    "0x826C60C0": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::Factory::CreateVoice<CgsSound::Playback::Voice>",
+      "size": 132,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/Module/CgsSoundPlaybackModule.cpp",
+      "evidence": "CgsSound::Playback::Module::Module::CreateVoice (0x826D7B00) calls it at 0x826D7C04, where our exact body of the same function names ??$CreateVoice@VVoice@Playback@CgsSound@@@Factory@Playback@CgsSound@@QAAIABUVoiceSpec@12@AAU?$Handle@VVoice@Playback@CgsSound@@@12@I@Z."
+    },
+    "0x826CD830": {
+      "exported_name": null,
+      "symbol": "BrnSound::Vehicles::Engines::ClutchControl::UpdateClutchState",
+      "size": 2300,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "BrnSound::Vehicles::Engines::ClutchControl::UpdateParams (0x826FC448) calls it at 0x826FC7AC, where our exact body of the same function names ?UpdateClutchState@ClutchControl@Engines@Vehicles@BrnSound@@AAAXM@Z."
+    },
+    "0x826D8308": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::GenericRwacMasterVoice::DoDispose",
+      "size": 208,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/RWAC/CgsGenericRwacFactory.cpp",
+      "evidence": "Slot of ARTIST's vtable of GenericRwacMasterVoice (word at 0x820B5238), the slot of Voice::DoDispose, before GetCpuTicks."
+    },
+    "0x826DABA8": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::AemsFactory::`scalar deleting destructor'",
+      "size": 124,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsFactory.cpp",
+      "evidence": "Destructor slot of AemsFactory's IAemsSamplePlayerFactory vtable (word at 0x820B2ED8), which AemsFactory's constructor (0x826DAAD0) stores."
+    },
+    "0x8277E578": {
+      "exported_name": null,
+      "symbol": "BrnAI::AIDebugComponent::OnActivate",
+      "size": 1800,
+      "tu": "src/GameSource/World/AI/BrnAIDebugComponent.cpp",
+      "evidence": "Slot of the vtable ??_7AIDebugComponent@BrnAI@@6B@ (word at 0x820CE9A0), which the paired body at 0x827E3780 stores; our vtable holds this function there."
+    },
+    "0x82790EE0": {
+      "exported_name": null,
+      "symbol": "BrnAI::ResetOnTrackDebugComponent::RenderWorld",
+      "size": 848,
+      "tu": "src/GameSource/World/AI/ResetOnTrack/BrnResetOnTrackDebugComponent.cpp",
+      "evidence": "Slot of the vtable ??_7ResetOnTrackDebugComponent@BrnAI@@6B@ (word at 0x820CF9B8), which the paired body at 0x827E3780 stores; our vtable holds this function there."
+    },
+    "0x82794AA0": {
+      "exported_name": null,
+      "symbol": "BrnAI::RaceBalancingManager::ComputeTargetSpeed",
+      "size": 224,
+      "tu": "src/GameSource/World/AI/RaceBalancing/BrnRaceBalancingManager.cpp",
+      "evidence": "BrnAI::AICar::CalcDesiredSpeed (0x82796078) calls it at 0x82796278, where our exact body of the same function names ?ComputeTargetSpeed@RaceBalancingManager@BrnAI@@QBAMPBUAICar@2@PBUAISectionsData@2@_N@Z."
+    },
+    "0x827B0790": {
+      "exported_name": "sub_827B0790",
+      "symbol": "BrnWorld::GenerateShaderConstantsForQuadricIrradiance",
+      "size": 960,
+      "tu": "src/GameSource/World/BrnWorldModule.cpp",
+      "evidence": "WorldModule::SetupShaderConstantsBeforeRendering (0x827D1410) calls it at 0x827D1780, where our exact body of the same function names ?GenerateShaderConstantsForQuadricIrradiance@BrnWorld@@YAXABUMatrix44@vpu@math@rw@@00AAU2345@1@Z."
+    },
+    "0x827BA0F0": {
+      "exported_name": null,
+      "symbol": "CgsModule::IOBufferStack::CreateIOBuffer<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists>",
+      "size": 212,
+      "tu": "src/GameSource/World/BrnWorldModule.cpp",
+      "evidence": "CgsModule::IOHelper<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists>::IOHelper<BrnWorld::WorldEntityIO::InputBuffer_GenerateDispatchLists> (0x827C28E8) calls it at 0x827C2908, where our exact body of the same function names ??$CreateIOBuffer@VInputBuffer_GenerateDispatchLists@WorldEntityIO@BrnWorld@@@IOBufferStack@CgsModule@@QAA_NPAPAVInputBuffer_GenerateDispatchLists@WorldEntityIO@BrnWorld@@PBD@Z."
+    },
+    "0x827BF9E8": {
+      "exported_name": null,
+      "symbol": "BrnWorld::WorldDebugComponent::RenderWorld",
+      "size": 188,
+      "tu": "src/GameSource/World/DebugComponents/BrnWorldDebugComponent.cpp",
+      "evidence": "Slot of the vtable ??_7WorldDebugComponent@BrnWorld@@6B@ (word at 0x820CE6A0), which the paired body at 0x827E5998 stores; our vtable holds this function there."
+    },
+    "0x827DDEE8": {
+      "exported_name": null,
+      "symbol": "CgsGui::SaveLoadSystem::`scalar deleting destructor'",
+      "size": 84,
+      "tu": "src/GameSource/Gui/BrnGuiProfile.cpp",
+      "evidence": "The adjustor thunk of SaveLoadSystem's deleting destructor (0x827DDED0) branches here at 0x827DDED4."
+    },
+    "0x827DFDA0": {
+      "exported_name": null,
+      "symbol": "CgsGraphics::ImRenderer<CgsGraphics::BasicColouredVertex>::Render",
+      "size": 300,
+      "tu": "src/GameShared/GameClasses/Graphics/ImmediateMode/CgsIm3dUntex.cpp",
+      "evidence": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredVertex>::HandleCommand (0x827E1AF8) calls it at 0x827E1BC0, where our exact body of the same function names ?Render@?$ImRenderer@UBasicColouredVertex@CgsGraphics@@@CgsGraphics@@QAAXW4PrimitiveType@renderengine@@PBUBasicColouredVertex@2@I@Z."
+    },
+    "0x827E4148": {
+      "exported_name": "sub_827E4148",
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::CreateOutputDataStructure",
+      "size": 52,
+      "tu": "src/GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "Slot of the vtable ??_7PVSModule@BrnWorld@@6B@ (word at 0x820D11CC), which the paired body at 0x827E4CC8 stores; our vtable holds this function there."
+    },
+    "0x827E4240": {
+      "exported_name": "sub_827E4240",
+      "symbol": "CgsModule::ModuleSingleBufferedTemplate<BrnWorld::PVSIO::InputBuffer,BrnWorld::PVSIO::OutputBuffer>::ReleaseDataStructures",
+      "size": 112,
+      "tu": "src/GameSource/World/EntityModules/WorldEntityModule/PVSModule/BrnPVSModule.cpp",
+      "evidence": "Slot of the vtable ??_7PVSModule@BrnWorld@@6B@ (word at 0x820D11C4), which the paired body at 0x827E4CC8 stores; our vtable holds this function there."
+    },
+    "0x827EB2D8": {
+      "exported_name": null,
+      "symbol": "CgsBlendStateFactory::Construct",
+      "size": 2248,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsBlendStateFactory.cpp",
+      "evidence": "Slot of the vtable ??_7CgsBlendStateFactory@@6B@ (word at 0x820CDC1C), which the paired body at 0x827DFF48 stores; our vtable holds this function there."
+    },
+    "0x827ECC28": {
+      "exported_name": null,
+      "symbol": "CgsRenderTarget::Construct",
+      "size": 612,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsRenderTarget.cpp",
+      "evidence": "Slot of the vtable ??_7CgsRenderTarget@@6B@ (word at 0x820460B4), which the paired body at 0x823F47A0 stores; our vtable holds this function there."
+    },
+    "0x827EF668": {
+      "exported_name": "sub_827EF668",
+      "symbol": "CgsGraphics::Im2dBase<CgsGraphics::Basic2dColouredTexturedVertex>::SetTransform",
+      "size": 224,
+      "tu": "src/GameShared/GameClasses/Graphics/ImmediateMode/CgsIm2dColTex.cpp",
+      "evidence": "CgsGraphics::Im2dRenderBuffer::Dispatch (0x827F9BA0) calls it at 0x827F9DA0, where our exact body of the same function names ?SetTransform@?$Im2dBase@UBasic2dColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@QAAXUVector2@vpu@math@rw@@00M@Z."
+    },
+    "0x8280CB78": {
+      "exported_name": null,
+      "symbol": "Attrib::ClassExportPolicy::PrepareToDeinitialize",
+      "size": 516,
+      "tu": "src/GameShared/GameClasses/System/AttribSys/CgsAttribSysUnity.cpp",
+      "evidence": "Slot of the vtable ??_7ClassExportPolicy@Attrib@@6B@ (word at 0x820D9670), which the paired body at 0x8280DC70 stores; our vtable holds this function there."
+    },
+    "0x8281AF00": {
+      "exported_name": "sub_8281AF00",
+      "symbol": "CgsGraphics::Im3dRenderBufferBase<CgsGraphics::BasicColouredTexturedVertex>::SetTransform",
+      "size": 352,
+      "tu": "src/GameShared/GameClasses/Graphics/ImmediateMode/ImRenderBuffer/CgsIm3dRenderBuffer.cpp",
+      "evidence": "CgsDev::Debug3DImmediateRender::SetProjectionMode (0x8281B998) calls it at 0x8281BA90, where our exact body of the same function names ?SetTransform@?$Im3dRenderBufferBase@UBasicColouredTexturedVertex@CgsGraphics@@@CgsGraphics@@QAAXABUMatrix44@vpu@math@rw@@@Z."
+    },
+    "0x82826368": {
+      "exported_name": null,
+      "symbol": "CgsDev::DebugComponentPerfMonCpu::RenderPerformanceTable",
+      "size": 1208,
+      "tu": "src/GameShared/GameClasses/Development/CgsDevelopmentUnity.cpp",
+      "evidence": "CgsDev::DebugComponentPerfMonCpu::RenderHUD (0x8282CDC8) calls it at 0x8282CDD8, where our exact body of the same function names ?RenderPerformanceTable@DebugComponentPerfMonCpu@CgsDev@@IAAXPAUDebug2DImmediateRender@2@@Z."
+    },
+    "0x8282B940": {
+      "exported_name": "sub_8282B940",
+      "symbol": "CgsDev::DebugRender::Draw2DArrow",
+      "size": 380,
+      "tu": "src/GameShared/GameClasses/Development/DebugSystem/Render/CgsDebugRender.cpp",
+      "evidence": "BrnGameState::GameStateDebugComponent::RenderNextLandmarkInfo (0x8236C3B0) calls it at 0x8236C70C, where our exact body of the same function names ?Draw2DArrow@DebugRender@CgsDev@@QAAXUVector2@vpu@math@rw@@0URGBA@6@@Z."
+    },
+    "0x82838C80": {
+      "exported_name": "sub_82838C80",
+      "symbol": "EA::GameTalk::GameTalkManager::RegisterMessageHandler",
+      "size": 276,
+      "tu": "src/SDKs/EA/GameTalk/GameTalk.cpp",
+      "evidence": "BrnDirector::Camera::BehaviourRenderMetrics::Prepare (0x8222BE58) calls it at 0x8222BEAC, where our exact body of the same function names ?RegisterMessageHandler@GameTalkManager@GameTalk@EA@@SA_NPAV123@P6AXPAVGameTalkMessage@23@PAX@ZPBD2@Z."
+    },
+    "0x828391A0": {
+      "exported_name": null,
+      "symbol": "EA::GameTalk::GameTalkManager::ReceiverCallback",
+      "size": 152,
+      "tu": "src/SDKs/EA/GameTalk/GameTalk.cpp",
+      "evidence": "EA::GameTalk::GameTalkManager::GameTalkManager (0x828392F8) takes its address at 0x82839324, where our exact body of the same function names ?ReceiverCallback@GameTalkManager@GameTalk@EA@@CAXPBDI@Z."
+    },
+    "0x82893A80": {
+      "exported_name": "sub_82893A80",
+      "symbol": "CgsNetwork::NetworkTexture::Prepare",
+      "size": 204,
+      "tu": "src/GameShared/GameClasses/Network/Texture/CgsNetworkTexture.cpp",
+      "evidence": "BrnGameState::GameStateModule::OnProfileLoaded (0x82397310) calls it at 0x8239738C, where our exact body of the same function names ?Prepare@NetworkTexture@CgsNetwork@@QAA_NPADHHHW4PixelFormat@renderengine@@@Z."
+    },
+    "0x828A8AE8": {
+      "exported_name": null,
+      "symbol": "CgsResource::RwShaderParameterResourceType::GetSerialisedResourceDescriptor",
+      "size": 328,
+      "tu": "src/GameShared/GameClasses/RenderWare/PS3/materialstates/CgsRwShaderParameterResourceTypePS3.cpp",
+      "evidence": "Slot of ARTIST's vtable of RwShaderParameterResourceType (word at 0x820A0DB4), directly after GetTypeID (0x820A0DB0), where CgsResource::Type declares GetSerialisedResourceDescriptor."
+    },
+    "0x828A9230": {
+      "exported_name": null,
+      "symbol": "CgsResource::MaterialResourceType::GetSerialisedResourceDescriptor",
+      "size": 488,
+      "tu": "src/GameShared/GameClasses/RenderWare/cross/CgsMaterialResourceType.cpp",
+      "evidence": "Slot of ARTIST's vtable of MaterialResourceType (word at 0x820A0C94), directly after GetTypeID, where CgsResource::Type declares GetSerialisedResourceDescriptor."
+    },
+    "0x828AF0D0": {
+      "exported_name": null,
+      "symbol": "CgsGeometric::PolygonSoup::GetVertexPosition",
+      "size": 248,
+      "tu": "src/GameShared/GameClasses/Geometric/Primitives/PolygonSoup/CgsPolygonSoup.cpp",
+      "evidence": "CgsSceneManager::TriangleCollisionDebugComponent::DrawPolySoupPoly (0x828B3B98) calls it at 0x828B3C3C, where our exact body of the same function names ?GetVertexPosition@PolygonSoup@CgsGeometric@@QBA?AVVector3@vpu@math@rw@@E@Z."
+    },
+    "0x828B49A0": {
+      "exported_name": "sub_828B49A0",
+      "symbol": "CgsSceneManager::IntervalList::AddObject",
+      "size": 1392,
+      "tu": "src/GameShared/GameClasses/SceneManager/ContactGen/CgsIntervalList.cpp",
+      "evidence": "CgsSceneManager::SceneSweeper::AddObject (0x828B5958) calls it at 0x828B5D08, where our exact body of the same function names ?AddObject@IntervalList@CgsSceneManager@@QAAXGVVector3@vpu@math@rw@@0@Z."
+    },
+    "0x828D6030": {
+      "exported_name": "sub_828D6030",
+      "symbol": "CgsDev::StrStreamBase::Append64IntHex",
+      "size": 92,
+      "tu": "src/GameShared/GameClasses/Development/CgsStrStream.cpp",
+      "evidence": "Called by StrStreamBase::operator<<; it prints the high and the low word of a 64-bit value through two AppendFormat calls, whose formats are the globals 0x82F31948 and 0x82F3194C."
+    },
+    "0x828E65D8": {
+      "exported_name": null,
+      "symbol": "CgsResource::LiveUpdateModule::Prepare",
+      "size": 164,
+      "tu": "src/GameShared/GameClasses/System/Resource/CgsLiveUpdateModule.cpp",
+      "evidence": "Slot of the vtable ??_7LiveUpdateModule@CgsResource@@6B@ (word at 0x820CE6D4), which the paired body at 0x827E3230 stores; our vtable holds this function there."
+    },
+    "0x82AD9218": {
+      "exported_name": null,
+      "symbol": "AptActionInterpreter::_FunctionAptActionStopDragMovie",
+      "size": 96,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's action table (word at 0x82F73108, action 0x28) directly after _FunctionAptActionStartDragMovie: ActionEndDrag. Our table holds this function there."
+    },
+    "0x82ADDEE8": {
+      "exported_name": null,
+      "symbol": "AptActionInterpreter::_FunctionAptActionStrictEquals",
+      "size": 860,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's action table (word at 0x82F73200, action 0x66) between the right shifts and _FunctionAptActionGreater: ActionStrictEquals. Our table holds this function there."
+    },
+    "0x82ADFDB0": {
+      "exported_name": "sub_82ADFDB0",
+      "symbol": "_drawCharacterInstOpti",
+      "size": 756,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptRenderItemStaticText::Render (0x82AFEC18) calls it at 0x82AFEDD0, where our exact body of the same function names ?_drawCharacterInstOpti@@YAXPBUAptMatrix@@PBUAptCXForm@@@Z."
+    },
+    "0x82AE6A60": {
+      "exported_name": null,
+      "symbol": "AptScriptColour::sMethod_setRGB",
+      "size": 328,
+      "tu": "src/SDKs/EATech/include/Apt/AptScriptColour.cpp",
+      "evidence": "AptScriptColour::objectMemberLookup (0x82AF8C40) takes its address at 0x82AF8CA8, where our exact body of the same function names ?sMethod_setRGB@AptScriptColour@@SAPAVAptValue@@PAU1@H@Z."
+    },
+    "0x82AE8B18": {
+      "exported_name": "sub_82AE8B18",
+      "symbol": "EAStringC::Mid",
+      "size": 228,
+      "tu": "src/SDKs/EATech/include/Apt/AptString/EAString.cpp",
+      "evidence": "?UTF8_Mid@EAStringC@@QBA?AV1@HH@Z (0x82AE8ED8) calls it at 0x82AE8F64, where our exact body of the same function names ?Mid@EAStringC@@QBA?AV1@HH@Z."
+    },
+    "0x82AED9F8": {
+      "exported_name": null,
+      "symbol": "AptCIHNativeFunctionHelper::sMethod_getBytesLoaded",
+      "size": 228,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptCIH::objectMemberLookup (0x82B0DF70) takes its address at 0x82B0EB3C, where our exact body of the same function names ?sMethod_getBytesLoaded@AptCIHNativeFunctionHelper@@SAPAVAptValue@@PAV2@H@Z."
+    },
+    "0x82AF3278": {
+      "exported_name": "sub_82AF3278",
+      "symbol": "AptRenderInternal",
+      "size": 368,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptRender (0x82AF33E8) calls it at 0x82AF3420, where our exact body of the same function names ?AptRenderInternal@@YAXHH@Z."
+    },
+    "0x82AF5108": {
+      "exported_name": "sub_82AF5108",
+      "symbol": "BasicString<StringAsVectorEncoding<AptFileSavedInputState>,StringAsVectorPolicy>::Reserve",
+      "size": 228,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Called by the Insert of the same string class; the twin of Reserve for AptSharedPtr<AptFile> (0x82AFF1A0)."
+    },
+    "0x82AF6A38": {
+      "exported_name": "sub_82AF6A38",
+      "symbol": "AptObject::RegisterClassNative",
+      "size": 304,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptRegisterBuiltInClasses (0x82AF6B68) takes its address at 0x82AF723C, where our exact body of the same function names ?RegisterClassNative@AptObject@@SAPAVAptValue@@PAV2@H@Z."
+    },
+    "0x82AFA0F8": {
+      "exported_name": null,
+      "symbol": "AptActionInterpreter::_FunctionAptActionLessThan2",
+      "size": 624,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's action table (word at 0x82F73188, action 0x48) between _FunctionAptActionAdd2 and _FunctionAptActionEquals2: ActionLess2. Our table holds this function there."
+    },
+    "0x82AFB368": {
+      "exported_name": null,
+      "symbol": "AptTextFormat::objectMemberSet",
+      "size": 1252,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Slot of the vtable ??_7AptTextFormat@@6B@ (word at 0x82145E34), which the paired body at 0x82AFB2A8 stores; our vtable holds this function there."
+    },
+    "0x82AFF1A0": {
+      "exported_name": null,
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile> >,StringAsVectorPolicy>::Reserve",
+      "size": 196,
+      "tu": "src/SDKs/EATech/include/Apt/AptLinker.cpp",
+      "evidence": "EA::String::BasicString<StringAsVectorEncoding<AptSharedPtr<AptFile> >,StringAsVectorPolicy>::Insert<AptSharedPtr<AptFile> const *> (0x82AFFBA8) calls it at 0x82AFFCF4, where our body of the same function names ?Reserve@?$BasicString@U?$StringAsVectorEncoding@V?$AptSharedPtr@UAptFile@@@@@@UStringAsVectorPolicy@@@String@EA@@QAAXH@Z."
+    },
+    "0x82B06E58": {
+      "exported_name": null,
+      "symbol": "AptCIHNativeFunctionHelper::sMethod_unloadMovie",
+      "size": 172,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptCIH::objectMemberLookup (0x82B0DF70) takes its address at 0x82B0ECAC, where our exact body of the same function names ?sMethod_unloadMovie@AptCIHNativeFunctionHelper@@SAPAVAptValue@@PAV2@H@Z."
+    },
+    "0x82B094E8": {
+      "exported_name": null,
+      "symbol": "AptActionInterpreter::_FunctionAptActionWith",
+      "size": 156,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's action table (word at 0x82F732B8, action 0x94), two before _FunctionAptActionPush (0x96): ActionWith. Our table holds this function there."
+    },
+    "0x82B0D608": {
+      "exported_name": "sub_82B0D608",
+      "symbol": "AptUpdateRunTargetFrames",
+      "size": 476,
+      "tu": "src/SDKs/EATech/Apt/AptUpdate.cpp",
+      "evidence": "AptUpdate (0x82B0DB68) calls it at 0x82B0DBF0, where our exact body of the same function names ?AptUpdateRunTargetFrames@@YAHHHH@Z."
+    },
+    "0x82B0D7E8": {
+      "exported_name": "sub_82B0D7E8",
+      "symbol": "AptUpdateReplaySavedInputs",
+      "size": 896,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "AptUpdate (0x82B0DB68) calls it at 0x82B0DBAC, where our exact body of the same function names ?AptUpdateReplaySavedInputs@@YAXHH@Z."
+    },
+    "0x82B1F6B0": {
+      "exported_name": "sub_82B1F6B0",
+      "symbol": "_GameManagerIdle",
+      "size": 16,
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "evidence": "GameManagerCreate (0x82B1F6C8) takes its address at 0x82B1F804, where our exact body of the same function names ?_GameManagerIdle@@YAXPAXI@Z."
+    },
+    "0x82B230D8": {
+      "exported_name": "sub_82B230D8",
+      "symbol": "_LobbyStatbookViewCb",
+      "size": 856,
+      "tu": "vendor/dirtysdk/src/x360/lobbystatbook.c",
+      "evidence": "LobbyStatbookFetchView (0x82B23918) takes its address at 0x82B23A00, where our exact body of the same function names _LobbyStatbookViewCb."
+    },
+    "0x82B235E0": {
+      "exported_name": "sub_82B235E0",
+      "symbol": "_LobbyStatbookRowCb",
+      "size": 496,
+      "tu": "vendor/dirtysdk/src/x360/lobbystatbook.c",
+      "evidence": "LobbyStatbookFetch (0x82B23A20) takes its address at 0x82B23B50, where our exact body of the same function names _LobbyStatbookRowCb."
+    },
+    "0x82B28350": {
+      "exported_name": "sub_82B28350",
+      "symbol": "HLBApiFriendsChanged",
+      "size": 364,
+      "tu": "vendor/dirtysdk/src/x360/hlbudapi.c",
+      "evidence": "HLBApiConnect (0x82B284C0) takes its address at 0x82B284F0, where our exact body of the same function names HLBApiFriendsChanged."
+    },
+    "0x82B3DFD8": {
+      "exported_name": "sub_82B3DFD8",
+      "symbol": "_CommUDPWrite",
+      "size": 376,
+      "tu": "vendor/dirtysdk/src/x360/commudp.c",
+      "evidence": "_CommUDPClose (0x82B3E150) calls it at 0x82B3E1CC, where our exact body of the same function names _CommUDPWrite."
+    },
+    "0x82B3EB40": {
+      "exported_name": "sub_82B3EB40",
+      "symbol": "_CommUDPThreadData",
+      "size": 2676,
+      "tu": "vendor/dirtysdk/src/x360/commudp.c",
+      "evidence": "_CommUDPEvent (0x82B3F5B8) calls it at 0x82B3F5F8, where our exact body of the same function names _CommUDPThreadData."
+    },
+    "0x82B51D10": {
+      "exported_name": "sub_82B51D10",
+      "symbol": "RealmcIface::SaveInfo::SaveInfo",
+      "size": 76,
+      "tu": "src/SDKs/Realmc/RealmcSaveInfo.cpp",
+      "evidence": "RealmcIface::SaveTask::SaveTask (0x82B56108) calls it at 0x82B56168, where our exact body of the same function names ??0SaveInfo@RealmcIface@@QAA@ABV01@@Z."
+    },
+    "0x82B547B8": {
+      "exported_name": "sub_82B547B8",
+      "symbol": "RealmcIface::GameCallbackProcessor::ProcessMessage",
+      "size": 168,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot of the vtable ??_7GameCallbackProcessor@RealmcIface@@6B@ (word at 0x821486C8), which the paired body at 0x82B54968 stores; our vtable holds this function there."
+    },
+    "0x82B54A08": {
+      "exported_name": "sub_82B54A08",
+      "symbol": "RealmcIface::GameCallbackProcessor::ProcessMessage",
+      "size": 180,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot of the vtable ??_7GameCallbackProcessor@RealmcIface@@6B@ (word at 0x82148700), which the paired body at 0x82B54968 stores; our vtable holds this function there."
+    },
+    "0x82B54AC0": {
+      "exported_name": "sub_82B54AC0",
+      "symbol": "RealmcIface::GameCallbackProcessor::ProcessMessage",
+      "size": 160,
+      "tu": "src/SDKs/Realmc/RealmcIfaceGameCallbackProcessor.cpp",
+      "evidence": "Slot of the vtable ??_7GameCallbackProcessor@RealmcIface@@6B@ (word at 0x821486F0), which the paired body at 0x82B54968 stores; our vtable holds this function there."
+    },
+    "0x82B55980": {
+      "exported_name": null,
+      "symbol": "RealmcIface::BootupCheckTask::Execute",
+      "size": 1536,
+      "tu": "src/SDKs/Realmc/RealmcIfaceBootupCheckTask.cpp",
+      "evidence": "Slot of the vtable ??_7BootupCheckTask@RealmcIface@@6B@ (word at 0x82148830), which the paired body at 0x82B55320 stores; our vtable holds this function there."
+    },
+    "0x82B562A0": {
+      "exported_name": "sub_82B562A0",
+      "symbol": "RealmcCore::RealmcString::Assign",
+      "size": 84,
+      "tu": "src/SDKs/Realmc/RealmcCore.cpp",
+      "evidence": "RealmcCore::MessageString::MessageString (0x82C46338) calls it at 0x82C463A4, where our exact body of the same function names ?Assign@RealmcString@RealmcCore@@QAAXPBD0@Z."
+    },
+    "0x82B59A60": {
+      "exported_name": "sub_82B59A60",
+      "symbol": "nDecodeBool128",
+      "size": 124,
+      "tu": "src/SDKs/EATech/include/Common/vp6/vp6_decodembs.cpp",
+      "evidence": "VP6_ReadTokensPredictA (0x82B5A550) calls it at 0x82B5A698, where our exact body of the same function names nDecodeBool128."
+    },
+    "0x82B5AD20": {
+      "exported_name": "sub_82B5AD20",
+      "symbol": "VP6_LoadFrameHeader",
+      "size": 488,
+      "tu": "src/SDKs/EATech/include/Common/vp6/vp6_bitstream.cpp",
+      "evidence": "VP6_LoadFrame (0x82B5AF08) calls it at 0x82B5AF1C, where our exact body of the same function names VP6_LoadFrameHeader."
+    },
+    "0x82B8AB50": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::EaLayer3DecBase::ReleaseEvent",
+      "size": 128,
+      "tu": "vendor/renderware/src/rw/audio/core/EaLayer3Dec.cpp",
+      "evidence": "The decoder descriptions of the three layer 3 variants (0x82F8932C, 0x82F89348, 0x82F89364) hold it between CreateInstanceEvent and DecodeEvent, the release event."
+    },
+    "0x82B9A218": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::Pause::Process",
+      "size": 584,
+      "tu": "vendor/renderware/src/rw/audio/core/plugins/Pause.cpp",
+      "evidence": "Slot of the vtable ?sPlugInDescRunTime@Pause@core@audio@rw@@0VPlugInDescRunTime (word at 0x82F8F520), which the paired body at 0x82B9A130 stores; our vtable holds this function there."
+    },
+    "0x82BA1BD8": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::RawPuller2::`scalar deleting destructor'",
+      "size": 68,
+      "tu": "vendor/renderware/src/rw/audio/core/RawPuller2.cpp",
+      "evidence": "Slot of ARTIST's vtable of RawPuller2 (word at 0x8217F4F0), the destructor slot; the constructor at 0x82BA3798 stores this vtable. Our body has the same 68 bytes."
+    },
+    "0x82BA22D0": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::BandPassFir64::CreateInstance",
+      "size": 200,
+      "tu": "vendor/renderware/src/rw/audio/core/plugins/BandPassFir64.cpp",
+      "evidence": "BandPassFir64's plug-in description (word at 0x82F8C2BC) holds it between GetSize and Process, the CreateInstance entry."
+    },
+    "0x82BA4680": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::SubMix::CreateInstance",
+      "size": 248,
+      "tu": "vendor/renderware/src/rw/audio/core/SubMix.cpp",
+      "evidence": "Slot of the vtable g_SubMixDesc (word at 0x82F902E8), which the paired body at 0x82B9C370 stores; our vtable holds this function there."
+    },
+    "0x82BA7C78": {
+      "exported_name": null,
+      "symbol": "rw::audio::core::XasEnc::CreateInstance",
+      "size": 172,
+      "tu": "vendor/renderware/src/rw/audio/core/XasEnc.cpp",
+      "evidence": "The encoder table's entry with the tag 'Xas0' (0x82F91454) names it at 0x82F91458."
+    },
+    "0x82BC0DA8": {
+      "exported_name": null,
+      "symbol": "rw::core::GeneralResourceAllocator::DoFree",
+      "size": 84,
+      "tu": "vendor/renderware/src/rwcore_alloc.cpp",
+      "evidence": "Slot of the vtable ??_7GeneralResourceAllocator@core@rw@@6B@ (word at 0x821814D4), which the paired body at 0x82BC0AA8 stores; our vtable holds this function there."
+    },
+    "0x82BC7A08": {
+      "exported_name": "sub_82BC7A08",
+      "symbol": "rw::core::stdc::GetExpValue",
+      "size": 372,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC8D14, where our exact body of the same function names ?GetExpValue@stdc@core@rw@@YAXNAANAAH@Z."
+    },
+    "0x82BC7CC8": {
+      "exported_name": "sub_82BC7CC8",
+      "symbol": "rw::core::stdc::ConvertfToA",
+      "size": 480,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC8D24, where our exact body of the same function names ?ConvertfToA@stdc@core@rw@@YAPADPADNH@Z."
+    },
+    "0x82BC7EA8": {
+      "exported_name": "sub_82BC7EA8",
+      "symbol": "rw::core::stdc::ConvertgToA",
+      "size": 284,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC8F74, where our exact body of the same function names ?ConvertgToA@stdc@core@rw@@YAPADPADNH_N@Z."
+    },
+    "0x82BC8260": {
+      "exported_name": "sub_82BC8260",
+      "symbol": "rw::core::stdc::WriteString",
+      "size": 292,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsnprintf (0x82BC9120) calls it at 0x82BC932C, where our exact body of the same function names ?WriteString@stdc@core@rw@@YAPADPADPBDAAIAAH_N@Z."
+    },
+    "0x82BC8388": {
+      "exported_name": "sub_82BC8388",
+      "symbol": "rw::core::stdc::WriteStringLeft",
+      "size": 412,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsnprintf (0x82BC9120) calls it at 0x82BC9774, where our exact body of the same function names ?WriteStringLeft@stdc@core@rw@@YAPADPADPBDAAIAAHH_N@Z."
+    },
+    "0x82BC8528": {
+      "exported_name": "sub_82BC8528",
+      "symbol": "rw::core::stdc::WriteStringRight",
+      "size": 452,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsnprintf (0x82BC9120) calls it at 0x82BC976C, where our exact body of the same function names ?WriteStringRight@stdc@core@rw@@YAPADPADPBDAAIAAHH_N4@Z."
+    },
+    "0x82BC86F0": {
+      "exported_name": "sub_82BC86F0",
+      "symbol": "rw::core::stdc::WriteString",
+      "size": 236,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC8CEC, where our exact body of the same function names ?WriteString@stdc@core@rw@@YAPADPADPBDAAH_N@Z."
+    },
+    "0x82BC87E0": {
+      "exported_name": "sub_82BC87E0",
+      "symbol": "rw::core::stdc::WriteStringLeft",
+      "size": 356,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC90E0, where our exact body of the same function names ?WriteStringLeft@stdc@core@rw@@YAPADPADPBDAAHH_N@Z."
+    },
+    "0x82BC8948": {
+      "exported_name": "sub_82BC8948",
+      "symbol": "rw::core::stdc::WriteStringRight",
+      "size": 372,
+      "tu": "vendor/renderware/src/rw/core/stdc/stdc.cpp",
+      "evidence": "rw::core::stdc::Vsprintf (0x82BC8AC0) calls it at 0x82BC90D8, where our exact body of the same function names ?WriteStringRight@stdc@core@rw@@YAPADPADPBDAAHH_N3@Z."
+    },
+    "0x82BD6EB0": {
+      "exported_name": null,
+      "symbol": "MassiveAdClient3::CMassiveAdObject::Resume",
+      "size": 204,
+      "tu": "src/SDKs/Packages/MassiveAd/MassiveAdClient3AdObject.cpp",
+      "evidence": "Slot of the vtable ??_7CMassiveAdObject@MassiveAdClient3@@6B@ (word at 0x8218648C), which the paired body at 0x82BD58F8 stores; our vtable holds this function there."
+    },
+    "0x82BDCCB8": {
+      "exported_name": "sub_82BDCCB8",
+      "symbol": "_md5_compress",
+      "size": 628,
+      "tu": "src/SDKs/Packages/MassiveAd/LibTomCrypt/md5.cpp",
+      "evidence": "md5_process (0x82BDCFB8) calls it at 0x82BDD040, where our exact body of the same function names ?_md5_compress@@YAXPATHash_state@@PAE@Z."
+    },
+    "0x82BDEBC8": {
+      "exported_name": null,
+      "symbol": "MassiveAdClient3::CMassiveAdObjectModelDynamic::Suspend",
+      "size": 108,
+      "tu": "src/SDKs/Packages/MassiveAd/MassiveAdClient3ObjectModelDynamic.cpp",
+      "evidence": "Slot of the vtable ??_7CMassiveAdObjectModelDynamic@MassiveAdClient3@@6B@ (word at 0x821872C8), which the paired body at 0x82BDAD58 stores; our vtable holds this function there."
+    },
+    "0x82BE8368": {
+      "exported_name": "sub_82BE8368",
+      "symbol": "setpath",
+      "size": 164,
+      "tu": "vendor/lua/etc/all.c",
+      "evidence": "luaopen_package (0x82BE80F8) calls it at 0x82BE821C, where our exact body of the same function names setpath."
+    },
+    "0x82C00090": {
+      "exported_name": "sub_82C00090",
+      "symbol": "block_follow",
+      "size": 84,
+      "tu": "vendor/lua/etc/all.c",
+      "evidence": "chunk (0x82BFFF38) calls it at 0x82BFFF6C, where our exact body of the same function names block_follow."
+    },
+    "0x82C08378": {
+      "exported_name": "sub_82C08378",
+      "symbol": "BrnParticle::Native::FXBucket<BrnParticle::Native::BrnDebris,32>::GetParticleData",
+      "size": 152,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "evidence": "The checked element accessor of the debris bucket, called twice by the integrator 0x82C08410; FXBucket<BrnSpark>::GetParticleData has the same code but for the element size."
+    },
+    "0x82C08410": {
+      "exported_name": null,
+      "symbol": "BrnParticle::Native::BrnDebrisArrayLite::UpdateDebrisBucket",
+      "size": 1860,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "evidence": "Called once, by BrnDebrisArrayLite::Update (0x82C08B58), for each bucket of the debris job; no build names it and the name is ours: it integrates the bucket's particles."
+    },
+    "0x82C45420": {
+      "exported_name": null,
+      "symbol": "RealmcCore::Allocator64::DoReallocPt",
+      "size": 416,
+      "tu": "src/SDKs/Realmc/RealmcAllocator64.cpp",
+      "evidence": "RealmcCore::Allocator64::DoPushBack (0x82C45A80) calls it at 0x82C45AC4, where our exact body of the same function names ?DoReallocPt@Allocator64@RealmcCore@@AAAXIH@Z."
+    },
+    "0x82C47B08": {
+      "exported_name": "sub_82C47B08",
+      "symbol": "rw::core::atom::StaticAtomTable::Register",
+      "size": 128,
+      "tu": "vendor/renderware/src/rw/core/atom/StaticAtomTable.cpp",
+      "evidence": "rw::core::arena::DefaultRuntimeAtomFixup::At (0x82BA7E68) calls it at 0x82BA7E70, where our exact body of the same function names ?Register@StaticAtomTable@atom@core@rw@@QAAGPBD@Z."
+    },
+    "0x82C75060": {
+      "exported_name": "sub_82C75060",
+      "symbol": "`dynamic atexit destructor for 'gRwacTestBedAlloc''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The initializer at 0x82C61A48 (CRT slot 0x82CD1DD0) forms this address at 0x82C61A6C / 0x82C61A70 and hands it to atexit (0x82C09120) at 0x82C61A74, as the same initializer of the object of BrnSoundUnity.cpp does with ??__FgRwacTestBedAlloc@@YAXXZ; the 76-byte bodies are equal."
+    },
+    "0x82C750B0": {
+      "exported_name": "sub_82C750B0",
+      "symbol": "`dynamic atexit destructor for 'gLogicTestBedAlloc''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The initializer at 0x82C61A88 (CRT slot 0x82CD1DD4) forms this address at 0x82C61AAC / 0x82C61AB0 and hands it to atexit (0x82C09120) at 0x82C61AB4, as the same initializer of the object of BrnSoundUnity.cpp does with ??__FgLogicTestBedAlloc@@YAXXZ; the 76-byte bodies are equal."
+    },
+    "0x82C75100": {
+      "exported_name": "sub_82C75100",
+      "symbol": "`dynamic atexit destructor for 'gPlaybackTestBedAlloc''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The initializer at 0x82C61AC8 (CRT slot 0x82CD1DD8) forms this address at 0x82C61AEC / 0x82C61AF0 and hands it to atexit (0x82C09120) at 0x82C61AF4, as the same initializer of the object of BrnSoundUnity.cpp does with ??__FgPlaybackTestBedAlloc@@YAXXZ; the 76-byte bodies are equal."
+    },
+    "0x82C75150": {
+      "exported_name": "sub_82C75150",
+      "symbol": "`dynamic atexit destructor for 'gCsisTestBedAlloc''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "evidence": "The initializer at 0x82C61B08 (CRT slot 0x82CD1DDC) forms this address at 0x82C61B2C / 0x82C61B30 and hands it to atexit (0x82C09120) at 0x82C61B34, as the same initializer of the object of BrnSoundUnity.cpp does with ??__FgCsisTestBedAlloc@@YAXXZ; the 76-byte bodies are equal."
+    },
+    "0x82C758D0": {
+      "exported_name": "sub_82C758D0",
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 40,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "evidence": "The initializer at 0x82C71080 (CRT slot 0x82CD3248) forms this address at 0x82C71098 / 0x82C7109C and hands it to atexit (0x82C09120) at 0x82C710A0, as the same initializer of the object of PolygonSoupTesterJob.cpp does with ??__FNULLResourcePtr@CgsResource@@YAXXZ; the 40-byte bodies are equal."
+    },
+    "0x82C4CBD8": {
+      "exported_name": "sub_82C4CBD8",
+      "symbol": "BrnGameState::`anonymous namespace'::`dynamic initializer for 'KF_LEAP_CAR_MIN_COS_ANGLE''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnGameStateScoringAndModesUnity.cpp",
+      "crt_slot": "0x82CD0590",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0590 registers this 76-byte initializer. The object of BrnGameStateScoringAndModesUnity.cpp at b5-x360 685003f2bb39 registers ??__EKF_LEAP_CAR_MIN_COS_ANGLE@?A0xad8654e4@BrnGameState@@YAXXZ at .CRT$XCU+0xC4; its 76 bytes and every literal it loads equal ARTIST's (0.785). Position: 1 after slot 0x82CD058C (K_TEMP_TIMER_POS_TARGET) in both tables and 1 before slot 0x82CD0594 (KF_MIN_SCORE_AWARD_RECIPROCAL). It writes 0x82FADAE0, read by BrnGameState::ScoringSystemDebugComponent::GetChainableTableEntry (0x82329D60), BrnGameState::StuntModeScoringOnline::UpdateCarsAroundPlayerAtTakeoff (0x8232DEC8). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C5EB08": {
+      "exported_name": "sub_82C5EB08",
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'KF_TAILGATING_CONE_COS''",
+      "size": 76,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1A08",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1A08 registers this 76-byte initializer. The object of BrnPhysicsUnity2.cpp at b5-x360 685003f2bb39 registers ??__EKF_TAILGATING_CONE_COS@?A0xd7cc1a6a@@YAXXZ at .CRT$XCU+0x4E0; its 76 bytes and every literal it loads equal ARTIST's (0.346). Position: 1 after slot 0x82CD1A04 (K_LAMPOST_INERTIA_BOX) in both tables. It writes 0x82FB9E78, read by BrnPhysics::StuntOffencesManager::IsWithinTailgatingCone (0x825BB290), BrnPhysics::Deformation::DeformableObject::ApplyCarWorldImpulse (0x82624898). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C5FFD0": {
+      "exported_name": "sub_82C5FFD0",
+      "symbol": "`dynamic initializer for 'BrnResource::Allocators::mGlobalMemFileAllocator''",
+      "size": 12,
+      "tu": "src/GameSource/Unity/BrnResourceUnity.cpp",
+      "crt_slot": "0x82CD1BD0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1BD0 registers this 12-byte initializer. DecFIGS BrnResourceAllocator.h:307 declares mGlobalMemFileAllocator. The object of BrnResourceUnity.cpp at b5-x360 685003f2bb39 registers ??__E?mGlobalMemFileAllocator@Allocators@BrnResource@@0VLinearResourceAllocator@2@A@@YAXXZ at .CRT$XCU+0xF8; its 12 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD1BCC (BrnResource::Allocators::mRuntimeAllocator) in both tables and 1 before slot 0x82CD1BD4 (BrnResource::Allocators::mEmbeddedTextureAllocator)."
+    },
+    "0x82C630D0": {
+      "exported_name": "sub_82C630D0",
+      "symbol": "BrnSound::Logic::`anonymous namespace'::`dynamic initializer for 'KA_DLC1_TRAINING_SPEECH''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD203C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD203C registers this 48-byte initializer. The object of BrnSoundUnity.cpp at b5-x360 685003f2bb39 registers ??__EKA_DLC1_TRAINING_SPEECH@?A0xc0040d3a@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x330; its 48 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD2038 (K_ALREADY_COMPLETED_BURNING_ROUTE) in both tables and 2 before slot 0x82CD2044 (BrnSound::Logic::SpeechEffect::sTypeInfo). It writes 0x830060AC, read by BrnSound::Logic::SpeechEffect::Notify (0x826E7B20). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C63100": {
+      "exported_name": "sub_82C63100",
+      "symbol": "BrnSound::Logic::`anonymous namespace'::`dynamic initializer for 'K_ONLINE_SR_LOSE''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
+      "crt_slot": "0x82CD2040",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2040 registers this 48-byte initializer. The object of BrnSoundUnity.cpp at b5-x360 685003f2bb39 registers ??__EK_ONLINE_SR_LOSE@?A0xc0040d3a@Logic@BrnSound@@YAXXZ at .CRT$XCU+0x334; its 48 bytes and every literal it loads equal ARTIST's. Position: 2 after slot 0x82CD2038 (K_ALREADY_COMPLETED_BURNING_ROUTE) in both tables and 1 before slot 0x82CD2044 (BrnSound::Logic::SpeechEffect::sTypeInfo). It writes 0x830080A4, read by BrnSound::Logic::SpeechEffect::Notify (0x826E7B20). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C6C328": {
+      "exported_name": "sub_82C6C328",
+      "symbol": "CgsGraphics::`dynamic initializer for 'KV_IM2DTRANSFORMPERMUTECONST_LHSRIGHT''",
+      "size": 60,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "crt_slot": "0x82CD2B50",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2B50 registers this 60-byte initializer. DecFIGS CgsIm2dTransform.cpp:27 declares KV_IM2DTRANSFORMPERMUTECONST_LHSRIGHT. The object of CgsGraphicsUnity.cpp at b5-x360 685003f2bb39 registers ??__EKV_IM2DTRANSFORMPERMUTECONST_LHSRIGHT@CgsGraphics@@YAXXZ at .CRT$XCU+0x4C; its 60 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD2B4C (KVF_QUARTER) in both tables and 3 before slot 0x82CD2B5C (CgsGraphics::Im2dTransform::mgDefault). It writes 0x83011150, read by BrnFlapt::MovieClipInstance::Render (0x824718F0)."
+    },
+    "0x82C6C368": {
+      "exported_name": "sub_82C6C368",
+      "symbol": "CgsGraphics::`dynamic initializer for 'KV_IM2DTRANSFORMPERMUTECONST_LHSUP''",
+      "size": 60,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "crt_slot": "0x82CD2B54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2B54 registers this 60-byte initializer. DecFIGS CgsIm2dTransform.cpp:28 declares KV_IM2DTRANSFORMPERMUTECONST_LHSUP. The object of CgsGraphicsUnity.cpp at b5-x360 685003f2bb39 registers ??__EKV_IM2DTRANSFORMPERMUTECONST_LHSUP@CgsGraphics@@YAXXZ at .CRT$XCU+0x50; its 60 bytes and every literal it loads equal ARTIST's. Position: 2 after slot 0x82CD2B4C (KVF_QUARTER) in both tables and 2 before slot 0x82CD2B5C (CgsGraphics::Im2dTransform::mgDefault). It writes 0x830110D0, read by BrnFlapt::MovieClipInstance::Render (0x824718F0)."
+    },
+    "0x82C6C3A8": {
+      "exported_name": "sub_82C6C3A8",
+      "symbol": "CgsGraphics::`dynamic initializer for 'KV_IM2DTRANSFORMPERMUTECONST_LHSOUTRIGHTUP''",
+      "size": 60,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "crt_slot": "0x82CD2B58",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2B58 registers this 60-byte initializer. DecFIGS CgsIm2dTransform.cpp:29 declares KV_IM2DTRANSFORMPERMUTECONST_LHSOUTRIGHTUP. The object of CgsGraphicsUnity.cpp at b5-x360 685003f2bb39 registers ??__EKV_IM2DTRANSFORMPERMUTECONST_LHSOUTRIGHTUP@CgsGraphics@@YAXXZ at .CRT$XCU+0x54; its 60 bytes and every literal it loads equal ARTIST's. Position: 3 after slot 0x82CD2B4C (KVF_QUARTER) in both tables and 1 before slot 0x82CD2B5C (CgsGraphics::Im2dTransform::mgDefault). It writes 0x83011160, read by BrnFlapt::MovieClipInstance::Render (0x824718F0)."
+    },
+    "0x82C71518": {
+      "exported_name": "sub_82C71518",
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_REACT_TO_PLAYER_CONE_COS_ANGLE''",
+      "size": 52,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AEC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AEC registers this 52-byte initializer. DecFIGS BrnTrafficTweakConstants.h:120 declares KF_VEHICLE_REACT_TO_PLAYER_CONE_COS_ANGLE. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKF_VEHICLE_REACT_TO_PLAYER_CONE_COS_ANGLE@BrnTraffic@@YAXXZ at .CRT$XCU+0x24; its 52 bytes and every literal it loads equal ARTIST's (0.174533). Position: 2 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 5 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C70A58": {
+      "exported_name": "sub_82C70A58",
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 48,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTester.cpp",
+      "crt_slot": "0x82CD3168",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3168 registers this 48-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of PolygonSoupTester.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x8; its 48 bytes and every literal it loads equal ARTIST's. First of the two entries of the object whose entry function stands at 0x829157B8; the slot follows Lion's last table (0x82CD3164). ARTIST's polygon soup tester objects are the only ones built without optimisation that hold it (the constructor stays a call)."
+    },
+    "0x82C70A88": {
+      "exported_name": "sub_82C70A88",
+      "symbol": "CgsGeometric::`dynamic initializer for 'K_TRIANGLE_NORMAL_TOLERANCE''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTester.cpp",
+      "crt_slot": "0x82CD316C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD316C registers this 60-byte initializer. DecFIGS CgsTriangle4.h:145 declares K_TRIANGLE_NORMAL_TOLERANCE. The object of PolygonSoupTester.cpp at b5-x360 685003f2bb39 registers ??__EK_TRIANGLE_NORMAL_TOLERANCE@CgsGeometric@@YAXXZ at .CRT$XCU+0xC; its 60 bytes and every literal it loads equal ARTIST's (0.001). First of the two entries of the object whose entry function stands at 0x829157B8; the slot follows Lion's last table (0x82CD3164). ARTIST's polygon soup tester objects are the only ones built without optimisation that hold it (the constructor stays a call)."
+    },
+    "0x82C70AC8": {
+      "exported_name": "sub_82C70AC8",
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 48,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD31F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD31F8 registers this 48-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x8; its 48 bytes and every literal it loads equal ARTIST's. First run of the job's own object: VEC_EPSILON, the triangle tolerance, DWARF's default values in the order CgsDefaultValues.h:37..:53, NULLResourcePtr and the three intersection tolerances. ARTIST's polygon soup tester objects are the only ones built without optimisation that hold it (the constructor stays a call)."
+    },
+    "0x82C70AF8": {
+      "exported_name": "sub_82C70AF8",
+      "symbol": "CgsGeometric::`dynamic initializer for 'K_TRIANGLE_NORMAL_TOLERANCE''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD31FC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD31FC registers this 60-byte initializer. DecFIGS CgsTriangle4.h:145 declares K_TRIANGLE_NORMAL_TOLERANCE. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EK_TRIANGLE_NORMAL_TOLERANCE@CgsGeometric@@YAXXZ at .CRT$XCU+0xC; its 60 bytes and every literal it loads equal ARTIST's (0.001). First run of the job's own object: VEC_EPSILON, the triangle tolerance, DWARF's default values in the order CgsDefaultValues.h:37..:53, NULLResourcePtr and the three intersection tolerances. ARTIST's polygon soup tester objects are the only ones built without optimisation that hold it (the constructor stays a call)."
+    },
+    "0x82C70B38": {
+      "exported_name": "sub_82C70B38",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA''",
+      "size": 56,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3200",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3200 registers this 56-byte initializer. DecFIGS CgsDefaultValues.h:37 declares mkDefault_rw_RGBA. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_RGBA@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x10; its 56 bytes and every literal it loads equal ARTIST's. The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70B70": {
+      "exported_name": "sub_82C70B70",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA32''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3204",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3204 registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:38 declares mkDefault_rw_RGBA32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_RGBA32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x14; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70BC8": {
+      "exported_name": "sub_82C70BC8",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector2''",
+      "size": 64,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3208",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3208 registers this 64-byte initializer. DecFIGS CgsDefaultValues.h:39 declares mkDefault_rw_math_vpu_Vector2. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector2@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x18; its 64 bytes and every literal it loads equal ARTIST's (0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70C08": {
+      "exported_name": "sub_82C70C08",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector3''",
+      "size": 76,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD320C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD320C registers this 76-byte initializer. DecFIGS CgsDefaultValues.h:40 declares mkDefault_rw_math_vpu_Vector3. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector3@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x1C; its 76 bytes and every literal it loads equal ARTIST's (0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70C58": {
+      "exported_name": "sub_82C70C58",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector4''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3210",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3210 registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:41 declares mkDefault_rw_math_vpu_Vector4. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector4@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x20; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70CB0": {
+      "exported_name": "sub_82C70CB0",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector2_32''",
+      "size": 64,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3214",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3214 registers this 64-byte initializer. DecFIGS CgsDefaultValues.h:42 declares mkDefault_rw_math_fpu_Vector2_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector2_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x24; its 64 bytes and every literal it loads equal ARTIST's (0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70CF0": {
+      "exported_name": null,
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector3_32''",
+      "size": 76,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3218",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3218 registers this 76-byte initializer. DecFIGS CgsDefaultValues.h:43 declares mkDefault_rw_math_fpu_Vector3_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector3_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x28; its 76 bytes and every literal it loads equal ARTIST's (0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70D40": {
+      "exported_name": "sub_82C70D40",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector4_32''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD321C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD321C registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:44 declares mkDefault_rw_math_fpu_Vector4_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector4_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x2C; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70D98": {
+      "exported_name": "sub_82C70D98",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector2U_32''",
+      "size": 64,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3220",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3220 registers this 64-byte initializer. DecFIGS CgsDefaultValues.h:45 declares mkDefault_rw_math_fpu_Vector2U_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector2U_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x30; its 64 bytes and every literal it loads equal ARTIST's (0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70DD8": {
+      "exported_name": "sub_82C70DD8",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector3U_32''",
+      "size": 76,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3224",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3224 registers this 76-byte initializer. DecFIGS CgsDefaultValues.h:46 declares mkDefault_rw_math_fpu_Vector3U_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector3U_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x34; its 76 bytes and every literal it loads equal ARTIST's (0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70E28": {
+      "exported_name": "sub_82C70E28",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector4U_32''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3228",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3228 registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:47 declares mkDefault_rw_math_fpu_Vector4U_32. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector4U_32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x38; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70E80": {
+      "exported_name": "sub_82C70E80",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector2_64''",
+      "size": 64,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD322C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD322C registers this 64-byte initializer. DecFIGS CgsDefaultValues.h:48 declares mkDefault_rw_math_fpu_Vector2_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector2_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x3C; its 64 bytes and every literal it loads equal ARTIST's (0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70EC0": {
+      "exported_name": "sub_82C70EC0",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector3_64''",
+      "size": 76,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3230",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3230 registers this 76-byte initializer. DecFIGS CgsDefaultValues.h:49 declares mkDefault_rw_math_fpu_Vector3_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector3_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x40; its 76 bytes and every literal it loads equal ARTIST's (0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70F10": {
+      "exported_name": "sub_82C70F10",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector4_64''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3234",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3234 registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:50 declares mkDefault_rw_math_fpu_Vector4_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector4_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x44; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70F68": {
+      "exported_name": "sub_82C70F68",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector2U_64''",
+      "size": 64,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3238",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3238 registers this 64-byte initializer. DecFIGS CgsDefaultValues.h:51 declares mkDefault_rw_math_fpu_Vector2U_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector2U_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x48; its 64 bytes and every literal it loads equal ARTIST's (0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70FA8": {
+      "exported_name": "sub_82C70FA8",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector3U_64''",
+      "size": 76,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD323C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD323C registers this 76-byte initializer. DecFIGS CgsDefaultValues.h:52 declares mkDefault_rw_math_fpu_Vector3U_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector3U_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x4C; its 76 bytes and every literal it loads equal ARTIST's (0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C70FF8": {
+      "exported_name": "sub_82C70FF8",
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_fpu_Vector4U_64''",
+      "size": 88,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3240",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3240 registers this 88-byte initializer. DecFIGS CgsDefaultValues.h:53 declares mkDefault_rw_math_fpu_Vector4U_64. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_fpu_Vector4U_64@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x50; its 88 bytes and every literal it loads equal ARTIST's (0, 0, 0, 0). The run 0x82CD3200..0x82CD3240 is DWARF's CgsDefaultValues.h:37..:53 in order, each entry through the constructor of its own type (rw::RGBA, the vpu vectors, Vector2/3/4Template<float> 0x821FB8D0.., <double> 0x821FB908..)."
+    },
+    "0x82C71080": {
+      "exported_name": null,
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 52,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3248",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3248 registers this 52-byte initializer. DecFIGS CgsResourcePtr.h:149 declares NULLResourcePtr. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__ENULLResourcePtr@CgsResource@@YAXXZ at .CRT$XCU+0x54; its 52 bytes and every literal it loads equal ARTIST's. It constructs a BaseResourcePtr and registers its destructor 0x82C758D0."
+    },
+    "0x82C710B8": {
+      "exported_name": "sub_82C710B8",
+      "symbol": "CgsGeometric::`dynamic initializer for 'KVF_MIN_DIST''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD324C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD324C registers this 60-byte initializer. DecFIGS CgsEllipsoid.h:88 declares KVF_MIN_DIST. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_MIN_DIST@CgsGeometric@@YAXXZ at .CRT$XCU+0x58; its 60 bytes and every literal it loads equal ARTIST's (0.0001). It constructs a BaseResourcePtr and registers its destructor 0x82C758D0."
+    },
+    "0x82C710F8": {
+      "exported_name": "sub_82C710F8",
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEPSILON_VecFloat''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3250",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3250 registers this 60-byte initializer. DecFIGS trianglequery.h:80 declares RTINTSECEPSILON_VecFloat. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__ERTINTSECEPSILON_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x5C; its 60 bytes and every literal it loads equal ARTIST's (1e-08). It constructs a BaseResourcePtr and registers its destructor 0x82C758D0."
+    },
+    "0x82C71138": {
+      "exported_name": "sub_82C71138",
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEDGEEPS_VecFloat''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3254",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3254 registers this 60-byte initializer. DecFIGS trianglequery.h:81 declares RTINTSECEDGEEPS_VecFloat. The object of PolygonSoupTesterJob.cpp at b5-x360 685003f2bb39 registers ??__ERTINTSECEDGEEPS_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x60; its 60 bytes and every literal it loads equal ARTIST's (1e-05). It constructs a BaseResourcePtr and registers its destructor 0x82C758D0."
+    },
     "0x82BB8050": {
       "exported_name": "sub_82BB8050",
       "symbol": "rw::collision::FaceConstrainPoint",
@@ -55025,6 +56136,478 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C49728": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA32''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD01D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01D8 registers this 48-byte initializer. DecFIGS CgsDefaultValues.h:38 declares mkDefault_rw_RGBA32. The object of BrnEffectsUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_RGBA32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x0; its 48 bytes and every literal it loads equal ARTIST's (0). Position: 4 before slot 0x82CD01E8 (NULLResourcePtr) in both tables. These are the first entries of the object: slot 0x82CD01D4 is the director unit's."
+    },
+    "0x82C49758": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector2''",
+      "size": 52,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD01DC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01DC registers this 52-byte initializer. DecFIGS CgsDefaultValues.h:39 declares mkDefault_rw_math_vpu_Vector2. The object of BrnEffectsUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector2@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x4; its 52 bytes and every literal it loads equal ARTIST's (0). Position: 3 before slot 0x82CD01E8 (NULLResourcePtr) in both tables. These are the first entries of the object: slot 0x82CD01D4 is the director unit's."
+    },
+    "0x82C49790": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector3''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD01E0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01E0 registers this 56-byte initializer. DecFIGS CgsDefaultValues.h:40 declares mkDefault_rw_math_vpu_Vector3. The object of BrnEffectsUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector3@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x8; its 56 bytes and every literal it loads equal ARTIST's (0). Position: 2 before slot 0x82CD01E8 (NULLResourcePtr) in both tables. It writes 0x82FAC250, read by BrnParticle::ParticleModule::LoadFXBundle (0x8229C950). These are the first entries of the object: slot 0x82CD01D4 is the director unit's."
+    },
+    "0x82C497C8": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector4''",
+      "size": 48,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD01E4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD01E4 registers this 48-byte initializer. DecFIGS CgsDefaultValues.h:41 declares mkDefault_rw_math_vpu_Vector4. The object of BrnEffectsUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector4@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0xC; its 48 bytes and every literal it loads equal ARTIST's (0). Position: 1 before slot 0x82CD01E8 (NULLResourcePtr) in both tables. These are the first entries of the object: slot 0x82CD01D4 is the director unit's."
+    },
+    "0x82C4B940": {
+      "symbol": "BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD0420",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0420 registers this 72-byte initializer. DecFIGS BrnDeformableObject.h:998 declares KVF_CAR_BBOX_SHRINK. The object of BrnEntityModuleUnity.cpp at b5-x360 685003f2bb39 registers ??__EKVF_CAR_BBOX_SHRINK@Deformation@BrnPhysics@@YAXXZ at .CRT$XCU+0xD0; its 72 bytes and every literal it loads equal ARTIST's (0.1, 0.3, 0.05). Position: 1 after slot 0x82CD041C (KVF_MAX_IMPULSE_FOR_DETACHMENT_TOUGH) in both tables. It is the only initializer of the unit with the three values 0.1, 0.3 and 0.05."
+    },
+    "0x82C4BD40": {
+      "symbol": "`dynamic initializer for 'KAV_GLASS_FRACTURE_UV_OFFSETS''",
+      "size": 384,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD0484",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0484 registers this 384-byte initializer. The object of BrnEntityModuleUnity.cpp at b5-x360 685003f2bb39 registers ??__EKAV_GLASS_FRACTURE_UV_OFFSETS@@YAXXZ at .CRT$XCU+0x134; its 384 bytes and every literal it loads equal ARTIST's (0.9, -0, -0.2, 0.5, 0.6). Position: 1 after slot 0x82CD0480 (KF_TAILGATING_MAX_RELATIVE_VELOCITY_MAGNITUDE) in both tables and 1 before slot 0x82CD0488 (KF_ROAD_RAGE_ANGULAR_OFFSET_KEEP_ALIVE). It writes 0x82FAD420, read by BrnWorld::RaceCarEntityModule::RenderRaceCar (0x822CF6A0). DecFIGS declares this name at BrnRaceCarEntityModule.cpp:375 and BrnTrafficEntityModule.cpp:207; the unit holds the one of its own source."
+    },
+    "0x82C571D0": {
+      "symbol": "ICE::`dynamic initializer for 'KF_ICE_TIMEBAR2_X''",
+      "size": 20,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1120",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1120 registers this 20-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__EKF_ICE_TIMEBAR2_X@ICE@@YAXXZ at .CRT$XCU+0xBC; its 20 bytes and every literal it loads equal ARTIST's (32). Position: 1 after slot 0x82CD111C (KF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR) in both tables and 4 before slot 0x82CD1130 (BAR_OUTLINE_DEFAULT_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C571E8": {
+      "symbol": "ICE::`dynamic initializer for 'KF_ICE_TIMEBAR2_Y''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1124",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1124 registers this 32-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__EKF_ICE_TIMEBAR2_Y@ICE@@YAXXZ at .CRT$XCU+0xC0; its 32 bytes and every literal it loads equal ARTIST's (418, 32). Position: 2 after slot 0x82CD111C (KF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR) in both tables and 3 before slot 0x82CD1130 (BAR_OUTLINE_DEFAULT_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57208": {
+      "symbol": "ICE::`dynamic initializer for 'KF_ICE_COLORPICKER_X''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD1128",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1128 registers this 32-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__EKF_ICE_COLORPICKER_X@ICE@@YAXXZ at .CRT$XCU+0xC4; its 32 bytes and every literal it loads equal ARTIST's (32, 500). Position: 3 after slot 0x82CD111C (KF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR) in both tables and 2 before slot 0x82CD1130 (BAR_OUTLINE_DEFAULT_COLOR). It writes 0x82FB6910, read by ICE::ICEController::ConstructMenus (0x82531F40). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57228": {
+      "symbol": "ICE::`dynamic initializer for 'KF_ICE_COLORPICKER_Y''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD112C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD112C registers this 32-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__EKF_ICE_COLORPICKER_Y@ICE@@YAXXZ at .CRT$XCU+0xC8; its 32 bytes and every literal it loads equal ARTIST's (418, 60). Position: 4 after slot 0x82CD111C (KF_VEHICLE_UPDATE_MATRIX_OLD_UP_FACTOR) in both tables and 1 before slot 0x82CD1130 (BAR_OUTLINE_DEFAULT_COLOR). It writes 0x82FB643C, read by ICE::ICEController::ConstructMenus (0x82531F40). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57C20": {
+      "symbol": "ICE::`dynamic initializer for 'COLOR_BACK_BOX''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11C8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11C8 registers this 56-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__ECOLOR_BACK_BOX@ICE@@YAXXZ at .CRT$XCU+0x164; its 56 bytes and every literal it loads equal ARTIST's (0, 200). Position: 1 after slot 0x82CD11C4 (BAR_ASSEMBLY_HAS_TAKE_COLOR) in both tables and 5 before slot 0x82CD11DC (BAR_DEFAULT_FILL_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57C58": {
+      "symbol": "ICE::`dynamic initializer for 'COLOR_SELECTED_BOX''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11CC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11CC registers this 64-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__ECOLOR_SELECTED_BOX@ICE@@YAXXZ at .CRT$XCU+0x168; its 64 bytes and every literal it loads equal ARTIST's (20, 100, 128). Position: 2 after slot 0x82CD11C4 (BAR_ASSEMBLY_HAS_TAKE_COLOR) in both tables and 4 before slot 0x82CD11DC (BAR_DEFAULT_FILL_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57C98": {
+      "symbol": "ICE::`dynamic initializer for 'COLOR_CONFIRM_BOX''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11D0 registers this 64-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__ECOLOR_CONFIRM_BOX@ICE@@YAXXZ at .CRT$XCU+0x16C; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). Position: 3 after slot 0x82CD11C4 (BAR_ASSEMBLY_HAS_TAKE_COLOR) in both tables and 3 before slot 0x82CD11DC (BAR_DEFAULT_FILL_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57CD8": {
+      "symbol": "ICE::`dynamic initializer for 'COLOR_ERROR_BOX''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11D4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11D4 registers this 64-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__ECOLOR_ERROR_BOX@ICE@@YAXXZ at .CRT$XCU+0x170; its 64 bytes and every literal it loads equal ARTIST's (200, 20, 128). Position: 4 after slot 0x82CD11C4 (BAR_ASSEMBLY_HAS_TAKE_COLOR) in both tables and 2 before slot 0x82CD11DC (BAR_DEFAULT_FILL_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C57D18": {
+      "symbol": "ICE::`dynamic initializer for 'COLOR_NONE_BOX''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnICEUnity.cpp",
+      "crt_slot": "0x82CD11D8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD11D8 registers this 64-byte initializer. The object of BrnICEUnity.cpp at b5-x360 685003f2bb39 registers ??__ECOLOR_NONE_BOX@ICE@@YAXXZ at .CRT$XCU+0x174; its 64 bytes and every literal it loads equal ARTIST's (20, 200, 128). Position: 5 after slot 0x82CD11C4 (BAR_ASSEMBLY_HAS_TAKE_COLOR) in both tables and 1 before slot 0x82CD11DC (BAR_DEFAULT_FILL_COLOR). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C5C378": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'K_WORLD_Y_AXIS''",
+      "size": 28,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1720",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1720 registers this 28-byte initializer. The object of BrnPhysicsUnity2.cpp at b5-x360 685003f2bb39 registers ??__EK_WORLD_Y_AXIS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x1F8; its 28 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD171C (kFrontAxlePos) in both tables and 1 before slot 0x82CD1724 (KVF_LAST_HANDBRAKE_TIME_MAX). DecFIGS declares this name at BrnCrashPlayManager.cpp:67 and VehiclePhysics.cpp:68; the unit holds the one of its own source."
+    },
+    "0x82C5C5B8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'gvMaxCrashAngularVelocity''",
+      "size": 56,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1758",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1758 registers this 56-byte initializer. The object of BrnPhysicsUnity2.cpp at b5-x360 685003f2bb39 registers ??__EgvMaxCrashAngularVelocity@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x230; its 56 bytes and every literal it loads equal ARTIST's (6.5). Position: 1 after slot 0x82CD1754 (KVF_STANDING_STILL_VELOCITY_LIMIT) in both tables and 1 before slot 0x82CD175C (KF_SPEED_TO_APPLY_AUTO_BRAKING). It writes 0x82FB9DA0, read by BrnPhysics::Vehicle::VehicleManagerDebugComponent::OnActivate (0x825B5D90), BrnPhysics::Vehicle::VehiclePhysics::UpdateCrashing (0x82638810). DecFIGS does not list the constant; the name is ours, after its use."
+    },
+    "0x82C5CD20": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KF_PI''",
+      "size": 32,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1804",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1804 registers this 32-byte initializer. The object of BrnPhysicsUnity2.cpp at b5-x360 685003f2bb39 registers ??__EKF_PI@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x2DC; its 32 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD1800 (KVF_WHEEL_BURNOUT_INVERSE_INERTIA) in both tables and 1 before slot 0x82CD1808 (KF_2_PI). It writes 0x82FB92C0, read by BrnPhysics::Vehicle::VehiclePhysics::UpdateWheels (0x8261E4F0). DecFIGS declares this name at CgsCoreConstants.cpp:57 and Wheel.cpp:660; the unit holds the one of its own source."
+    },
+    "0x82C5DB58": {
+      "symbol": "`dynamic initializer for 'KVF_60_HTZ''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1948",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1948 registers this 40-byte initializer. The object of BrnPhysicsUnity2.cpp at b5-x360 685003f2bb39 registers ??__EKVF_60_HTZ@@YAXXZ at .CRT$XCU+0x420; its 40 bytes and every literal it loads equal ARTIST's (60). Position: 1 after slot 0x82CD1944 (KV_NEG_X_HIT_DIRECTION) in both tables and 1 before slot 0x82CD194C (KVF_VELOCITY_FACTOR). It writes 0x82FB7F60, read by BrnPhysics::Deformation::DeformationSensor::ApplyLocalImpulse (0x825E1320). DecFIGS declares this name at BrnDeformationSensor.cpp:198 and VehiclePhysics.cpp:170; the unit holds the one of its own source."
+    },
+    "0x82C67DA0": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_VEL_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnWorldAIUnity.cpp",
+      "crt_slot": "0x82CD2584",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2584 registers this 40-byte initializer. DecFIGS Wheel.h:1065 declares KVF_MAX_VEL_SCALE. The object of BrnWorldAIUnity.cpp at b5-x360 685003f2bb39 registers ??__EKVF_MAX_VEL_SCALE@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x44; its 40 bytes and every literal it loads equal ARTIST's (0.5). Position: 1 after slot 0x82CD2580 (KVF_LAT_SLIP_SCALE) in both tables and 1 before slot 0x82CD2588 (K_DEFAULT_PADDING). It writes 0x8300DBA0, read by BrnAI::BuzzBy::IsPositionInNoBuzzZone (0x82766FC0)."
+    },
+    "0x82C6C498": {
+      "symbol": "`dynamic initializer for 'CgsGraphics::Im2dTransform::mgIdentity''",
+      "size": 152,
+      "tu": "src/GameShared/GameClasses/Graphics/CgsGraphicsUnity.cpp",
+      "crt_slot": "0x82CD2B60",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2B60 registers this 152-byte initializer. DecFIGS CgsIm2dTransform.h:134 declares mgIdentity. The object of CgsGraphicsUnity.cpp at b5-x360 685003f2bb39 registers ??__E?mgIdentity@Im2dTransform@CgsGraphics@@1U12@A@@YAXXZ at .CRT$XCU+0x5C; its 152 bytes and every literal it loads equal ARTIST's (0, 1). Position: 1 after slot 0x82CD2B5C (CgsGraphics::Im2dTransform::mgDefault) in both tables and 1 before slot 0x82CD2B64 (sVertexProgramStateResource). It writes 0x83011180, read by BrnFlapt::MovieClipInstance::GotoFrame (0x8246F0F8), BrnFlapt::MovieClipInstance::Construct (0x82470040)."
+    },
+    "0x82C6D468": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector2''",
+      "size": 52,
+      "tu": "src/GameShared/GameClasses/Fsm/CgsFsmUnity.cpp",
+      "crt_slot": "0x82CD2CA0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2CA0 registers this 52-byte initializer. DecFIGS CgsDefaultValues.h:39 declares mkDefault_rw_math_vpu_Vector2. The object of CgsFsmUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector2@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x8; its 52 bytes and every literal it loads equal ARTIST's (0). Position: 1 after slot 0x82CD2C9C (mkDefault_rw_RGBA32) in both tables."
+    },
+    "0x82C6D4A0": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector3''",
+      "size": 56,
+      "tu": "src/GameShared/GameClasses/Fsm/CgsFsmUnity.cpp",
+      "crt_slot": "0x82CD2CA4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2CA4 registers this 56-byte initializer. DecFIGS CgsDefaultValues.h:40 declares mkDefault_rw_math_vpu_Vector3. The object of CgsFsmUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector3@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0xC; its 56 bytes and every literal it loads equal ARTIST's (0). Position: 2 after slot 0x82CD2C9C (mkDefault_rw_RGBA32) in both tables."
+    },
+    "0x82C6D4D8": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector4''",
+      "size": 48,
+      "tu": "src/GameShared/GameClasses/Fsm/CgsFsmUnity.cpp",
+      "crt_slot": "0x82CD2CA8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2CA8 registers this 48-byte initializer. DecFIGS CgsDefaultValues.h:41 declares mkDefault_rw_math_vpu_Vector4. The object of CgsFsmUnity.cpp at b5-x360 685003f2bb39 registers ??__EmkDefault_rw_math_vpu_Vector4@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x10; its 48 bytes and every literal it loads equal ARTIST's (0). Position: 3 after slot 0x82CD2C9C (mkDefault_rw_RGBA32) in both tables."
+    },
+    "0x82C6DFD8": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "crt_slot": "0x82CD2D64",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2D64 registers this 40-byte initializer. DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of CgsGuiUnity.cpp at b5-x360 685003f2bb39 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x20; its 40 bytes and every literal it loads equal ARTIST's (30). Position: 1 after slot 0x82CD2D60 (K_WORLD_SIZE) in both tables and 1 before slot 0x82CD2D68 (KVF_BLURRED_WHEEL_VELOCITY_RECIP)."
+    },
+    "0x82C6E210": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
+      "size": 32,
+      "tu": "src/GameShared/GameClasses/Gui/CgsGuiUnity.cpp",
+      "crt_slot": "0x82CD2D98",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2D98 registers this 32-byte initializer. DecFIGS Engine.h:34 declares KR_RPM_TO_RADS. The object of CgsGuiUnity.cpp at b5-x360 685003f2bb39 registers ??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x54; its 32 bytes and every literal it loads equal ARTIST's (1, 9.5493). Position: 1 after slot 0x82CD2D94 (KF_JUNCTION_FUP_MAX_RADIUS_SQ) in both tables and 1 before slot 0x82CD2D9C (KVR_RADS_TO_RPM)."
+    },
+    "0x82C6E4A0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Language/CgsLanguageUnity.cpp",
+      "crt_slot": "0x82CD2DD4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2DD4 registers this 40-byte initializer. DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of CgsLanguageUnity.cpp at b5-x360 685003f2bb39 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x20; its 40 bytes and every literal it loads equal ARTIST's (30). Position: 1 after slot 0x82CD2DD0 (K_WORLD_SIZE) in both tables and 1 before slot 0x82CD2DD8 (KVF_BLURRED_WHEEL_VELOCITY_RECIP)."
+    },
+    "0x82C6E6D8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KR_RPM_TO_RADS''",
+      "size": 32,
+      "tu": "src/GameShared/GameClasses/Language/CgsLanguageUnity.cpp",
+      "crt_slot": "0x82CD2E08",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2E08 registers this 32-byte initializer. DecFIGS Engine.h:34 declares KR_RPM_TO_RADS. The object of CgsLanguageUnity.cpp at b5-x360 685003f2bb39 registers ??__EKR_RPM_TO_RADS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x54; its 32 bytes and every literal it loads equal ARTIST's (1, 9.5493). Position: 1 after slot 0x82CD2E04 (KF_JUNCTION_FUP_MAX_RADIUS_SQ) in both tables and 1 before slot 0x82CD2E0C (KVR_RADS_TO_RPM)."
+    },
+    "0x82C6EE30": {
+      "symbol": "CgsNumeric::`dynamic initializer for 'K_TRIG_VECTOR4_COS4_COEFF1_CEDRICK''",
+      "size": 40,
+      "tu": "src/GameShared/GameClasses/Numeric/CgsNumericUnity.cpp",
+      "crt_slot": "0x82CD2EC4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2EC4 registers this 40-byte initializer. DecFIGS CgsTrig.cpp:55 declares K_TRIG_VECTOR4_COS4_COEFF1_CEDRICK. The object of CgsNumericUnity.cpp at b5-x360 685003f2bb39 registers ??__EK_TRIG_VECTOR4_COS4_COEFF1_CEDRICK@CgsNumeric@@YAXXZ at .CRT$XCU+0x50; its 40 bytes and every literal it loads equal ARTIST's (-1). Position: 1 after slot 0x82CD2EC0 (K_TRIG_VECTOR4_COS4_COEFF11_B) in both tables and 1 before slot 0x82CD2EC8 (K_TRIG_VECTOR4_COS4_COEFF3_CEDRICK). It writes 0x8307A490, read by BrnGraphics::LionBlendRenderer::RenderTilts (0x82282FC8)."
+    },
+    "0x82C6F870": {
+      "symbol": "CgsSceneManager::`dynamic initializer for 'VEC3_PI''",
+      "size": 56,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsSceneManagerUnity.cpp",
+      "crt_slot": "0x82CD2FA0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2FA0 registers this 56-byte initializer. DecFIGS CgsCachedTriangleList.cpp:34 declares VEC3_PI. The object of CgsSceneManagerUnity.cpp at b5-x360 685003f2bb39 registers ??__EVEC3_PI@CgsSceneManager@@YAXXZ at .CRT$XCU+0x30; its 56 bytes and every literal it loads equal ARTIST's (3.14159). Position: 1 after slot 0x82CD2F9C (KA_LOOSE_OCTREE_CHILD_OFFSETS) in both tables and 1 before slot 0x82CD2FA4 (maJobs). It writes 0x83085A10, read by CgsSceneManager::`dynamic atexit destructor for 'maJobs'' (0x82C75708)."
+    },
+    "0x82C71398": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AC8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AC8 registers this 40-byte initializer. DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x0; its 40 bytes and every literal it loads equal ARTIST's (30). Position: 6 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C713C0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP''",
+      "size": 68,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3ACC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3ACC registers this 68-byte initializer. DecFIGS BrnWorldSharedConstants.h:84 declares KVF_BLURRED_WHEEL_VELOCITY_RECIP. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_BLURRED_WHEEL_VELOCITY_RECIP@BrnWorld@@YAXXZ at .CRT$XCU+0x4; its 68 bytes and every literal it loads equal ARTIST's (1). Position: 5 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C71408": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfVehicleTriangleCachePadding''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AD0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AD0 registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:81 declares kvfVehicleTriangleCachePadding. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EkvfVehicleTriangleCachePadding@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x8; its 40 bytes and every literal it loads equal ARTIST's (1). Position: 4 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C71430": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_ROUGHNESS''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AD4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AD4 registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:101 declares KVF_MAX_ROUGHNESS. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_MAX_ROUGHNESS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xC; its 40 bytes and every literal it loads equal ARTIST's (0.2). Position: 3 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C71458": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AD8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AD8 registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:117 declares KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKF_TRAFFIC_AVOIDANCE_FEELERS_RECIP@BrnTraffic@@YAXXZ at .CRT$XCU+0x10; its 40 bytes and every literal it loads equal ARTIST's (0.2). Position: 2 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C71480": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_JUNCTION_FUP_MAX_RADIUS_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3ADC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3ADC registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:129 declares KF_JUNCTION_FUP_MAX_RADIUS_SQ. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKF_JUNCTION_FUP_MAX_RADIUS_SQ@BrnTraffic@@YAXXZ at .CRT$XCU+0x14; its 40 bytes and every literal it loads equal ARTIST's (3600). Position: 1 before slot 0x82CD3AE0 (KF_MIN_SPAWNING_DISTANCE) in both tables."
+    },
+    "0x82C714F8": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_VEHICLE_MIN_SWERVE_SPEED''",
+      "size": 32,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AE8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AE8 registers this 32-byte initializer. DecFIGS BrnTrafficTweakConstants.h:110 declares KF_VEHICLE_MIN_SWERVE_SPEED. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKF_VEHICLE_MIN_SWERVE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x20; its 32 bytes and every literal it loads equal ARTIST's (0.44704, 20). Position: 1 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 6 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C71550": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MIN_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AF0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AF0 registers this 52-byte initializer. DecFIGS BrnTrafficTweakConstants.h:123 declares KVF_VEHICLE_MIN_ROAD_NOISE_SPEED. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_VEHICLE_MIN_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x28; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 30). Position: 3 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 4 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C71588": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_MAX_ROAD_NOISE_SPEED''",
+      "size": 52,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AF4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AF4 registers this 52-byte initializer. DecFIGS BrnTrafficTweakConstants.h:124 declares KVF_VEHICLE_MAX_ROAD_NOISE_SPEED. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_VEHICLE_MAX_ROAD_NOISE_SPEED@BrnTraffic@@YAXXZ at .CRT$XCU+0x2C; its 52 bytes and every literal it loads equal ARTIST's (0.44704, 100). Position: 4 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 3 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C715C0": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP''",
+      "size": 84,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AF8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AF8 registers this 84-byte initializer. DecFIGS BrnTrafficTweakConstants.h:125 declares KVF_VEHICLE_ROAD_NOISE_RANGE_RECIP. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_VEHICLE_ROAD_NOISE_RANGE_RECIP@BrnTraffic@@YAXXZ at .CRT$XCU+0x30; its 84 bytes and every literal it loads equal ARTIST's (1). Position: 5 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 2 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C71618": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3AFC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AFC registers this 40-byte initializer. DecFIGS BrnTrafficTweakConstants.h:126 declares KVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE. The object of BrnUpdateVehiclesJob.cpp at b5-x360 685003f2bb39 registers ??__EKVF_VEHICLE_ROAD_NOISE_AMPLITUDE_SCALE@BrnTraffic@@YAXXZ at .CRT$XCU+0x34; its 40 bytes and every literal it loads equal ARTIST's (0.223). Position: 6 after slot 0x82CD3AE4 (KF_MIN_STATIC_SPAWNING_DISTANCE) in both tables and 1 before slot 0x82CD3B00 (KF_VEHICLE_RECIP_ROLL_SPEED_MIN_lhs)."
+    },
+    "0x82C73C50": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/SDKs/EATech/rwcollision/volume.cpp",
+      "crt_slot": "0x82CD3C4C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C4C registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of volume.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the order of the collision library's objects in the text section: this one lies between CapsuleVolume's and the triangle KD-tree's, where Volume::InitializeVTable (0x82BB03A8) stands."
+    },
+    "0x82C73C90": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/ClusteredMeshQuery.cpp",
+      "crt_slot": "0x82CD3C54",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C54 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of ClusteredMeshQuery.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the order of the collision library's objects in the text section: ClusteredMesh::LineIntersectionQueryThis (0x82BB2388) reads the two VecFloats of slots 0x82CD3C58 and 0x82CD3C5C, and the three entries follow each other in both objects."
+    },
+    "0x82C73CB0": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEPSILON_VecFloat''",
+      "size": 40,
+      "tu": "src/vendor/renderware/collision/ClusteredMeshQuery.cpp",
+      "crt_slot": "0x82CD3C58",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C58 registers this 40-byte initializer. DecFIGS trianglequery.h:80 declares RTINTSECEPSILON_VecFloat. The object of ClusteredMeshQuery.cpp at b5-x360 685003f2bb39 registers ??__ERTINTSECEPSILON_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x4; its 40 bytes and every literal it loads equal ARTIST's (1e-08). It writes 0x8327EF40, read by rw::collision::ClusteredMesh::LineIntersectionQueryThis (0x82BB2388). Slot order follows the order of the collision library's objects in the text section: ClusteredMesh::LineIntersectionQueryThis (0x82BB2388) reads the two VecFloats of slots 0x82CD3C58 and 0x82CD3C5C, and the three entries follow each other in both objects."
+    },
+    "0x82C73CD8": {
+      "symbol": "rw::collision::`dynamic initializer for 'RTINTSECEDGEEPS_VecFloat''",
+      "size": 40,
+      "tu": "src/vendor/renderware/collision/ClusteredMeshQuery.cpp",
+      "crt_slot": "0x82CD3C5C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C5C registers this 40-byte initializer. DecFIGS trianglequery.h:81 declares RTINTSECEDGEEPS_VecFloat. The object of ClusteredMeshQuery.cpp at b5-x360 685003f2bb39 registers ??__ERTINTSECEDGEEPS_VecFloat@collision@rw@@YAXXZ at .CRT$XCU+0x8; its 40 bytes and every literal it loads equal ARTIST's (1e-05). It writes 0x8327EF20, read by rw::collision::ClusteredMesh::LineIntersectionQueryThis (0x82BB2388). Slot order follows the order of the collision library's objects in the text section: ClusteredMesh::LineIntersectionQueryThis (0x82BB2388) reads the two VecFloats of slots 0x82CD3C58 and 0x82CD3C5C, and the three entries follow each other in both objects."
+    },
+    "0x82C73D00": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/VolumeQuery.cpp",
+      "crt_slot": "0x82CD3C60",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C60 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of VolumeQuery.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the order of the collision library's objects in the text section: this one follows ClusteredMesh's three entries, as VolumeLineQuery (0x82BB3230 to 0x82BB3888) follows ClusteredMesh."
+    },
+    "0x82C73DF0": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/FeaturePrism.cpp",
+      "crt_slot": "0x82CD3C7C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C7C registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of FeaturePrism.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. It writes 0x8327EFC0, which FindFaceFacePrism4x3 (0x82BB8CA0) and FindFaceFacePrism4x4 (0x82BB9400) read."
+    },
+    "0x82C71B48": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Jobs/ParticleRender/ParticleRenderJob.cpp",
+      "crt_slot": "0x82CD3B74",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3B74 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of ParticleRenderJob.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the text order of the job objects: this one lies between ParticleRender's (0x82CD3B70, entry 0x8291DD58) and ContactGenerator's (0x82CD3B7C); ParticleRenderJob stands at 0x8291DE88."
+    },
+    "0x82C73E50": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/Aggregate.cpp",
+      "crt_slot": "0x82CD3C88",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C88 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of Aggregate.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the order of the collision library's objects in the text section: Aggregate::Fixup (0x82BBBBD8) lies between AggregateVolume (slot 0x82CD3C84) and KDTree."
+    },
+    "0x82C73E70": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/KDTree.cpp",
+      "crt_slot": "0x82CD3C8C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C8C registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of KDTree.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. Slot order follows the order of the collision library's objects in the text section: KDTree::Fixup (0x82BBBBE0) lies between Aggregate and VolumeBBoxQuery (slot 0x82CD3C90)."
+    },
+    "0x82C74668": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Jobs/DebrisUpdate/DebrisUpdate.cpp",
+      "crt_slot": "0x82CD3D00",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D00 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of DebrisUpdate.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. The two entries of the object of the debris job's entry (0x82C08168), the first of the two debris objects; the second repeats them (0x82CD3D08)."
+    },
+    "0x82C74688": {
+      "symbol": "CgsSceneManager::`dynamic initializer for 'K_DEFAULT_PADDING''",
+      "size": 56,
+      "tu": "src/GameSource/Jobs/DebrisUpdate/DebrisUpdate.cpp",
+      "crt_slot": "0x82CD3D04",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D04 registers this 56-byte initializer. DecFIGS SceneManagerConstants.h:73 declares K_DEFAULT_PADDING. The object of DebrisUpdate.cpp at b5-x360 685003f2bb39 registers ??__EK_DEFAULT_PADDING@CgsSceneManager@@YAXXZ at .CRT$XCU+0x4; its 56 bytes and every literal it loads equal ARTIST's (0). The two entries of the object of the debris job's entry (0x82C08168), the first of the two debris objects; the second repeats them (0x82CD3D08)."
+    },
+    "0x82C746C0": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D08",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D08 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C746E0": {
+      "symbol": "CgsSceneManager::`dynamic initializer for 'K_DEFAULT_PADDING''",
+      "size": 56,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D0C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D0C registers this 56-byte initializer. DecFIGS SceneManagerConstants.h:73 declares K_DEFAULT_PADDING. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EK_DEFAULT_PADDING@CgsSceneManager@@YAXXZ at .CRT$XCU+0x4; its 56 bytes and every literal it loads equal ARTIST's (0). The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C74718": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'kvGravity''",
+      "size": 64,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D10",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D10 registers this 64-byte initializer. DecFIGS BrnDebrisRenderer.cpp:47 declares kvGravity. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EkvGravity@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x8; its 64 bytes and every literal it loads equal ARTIST's (0, -9.8). It writes 0x832BAD30, read by None (0x82C08410). The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C74758": {
+      "symbol": "BrnParticle::Native::`anonymous namespace'::`dynamic initializer for 'KV_DEBRIS_BOUNCINESS''",
+      "size": 64,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D14",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D14 registers this 64-byte initializer. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EKV_DEBRIS_BOUNCINESS@?A0x91047c0a@Native@BrnParticle@@YAXXZ at .CRT$XCU+0xC; its 64 bytes and every literal it loads equal ARTIST's (0.7, 0.6). DecFIGS does not list the constant; the name is ours, after its use. The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C74798": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_LIFETIME_60HZ_SCALE''",
+      "size": 48,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D18",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D18 registers this 48-byte initializer. DecFIGS BrnDebrisRenderer.cpp:59 declares K_VECTOR4_LIFETIME_60HZ_SCALE. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EK_VECTOR4_LIFETIME_60HZ_SCALE@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x10; its 48 bytes and every literal it loads equal ARTIST's (0.2). The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C747C8": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_DEBRIS_LIFETIMES''",
+      "size": 72,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D1C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D1C registers this 72-byte initializer. DecFIGS BrnDebrisRenderer.cpp:64 declares K_VECTOR4_DEBRIS_LIFETIMES. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EK_VECTOR4_DEBRIS_LIFETIMES@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x14; its 72 bytes and every literal it loads equal ARTIST's (7, 9, 8, 10). The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
+    "0x82C74810": {
+      "symbol": "BrnParticle::Native::`dynamic initializer for 'K_VECTOR4_INITIALINDICES''",
+      "size": 72,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
+      "crt_slot": "0x82CD3D20",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3D20 registers this 72-byte initializer. DecFIGS BrnDebrisRenderer.cpp:69 declares K_VECTOR4_INITIALINDICES. The object of BrnDebrisArrayLite.cpp at b5-x360 685003f2bb39 registers ??__EK_VECTOR4_INITIALINDICES@Native@BrnParticle@@YAXXZ at .CRT$XCU+0x18; its 72 bytes and every literal it loads equal ARTIST's (0.5, 1.5, 2.5, 3.5). The seven entries 0x82CD3D08..0x82CD3D20 are the object of DebrisUpdateJob::Execute (0x82C08298): the same two header constants as the entry's object, then the five debris constants in the order of DWARF BrnDebrisRenderer.cpp:47..:69."
+    },
     "0x82C61860": {
       "symbol": "BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''",
       "size": 72,
@@ -78155,7 +79738,8 @@
       "size": 64,
       "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
       "crt_slot": "0x82CD0318",
-      "evidence": "BrnDebrisRenderer.cpp:57 defines KV_DEBRIS_BOUNCINESS as Vector3(0.7f, 0.6f, 0.7f). ARTIST's operands at 0x82C4ABBC and 0x82C4ABCC read the exact single-precision words 3F333333 at 0x82004C68 and 3F19999A at 0x82004D00. The same bytes occur at native 0x8204FA40 and 0x820610BC. ARTIST forms the destination 0x82FAB900 at 0x82C4ABE0, and the linked destination 0x8306BB90 is selected by the KV_DEBRIS_BOUNCINESS COFF operand at 0x82B5FE28. Separately, the array initializer at 0x82C4ACB0 forms that same address at 0x82C4ACD4, uses the vector for the first debris preset and scales it for the other presets, writing verified _gaDebrisArrayParams at 0x82CDB250. The linked array initializer independently loads the same named vector at 0x82B5FEC4. The identical-shaped 0x82C74758 writes a distinct vector at 0x832BAD10. ARTIST CRT slot 0x82CD0318 and linked slot 0x82BD1270 register the two bodies. The native initializer is backed by a .CRT$XCU relocation. The complete 64-byte COFF body for ??__EKV_DEBRIS_BOUNCINESS@?A0xfc26b036@Native@BrnParticle@@YAXXZ compares exact and agrees with the pinned 2d2415ad8a66 PE and map at 0x82B5FDF8 in brneffectsunity-0027f642.obj."
+      "evidence": "BrnDebrisRenderer.cpp:57 defines KV_DEBRIS_BOUNCINESS as Vector3(0.7f, 0.6f, 0.7f). ARTIST's operands at 0x82C4ABBC and 0x82C4ABCC read the exact single-precision words 3F333333 at 0x82004C68 and 3F19999A at 0x82004D00. The same bytes occur at native 0x8204FA40 and 0x820610BC. ARTIST forms the destination 0x82FAB900 at 0x82C4ABE0, and the linked destination 0x8306BB90 is selected by the KV_DEBRIS_BOUNCINESS COFF operand at 0x82B5FE28. Separately, the array initializer at 0x82C4ACB0 forms that same address at 0x82C4ACD4, uses the vector for the first debris preset and scales it for the other presets, writing verified _gaDebrisArrayParams at 0x82CDB250. The linked array initializer independently loads the same named vector at 0x82B5FEC4. The identical-shaped 0x82C74758 writes a distinct vector at 0x832BAD10. ARTIST CRT slot 0x82CD0318 and linked slot 0x82BD1270 register the two bodies. The native initializer is backed by a .CRT$XCU relocation. The complete 64-byte COFF body for ??__EKV_DEBRIS_BOUNCINESS@?A0xfc26b036@Native@BrnParticle@@YAXXZ compares exact and agrees with the pinned 2d2415ad8a66 PE and map at 0x82B5FDF8 in brneffectsunity-0027f642.obj.",
+      "object_local": true
     },
     "0x82C5E988": {
       "symbol": "BrnPhysics::Props::`anonymous namespace'::`dynamic initializer for 'KVF_MOMENTUM_RESOLUTION_FACTOR''",
