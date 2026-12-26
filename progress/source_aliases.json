@@ -821,7 +821,7 @@
     },
     "0x827E2F38": {
       "exported_name": "BrnWorld::PVSDebugComponent::IsSimple",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 8 bytes at 0x827E2F38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x827E2F38 in ARTIST.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 8 bytes at 0x827E2F38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x827E2F38 in ARTIST. OnEndOfUpdateFrame 0x823DC41C calls it where the PS3 build calls CgsSystem::HardwareInit::IsHardwareWantingToShutdown (0x2E6790, line 1498); `li r3,0; blr`, folded",
       "aliases": {
         "GetDWORDKey": "xmedia.lib:obj\\xbox\\voenc.obj",
         "XAudPixAudioBeginFrame": "xaudio.lib:obj\\xbox\\xaudpix.obj",
@@ -837,7 +837,8 @@
         "CgsResource::DebugDatabaseInterface::FindResourceAtAddress": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
         "CgsResource::DebugDatabaseInterface::FindResourceByName": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
         "CgsResource::DebugDatabaseInterface::FindResourceById": "src/GameShared/GameClasses/System/Resource/CgsDebugDatabaseInterface.cpp",
-        "BrnWorld::WorldEntityModule::QueryWorldGraphicsUnload": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModule.cpp"
+        "BrnWorld::WorldEntityModule::QueryWorldGraphicsUnload": "src/GameSource/World/EntityModules/WorldEntityModule/BrnWorldEntityModule.cpp",
+        "CgsSystem::HardwareInit::IsHardwareWantingToShutdown": ""
       },
       "call_evidence": {
         "CgsNetwork::Message::PackOrUnpack": "The fold body is `li r3,0; blr`; both natives are exact at the address. Callers calling 0x827E2F38 where ours calls the base Message::PackOrUnpack: AggressiveDrivingMessage 0x8257A8C0, CameraStatusMessage 0x8257AD58, CrashingTrafficMessage 0x8257A650, FburnSuccessUpdateMessage 0x8257C898, StatsUpdateMessage 0x8257D000, TrafficHashMessage 0x8257A410, UpdateMessage 0x82579DA0 (all ::PackOrUnpack). BrnServerInterfaceBase::Release 0x82589958 calls it twice where ours calls ServerInterfaceDirtySockX360::Release.",
@@ -31992,6 +31993,62 @@
     }
   },
   "identified_functions": {
+    "0x82ACFE80": {
+      "exported_name": "sub_82ACFE80",
+      "symbol": "`anonymous namespace'::CompressExplicitAlphaBlock",
+      "size": 508,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: called by fdxt; each pixel alpha byte times 15 plus 128 over 255, four per little-endian half-word, one half-word per row."
+    },
+    "0x82AD0080": {
+      "exported_name": null,
+      "symbol": "`anonymous namespace'::CompressInterpolatedAlphaBlock",
+      "size": 1312,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: called by fdxt; the block maximum and minimum, then 3-bit codes from the table 0x82F72350 (1, 7, 6, 5, 4, 3, 2, 0)."
+    },
+    "0x82AD09A0": {
+      "exported_name": "sub_82AD09A0",
+      "symbol": "`anonymous namespace'::EvaluateEndpoints",
+      "size": 640,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: searches and extends the cache of 256 (colour0 << 16 | colour1) keys, returns 0x7FFFFFFF for a cached pair, then sums the block error."
+    },
+    "0x82AD0C20": {
+      "exported_name": "sub_82AD0C20",
+      "symbol": "`anonymous namespace'::EncodeColourBlock",
+      "size": 660,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: expands both 5:6:5 end points to a palette and writes the block."
+    },
+    "0x82AD0EB8": {
+      "exported_name": "sub_82AD0EB8",
+      "symbol": "`anonymous namespace'::EvaluateRedEndpoints",
+      "size": 532,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: the same palette expansion from two arguments, scored against one channel."
+    },
+    "0x82AD10D0": {
+      "exported_name": "sub_82AD10D0",
+      "symbol": "`anonymous namespace'::EvaluateRedBlueEndpoints",
+      "size": 616,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: the same palette expansion, scored against two channels."
+    },
+    "0x82AD1338": {
+      "exported_name": "sub_82AD1338",
+      "symbol": "`anonymous namespace'::FindColourEndpoints",
+      "size": 2624,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "The compressor file has no symbols in any build and ARTIST exports only its four external helpers, so the name is ours: the one large function left of the file, which calls the scorers above."
+    },
+    "0x82B56228": {
+      "exported_name": "sub_82B56228",
+      "symbol": "RealmcCore::RealmcString::AllocateSelf",
+      "size": 116,
+      "tu": "src/SDKs/Realmc/RealmcContainers.cpp",
+      "evidence": "Called by RealmcString::Assign (0x82B562C0) with the length plus one: a buffer of n characters from RealmcCore::allocator::allocate, or the shared empty string 0x8324FFF4. It is eastl::basic_string::AllocateSelf of basic_string<char, RealmcCore::allocator>."
+    },
     "0x82B89F30": {
       "exported_name": "sub_82B89F30",
       "symbol": "rw::audio::core::HELPER_Imdct36X1",
@@ -77482,12 +77539,12 @@
       "symbol": "CommonSense::SingleList::SingleList<AptSharedPtr<AptLinkerThingy>,AptSingleListPolicy>::Erase",
       "name": "ListErase",
       "tu": "src/SDKs/EATech/include/Apt/AptLinker.cpp",
-      "size": 84,
+      "size": 88,
       "caller": "0x82AFAE18",
       "call_site": "0x82AFAE58",
       "name_evidence": true,
       "byte_match": false,
-      "evidence": "AptLinker::CancelLoad 0x82AFAE18 calls it to take a request out of its list of AptSharedPtr<AptLinkerThingy>; PS3 names the list class and Erase."
+      "evidence": "AptLinker::CancelLoad 0x82AFAE18 calls it to take a request out of its list of AptSharedPtr<AptLinkerThingy>; PS3 names the list class and Erase. The leaf ends in a tail call followed by the compiler's blr at 0x82AF83F4 (4E800020); the next function starts at 0x82AF83F8, so it is 88 bytes."
     },
     "0x82B32D58": {
       "symbol": "_LobbyApiAsyncProcess_ses",
