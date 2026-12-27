@@ -8,7 +8,8 @@ It keeps one tool-owned detached worktree of x360, `build/x360/xex-tree/` in the
 (never edit it: each run force-checks it out), moves it to the head, brings in the vendor
 submodules and the generated includes from `b5-x360/`, and runs that tree's own
 `tools/x360/build_xex.py --compile`. That script writes `build/x360/xex/<commit-date>_<head12>/` and
-refreshes `build/x360/xex/latest/` when the image links and verifies. A head that already has a
+refreshes `build/x360/xex/latest/` when the image links and verifies. Keep MAP_ARTIST.BIN beside the
+XEX in its own game directory for assertion call stacks. A head that already has a
 build folder is skipped (`--force` deletes the folder and builds again). Exit codes: 0 linked and
 verified (or already built), 1 the link or the check failed (read diagnostics.json), 2 another
 build still held the lock after 45 minutes (it waits for a live holder and clears a dead one's lock).
@@ -18,6 +19,7 @@ build still held the lock after 45 minutes (it waits for a live holder and clear
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -188,28 +190,36 @@ def latest_stem(head: str, pct: float | None = None) -> str:
 
 
 def promote_latest(folder: Path, latest: Path, head: str, pct: float | None = None) -> str | None:
-    """Refresh latest/ with matching-stem <stem>.xex, .map, and big-endian .cgsmap."""
+    """Keep the named sidecars and supply the fixed filename the game's assert reader opens."""
     xex_src = folder / "default.xex"
     if not xex_src.is_file():
         return None
+    # Check the pair and build the binary map before replacing the previous package.
+    map_path = folder / "native-game.map"
+    check = json.loads((folder / "mapped-image-verification.json").read_bytes())
+    if (check["status"] != "pass" or hashlib.sha256(xex_src.read_bytes()).hexdigest() != check["xex_sha256"]
+            or hashlib.sha256(map_path.read_bytes()).hexdigest() != check["map_sha256"]):
+        raise ValueError(f"{folder}: XEX and map do not match the verified build")
+    sys.path.insert(0, str(REPO / "tools" / "build"))
+    import make_cgsmap
+
+    preferred_base, raw = make_cgsmap.parse_map_with_base(str(map_path))
+    if not preferred_base or not raw:
+        raise ValueError(f"{map_path}: missing image base or function symbols")
+    records = make_cgsmap.build_records(raw)
     stem = latest_stem(head, pct=pct)
+    cgsmap_path = folder / f"{stem}.cgsmap"
+    make_cgsmap.write_cgsmap(str(cgsmap_path), records, big_endian=True, base_address=preferred_base)
+
     latest.mkdir(parents=True, exist_ok=True)
     for pattern in ("*.xex", "*.map", "*.cgsmap", "MAP_ARTIST.BIN"):
         for old in latest.glob(pattern):
             old.unlink(missing_ok=True)
+    shutil.copyfile(map_path, latest / f"{stem}.map")
+    shutil.copyfile(cgsmap_path, latest / f"{stem}.cgsmap")
+    # BrnGameModule::Construct registers d:\MAP_ARTIST.BIN regardless of the XEX name.
+    shutil.copyfile(cgsmap_path, latest / "MAP_ARTIST.BIN")
     shutil.copyfile(xex_src, latest / f"{stem}.xex")
-
-    map_path = folder / "native-game.map"
-    if map_path.is_file():
-        sys.path.insert(0, str(REPO / "tools" / "build"))
-        import make_cgsmap
-
-        preferred_base, raw = make_cgsmap.parse_map_with_base(str(map_path))
-        records = make_cgsmap.build_records(raw)
-        cgsmap_path = folder / f"{stem}.cgsmap"
-        make_cgsmap.write_cgsmap(str(cgsmap_path), records, big_endian=True, base_address=preferred_base)
-        shutil.copyfile(map_path, latest / f"{stem}.map")
-        shutil.copyfile(cgsmap_path, latest / f"{stem}.cgsmap")
 
     for name in ("result.json", "mapped-image-verification.json"):
         src = folder / name

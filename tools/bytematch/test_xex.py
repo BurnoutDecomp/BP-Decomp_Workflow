@@ -1,10 +1,14 @@
 """Tests for `work match xex` and the XEX build after `work match record --push`."""
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import struct
 import sys
 from pathlib import Path
+
+import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "work"))
@@ -117,7 +121,7 @@ def test_work_match_xex_routes_to_the_builder(monkeypatch):
     assert calls == {"bytematch": [], "xex": [["--head", "abc", "--force"]], "published": []}
 
 
-def test_promote_latest_uses_matching_stem_and_cleans_old_files(tmp_path):
+def _mapped_build(tmp_path):
     folder = _build(tmp_path, f"2026-12-06_{HEAD[:12]}", linked=True)
     (folder / "native-game.map").write_text(
         " Preferred load address is 82000000\n"
@@ -125,17 +129,43 @@ def test_promote_latest_uses_matching_stem_and_cleans_old_files(tmp_path):
         " 0003:00000000       ?Foo@@YAXXZ                821b0000 f   foo.obj\n",
         encoding="utf-8",
     )
+    (folder / "mapped-image-verification.json").write_text(json.dumps({
+        "status": "pass",
+        "xex_sha256": hashlib.sha256((folder / "default.xex").read_bytes()).hexdigest(),
+        "map_sha256": hashlib.sha256((folder / "native-game.map").read_bytes()).hexdigest(),
+    }), encoding="utf-8")
+    return folder
+
+
+@pytest.mark.parametrize("filename", ["native-game.map", "default.xex"])
+def test_promote_latest_rejects_mismatched_map_pair_before_cleanup(tmp_path, filename):
+    folder = _mapped_build(tmp_path)
+    latest = tmp_path / "latest"
+    latest.mkdir()
+    (latest / "MAP_ARTIST.BIN").write_bytes(b"previous")
+    (folder / filename).write_bytes(b"another build")
+    with pytest.raises(ValueError, match="verified"):
+        xex.promote_latest(folder, latest, HEAD, pct=45.27)
+    assert (latest / "MAP_ARTIST.BIN").read_bytes() == b"previous"
+
+
+def test_promote_latest_uses_matching_stem_and_cleans_old_files(tmp_path):
+    folder = _mapped_build(tmp_path)
     latest = tmp_path / "latest"
     latest.mkdir()
     (latest / "default.xex").write_bytes(b"OLD")
     (latest / "native-game.map").write_text("OLD", encoding="utf-8")
     (latest / "default.cgsmap").write_bytes(b"OLD")
+    (latest / "MAP_ARTIST.BIN").write_bytes(b"OLD")
 
     stem = xex.promote_latest(folder, latest, HEAD, pct=45.27)
     assert stem == f"Burnout_X360_45.27pct_{HEAD[:8]}"
     assert (latest / f"{stem}.xex").read_bytes() == b"XEX2"
     assert (latest / f"{stem}.map").is_file()
-    assert (latest / f"{stem}.cgsmap").is_file()
+    runtime_map = (latest / "MAP_ARTIST.BIN").read_bytes()
+    assert runtime_map == (latest / f"{stem}.cgsmap").read_bytes()
+    assert struct.unpack_from(">4I", runtime_map) == (1, 16, 0x82000000, 1)
+    assert struct.unpack_from(">I", runtime_map, 16 + 120) == (0x821B0000,)
     assert not (latest / "default.xex").exists()
     assert not (latest / "native-game.map").exists()
     assert not (latest / "default.cgsmap").exists()
