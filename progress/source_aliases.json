@@ -56333,6 +56333,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C58828": {
+      "symbol": "BrnNetwork::`dynamic initializer for 'K_TRAFFIC_IN_PAST_TEXT_POS''",
+      "size": 60,
+      "tu": "src/GameSource/Unity/BrnNetworkManagerUnity.cpp",
+      "crt_slot": "0x82CD12C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD12C0 registers this 60-byte initializer; DecFIGS BrnNetworkTrafficManager.cpp:57 declares K_TRAFFIC_IN_PAST_TEXT_POS. The object of BrnNetworkManagerUnity.cpp at b5-x360 ba3fbabd747c registers ??__EK_TRAFFIC_IN_PAST_TEXT_POS@BrnNetwork@@YAXXZ at .CRT$XCU+0xC0; its 60 bytes and every literal it loads equal ARTIST's (586.9, 158). It writes 0x82FB6C00, which BrnNetwork::TrafficManager::Update reads at 0x8256D790; our body of that function refers to the same global at the aligned instruction."
+    },
     "0x82B88B20": {
       "symbol": "rw::audio::core::HELPER_CMpegLayer3Base::i_stereo_k_values",
       "size": 132,
