@@ -32001,6 +32001,41 @@
     }
   },
   "identified_functions": {
+    "0x82B765E0": {
+      "exported_name": "sub_82B765E0",
+      "symbol": "Snd::dct64",
+      "size": 3064,
+      "tu": "src/SDKs/EATech/include/snd/CMpegBase.cpp",
+      "evidence": "Without a name in ARTIST. Its only caller is Snd::CMpegBase::PolySynth 0x82B771D8 (exact), which calls it where the X360 audio PDB's PolySynth calls Snd::dct64. The PDB lists Snd::dct64(float*, float*, float*) with the same 3064 bytes and a static float bufs[2][32], here at 0x83277CC0. Our body with that buffer gives all 766 words."
+    },
+    "0x82B86488": {
+      "exported_name": "sub_82B86488",
+      "symbol": "rw::audio::core::HELPER_dct64",
+      "size": 3064,
+      "tu": "vendor/renderware/src/rw/audio/core/HELPER_CMpegBase.cpp",
+      "evidence": "Without a name in ARTIST. Its only caller is rw::audio::core::HELPER_CMpegBase::PolySynth 0x82B87080 (exact), which calls it where the X360 audio PDB's PolySynth calls rw::audio::core::HELPER_dct64. The PDB lists rw::audio::core::HELPER_dct64(float*, float*, float*) with the same 3064 bytes and a static float bufs[2][32], here at 0x8327A328. Our body with that buffer gives all 766 words."
+    },
+    "0x82B8E258": {
+      "exported_name": "sub_82B8E258",
+      "symbol": "rw::audio::core::dct64",
+      "size": 3064,
+      "tu": "vendor/renderware/src/rw/audio/core/CMpegBase.cpp",
+      "evidence": "Without a name in ARTIST. Its only caller is rw::audio::core::CMpegBase::PolySynth 0x82B8EE50 (exact), which calls it where the X360 audio PDB's PolySynth calls rw::audio::core::dct64. The PDB lists rw::audio::core::dct64(float*, float*, float*) with the same 3064 bytes and a static float bufs[2][32], here at 0x8327A428. Our body with that buffer gives all 766 words."
+    },
+    "0x82B89B60": {
+      "exported_name": "sub_82B89B60",
+      "symbol": "rw::audio::core::HELPER_Imdct12X1",
+      "size": 972,
+      "tu": "vendor/renderware/src/rw/audio/core/HELPER_CMpegLayer3Base.cpp",
+      "evidence": "Without a name in ARTIST. The X360 audio PDB lists HELPER_Imdct12X1(float (*)[4], float (*)[4]) with the same 972 bytes in the HELPER part, beside HELPER_CMpegLayer3Base::Hybrid (0x82B8A6A0), which calls it four times per band for short blocks as CMpegLayer3Base::Hybrid calls Imdct12X1 (0x82B8D470, the same words). Ours has the size and 81.5."
+    },
+    "0x82BB64C0": {
+      "exported_name": "sub_82BB64C0",
+      "symbol": "rw::collision::FindBestSepDirWithCylinder_FindCandidates",
+      "size": 4332,
+      "tu": "src/vendor/renderware/collision/SeparatingDirectionCylinder.cpp",
+      "evidence": "Without a name in ARTIST. Its only caller is FindBestSepDirWithCylinder (0x82BB76E8, exact), which passes it the sixteen candidate directions and gives its count to ChooseBestCandidate (0x82BB75B0). The PS3 build has the same calls (RimToEdge, AddLineToEdgeCandidate, AddRimToRimCandidates) inside FindBestSepDirWithCylinder at 0xDEA5EC; the suffix follows FindBestSepDir_FindCandidates, the sister function. Ours has the size and 81.5."
+    },
     "0x828CABC8": {
       "exported_name": null,
       "symbol": "CgsSceneManager::LooseOctree::FrustumTestVp4",
