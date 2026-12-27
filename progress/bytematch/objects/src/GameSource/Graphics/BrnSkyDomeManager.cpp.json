@@ -1,13 +1,13 @@
 {
- "blob": "e6e25f9a8773ef18cb2f80a916414c60ea826cbd",
- "commit": "36770d1da1052b6fae8fb268f78aa2c7e5a55266",
+ "blob": "cb95c1a2635008e5c52b303f5e2f5fed394192b8",
+ "commit": "7a66fe2803da6775b8c32462f602149bc13b3790",
  "compiled": true,
- "measured": "2026-12-27T15:45:46Z",
+ "measured": "2026-12-27T18:29:48Z",
  "schema": 1,
  "source": "src/GameSource/Graphics/BrnSkyDomeManager.cpp",
  "tool": 1,
  "toolchain": "cl 14.00.6502 flags a0a99e090ba0",
- "unpaired": 83,
+ "unpaired": 112,
  "functions": [
   {"artist": "821F0000", "artist_size": 72, "name": "`vector constructor iterator'", "score": 100.0, "size": 72, "status": "exact", "symbol": "??_H@YAXPAXIHP6APAX0@Z@Z"},
   {"artist": "821F05B0", "artist_size": 24, "name": "rw::RGBA::RGBA", "score": 100.0, "size": 24, "status": "exact", "symbol": "??0RGBA@rw@@QAA@EEEE@Z"},
@@ -27,7 +27,7 @@
   {"artist": "82276A68", "artist_size": 104, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVBlendState@renderengine@@@Z"},
   {"artist": "82276AD0", "artist_size": 104, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVDepthStencilState@renderengine@@@Z"},
   {"artist": "82276B38", "artist_size": 104, "data_unchecked": 2, "name": "shadow::Device::SetState", "score": 100.0, "size": 104, "status": "exact", "symbol": "?SetState@Device@shadow@@SAXPBVRasterizerState@renderengine@@@Z"},
-  {"artist": "823C24F0", "artist_size": 364, "first_diff": 0, "name": "rw::math::fpu::Mult<float>", "score": 3.0, "size": 168, "status": "nonmatching", "symbol": "??$Mult@M@fpu@math@rw@@YAPAMPAMPBM1@Z"},
+  {"artist": "8227D0A0", "artist_size": 184, "first_diff": 16, "name": "renderengine::VertexBuffer::Lock", "score": 78.3, "size": 184, "status": "nonmatching", "symbol": "?Lock@VertexBuffer@renderengine@@QAA_NIAAUBatchIterator@12@II@Z"},
   {"artist": "823F4980", "artist_size": 144, "name": "BrnShaderConstantsFrame::GetViewProjectionMatrix", "score": 100.0, "size": 144, "status": "exact", "symbol": "?GetViewProjectionMatrix@BrnShaderConstantsFrame@@QBA?AUMatrix44@vpu@math@rw@@XZ"},
   {"artist": "823F4A10", "artist_size": 176, "name": "BrnShaderConstantsFrame::GetEnvMapViewProjectionMatrix", "score": 100.0, "size": 176, "status": "exact", "symbol": "?GetEnvMapViewProjectionMatrix@BrnShaderConstantsFrame@@QBA?AUMatrix44@vpu@math@rw@@W4EEnvironmentMapFace@BrnGraphics@@@Z"},
   {"artist": "823F4AC0", "artist_size": 112, "name": "BrnShaderConstantsFrame::GetViewPosition", "score": 100.0, "size": 112, "status": "exact", "symbol": "?GetViewPosition@BrnShaderConstantsFrame@@QBA?AVVector3@vpu@math@rw@@XZ"},
@@ -49,11 +49,12 @@
   {"artist": "823FA968", "artist_size": 148, "name": "CgsGraphics::Im3dBase<BrnGraphics::Im3dSkyDomeVertex>::SetTransform", "score": 100.0, "size": 148, "status": "exact", "symbol": "?SetTransform@?$Im3dBase@UIm3dSkyDomeVertex@BrnGraphics@@@CgsGraphics@@QAAXABUMatrix44@vpu@math@rw@@@Z"},
   {"artist": "823FD468", "artist_size": 260, "name": "BrnSkyDomeManager::RaySphereDistance", "score": 100.0, "size": 260, "status": "exact", "symbol": "?RaySphereDistance@BrnSkyDomeManager@@ABAMABV?$Vector3Template@M@fpu@math@rw@@0M@Z"},
   {"artist": "823FF1D0", "artist_size": 240, "name": "CgsGraphics::Im3dBase<BrnGraphics::Im3dSkyDomeVertex>::SetTransform", "score": 100.0, "size": 240, "status": "exact", "symbol": "?SetTransform@?$Im3dBase@UIm3dSkyDomeVertex@BrnGraphics@@@CgsGraphics@@QAAXABUMatrix44@vpu@math@rw@@0@Z"},
-  {"artist": "823FF3F8", "artist_size": 136, "first_diff": 52, "name": "rw::math::fpu::Matrix33FromYRotationAngle<float>", "score": 70.6, "size": 136, "status": "nonmatching", "symbol": "??$Matrix33FromYRotationAngle@M@fpu@math@rw@@YAPAMPAMM@Z"},
+  {"artist": "823FF3F8", "artist_size": 136, "name": "rw::math::fpu::Matrix33FromYRotationAngle<float>", "score": 100.0, "size": 136, "status": "exact", "symbol": "??$Matrix33FromYRotationAngle@M@fpu@math@rw@@YA?AV?$Matrix33Template@M@012@M@Z"},
   {"artist": "82400238", "artist_size": 836, "data_unchecked": 11, "name": "BrnSkyDomeManager::Render", "score": 100.0, "size": 836, "status": "exact", "symbol": "?Render@BrnSkyDomeManager@@QAAXPAVIm3dSkyDome@BrnGraphics@@PBVTexture@renderengine@@1PBUBrnShaderConstantsFrame@@@Z"},
   {"artist": "82400580", "artist_size": 832, "data_unchecked": 11, "name": "BrnSkyDomeManager::RenderToEnvironmentMap", "score": 100.0, "size": 832, "status": "exact", "symbol": "?RenderToEnvironmentMap@BrnSkyDomeManager@@QAAXW4EEnvironmentMapFace@BrnGraphics@@PAVIm3dSkyDome@3@PBVTexture@renderengine@@2PBUBrnShaderConstantsFrame@@@Z"},
-  {"artist": "824076D8", "artist_size": 2284, "first_diff": 8, "name": "BrnSkyDomeManager::CreateGeometry", "score": 31.3, "size": 2016, "status": "nonmatching", "symbol": "?CreateGeometry@BrnSkyDomeManager@@AAAXPAVIm3dSkyDome@BrnGraphics@@PAUIResourceAllocator@rw@@PAPAVVertexBuffer@renderengine@@PAPAVIndexBuffer@7@PAUDrawIndexedParameters@7@HH@Z"},
+  {"artist": "824076D8", "artist_size": 2284, "name": "BrnSkyDomeManager::CreateGeometry", "score": 100.0, "size": 2284, "status": "exact", "symbol": "?CreateGeometry@BrnSkyDomeManager@@AAAXPAVIm3dSkyDome@BrnGraphics@@PAUIResourceAllocator@rw@@PAPAVVertexBuffer@renderengine@@PAPAVIndexBuffer@7@PAUDrawIndexedParameters@7@HH@Z"},
   {"artist": "82408DF0", "artist_size": 148, "name": "BrnSkyDomeManager::Prepare", "score": 100.0, "size": 148, "status": "exact", "symbol": "?Prepare@BrnSkyDomeManager@@QAA_NPAVIm3dSkyDome@BrnGraphics@@PAUIResourceAllocator@rw@@@Z"},
+  {"artist": "82459E90", "artist_size": 496, "first_diff": 16, "name": "rw::math::fpu::Mult<float>", "score": 8.6, "size": 252, "status": "nonmatching", "symbol": "??$Mult@M@fpu@math@rw@@YA?AV?$Matrix33Template@M@012@ABV3012@0@Z"},
   {"artist": "82C130D0", "artist_size": 8, "name": "fabs", "score": 100.0, "size": 8, "status": "exact", "symbol": "?fabs@@YAMM@Z"}
  ]
 }
