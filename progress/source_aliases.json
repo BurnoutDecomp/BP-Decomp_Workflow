@@ -3246,7 +3246,8 @@
       "symbol": "AptCIH::SetIsInserted",
       "x360_address": "0x82AECE40",
       "byte_match": true,
-      "evidence": "size 20, not 16: the closing blr 0x82AECE50 belongs to it (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
+      "evidence": "size 20, not 16: the closing blr 0x82AECE50 belongs to it (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact).",
+      "size": 20
     },
     "BrnDirector::DirectorIO::InputBuffer::GetControll": {
       "symbol": "BrnDirector::DirectorIO::InputBuffer::GetControllerInfo",
@@ -5923,10 +5924,10 @@
       "evidence": "ARTIST Module::Prepare at 0x826E92F0 calls GenericRwacFactory::Create and passes its result as the source handle to this copy assignment at 0x826E92FC. Module::Release null-assigns the same this+0x225C RWAC factory handle at 0x826C10CC. It conditionally acquires the source object before releasing the old one via Object::Release 0x82680938 at 0x826A78A8, the sole body relocation. The linked native provider is src/GameSource/Unity/BrnSoundUnity.cpp, ??4?$Handle@VGenericRwacFactory@Playback@CgsSound@@@Playback@CgsSound@@QAAAAU012@ABU012@@Z at 0x8275DE80 in BrnSoundUnity-0d5db300.obj."
     },
     "CgsSound::Playback::Handle": {
-      "symbol": "CgsSound::Playback::Handle<CgsSound::Playback::Factory>::operator=",
+      "symbol": "CgsSound::Playback::Handle<CgsSound::Playback::SplicerFactory>::operator=",
       "file": "GameShared/GameClasses/Sound/Playback/CgsHandle.h",
       "x360_address": "0x826A7A80",
-      "evidence": "CgsSound::Playback::Module::Module::Release at 0x826C10EC calls it where our source calls it (112 instructions around the call agree)",
+      "evidence": "the callers are Module::Prepare (0x826E9418, the member at +0x2264) and Module::Release (0x826C0FB8); DWARF CgsSoundPlaybackModule.h:374 types that member Handle<SplicerFactory>, and its call list has Handle<SplicerFactory>::operator=",
       "byte_match": true
     },
     "CgsSound::Playback::Handle<cl": {
@@ -31993,6 +31994,110 @@
     }
   },
   "identified_functions": {
+    "0x82689EF8": {
+      "exported_name": null,
+      "symbol": "CgsSound::Playback::AemsFactory::AddPatchMonitor",
+      "size": 288,
+      "tu": "src/GameShared/GameClasses/Sound/Playback/AEMS/CgsAemsFactory.cpp",
+      "evidence": "DWARF CgsAemsFactory.cpp:358 AddPatchMonitor(ClassData *); its three asserts (lpClassData :360, lpModule :365, muPatchMonitorCount < KU_MAX_PATCH_MONITORS :374) carry that file; AemsFactory::DoUpdate calls it at 0x826C2578 where the PS3 build calls ._ZN8CgsSound8Playback11AemsFactory15AddPatchMonitorEPN4Csis9ClassDataE (cpp:214)"
+    },
+    "0x82ACFD80": {
+      "exported_name": "sub_82ACFD80",
+      "symbol": "`anonymous namespace'::GetClosestColourErrorRGB",
+      "size": 252,
+      "tu": "src/GameShared/Jobs/DXTCompress/DXTCompressAlgorithmFast.cpp",
+      "evidence": "Called only at 0x82AD0BE8 by EvaluateEndpoints (0x82AD09A0), with one pixel and the four-entry palette; returns the smallest squared RGB distance. No build with symbols has the file: the name is ours, after its use."
+    },
+    "0x82C71AA0": {
+      "exported_name": "sub_82C71AA0",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3B64",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3B64 registers this 60-byte initializer. DecFIGS CgsResourcePtr.h:149 declares NULLResourcePtr. The object of BrnUpdateVehiclesJob.cpp at b5-x360 db80f7050b83 registers ??__ENULLResourcePtr@CgsResource@@YAXXZ at .CRT$XCU+0x9C; its 60 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3B60 (mkDefault_rw_math_vpu_Vector4) in both tables and 1 before slot 0x82CD3B68 (KVF_GRAVITY)."
+    },
+    "0x82C71CE8": {
+      "exported_name": "sub_82C71CE8",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/GameShared/Jobs/ContactGenerator/ContactGeneratorJob.cpp",
+      "crt_slot": "0x82CD3B9C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3B9C registers this 60-byte initializer. DecFIGS CgsResourcePtr.h:149 declares NULLResourcePtr. The object of ContactGeneratorJob.cpp at b5-x360 db80f7050b83 registers ??__ENULLResourcePtr@CgsResource@@YAXXZ at .CRT$XCU+0x18; its 60 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3B98 (mkDefault_rw_math_vpu_Vector4) in both tables and 1 before slot 0x82CD3BA0 (KVF_MIN_DIST)."
+    },
+    "0x82C704B0": {
+      "exported_name": "sub_82C704B0",
+      "symbol": "`dynamic initializer for 'cLionFog::mSingleton''",
+      "size": 12,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD30B4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD30B4 registers this 12-byte initializer. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__E?mSingleton@cLionFog@@0U1@A@@YAXXZ at .CRT$XCU+0x10; its 12 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD30B0 (gLionConvertBehWaveFlagTable) in both tables and 1 before slot 0x82CD30B8 (gLionParticleParserTokenTable). DecFIGS declares this name at LionChunkManager.h:128 and LionConvert.h:46 and LionEffectManager.h:71 and LionFog.h:46 and LionForceParser.h:38 and LionGeomEffectManager.h:51 and LionLightEffectManager.h:56 and LionParticleParser.h:63 and LionPostProEffectManager.h:54 and LionTextParser.h:63 and ParticleRenderMaterial.h:36 and ParticleScalerManager.h:43 and ParticleSystem.h:47 and ParticleTriggerManager.h:47 and ParticleWaveForm.h:174; the unit holds the one of its own source. DWARF's start-up function of the unit constructs cLionFog between LionConvert's three tables and LionParticleParser's, and LionFog.h:30 declares the destructor this initializer registers (0x82C75830, a blr)."
+    },
+    "0x82C707D8": {
+      "exported_name": "sub_82C707D8",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourcePtr''",
+      "size": 56,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD311C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD311C registers this 56-byte initializer. DecFIGS CgsResourcePtr.h:149 declares NULLResourcePtr. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__ENULLResourcePtr@CgsResource@@YAXXZ at .CRT$XCU+0x78; its 56 bytes and every literal it loads equal ARTIST's. Position: 7 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 1 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C71050": {
+      "exported_name": "sub_82C71050",
+      "symbol": "CgsResource::`dynamic initializer for 'NULLResourceHandle''",
+      "size": 48,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "crt_slot": "0x82CD3244",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3244 registers this 48-byte initializer. DecFIGS CgsResourceHandle.h:127 declares NULLResourceHandle. The object of PolygonSoupTesterJob.cpp at b5-x360 db80f7050b83 registers ??__ENULLResourceHandle@CgsResource@@YAXXZ at .CRT$XCU+0x54; its 48 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3240 (mkDefault_rw_math_fpu_Vector4U_64) and 1 before slot 0x82CD3248 (NULLResourcePtr) in both tables."
+    },
+    "0x82C71F10": {
+      "exported_name": "sub_82C71F10",
+      "symbol": "`dynamic initializer for 'sStringPoolData''",
+      "size": 6232,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BD4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BD4 registers this 6232-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EsStringPoolData@@YAXXZ at .CRT$XCU+0x10; its 6232 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 7 before slot 0x82CD3BF0 (gstrTempString). It builds the 88 string records StringPool::Initialize (0x82AE3630) hands to saConstant; the PS3 build has them as constant data and no name, ours is sStringPoolData."
+    },
+    "0x82C73768": {
+      "exported_name": "sub_82C73768",
+      "symbol": "`dynamic initializer for 'mutexParms''",
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BD8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BD8 registers this 20-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EmutexParms@@YAXXZ at .CRT$XCU+0x14; its 20 bytes and every literal it loads equal ARTIST's. Position: 2 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 6 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C737D0": {
+      "exported_name": "sub_82C737D0",
+      "symbol": "`dynamic initializer for 'gAptInitShutdownCheckMutex''",
+      "size": 64,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BE4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BE4 registers this 64-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgAptInitShutdownCheckMutex@@YAXXZ at .CRT$XCU+0x20; its 64 bytes and every literal it loads equal ARTIST's. Position: 5 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 3 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73810": {
+      "exported_name": "sub_82C73810",
+      "symbol": "`dynamic initializer for 'gAptFreeTextureMutex''",
+      "size": 64,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BE8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BE8 registers this 64-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgAptFreeTextureMutex@@YAXXZ at .CRT$XCU+0x24; its 64 bytes and every literal it loads equal ARTIST's. Position: 6 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 2 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C71ED0": {
+      "exported_name": "sub_82C71ED0",
+      "symbol": "`dynamic initializer for 'gAptNullCXForm''",
+      "size": 12,
+      "tu": "src/SDKs/EATech/AptGlobals.cpp",
+      "crt_slot": "0x82CD3BCC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BCC registers this 12-byte initializer. The object of AptGlobals.cpp at b5-x360 db80f7050b83 registers ??__EgAptNullCXForm@@YAXXZ at .CRT$XCU+0x4; its 12 bytes and every literal it loads equal ARTIST's. The name is our source's; the PS3 build calls the object gIdentityCXForm. It registers 0x82C759A0, the destructor of gAptNullCXForm."
+    },
     "0x82ACFE80": {
       "exported_name": "sub_82ACFE80",
       "symbol": "`anonymous namespace'::CompressExplicitAlphaBlock",
@@ -34450,10 +34555,10 @@
     },
     "0x8268B530": {
       "exported_name": "sub_8268B530",
-      "symbol": "rw::audio::core::`anonymous namespace'::FloorToInt",
+      "symbol": "rw::audio::core::`anonymous namespace'::IntFloor",
       "size": 84,
-      "tu": "src/GameSource/Unity/BrnSoundUnity.cpp",
-      "evidence": "rw::audio::core::`anonymous namespace'::FloorToInt in src/GameSource/Unity/BrnSoundUnity.cpp at b5-x360 2a9bd4c9a005 compares exact across 84 bytes, calls and literals included; ARTIST's rw::audio::core::GinsuPlayer::GinsuSynthData::FrequencyToSample calls it at 0x8268B858, where our source calls this function."
+      "tu": "src/GameShared/GameClasses/Sound/Playback/Plugins/Ginsu/GinsuPlayer.cpp",
+      "evidence": "the X360 audio PDB module ginsuplayerprocess.cpp names IntFloor(float x) :62 beside IntCeil :46, IntRound :37 and ginsuRandom :107; FrequencyToSample (0x8268B858), CycleToSample (0x8268B984) and SampleToCycle call this one; replaces our own name FloorToInt"
     },
     "0x82B98268": {
       "exported_name": null,
@@ -55594,16 +55699,16 @@
     "0x82C75960": {
       "exported_name": "sub_82C75960",
       "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
-      "symbol": "`anonymous namespace'::`dynamic atexit destructor for 'gAptUpdateRenderMutex''",
+      "symbol": "`dynamic atexit destructor for 'gAptInitShutdownCheckMutex''",
       "size": 12,
-      "evidence": "ARTIST callback registered at 0x82C737F8 by atexit call 0x82C737FC passes the mutex at 0x8324E7E0 to EA::Thread::Mutex::~Mutex at 0x82AD5078. AptRenderInitialize at 0x82AEDE90 independently materializes 0x8324E7E0 at 0x82AEDEAC before Mutex::Lock at 0x82AEDEB4. Native AptRenderInitialize at 0x8287BC70 binds gAptUpdateRenderMutex at 0x830CA7D0 at linked 0x8287BC8C before the Lock call at 0x8287BC94, confirming the same object as the native callback. AptInit.cpp lines 130 and 645 declare and use this specific mutex. Decorated symbol ??__FgAptUpdateRenderMutex@?A0xac9b4c75@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on bb_runtime.apt-1595d8e0.obj at 0x82B6F1A8. The cached object has a different SHA-256 from the pinned input, and both linked relocation targets were checked individually against the portable decorated map symbols and PE at 48bbde797."
+      "evidence": "The initializer at 0x82C737D0 (CRT slot 0x82CD3BE4) forms this address at 0x82C737F4 / 0x82C737F8 and hands it to atexit (0x82C09120) at 0x82C737FC, as the same initializer of the object of BB_runtime.Apt.cpp does with ??__FgAptInitShutdownCheckMutex@@YAXXZ; the 12-byte bodies are equal."
     },
     "0x82C75970": {
       "exported_name": "sub_82C75970",
-      "tu": "src/SDKs/EATech/AptGlobals.cpp",
-      "symbol": "`dynamic atexit destructor for 'gAptUnresolveMutex''",
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "symbol": "`dynamic atexit destructor for 'gAptFreeTextureMutex''",
       "size": 12,
-      "evidence": "ARTIST callback registered at 0x82C73838 by atexit call 0x82C7383C supplies the mutex at 0x8324E728 to EA::Thread::Mutex::~Mutex at 0x82AD5078. AptRenderShutdown at 0x82B0C2F0 independently materializes 0x8324E728 at 0x82B0C340 before Mutex::Lock at 0x82B0C348. Native AptRenderShutdown at 0x82891D00 binds gAptUnresolveMutex at 0x830CAC50 at linked 0x82891D8C before the Lock call at 0x82891D94, confirming the same object as the native callback. AptGlobals.cpp line 370 declares this mutex. Decorated symbol ??__FgAptUnresolveMutex@@YAXXZ. XDK comparison is exact at 12 bytes. Native map and PE agree on aptglobals-930b5377.obj at 0x82B6F290."
+      "evidence": "The initializer at 0x82C73810 (CRT slot 0x82CD3BE8) forms this address at 0x82C73834 / 0x82C73838 and hands it to atexit (0x82C09120) at 0x82C7383C, as the same initializer of the object of BB_runtime.Apt.cpp does with ??__FgAptFreeTextureMutex@@YAXXZ; the 12-byte bodies are equal."
     },
     "0x82289878": {
       "symbol": "?Alloc@IInternalAllocator@BrnParticle@@UAAPAXIABUTagValuePair@EA@@@Z",
@@ -56193,6 +56298,332 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C75830": {
+      "symbol": "`dynamic atexit destructor for 'cLionFog::mSingleton''",
+      "size": 4,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "evidence": "The initializer at 0x82C704B0 (CRT slot 0x82CD30B4) forms this address at 0x82C704B0 / 0x82C704B4 and hands it to atexit (0x82C09120) at 0x82C704B8, as the same initializer of the object of Lion_Unity.cpp does with ??__F?mSingleton@cLionFog@@0U1@A@@YAXXZ; the 4-byte bodies are equal.",
+      "caller": "0x82C704B0",
+      "refhi_site": "0x82C704B0",
+      "reflo_site": "0x82C704B4",
+      "atexit_site": "0x82C704B8",
+      "object_local": true
+    },
+    "0x82C75890": {
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 60,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "evidence": "The initializer at 0x82C707D8 (CRT slot 0x82CD311C) forms this address at 0x82C707E4 / 0x82C707E8 and hands it to atexit (0x82C09120) at 0x82C7080C, as the same initializer of the object of Lion_Unity.cpp does with ??__FNULLResourcePtr@CgsResource@@YAXXZ; the 60-byte bodies are equal.",
+      "caller": "0x82C707D8",
+      "refhi_site": "0x82C707E4",
+      "reflo_site": "0x82C707E8",
+      "atexit_site": "0x82C7080C",
+      "object_local": true
+    },
+    "0x82C71178": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3A98",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3A98 registers this 40-byte initializer. DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x0; its 40 bytes and every literal it loads equal ARTIST's (30). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C711A0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP''",
+      "size": 68,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3A9C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3A9C registers this 68-byte initializer. DecFIGS BrnWorldSharedConstants.h:84 declares KVF_BLURRED_WHEEL_VELOCITY_RECIP. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EKVF_BLURRED_WHEEL_VELOCITY_RECIP@BrnWorld@@YAXXZ at .CRT$XCU+0x4; its 68 bytes and every literal it loads equal ARTIST's (1). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C711E8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfVehicleTriangleCachePadding''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3AA0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AA0 registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:81 declares kvfVehicleTriangleCachePadding. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EkvfVehicleTriangleCachePadding@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x8; its 40 bytes and every literal it loads equal ARTIST's (1). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C71210": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_ROUGHNESS''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3AA4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AA4 registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:101 declares KVF_MAX_ROUGHNESS. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EKVF_MAX_ROUGHNESS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xC; its 40 bytes and every literal it loads equal ARTIST's (0.2). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C71238": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3AA8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AA8 registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:117 declares KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EKF_TRAFFIC_AVOIDANCE_FEELERS_RECIP@BrnTraffic@@YAXXZ at .CRT$XCU+0x10; its 40 bytes and every literal it loads equal ARTIST's (0.2). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C71260": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_JUNCTION_FUP_MAX_RADIUS_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/Traffic.cpp",
+      "crt_slot": "0x82CD3AAC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AAC registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:129 declares KF_JUNCTION_FUP_MAX_RADIUS_SQ. The object of Traffic.cpp at b5-x360 db80f7050b83 registers ??__EKF_JUNCTION_FUP_MAX_RADIUS_SQ@BrnTraffic@@YAXXZ at .CRT$XCU+0x14; its 40 bytes and every literal it loads equal ARTIST's (3600). The six slots are the whole object: the entry point's assert names Traffic.cpp (0x829173A4), a file of its own before TrafficJob.cpp, and slots 0x82CD3AB0..0x82CD3AC4 repeat the same six for that one."
+    },
+    "0x82C71288": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3AB0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AB0 registers this 40-byte initializer. DecFIGS BrnWorldSharedConstants.h:83 declares KVF_BLURRED_WHEEL_VELOCITY. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EKVF_BLURRED_WHEEL_VELOCITY@BrnWorld@@YAXXZ at .CRT$XCU+0x0; its 40 bytes and every literal it loads equal ARTIST's (30). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C712B0": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_BLURRED_WHEEL_VELOCITY_RECIP''",
+      "size": 68,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3AB4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AB4 registers this 68-byte initializer. DecFIGS BrnWorldSharedConstants.h:84 declares KVF_BLURRED_WHEEL_VELOCITY_RECIP. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EKVF_BLURRED_WHEEL_VELOCITY_RECIP@BrnWorld@@YAXXZ at .CRT$XCU+0x4; its 68 bytes and every literal it loads equal ARTIST's (1). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C712F8": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'kvfVehicleTriangleCachePadding''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3AB8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AB8 registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:81 declares kvfVehicleTriangleCachePadding. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EkvfVehicleTriangleCachePadding@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0x8; its 40 bytes and every literal it loads equal ARTIST's (1). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C71320": {
+      "symbol": "BrnPhysics::Vehicle::`dynamic initializer for 'KVF_MAX_ROUGHNESS''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3ABC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3ABC registers this 40-byte initializer. DecFIGS BrnVehicleConstants.h:101 declares KVF_MAX_ROUGHNESS. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EKVF_MAX_ROUGHNESS@Vehicle@BrnPhysics@@YAXXZ at .CRT$XCU+0xC; its 40 bytes and every literal it loads equal ARTIST's (0.2). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C71348": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3AC0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AC0 registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:117 declares KF_TRAFFIC_AVOIDANCE_FEELERS_RECIP. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EKF_TRAFFIC_AVOIDANCE_FEELERS_RECIP@BrnTraffic@@YAXXZ at .CRT$XCU+0x10; its 40 bytes and every literal it loads equal ARTIST's (0.2). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C71370": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'KF_JUNCTION_FUP_MAX_RADIUS_SQ''",
+      "size": 40,
+      "tu": "src/GameSource/Jobs/Traffic/TrafficJob.cpp",
+      "crt_slot": "0x82CD3AC4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3AC4 registers this 40-byte initializer. DecFIGS BrnTrafficConstants.h:129 declares KF_JUNCTION_FUP_MAX_RADIUS_SQ. The object of TrafficJob.cpp at b5-x360 db80f7050b83 registers ??__EKF_JUNCTION_FUP_MAX_RADIUS_SQ@BrnTraffic@@YAXXZ at .CRT$XCU+0x14; its 40 bytes and every literal it loads equal ARTIST's (3600). The six slots are the whole object: TrafficJob::Execute's asserts name TrafficJob.cpp (0x829174D4), and slot 0x82CD3AC8 starts BrnUpdateVehiclesJob.cpp's own list with the same six."
+    },
+    "0x82C71760": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'K_SIDE_STUCK_BOUNDING_BOX_ADD''",
+      "size": 72,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "crt_slot": "0x82CD3B18",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3B18 registers this 72-byte initializer. DecFIGS BrnTrafficTweakConstants.h:281 declares K_SIDE_STUCK_BOUNDING_BOX_ADD. The object of BrnUpdateVehiclesJob.cpp at b5-x360 db80f7050b83 registers ??__EK_SIDE_STUCK_BOUNDING_BOX_ADD@BrnTraffic@@YAXXZ at .CRT$XCU+0x50; its 72 bytes and every literal it loads equal ARTIST's (0.2, 0.05, 0). Position: 1 after slot 0x82CD3B14 (kfParam_MinLaneChangeDist_MinCosOncomingAngle_Z_W) in both tables and 1 before slot 0x82CD3B1C (KF_MAX_DEFORMATION_FOR_FATAL_WIDTH_PERC)."
+    },
+    "0x82C70690": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA32''",
+      "size": 48,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3104",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3104 registers this 48-byte initializer. DecFIGS CgsDefaultValues.h:38 declares mkDefault_rw_RGBA32. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EmkDefault_rw_RGBA32@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x60; its 48 bytes and every literal it loads equal ARTIST's (0). Position: 1 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 7 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C706C0": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector2''",
+      "size": 52,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3108",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3108 registers this 52-byte initializer. DecFIGS CgsDefaultValues.h:39 declares mkDefault_rw_math_vpu_Vector2. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EmkDefault_rw_math_vpu_Vector2@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x64; its 52 bytes and every literal it loads equal ARTIST's (0). Position: 2 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 6 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C706F8": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector3''",
+      "size": 56,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD310C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD310C registers this 56-byte initializer. DecFIGS CgsDefaultValues.h:40 declares mkDefault_rw_math_vpu_Vector3. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EmkDefault_rw_math_vpu_Vector3@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x68; its 56 bytes and every literal it loads equal ARTIST's (0). Position: 3 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 5 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C70730": {
+      "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_math_vpu_Vector4''",
+      "size": 48,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3110",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3110 registers this 48-byte initializer. DecFIGS CgsDefaultValues.h:41 declares mkDefault_rw_math_vpu_Vector4. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EmkDefault_rw_math_vpu_Vector4@DefaultValues@CgsGraphics@@YAXXZ at .CRT$XCU+0x6C; its 48 bytes and every literal it loads equal ARTIST's (0). Position: 4 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 4 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C70760": {
+      "symbol": "`dynamic initializer for 'kvEpsilon''",
+      "size": 48,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3114",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3114 registers this 48-byte initializer. DecFIGS ParticleBehaviour.cpp:42 declares kvEpsilon. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EkvEpsilon@@YAXXZ at .CRT$XCU+0x70; its 48 bytes and every literal it loads equal ARTIST's (1.19209e-07). Position: 5 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 3 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C70790": {
+      "symbol": "`dynamic initializer for 'kvfOneOver255''",
+      "size": 68,
+      "tu": "src/SDKs/Packages/Lion/Final/eauk_lion/Dev/LionRuntime/Lion_Unity.cpp",
+      "crt_slot": "0x82CD3118",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3118 registers this 68-byte initializer. DecFIGS ParticleEmitter.cpp:879 declares kvfOneOver255. The object of Lion_Unity.cpp at b5-x360 db80f7050b83 registers ??__EkvfOneOver255@@YAXXZ at .CRT$XCU+0x74; its 68 bytes and every literal it loads equal ARTIST's. Position: 6 after slot 0x82CD3100 (gLionMemberTypeNameTable) in both tables and 2 before slot 0x82CD3120 (KV_LION_EMITTER_RADIUS)."
+    },
+    "0x82C71E80": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'MutexIntegerPool''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BC4",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BC4 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EMutexIntegerPool@?A0x317508ff@@YAXXZ at .CRT$XCU+0x4; its 40 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3BC0 (gAptSortOnField) in both tables. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C71EA8": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'gAptValueGuard''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BC8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BC8 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgAptValueGuard@?A0x317508ff@@YAXXZ at .CRT$XCU+0x8; its 40 bytes and every literal it loads equal ARTIST's. Position: 2 after slot 0x82CD3BC0 (gAptSortOnField) in both tables. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73780": {
+      "symbol": "`dynamic initializer for 'gThreadCheckMutex''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BDC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BDC registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgThreadCheckMutex@@YAXXZ at .CRT$XCU+0x18; its 40 bytes and every literal it loads equal ARTIST's. Position: 3 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 5 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C737A8": {
+      "symbol": "`dynamic initializer for 'gGlobalExtensionObjectGuard''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BE0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BE0 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgGlobalExtensionObjectGuard@@YAXXZ at .CRT$XCU+0x1C; its 40 bytes and every literal it loads equal ARTIST's. Position: 4 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 4 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73850": {
+      "symbol": "`dynamic initializer for 'gbCommonInitialized''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BEC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BEC registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgbCommonInitialized@@YAXXZ at .CRT$XCU+0x28; its 40 bytes and every literal it loads equal ARTIST's. Position: 7 after slot 0x82CD3BD0 (StringPool::saConstant) in both tables and 1 before slot 0x82CD3BF0 (gstrTempString). The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C738D8": {
+      "symbol": "`dynamic initializer for 'gRenderItemGuardSpinLock''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3BFC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3BFC registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgRenderItemGuardSpinLock@@YAXXZ at .CRT$XCU+0x34; its 40 bytes and every literal it loads equal ARTIST's. Position: 1 after slot 0x82CD3BF8 (MutexAptLoader) in both tables. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73900": {
+      "symbol": "`dynamic initializer for 'gAptTargetGuard''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3C00",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C00 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgAptTargetGuard@@YAXXZ at .CRT$XCU+0x38; its 40 bytes and every literal it loads equal ARTIST's. Position: 2 after slot 0x82CD3BF8 (MutexAptLoader) in both tables. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73928": {
+      "symbol": "`dynamic initializer for 'gAptTargetShutdownGuard''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3C04",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C04 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgAptTargetShutdownGuard@@YAXXZ at .CRT$XCU+0x3C; its 40 bytes and every literal it loads equal ARTIST's. Position: 3 after slot 0x82CD3BF8 (MutexAptLoader) in both tables. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73988": {
+      "symbol": "`dynamic initializer for 'gDogmaLockFreeList''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3C0C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C0C registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgDogmaLockFreeList@@YAXXZ at .CRT$XCU+0x40; its 40 bytes and every literal it loads equal ARTIST's. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C739B0": {
+      "symbol": "`dynamic initializer for 'gDogmaLockPoolList''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3C10",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C10 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgDogmaLockPoolList@@YAXXZ at .CRT$XCU+0x44; its 40 bytes and every literal it loads equal ARTIST's. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C739D8": {
+      "symbol": "`dynamic initializer for 'gDogmaLockOutsideList''",
+      "size": 40,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "crt_slot": "0x82CD3C14",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C14 registers this 40-byte initializer. The object of BB_runtime.Apt.cpp at b5-x360 db80f7050b83 registers ??__EgDogmaLockOutsideList@@YAXXZ at .CRT$XCU+0x48; its 40 bytes and every literal it loads equal ARTIST's. The DWARF does not list it; the name is the PS3 symbol. The PS3 start-up function of the unit (0xF35864) writes the same objects in the same order and names them."
+    },
+    "0x82C73D20": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/VolumeVolumeQuery.cpp",
+      "crt_slot": "0x82CD3C64",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C64 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of VolumeVolumeQuery.cpp at b5-x360 db80f7050b83 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. The PS3 build's own start-up function of the file (0xDD3C98, keyed to VolumeVolumeQuery's constructor) writes the same constant between VolumeLineQuery's and the separating direction's."
+    },
+    "0x82C73D60": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/SeparatingDirectionCylinder.cpp",
+      "crt_slot": "0x82CD3C6C",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C6C registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of SeparatingDirectionCylinder.cpp at b5-x360 db80f7050b83 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. The four are the whole object; the PS3 build's start-up function of the file (0xDE88F8, keyed to RimToEdge) writes and names VEC_EPSILON, VEC_SMALL_FLOAT, VEC_MIN_FLOAT and VEC_BIG_FLOAT."
+    },
+    "0x82C73D80": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_SMALL_FLOAT''",
+      "size": 40,
+      "tu": "src/vendor/renderware/collision/SeparatingDirectionCylinder.cpp",
+      "crt_slot": "0x82CD3C70",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C70 registers this 40-byte initializer. The object of SeparatingDirectionCylinder.cpp at b5-x360 db80f7050b83 registers ??__EVEC_SMALL_FLOAT@collision@rw@@YAXXZ at .CRT$XCU+0x4; its 40 bytes and every literal it loads equal ARTIST's (2e-07). The DWARF does not list it; the name is the PS3 symbol. The four are the whole object; the PS3 build's start-up function of the file (0xDE88F8, keyed to RimToEdge) writes and names VEC_EPSILON, VEC_SMALL_FLOAT, VEC_MIN_FLOAT and VEC_BIG_FLOAT."
+    },
+    "0x82C73DA8": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_MIN_FLOAT''",
+      "size": 32,
+      "tu": "src/vendor/renderware/collision/SeparatingDirectionCylinder.cpp",
+      "crt_slot": "0x82CD3C74",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C74 registers this 32-byte initializer. The object of SeparatingDirectionCylinder.cpp at b5-x360 db80f7050b83 registers ??__EVEC_MIN_FLOAT@collision@rw@@YAXXZ at .CRT$XCU+0x8; its 32 bytes and every literal it loads equal ARTIST's. The DWARF does not list it; the name is the PS3 symbol. The four are the whole object; the PS3 build's start-up function of the file (0xDE88F8, keyed to RimToEdge) writes and names VEC_EPSILON, VEC_SMALL_FLOAT, VEC_MIN_FLOAT and VEC_BIG_FLOAT."
+    },
+    "0x82C73DC8": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_BIG_FLOAT''",
+      "size": 40,
+      "tu": "src/vendor/renderware/collision/SeparatingDirectionCylinder.cpp",
+      "crt_slot": "0x82CD3C78",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3C78 registers this 40-byte initializer. The object of SeparatingDirectionCylinder.cpp at b5-x360 db80f7050b83 registers ??__EVEC_BIG_FLOAT@collision@rw@@YAXXZ at .CRT$XCU+0xC; its 40 bytes and every literal it loads equal ARTIST's (1e+10). The DWARF does not list it; the name is the PS3 symbol. The four are the whole object; the PS3 build's start-up function of the file (0xDE88F8, keyed to RimToEdge) writes and names VEC_EPSILON, VEC_SMALL_FLOAT, VEC_MIN_FLOAT and VEC_BIG_FLOAT."
+    },
+    "0x82C71B68": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/GameSource/Effects/Particles/Native/BrnSimpleParticleArray_CB4ParticleBank_Render.cpp",
+      "crt_slot": "0x82CD3B78",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD3B78 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON. The object of BrnSimpleParticleArray_CB4ParticleBank_Render.cpp at b5-x360 db80f7050b83 registers ??__EVEC_EPSILON@collision@rw@@YAXXZ at .CRT$XCU+0x0; its 32 bytes and every literal it loads equal ARTIST's. It reads the object's own EPSILON at 0x821012E4, two words before the unit's assert text; the unit's functions (0x8291E478, 0x8291E600) lie between ParticleRenderJob's and ContactGenerator's as this slot does."
+    },
+    "0x82C4E420": {
+      "symbol": "`dynamic initializer for 'KAF_TEXT_MIN_V''",
+      "size": 116,
+      "tu": "src/GameSource/Unity/BrnGameUnity.cpp",
+      "crt_slot": "0x82CD07AC",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD07AC registers this 116-byte initializer. DecFIGS BrnLoadingScreenRenderer.cpp:107 declares KAF_TEXT_MIN_V. The object of BrnGameUnity.cpp at b5-x360 db80f7050b83 registers ??__EKAF_TEXT_MIN_V@@YAXXZ at .CRT$XCU+0x114; its 116 bytes and every literal it loads equal ARTIST's (1, 512, 28, 428, 128). Position: 1 after slot 0x82CD07A8 (KF_BOX_MAX_V) in both tables."
+    },
+    "0x82C5D290": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KVF_MIN_DIST_FROM_PLAYER''",
+      "size": 40,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1890",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD1890 registers this 40-byte initializer; DecFIGS BrnPropZoneManager.h:737 declares KVF_MIN_DIST_FROM_PLAYER. The object of BrnPhysicsUnity2.cpp at b5-x360 db80f7050b83 registers ??__EKVF_MIN_DIST_FROM_PLAYER@BrnWorld@@YAXXZ at .CRT$XCU+0x36C; its 40 bytes and every literal it loads equal ARTIST's (3). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FB8340. It lies between slot 0x82CD188C and slot 0x82CD1894, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
     "0x82C49728": {
       "symbol": "CgsGraphics::DefaultValues::`dynamic initializer for 'mkDefault_rw_RGBA32''",
       "size": 48,
