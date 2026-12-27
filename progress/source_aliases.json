@@ -31994,6 +31994,20 @@
     }
   },
   "identified_functions": {
+    "0x82B562F8": {
+      "exported_name": null,
+      "symbol": "RealmcCore::RealmcString::RealmcString",
+      "size": 136,
+      "tu": "src/SDKs/Realmc/RealmcIfaceSaveTask.cpp",
+      "evidence": "SaveTask::Execute (0x82B56AFC) and MessageLoadDone (0x82B57058) call it where our source builds the file name as a RealmcString from a C string and a named allocator; ARTIST names that class's default allocator with its own string \"EASTL basic_string\" (0x821489A0); compared equal with ??0RealmcString@RealmcCore@@QAA@PBDABVallocator@1@@Z."
+    },
+    "0x82B57820": {
+      "exported_name": null,
+      "symbol": "RealmcCore::String16::String16",
+      "size": 92,
+      "tu": "src/SDKs/Realmc/RealmcXenonRunnableTask.cpp",
+      "evidence": "GetCardName (0x82B57D18) calls it where our source builds its empty wide string (String16) from an allocator; compared equal with ??0String16@RealmcCore@@QAA@ABVallocator@1@@Z."
+    },
     "0x82689EF8": {
       "exported_name": null,
       "symbol": "CgsSound::Playback::AemsFactory::AddPatchMonitor",
@@ -56298,6 +56312,22 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C4B758": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'K_SIDE_STUCK_BOUNDING_BOX_ADD''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD03F8",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD03F8 registers this 72-byte initializer; DecFIGS BrnTrafficTweakConstants.h:281 declares K_SIDE_STUCK_BOUNDING_BOX_ADD. The object of BrnEntityModuleUnity.cpp at b5-x360 e77364f8f086 registers ??__EK_SIDE_STUCK_BOUNDING_BOX_ADD@BrnTraffic@@YAXXZ at .CRT$XCU+0xA8; its 72 bytes and every literal it loads equal ARTIST's (0.2, 0.05, 0). Proof by position: no ARTIST function or initializer was found reading its destination 0x82FAD6C0. It lies between slot 0x82CD03F4 and slot 0x82CD03FC, proven initializers, and ours lies between the same two; both sides hold 1 entries there and this is number 1 on both."
+    },
+    "0x82C4BF38": {
+      "symbol": "BrnWorld::`dynamic initializer for 'KA_CAR_SELECT_NORMAL_ADD''",
+      "size": 144,
+      "tu": "src/GameSource/Unity/BrnEntityModuleUnity.cpp",
+      "crt_slot": "0x82CD0490",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD0490 registers this 144-byte initializer; DecFIGS BrnPlaceOnTrackManager.cpp:34 declares KA_CAR_SELECT_NORMAL_ADD. The object of BrnEntityModuleUnity.cpp at b5-x360 e77364f8f086 registers ??__EKA_CAR_SELECT_NORMAL_ADD@BrnWorld@@YAXXZ at .CRT$XCU+0x140; its 144 bytes and every literal it loads equal ARTIST's (0, 0.2, 0.55). It writes 0x82FAD5B0, which BrnWorld::PlaceOnTrackManager::GetValuesForCarSelect reads at 0x822D35C4; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C75830": {
       "symbol": "`dynamic atexit destructor for 'cLionFog::mSingleton''",
       "size": 4,
