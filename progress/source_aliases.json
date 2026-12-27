@@ -31994,6 +31994,20 @@
     }
   },
   "identified_functions": {
+    "0x828CABC8": {
+      "exported_name": null,
+      "symbol": "CgsSceneManager::LooseOctree::FrustumTestVp4",
+      "size": 704,
+      "tu": "class:CgsSceneManager::LooseOctree",
+      "evidence": "The four-node twin of FrustumTestVp (0x828CA7F8): it builds the same parameter block, asserts mpRootNode->HasChildren() (0x820F5E6C) with the file CgsLooseOctree.cpp and line 2580 at 0x828CAE00, and calls FrustumTestVpRecursive4 at 0x828CAE24. DWARF CgsLooseOctree.h:281 declares FrustumTestVp4 at CgsLooseOctree.cpp:2553."
+    },
+    "0x82C075B0": {
+      "exported_name": "sub_82C075B0",
+      "symbol": "DecodeColourBlock",
+      "size": 2844,
+      "tu": "src/GameShared/Jobs/DXTDecode/DXTDecodeBlock.cpp",
+      "evidence": "Called only by dxt_decode, once per 8-byte block (0x82C08130), with the destination, the pitch, the block and two zero flags; it writes sixteen four-byte pixels. No build with symbols holds it: the name is ours, after its use. It is not in an anonymous namespace: dxt_decode passes r5 again for every block (0x82C08124) although the function never writes it, so its body was out of sight there."
+    },
     "0x82B562F8": {
       "exported_name": null,
       "symbol": "RealmcCore::RealmcString::RealmcString",
@@ -56312,6 +56326,14 @@
     }
   },
   "native_leaf_functions": {
+    "0x82B88B20": {
+      "symbol": "rw::audio::core::HELPER_CMpegLayer3Base::i_stereo_k_values",
+      "size": 132,
+      "tu": "vendor/renderware/src/rw/audio/core/BB_runtime.rwaudiocore_decoders.cpp",
+      "caller": "0x82B88BA8",
+      "call_site": "0x82B88DB4",
+      "evidence": "HELPER_CMpegLayer3Base::Stereo (0x82B88BA8, exact) calls this 132-byte leaf at 0x82B88DB4, 0x82B88FA0, 0x82B89108 and 0x82B89304 with the intensity position, the scalefac_compress bit, the line and the scale pairs; our body of the method the X360 audio PDB names there equals its 33 words. No .pdata record (a frameless leaf)."
+    },
     "0x82C4B758": {
       "symbol": "BrnTraffic::`dynamic initializer for 'K_SIDE_STUCK_BOUNDING_BOX_ADD''",
       "size": 72,
@@ -79893,9 +79915,9 @@
       "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp"
     },
     "0x82C4D820": {
-      "symbol": "BrnGameState::`anonymous namespace'::`dynamic initializer for 'KF_LEADER_SPLIT_SPEED''",
+      "symbol": "BrnGameState::`dynamic initializer for 'KF_AVERAGE_RACE_SPEED_MPS''",
       "size": 32,
-      "evidence": "ARTIST CRT slot 0x82CD0694 registers this 32-byte initializer. Its destination operand at 0x82C4D838 addresses 0x82FADF1C, the same object independently referenced by BrnGameState::HUDMessageLogic::GenerateLeaderMessages (0x82394110) at 0x823941F0. The linked reader from brngamestateunity-ba6ee822.obj at 0x824AFB28 has the same KF_LEADER_SPLIT_SPEED COFF relocation as the initializer to 0x8306C7A0. The initializer converts 160 mph to m/s. GenerateLeaderMessages divides the distance separation by this value. The declaration is in src/GameSource/GameState/ModeManager/Hud/BrnHUDMessageLogic.cpp:75. 0x82C4D82C reads 43200000 at 0x82020A70 and linked 0x8207BF90. 0x82C4D824 loads ?KF_MPH_TO_MPS@CgsCore@@3MB with bits 3ee4e26d from 0x82F31928 and linked 0x82BD22D0. XDK .CRT$XCU and link 48bbde7971a2 register ??__EKF_LEADER_SPLIT_SPEED@?A0xa9be167e@BrnGameState@@YAXXZ from brngamestateunity-ba6ee822.obj at 0x82B60C20 via slot 0x82BD1360. The full COFF extent compares exact.",
+      "evidence": "Rename of our own earlier invented name KF_LEADER_SPLIT_SPEED. DWARF BrnHUDMessageLogic.cpp:25 declares `const float32_t KF_AVERAGE_RACE_SPEED_MPS`, the first constant of that file and its only one without a compile-time value (the _compile listing gives its neighbours' bytes, not its own). The initialiser multiplies KF_MPH_TO_MPS (0x82F31928) by 160.0 (0x82020A70) into 0x82FADF1C, the word GenerateLeaderMessages divides the distance by (0x823941F8..0x82394204), so it is a speed in metres per second. Compared equal with ??__EKF_AVERAGE_RACE_SPEED_MPS@BrnGameState@@YAXXZ.",
       "crt_slot": "0x82CD0694",
       "tu": "src/GameSource/Unity/BrnGameStateUnity.cpp"
     },
