@@ -2968,6 +2968,12 @@
     }
   },
   "functions": {
+    "BrnTraffic::TrafficEntityModule::GetTrafficPhysicsInfoForVehicl": {
+      "symbol": "BrnTraffic::TrafficEntityModule::GetTrafficPhysicsInfoForVehicle",
+      "x360_address": "0x82714500",
+      "byte_match": true,
+      "evidence": "ARTIST's symbol list cuts the name behind `Vehicl`; DecFIGS BrnTrafficEntityModule.h:1242 and :1245 declare GetTrafficPhysicsInfoForVehicle (body :2580..:2590, PS3 calls it out of line). The body compares exact."
+    },
     "rw::core::arena::DefaultRuntimeAtomFixup::`vector deleting destructor'": {
       "symbol": "rw::core::arena::DefaultRuntimeAtomFixup::`scalar deleting destructor'",
       "x360_address": "0x82BA7EA8",
@@ -32027,6 +32033,113 @@
     }
   },
   "identified_functions": {
+    "0x825BF090": {
+      "exported_name": "sub_825BF090",
+      "symbol": "CgsGeometric::BoxOverlappingTest",
+      "size": 200,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "evidence": "DecFIGS CgsBox.h:190 declares the two-box overload, and BrnVehicleManagerContactGeneration.cpp:356 lists it in its only caller, EndVehicleContactGeneration (0x8261AC38). It calls the three-argument overload 0x825BEFA0 for the six axes."
+    },
+    "0x82B9B4A0": {
+      "exported_name": "sub_82B9B4A0",
+      "symbol": "rw::audio::core::LinearInterpolate",
+      "size": 760,
+      "tu": "vendor/renderware/src/rw/audio/core/plugins/SampleCapture.cpp",
+      "evidence": "The X360 audio PDB lists rw::audio::core::LinearInterpolate. SampleCapture::Process (0x82BA5820) is the only caller; the body is Resample::LinearInterpolate without its object parameter."
+    },
+    "0x82B79820": {
+      "exported_name": null,
+      "symbol": "Snd::filter",
+      "size": 1696,
+      "tu": "src/SDKs/EATech/include/snd/CMTBLKDecf.cpp",
+      "evidence": "The X360 audio PDB lists Snd::filter(UTALKSTATE_CODA*, int, int) with the local lpc[12], and Snd::reftolpc with u[12] and y[12], which is expanded here. Snd::decodemut (0x82B79FE8) calls it four times."
+    },
+    "0x82916988": {
+      "exported_name": "sub_82916988",
+      "symbol": "PolygonSoupTesterJob::LoadPrimitives",
+      "size": 272,
+      "tu": "src/GameShared/Jobs/PolygonSoupTester/PolygonSoupTesterJob.cpp",
+      "evidence": "No caller. Its asserts name PolygonSoupTesterJob.cpp:766 / :767, lpSourceTriangleList and lpDestinationTriangleList; ContactGeneratorJob::LoadPrimitives (0x829210F0) has the same parameters, asserts and copy, and gives the name."
+    },
+    "0x82C4EDD8": {
+      "exported_name": "sub_82C4EDD8",
+      "symbol": "`dynamic initializer for 'BrnCoronaManager::s_atlasUVs''",
+      "size": 1596,
+      "tu": "src/GameSource/Unity/BrnGraphicsUnity.cpp",
+      "evidence": "CRT slot 0x82CD087C, DecFIGS BrnCoronaManager.h:211: 48 Vector2 at 0x82FAFC10. ARTIST reads two thirds from the shared literal 0x8200AECC."
+    },
+    "0x82C758F8": {
+      "exported_name": "sub_82C758F8",
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 12,
+      "tu": "src/GameSource/Jobs/Traffic/BrnUpdateVehiclesJob.cpp",
+      "evidence": "Handed to atexit by 0x82C71AA0; calls ~BaseResourcePtr 0x821F1E18, which our object expands."
+    },
+    "0x82C75908": {
+      "exported_name": "sub_82C75908",
+      "symbol": "CgsResource::`dynamic atexit destructor for 'NULLResourcePtr''",
+      "size": 12,
+      "tu": "src/GameShared/Jobs/ContactGenerator/ContactGeneratorJob.cpp",
+      "evidence": "Handed to atexit by 0x82C71CE8; calls ~BaseResourcePtr 0x821F1E18, which our object expands."
+    },
+    "0x82C73AE8": {
+      "symbol": "`dynamic initializer for 'renderengine::Device::m_parameterCopy''",
+      "size": 136,
+      "tu": "src/SDKs/RenderEngineClub/MAIN/components/src/deviceparameters.cpp",
+      "crt_slot": "0x82CD3C24",
+      "evidence": "ARTIST CRT slot 0x82CD3C24 registers this 136-byte initializer. DecFIGS device.h declares Device::m_parameterCopy. It is Parameters::Initialize for the default display type expanded: XGetVideoMode, then the members at 0x82F87B00, which the exact Device::Initialize reads (0x82B61930). Compared at x360 f1887901e18b.",
+      "exported_name": "sub_82C73AE8"
+    },
+    "0x82C73B90": {
+      "symbol": "rw::core::arena::`anonymous namespace'::`dynamic initializer for 'runtimeFixupToGlobalAtomTable''",
+      "size": 12,
+      "tu": "vendor/renderware/src/rw/core/arena/DefaultRuntimeAtoms.cpp",
+      "crt_slot": "0x82CD3C30",
+      "evidence": "ARTIST CRT slot 0x82CD3C30 registers this 12-byte initializer. It registers the destructor 0x82C75A80 of the object at 0x82F91730, whose vtable 0x8217FFF4 is DefaultRuntimeAtomFixup's. The name is the PS3 build's. Compared at x360 f1887901e18b.",
+      "object_local": true,
+      "exported_name": "sub_82C73B90"
+    },
+    "0x82C73BA0": {
+      "symbol": "rw::core::arena::`anonymous namespace'::`dynamic initializer for 'runtimeUnfixRefixToGlobalAtomTable''",
+      "size": 12,
+      "tu": "vendor/renderware/src/rw/core/arena/DefaultRuntimeAtoms.cpp",
+      "crt_slot": "0x82CD3C34",
+      "evidence": "ARTIST CRT slot 0x82CD3C34 registers this 12-byte initializer. It registers the destructor 0x82C75A98 of the object at 0x82F91734, whose vtable 0x8217FFFC is DefaultRuntimeUnfixRefixAtoms'. The name is the PS3 build's. Compared at x360 f1887901e18b.",
+      "object_local": true,
+      "exported_name": "sub_82C73BA0"
+    },
+    "0x82C56600": {
+      "symbol": "`dynamic initializer for 'BrnGui::MapIconManager::KAV_HACKED_DRIVETHROUGH_POSITIONS''",
+      "size": 808,
+      "tu": "src/GameSource/Gui/SatNav/BrnMapIconManager.cpp",
+      "crt_slot": "0x82CD1058",
+      "evidence": "ARTIST CRT slot 0x82CD1058 registers this 808-byte initializer. DecFIGS BrnMapIconManager.h:57 declares the fifteen positions. It lies between the initializers of HudMessageAnalyzer and RoadSignIconManager; its 808 bytes and every literal equal those of our object. Compared at x360 f1887901e18b.",
+      "exported_name": "sub_82C56600"
+    },
+    "0x82C75A80": {
+      "symbol": "rw::core::arena::`anonymous namespace'::`dynamic atexit destructor for 'runtimeFixupToGlobalAtomTable''",
+      "size": 20,
+      "tu": "vendor/renderware/src/rw/core/arena/DefaultRuntimeAtoms.cpp",
+      "object_local": true,
+      "caller": "0x82C73B90",
+      "refhi_site": "0x82C73B90",
+      "reflo_site": "0x82C73B94",
+      "atexit_site": "0x82C73B98",
+      "evidence": "The initializer 0x82C73B90 hands this function to atexit (0x82C09120). It puts the base vtable 0x8217FFE0 back into the object at 0x82F91730, as the destructor of our object does.",
+      "exported_name": "sub_82C75A80"
+    },
+    "0x82C75A98": {
+      "symbol": "rw::core::arena::`anonymous namespace'::`dynamic atexit destructor for 'runtimeUnfixRefixToGlobalAtomTable''",
+      "size": 20,
+      "tu": "vendor/renderware/src/rw/core/arena/DefaultRuntimeAtoms.cpp",
+      "object_local": true,
+      "caller": "0x82C73BA0",
+      "refhi_site": "0x82C73BA0",
+      "reflo_site": "0x82C73BA4",
+      "atexit_site": "0x82C73BA8",
+      "evidence": "The initializer 0x82C73BA0 hands this function to atexit (0x82C09120). It puts the base vtable 0x8217FFE8 back into the object at 0x82F91734, as the destructor of our object does.",
+      "exported_name": "sub_82C75A98"
+    },
     "0x82ADC120": {
       "exported_name": "Burnout_X360_Artist_01e3",
       "symbol": "AptActionInterpreter::stackPop",
@@ -56464,6 +56577,57 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C74000": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gQuatFromMat_xSigns''",
+      "size": 48,
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "crt_slot": "0x82CD3CA8",
+      "evidence": "ARTIST CRT slot 0x82CD3CA8 registers this 48-byte initializer. DecFIGS vector_intrinsic.h declares the constant. It writes (0,0,0x80000000,0x80000000) to 0x8327F120, which the exact JointFrames::SetChildAngularFrame reads at 0x8259B5BC, where our relocation names gQuatFromMat_xSigns. First slot of the object, before gXYZMask (0x82CD3CB4). Compared at x360 f1887901e18b."
+    },
+    "0x82C74030": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gQuatFromMat_ySigns''",
+      "size": 48,
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "crt_slot": "0x82CD3CAC",
+      "evidence": "ARTIST CRT slot 0x82CD3CAC registers this 48-byte initializer. DecFIGS vector_intrinsic.h declares the constant. It writes (0,0x80000000,0,0x80000000) to 0x8327F100, which the exact JointFrames::SetChildAngularFrame reads at 0x8259B590, where our relocation names gQuatFromMat_ySigns. Compared at x360 f1887901e18b."
+    },
+    "0x82C74060": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gQuatFromMat_zSigns''",
+      "size": 48,
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "crt_slot": "0x82CD3CB0",
+      "evidence": "ARTIST CRT slot 0x82CD3CB0 registers this 48-byte initializer. DecFIGS vector_intrinsic.h declares the constant. It writes (0,0x80000000,0x80000000,0) to 0x8327F0F0, which the exact JointFrames::SetChildAngularFrame reads at 0x8259B5D8, where our relocation names gQuatFromMat_zSigns. Compared at x360 f1887901e18b."
+    },
+    "0x82C740F0": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gGatherMostSignificantBytesV3''",
+      "size": 48,
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "crt_slot": "0x82CD3CBC",
+      "evidence": "ARTIST CRT slot 0x82CD3CBC registers this 48-byte initializer. The word 0x00040808 in every lane goes to 0x8327F0E0, which the exact Camera::ValidateTransformWithDebugInfo reads at 0x8220AB64, where our relocation names gGatherMostSignificantBytesV3. DecFIGS lists only the V4 twin, whose slot is the one before; the V3 name is ours. Compared at x360 f1887901e18b."
+    },
+    "0x82C74368": {
+      "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gBooleanConstants''",
+      "size": 80,
+      "tu": "vendor/renderware/src/rw/math/vpu/VectorIntrinsic.cpp",
+      "crt_slot": "0x82CD3CC4",
+      "evidence": "ARTIST CRT slot 0x82CD3CC4 registers this 80-byte initializer. DecFIGS vector_intrinsic.h declares the constant. It writes the all-clear and the all-set mask to 0x8327F240, which the exact CgsGeometric::ClipTriEdgeAgainstBox reads at 0x8283FFAC, where our relocation names gBooleanConstants. Last slot of the object, after gSwizzleStoreConstants (0x82CD3CC0). Compared at x360 f1887901e18b."
+    },
+    "0x82C73AC8": {
+      "symbol": "rw::collision::`dynamic initializer for 'VEC_EPSILON''",
+      "size": 32,
+      "tu": "src/GameShared/GameClasses/SceneManager/CgsAABBoxBuilder.cpp",
+      "crt_slot": "0x82CD3C20",
+      "evidence": "ARTIST CRT slot 0x82CD3C20 registers this 32-byte initializer. DecFIGS volume.h:37 declares VEC_EPSILON, one copy for each object. This copy, 0x83270FC0, follows the two statics of AABBoxBuilder::CreateFromBox (0x83270F80, 0x83270FB0), and its EPSILON word 0x82148AC8 stands before the table 0x82148AD8 of the three AABBoxBuilder functions. It is the only initializer of our object. Compared at x360 f1887901e18b.",
+      "object_local": true
+    },
+    "0x82C5EB58": {
+      "symbol": "`anonymous namespace'::`dynamic initializer for 'KF_UNREAD_82FB8380''",
+      "size": 36,
+      "tu": "src/GameSource/Unity/BrnPhysicsUnity2.cpp",
+      "crt_slot": "0x82CD1A0C",
+      "evidence": "ARTIST CRT slot 0x82CD1A0C registers this 36-byte initializer. The square of CgsCore::KF_MPH_TO_MPS (0x82F31928) times 90 (0x82004F64) goes to 0x82FB8380. Last slot of the unit, right after KF_TAILGATING_CONE_COS (0x82CD1A08), in both tables. No function reads it and DecFIGS does not list it; the name is ours. Compared at x360 f1887901e18b.",
+      "object_local": true
+    },
     "0x82C58828": {
       "symbol": "BrnNetwork::`dynamic initializer for 'K_TRAFFIC_IN_PAST_TEXT_POS''",
       "size": 60,
