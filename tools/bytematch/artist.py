@@ -785,8 +785,6 @@ class Artist:
         last = body[cut - 1]
         if not words or not last or not all(words) or not unconditional(words[-1]):
             return False
-        if unconditional(last) and not reached_before(cut):
-            return False
         # The XDK leaves a final blr after an exhaustive switch's tail call.
         # A direct tail call must reach an independent function boundary.
         closing = body[-2]
@@ -795,6 +793,12 @@ class Artist:
             destination = branch_target(closing, end - 8, 0x03FFFFFC)
             direct_tail = destination in occupied and not address <= destination < end
         dead_epilogue = len(body) - 1 if body[-1] == BLR and (closing == BCTR or direct_tail) else None
+        # An export that stops right after the tail call leaves out only that blr. An empty neighbour
+        # would look the same, so the kept body must show an early return (beqlr and the like).
+        only_epilogue = (dead_epilogue == cut and direct_tail
+                         and any(word & 0xFC00FFFF == 0x4C000020 and word != BLR for word in body[:cut]))
+        if unconditional(last) and not reached_before(cut) and not only_epilogue:
+            return False
         if any(unconditional(body[index - 1]) and not reached_before(index) and index != dead_epilogue
                for index in range(cut + 1, len(body))):
             return False

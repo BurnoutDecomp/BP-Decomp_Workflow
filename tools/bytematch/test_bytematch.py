@@ -1764,6 +1764,20 @@ def test_exported_native_leaf_can_recover_a_fallthrough_tail():
     with pytest.raises(ValueError, match="does not fall through"):
         recover(after_blr, {**proof, "size": 4 * len(after_blr)})
 
+    # The export can also stop right after the tail call, so that only the dead blr is left out
+    # (0x82AECE40: lwz; beqlr; b to a known function | blr). The early return is what shows it is the
+    # function's own epilogue ...
+    early = [0x4D9A0020, 0x48000014, BLR]       # beqlr cr6; b from +4 to known Next at +24 | blr
+    early_proof = {**proof, "size": 12}
+    assert recover(early, early_proof).size(leaf) == (12, "native_leaf")
+    # ... without one, the blr may be an empty neighbour; so may one behind a branch to no known function.
+    with pytest.raises(ValueError, match="does not fall through"):
+        recover([0x60000000] + early[1:], early_proof)
+    with pytest.raises(ValueError, match="does not fall through"):
+        recover([early[0], 0x4800000C, BLR], early_proof)
+    with pytest.raises(ValueError, match="does not fall through"):
+        recover([early[0], 0x4E800420, BLR], early_proof)
+
 
 def _universe():
     return {"meta": {"functions": 5},
