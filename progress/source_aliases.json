@@ -16,6 +16,20 @@
     }
   },
   "folded_functions": {
+    "0x825B27F8": {
+      "exported_name": "CgsGeometric::Sphere::GetPosition",
+      "evidence": "PolygonSoupTesterJob::LineTestNearestSS 0x829165D8 calls 0x825B27F8 at 0x82916698 where our source calls Line::GetStart. Our optimised copy (CgsPolygonSoupListSpatialMap_Query.cpp) has the 12 bytes of 0x825B27F8.",
+      "aliases": {
+        "CgsGeometric::Line::GetStart": ""
+      }
+    },
+    "0x8280FFC0": {
+      "exported_name": "BrnGui::SatNavMapIcon::GetPosition",
+      "evidence": "PolygonSoupTesterJob::LineTestNearestSS 0x829165D8 calls 0x8280FFC0 at 0x829166A4 where our source calls Line::GetEnd. Our optimised copy (CgsPolygonSoupListSpatialMap_Query.cpp) has the 16 bytes of 0x8280FFC0.",
+      "aliases": {
+        "CgsGeometric::Line::GetEnd": ""
+      }
+    },
     "0x822D8C20": {
       "exported_name": "BrnWorld::PVSIO::InputBuffer::Prepare",
       "evidence": "PVSModule's ReleaseDataStructures (0x827E4240, slot +0x34 of the vtable at 0x820D1190) calls 0x822D8C20 on the input buffer at 0x827E4258 and tests the result, as the same template of BrnGameModule does with Release. DWARF BrnPVSModuleIO.cpp defines InputBuffer::Prepare and InputBuffer::Release with the same body; the linker folded them.",
@@ -153,7 +167,7 @@
       }
     },
     "0x82BCADD0": {
-      "exported_name": "EA::Jobs::Event,16>::Add",
+      "exported_name": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add",
       "evidence": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add compares exact across 236 bytes, and ARTIST's EA::Jobs::LocalBackend::LocalBackend::AddEvent at 0x82BCC1D8 calls this address where our source calls it.",
       "aliases": {
         "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add": "src/SDKs/EATech/eajobs/BB_runtime.job_manager.cpp"
@@ -859,7 +873,7 @@
     },
     "0x8284CB38": {
       "exported_name": "CgsSceneManager::CgsCollision::BaseCollisionGenerator::Destruct",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190) GuiModule::Update 0x8252A2BC calls the shared blr on the always-available manager + 0x10124, mSaveIconComponent; DWARF BrnSaveIconComponent.cpp:65 lists Update PhysicsModule::Update calls 0x8284CB38 at 0x825B0D5C with r3 = &mVehicleManager (this + 0x4AA0), f1 = the simulation time step and r5 = the potential contact interface, between UpdateDrivers and CheckState, where the PS3 build calls VehicleManager::ProcessWheelContacts (line :473). Our body is the single blr of the fold. one blr, folded with every other empty function. PS3 VehicleListEntry::FixUp 0x80B0F4 calls AttribSysCollectionKey::FixUp (0xAE8AF4, one blr) for the entry's key; ARTIST VehicleListResourceType::FixUp 0x8267DD60 has the same calls at 0x8267DDA4..0x8267DDC4 to 0x8284CB38 and matches word for word otherwise.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x8284CB38 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x8284CB38 in ARTIST. ARTIST BrnCoronaManager::Release loads its original buffer pointers from +0x10 and +0x0C, then calls 0x8284CB38 at 0x823F7764 and 0x823F776C. DecFIGS rwgcoronabuffer.h:44 and rwgcoronabuffer.cpp:37 attest the original out-of-line owner. Its native COFF body is the same 4-byte blr with no relocations. BrnNetworkManager::Destruct at 0x8258E378 calls this same four-byte return for the original NetworkNotificationManagerBase::Destruct. The native typed destructor is the same four-byte blr. CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetData compares exact across 4 bytes, and ARTIST's CgsSceneManager::CgsCollision::FillTriangleCacheJobDesc::GetMaxNumTriangles at 0x82916F48 calls this address where our source calls it. BrnGameState::AchievementManagerBase::OnStuntRunMultiplier compares exact across 4 bytes, and ARTIST's BrnGameState::StuntModeScoring::EndCombo at 0x823215D8 calls this address where our source calls it. BrnGui::EventInfoComponent::HandleTrigger compares exact across 4 bytes, and ARTIST's BrnGui::RaceMainHudState::ProcessAptEvents at 0x82474638 calls this address where our source calls it. BrnReplays::GuiModuleSerialiser::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. CgsGui::SaveLoadSystem::Destruct compares exact across 4 bytes, and ARTIST's BrnGui::GuiModule::Destruct at 0x82507690 calls this address where our source calls it. BrnPhysics::Vehicle::VehicleManager::SetTailgatingVulnerability compares exact across 4 bytes, and ARTIST's BrnPhysics::PhysicsModule::HandleGameActions at 0x825A72F0 calls this address where our source calls it. NFSLiveLink::~NFSLiveLink compares exact across 4 bytes, and ARTIST's Nicotine::IDynamicMixer::~IDynamicMixer at 0x82B44DD0 calls this address where our source calls it. CgsSceneManager::CgsCollision::FillTriangleCacheStreamJobDesc::GetData has the same body, and ARTIST's GetDataStreamProducer at 0x82916FA8 calls this address where our source calls it. CgsMemory::DataStreamResultReader::Destruct has the same body, and ARTIST's DebugRenderStreamReader::Destruct at 0x822A9750 calls this address where our source calls it. BrnRendererModule::Construct calls the shared lone return at 0x8240A94C with the graphics allocator in r3; DecFIGS PS3 calls shadow::InstancingPrototype::StartupInstancingSupport(rw::IResourceAllocator*) from the same statement (BrnRendererModule.cpp:899, stub 0x11190) GuiModule::Update 0x8252A2BC calls the shared blr on the always-available manager + 0x10124, mSaveIconComponent; DWARF BrnSaveIconComponent.cpp:65 lists Update PhysicsModule::Update calls 0x8284CB38 at 0x825B0D5C with r3 = &mVehicleManager (this + 0x4AA0), f1 = the simulation time step and r5 = the potential contact interface, between UpdateDrivers and CheckState, where the PS3 build calls VehicleManager::ProcessWheelContacts (line :473). Our body is the single blr of the fold. one blr, folded with every other empty function. PS3 VehicleListEntry::FixUp 0x80B0F4 calls AttribSysCollectionKey::FixUp (0xAE8AF4, one blr) for the entry's key; ARTIST VehicleListResourceType::FixUp 0x8267DD60 has the same calls at 0x8267DDA4..0x8267DDC4 to 0x8284CB38 and matches word for word otherwise. PolygonSoupTesterJob::FillTriangleCache 0x82915FD0 calls 0x8284CB38 at 0x82916004 and 0x8291600C, where our source runs the default constructors of its sphere and box locals (both are empty). Our unoptimised copies in this object are 44 and 56 bytes, so ARTIST's linker took an optimised unit's copy, which for an empty constructor is one blr, and folded it here. That copy itself is inferred: our tree emits none.",
       "aliases": {
         "CTwoPassInfoList::~CTwoPassInfoList": "xmedia.lib:obj\\xbox\\twopass.obj",
         "CTwoPassStatsList::~CTwoPassStatsList": "xmedia.lib:obj\\xbox\\twopass.obj",
@@ -966,7 +980,9 @@
         "shadow::InstancingPrototype::StartupInstancingSupport": "",
         "BrnGui::BrnSaveIconComponent::Update": "",
         "BrnPhysics::Vehicle::VehicleManager::ProcessWheelContacts": "",
-        "CgsAttribSys::AttribSysCollectionKey::FixUp": ""
+        "CgsAttribSys::AttribSysCollectionKey::FixUp": "",
+        "CgsGeometric::Sphere::Sphere": "",
+        "CgsGeometric::AxisAlignedBox::AxisAlignedBox": ""
       },
       "call_evidence": {
         "BrnNetwork::LiveRevengeManager::OnLeaveGame": "The existing compiled method matches all 4 bytes and the aligned native branch at 0x82581D68 lands here.",
@@ -1871,7 +1887,7 @@
       "evidence": "BrnNetwork::SuspensionManager::Release: 40 exact bytes and BrnNetworkManager::Release call at 0x8258E134."
     },
     "0x82ADBCE0": {
-      "exported_name": "*>::add",
+      "exported_name": "AptValueSet<AptValue *>::add",
       "aliases": [
         "AptValueSet<AptCIH *>::add",
         "AptValueSet<AptValue *>::add"
@@ -2952,6 +2968,54 @@
     }
   },
   "functions": {
+    "rw::core::arena::DefaultRuntimeAtomFixup::`vector deleting destructor'": {
+      "symbol": "rw::core::arena::DefaultRuntimeAtomFixup::`scalar deleting destructor'",
+      "x360_address": "0x82BA7EA8",
+      "byte_match": true,
+      "evidence": "Slot 0 of the vtable 0x8217FFF4, whose slot 1 is DefaultRuntimeAtomFixup::At 0x82BA7E68; the object at 0x82F91730 is initialised with that vtable. The compiler makes the scalar form for this class (no array is deleted); the bytes match."
+    },
+    "CgsNetwork::ServerInterfaceEndGameData::`scalar deleting destructor'": {
+      "symbol": "CgsNetwork::ServerInterfaceEndGameDataX360::`scalar deleting destructor'",
+      "x360_address": "0x82558ED8",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut after EndGameData. Slot 0 of the vtable at 0x8208165C; next to the base's tables. Our compiled destructor matches the 72 bytes. The base class's destructor has the same bytes and is folded with it."
+    },
+    "CgsResource::BinaryFileResourceType::GetSerialisedResourceDescript": {
+      "symbol": "CgsResource::BinaryFileResourceType::GetSerialisedResourceDescriptor",
+      "x360_address": "0x828EC990",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut by two letters. The slot of ten resource type vtables (0x820A0F98 ... 0x820A1494) whose classes derive from BinaryFileResourceType."
+    },
+    "CgsGeometric::": {
+      "symbol": "CgsContainers::ReadOnlyObjectCache<CgsGeometric::PolygonSoupLeafNode>::Get",
+      "x360_address": "0x82917218",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut to CgsGeometric::. Asserts \"Index out of range\" at CgsReadOnlyObjectCache.h:265 and returns entry * 0x30 of the source buffer; called by PolygonSoupTesterJob beside Construct 0x829170F8."
+    },
+    "CgsGeometric::PolygonSoupLeafNode>::Construct": {
+      "symbol": "CgsContainers::ReadOnlyObjectCache<CgsGeometric::PolygonSoupLeafNode>::Construct",
+      "x360_address": "0x829170F8",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut in front. Asserts \"Source data is NULL\" and \"Source data count must be positive\" at CgsReadOnlyObjectCache.h:150 and :151; called at 0x82916204 (FillTriangleCache) and 0x8291676C (LineTestNearestSS)."
+    },
+    "BrnGraphics::SkidVertex>::Render": {
+      "symbol": "CgsGraphics::ImRenderer<BrnGraphics::SkidVertex>::Render",
+      "x360_address": "0x8228E068",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut in front. Called twice by TrailRenderer::Render (0x82295AA8, 0x82295C40); its asserts are CgsImRenderer.h:667 and :676."
+    },
+    "*>::add": {
+      "symbol": "AptValueSet<AptValue *>::add",
+      "x360_address": "0x82ADBCE0",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut in front. Its count, capacity and slot offsets are those of AptValueSet's constructor 0x82AE15F8 and destructor 0x82AE1670; our body has its 112 bytes. AptValueSet<AptCIH *>::add has the same bytes and is folded with it."
+    },
+    "EA::Jobs::Event,16>::Add": {
+      "symbol": "EA::Jobs::Detail::BucketListNode<EA::Jobs::Event,16>::Add",
+      "x360_address": "0x82BCADD0",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut in front. LocalBackend::AddEvent calls it at 0x82BCC2D4 on the node with 16 events (mNext at 0x100, mSize at 0x104); our body has its 236 bytes."
+    },
     "AptFile>::`vector deleting destructor'": {
       "symbol": "AptSharedPtr<AptFile>::`vector deleting destructor'",
       "x360_address": "0x82AEC678",
@@ -3210,12 +3274,6 @@
       "byte_match": true,
       "evidence": "export ordinal 0x1E4, between stackGetPop and stackPopAndPush (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
     },
-    "Burnout_X360_Artist_01e3": {
-      "symbol": "AptActionInterpreter::stackPop",
-      "x360_address": "0x82ADC120",
-      "byte_match": true,
-      "evidence": "export ordinal 0x1E3, between stackGetPop and stackPopAndPush (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
-    },
     "GetTargetRender": {
       "symbol": "GetTargetRender",
       "x360_address": "0x82AD5C40",
@@ -3318,12 +3376,6 @@
       "x360_address": "0x823B23F8",
       "byte_match": true,
       "evidence": "ARTIST's exported name is cut. DWARF GetDirectorProfileData() const, read lock, this+0x720. src/GameSource/Director/DirectorModule/BrnDirectorModuleIOOutputBuffer.cpp compiles to the same 164 bytes."
-    },
-    "Burnout_X360_Artist_01af": {
-      "symbol": "AptString::cat",
-      "x360_address": "0x82AECD18",
-      "byte_match": true,
-      "evidence": "ARTIST's entry table lists this address by ordinal, in the order of the decorated names (export 0x1AF (const char*); replaces Burnout_X360_Artist_01af); our body has the same code."
     },
     "AptRenderItemSprite::`vector deleting destructor'": {
       "symbol": "AptRenderItemSprite::`scalar deleting destructor'",
@@ -3768,42 +3820,6 @@
       "x360_address": "0x82664188",
       "byte_match": true,
       "evidence": "The export cuts the name at 'InputBuff'. Write-locked getter asserting CgsAttribSysModuleIO.h:88 (li r5,0x58; path 0x820A08F8), returns this+0x814; DWARF h:88 is the non-const overload. Our 164 bytes differ from ARTIST's only in relocated words."
-    },
-    "Burnout_X360_Artist_0007": {
-      "symbol": "EAStringC::EAStringC",
-      "x360_address": "0x828468E8",
-      "byte_match": true,
-      "evidence": "The const char* constructor: 48 bytes that call InitFromBuffer 0x82AE35A0 with the unchanged second argument and return this. It follows the default constructor 0x828468D8 (exact) and precedes ~EAStringC, the order of the class. Our 48 bytes match."
-    },
-    "Burnout_X360_Artist_001e": {
-      "symbol": "EAStringC::operator>",
-      "x360_address": "0x82ADC190",
-      "byte_match": true,
-      "evidence": "Negates operator<= (const EAStringC&) 0x82AD86A8; it follows operator!= 0x82ADC160 of the same shape. Our 44 bytes and the callee match."
-    },
-    "Burnout_X360_Artist_0020": {
-      "symbol": "EAStringC::operator>=",
-      "x360_address": "0x82ADC1C0",
-      "byte_match": true,
-      "evidence": "Negates operator< (const EAStringC&) 0x82AD8650; it follows operator> 0x82ADC190. Our 44 bytes and the callee match."
-    },
-    "Burnout_X360_Artist_01b2": {
-      "symbol": "AptString::cpy",
-      "x360_address": "0x82AE64F0",
-      "byte_match": true,
-      "evidence": "The const char* overload: builds a temporary EAStringC and assigns it to the string at +8. It follows the EAStringC overload 0x82AE64E8 (exact). Our 68 bytes match."
-    },
-    "Burnout_X360_Artist_0038": {
-      "symbol": "AptString::Create",
-      "x360_address": "0x82AEFE88",
-      "byte_match": true,
-      "evidence": "The overload without arguments: loads the empty string 0x820046A7 and branches to Create(const char*) 0x82AEDC18. Our 12 bytes and the callee match."
-    },
-    "Burnout_X360_Artist_003a": {
-      "symbol": "AptExtObject::CreateNewAptObject",
-      "x360_address": "0x82AF0850",
-      "byte_match": true,
-      "evidence": "The overload that takes the hash capacity: the body of CreateNewAptObject() 0x82AF07E0, which it follows, with r3 in place of the constant 8; CreateNewAptFunction follows. Our 124 bytes match."
     },
     "BrnTraffic::TrafficEntityModule::Avoidance_CalculateDistancePosVelToOrig": {
       "symbol": "BrnTraffic::TrafficEntityModule::Avoidance_CalculateDistancePosVelToOrigin",
@@ -32011,6 +32027,62 @@
     }
   },
   "identified_functions": {
+    "0x82ADC120": {
+      "exported_name": "Burnout_X360_Artist_01e3",
+      "symbol": "AptActionInterpreter::stackPop",
+      "size": 4,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "export ordinal 0x1E3, between stackGetPop and stackPopAndPush (the body of src/SDKs/EATech/Apt/BB_runtime.Apt.cpp compares exact)."
+    },
+    "0x82AECD18": {
+      "exported_name": "Burnout_X360_Artist_01af",
+      "symbol": "AptString::cat",
+      "size": 8,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "ARTIST's entry table lists this address by ordinal, in the order of the decorated names (export 0x1AF (const char*); replaces Burnout_X360_Artist_01af); our body has the same code."
+    },
+    "0x828468E8": {
+      "exported_name": "Burnout_X360_Artist_0007",
+      "symbol": "EAStringC::EAStringC",
+      "size": 48,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The const char* constructor: 48 bytes that call InitFromBuffer 0x82AE35A0 with the unchanged second argument and return this. It follows the default constructor 0x828468D8 (exact) and precedes ~EAStringC, the order of the class. Our 48 bytes match."
+    },
+    "0x82ADC190": {
+      "exported_name": "Burnout_X360_Artist_001e",
+      "symbol": "EAStringC::operator>",
+      "size": 44,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Negates operator<= (const EAStringC&) 0x82AD86A8; it follows operator!= 0x82ADC160 of the same shape. Our 44 bytes and the callee match."
+    },
+    "0x82ADC1C0": {
+      "exported_name": "Burnout_X360_Artist_0020",
+      "symbol": "EAStringC::operator>=",
+      "size": 44,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "Negates operator< (const EAStringC&) 0x82AD8650; it follows operator> 0x82ADC190. Our 44 bytes and the callee match."
+    },
+    "0x82AE64F0": {
+      "exported_name": "Burnout_X360_Artist_01b2",
+      "symbol": "AptString::cpy",
+      "size": 68,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The const char* overload: builds a temporary EAStringC and assigns it to the string at +8. It follows the EAStringC overload 0x82AE64E8 (exact). Our 68 bytes match."
+    },
+    "0x82AEFE88": {
+      "exported_name": "Burnout_X360_Artist_0038",
+      "symbol": "AptString::Create",
+      "size": 12,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The overload without arguments: loads the empty string 0x820046A7 and branches to Create(const char*) 0x82AEDC18. Our 12 bytes and the callee match."
+    },
+    "0x82AF0850": {
+      "exported_name": "Burnout_X360_Artist_003a",
+      "symbol": "AptExtObject::CreateNewAptObject",
+      "size": 124,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "evidence": "The overload that takes the hash capacity: the body of CreateNewAptObject() 0x82AF07E0, which it follows, with r3 in place of the constant 8; CreateNewAptFunction follows. Our 124 bytes match."
+    },
     "0x82BD02D0": {
       "exported_name": null,
       "symbol": "MassiveAdClient3::CRequestObject::ReadRemoveSignature",
@@ -32978,10 +33050,10 @@
     },
     "0x82C08378": {
       "exported_name": "sub_82C08378",
-      "symbol": "BrnParticle::Native::FXBucket<BrnParticle::Native::BrnDebris,32>::GetParticleData",
+      "symbol": "BrnParticle::FXBucket<BrnParticle::Native::BrnDebris,32>::GetParticleData",
       "size": 152,
       "tu": "src/GameSource/Effects/Particles/Native/BrnDebrisArrayLite.cpp",
-      "evidence": "The checked element accessor of the debris bucket, called twice by the integrator 0x82C08410; FXBucket<BrnSpark>::GetParticleData has the same code but for the element size."
+      "evidence": "The ledger's name has a namespace too many: DWARF declares FXBucket in BrnParticle (FXBuckets.h), BrnDebris in BrnParticle::Native. Asserts luParticle < KuMaxNumParticles at FXBuckets.h:143 and returns the 0x50-byte record behind 96 birth times; both calls stand in the debris integrator 0x82C08410."
     },
     "0x82C08410": {
       "exported_name": null,
@@ -54323,9 +54395,9 @@
     },
     "0x828E3658": {
       "exported_name": "sub_828E3658",
-      "symbol": "??6CgsResource@@YAAAUStrStreamBase@CgsDev@@AAU12@ABUBaseResourcePtr@0@@Z",
+      "symbol": "CgsResource::operator<<",
       "size": 104,
-      "tu": "src/GameShared/GameClasses/System/Resource/CgsResourcePtr.cpp",
+      "tu": "src/GameShared/GameClasses/System/CgsSystemUnity.cpp",
       "caller": "0x8266C410",
       "call_site": "0x8266C700",
       "evidence": "DWARF CgsResourcePtr.cpp:4 / :98 declares `CgsDev::StrStreamBase & operator<<(CgsDev::StrStreamBase &, const BaseResourcePtr &)` in namespace CgsResource, and _compile/CgsSystemUnity.cpp:8602 lists its definition. ARTIST 0x828E3658 (a .pdata frame, 104 B) loads the pointer's source entry (lwz r4,0x18(r4)), tail-calls the Entry formatter CgsResource::operator<< 0x828E0A10 when it is non-null, and otherwise streams \"[NULL]\" (0x820F9F84) through the stream's virtual Append. GameDataModule::PrepareVehicleList 0x8266C410 calls it once at 0x8266C700 in `*gpDebugPrint << \"VehicleListPtr: \" << lVehicleListPtr << \"\\n\"`. The body is in CgsResourcePtr.cpp now (core r70)."
