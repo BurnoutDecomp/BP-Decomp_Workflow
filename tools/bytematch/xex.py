@@ -8,7 +8,10 @@ It keeps one tool-owned detached worktree of x360, `build/x360/xex-tree/` in the
 (never edit it: each run force-checks it out), moves it to the head, brings in the vendor
 submodules and the generated includes from `b5-x360/`, and runs that tree's own
 `tools/x360/build_xex.py --compile`. That script writes `build/x360/xex/<commit-date>_<head12>/` and
-refreshes `build/x360/xex/latest/` when the image links and verifies. Keep MAP_ARTIST.BIN beside the
+refreshes `build/x360/xex/latest/` for verified images with the ARTIST title database.
+Set [inputs].x360_root or BRN_X360_ROOT to the directory containing BURNOUT_X360_ARTIST.XEX.
+Builds with no database still provide link evidence in the per-commit directory.
+Keep MAP_ARTIST.BIN beside the
 XEX in its own game directory for assertion call stacks. A head that already has a
 build folder is skipped (`--force` deletes the folder and builds again). Exit codes: 0 linked and
 verified (or already built), 1 the link or the check failed (read diagnostics.json), 2 another
@@ -77,6 +80,13 @@ def summarize(folder: Path) -> tuple[bool, str]:
              f"({result.get('compiled_objects', '?')} objects, {unresolved} unresolved, {duplicate} duplicate)"]
     if linked:
         lines.append(f"  {folder / 'default.xex'}")
+        check_path = folder / "mapped-image-verification.json"
+        check = json.loads(check_path.read_bytes()) if check_path.is_file() else {}
+        if check.get("title_resource"):
+            lines.append("  Verified title database 45410806 (XDBF)")
+        else:
+            lines.append("  No verified title database. For Xenia, set BRN_X360_ROOT to the folder containing "
+                         "BURNOUT_X360_ARTIST.XEX and rebuild a supported head with --force.")
     else:
         diagnostics = folder / "diagnostics.json"
         lines.append(f"  read {diagnostics if diagnostics.is_file() else result_path}: a link failure is a source "
@@ -200,6 +210,11 @@ def promote_latest(folder: Path, latest: Path, head: str, pct: float | None = No
     if (check["status"] != "pass" or hashlib.sha256(xex_src.read_bytes()).hexdigest() != check["xex_sha256"]
             or hashlib.sha256(map_path.read_bytes()).hexdigest() != check["map_sha256"]):
         raise ValueError(f"{folder}: XEX and map do not match the verified build")
+    # Keep pre-resource-check heads usable for historical link audits. A new
+    # verifier reports null explicitly when it could only produce a static link.
+    if "title_resource" in check and not check["title_resource"]:
+        print(f"{folder}: static link only, keeping the previous latest/ package")
+        return None
     sys.path.insert(0, str(REPO / "tools" / "build"))
     import make_cgsmap
 

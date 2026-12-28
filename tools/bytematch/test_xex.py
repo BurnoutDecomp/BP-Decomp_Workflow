@@ -137,6 +137,27 @@ def _mapped_build(tmp_path):
     return folder
 
 
+def test_link_only_does_not_replace_playable_package(tmp_path):
+    folder = _mapped_build(tmp_path)
+    path = folder / "mapped-image-verification.json"
+    check = json.loads(path.read_bytes())
+    check["title_resource"] = None
+    path.write_text(json.dumps(check), encoding="utf-8")
+    latest = tmp_path / "latest"
+    latest.mkdir()
+    (latest / "known.xex").write_bytes(b"working image")
+    (latest / "MAP_ARTIST.BIN").write_bytes(b"working symbols")
+    linked, report = xex.summarize(folder)
+    assert linked and "No verified title database" in report
+    assert xex.promote_latest(folder, latest, HEAD, pct=45.27) is None
+    assert (latest / "known.xex").read_bytes() == b"working image"
+    assert (latest / "MAP_ARTIST.BIN").read_bytes() == b"working symbols"
+    check["title_resource"] = {"name": "45410806", "memory": "RO"}
+    path.write_text(json.dumps(check), encoding="utf-8")
+    assert "Verified title database 45410806" in xex.summarize(folder)[1]
+    assert xex.promote_latest(folder, latest, HEAD, pct=45.27)
+
+
 @pytest.mark.parametrize("filename", ["native-game.map", "default.xex"])
 def test_promote_latest_rejects_mismatched_map_pair_before_cleanup(tmp_path, filename):
     folder = _mapped_build(tmp_path)
