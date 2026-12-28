@@ -1063,7 +1063,7 @@
     },
     "0x82AD5078": {
       "exported_name": "STUB",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr. ClearSysState_C compares exact across 4 bytes, and ARTIST's InitVPUtil at 0x82B59520 calls this address where our source calls it. htonll compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteU64 at 0x82BD01B8 calls this address where our source calls it. htonf compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteFloat at 0x82BD0220 calls this address where our source calls it. RealmcCore::allocator::allocator has the same body, and ARTIST's the string constructor at 0x82B558F0 calls this address where our source calls it. The PS3's RwShaderProgramBufferResourceType::FixDown (0xC45F78) calls renderengine::ProgramBuffer::EndianSwapUnfix (stub 0x82273C); ARTIST's FixDown 0x828A8D00 passes the program buffer to the one-instruction return 0x82AD5078 at 0x828A8D1C. Our body is empty and compiles to the same single blr. DWARF programbuffer.h:139 declares it.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr. ClearSysState_C compares exact across 4 bytes, and ARTIST's InitVPUtil at 0x82B59520 calls this address where our source calls it. htonll compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteU64 at 0x82BD01B8 calls this address where our source calls it. htonf compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteFloat at 0x82BD0220 calls this address where our source calls it. RealmcCore::allocator::allocator has the same body, and ARTIST's the string constructor at 0x82B558F0 calls this address where our source calls it. The PS3's RwShaderProgramBufferResourceType::FixDown (0xC45F78) calls renderengine::ProgramBuffer::EndianSwapUnfix (stub 0x82273C); ARTIST's FixDown 0x828A8D00 passes the program buffer to the one-instruction return 0x82AD5078 at 0x828A8D1C. Our body is empty and compiles to the same single blr. DWARF programbuffer.h:139 declares it. The X360 SDK's xmassiveadclient.lib calls these members where ARTIST calls the one-instruction return 0x82AD5078 (ReadAssetBlock at 0x82BDB984, ReadIEBlock at 0x82BDB308). Our bodies are empty and compile to the same single blr.",
       "aliases": {
         "MassiveAdClient3::CLog::Log": "xmassiveadclient.lib:obj\\xbox\\massiveadobject.obj",
         "MassiveAdClient3::CRequestObject::DumpByteArray": "xmassiveadclient.lib:obj\\xbox\\requestobject.obj",
@@ -1083,7 +1083,8 @@
         "htonll": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp",
         "htonf": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp",
         "RealmcCore::allocator::allocator": "src/SDKs/Realmc/RealmcCoreUnity.cpp",
-        "renderengine::ProgramBuffer::EndianSwapUnfix": ""
+        "renderengine::ProgramBuffer::EndianSwapUnfix": "",
+        "MassiveAdClient3::CRequestObject::DumpU32Array": ""
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
@@ -1171,9 +1172,10 @@
     "0x82BCF0B8": {
       "exported_name": "MassiveAdClient3::CMassiveBaseObject::operator delete",
       "aliases": {
-        "MassiveAdClient3::CMassiveListNode::operator delete": "xmassiveadclient.lib:obj\\xbox\\massivelistnode.obj"
+        "MassiveAdClient3::CMassiveListNode::operator delete": "xmassiveadclient.lib:obj\\xbox\\massivelistnode.obj",
+        "MassiveAdClient3::CMassiveListNode::operatordelete": ""
       },
-      "evidence": "The aligned XDK caller reaches this entry at 0x82BCF17C. The archived symbol's instructions agree with the original body outside its relocation fields. Its relocated fields reference the same compiled symbols as the existing provider.",
+      "evidence": "The aligned XDK caller reaches this entry at 0x82BCF17C. The archived symbol's instructions agree with the original body outside its relocation fields. Its relocated fields reference the same compiled symbols as the existing provider. CMassiveList::Remove 0x82BCF0D8 deletes its node through 0x82BCF0B8, the free through the client's memory hook. CMassiveListNode's own operator delete compiles to the same bytes.",
       "call_evidence": {
         "MassiveAdClient3::CMassiveListNode::operator delete": "The aligned XDK caller reaches this entry at 0x82BCF17C. The archived symbol's instructions agree with the original body outside its relocation fields. Its relocated fields reference the same compiled symbols as the existing provider."
       }
@@ -5863,11 +5865,12 @@
       "byte_match": true
     },
     "CgsSound::Playback::AemsPl": {
-      "symbol": "CgsSound::Playback::Handle::operator*",
+      "symbol": "CgsSound::Playback::Handle<CgsSound::Playback::AemsPlayerVoice>::operator*",
       "const": false,
       "file": "GameShared/GameClasses/Sound/Playback/CgsHandle.h",
       "x360_address": "0x8268FE30",
-      "evidence": "Handle<T>::operator* for the player-voice handle: asserts 'mpObject' at baked CgsHandle.h:305 (operator* declared at :303) and returns the pointee; AemsRWSampleFactory::CreateInstance passes the result to the AemsRWSamplePlayer ctor."
+      "evidence": "The exported name is cut (CgsSound::Playback::AemsPl) and its alias lacks the template argument. The body asserts mpObject at CgsHandle.h:305 and returns the pointee; its caller AemsRWSampleFactory::CreateInstance passes the result to the AemsRWSamplePlayer constructor (0x826C2988), whose parameter is an AemsPlayerVoice*.",
+      "byte_match": true
     },
     "CgsSound::Playback::Con": {
       "symbol": "CgsSound::Playback::EntityFixer<CgsSound::Playback::ContentType>::DoGetTypeName",
@@ -32008,6 +32011,20 @@
     }
   },
   "identified_functions": {
+    "0x82BD02D0": {
+      "exported_name": null,
+      "symbol": "MassiveAdClient3::CRequestObject::ReadRemoveSignature",
+      "size": 92,
+      "tu": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Request.cpp",
+      "evidence": "Unnamed in ARTIST. The response parsers (0x82BD3A40, 0x82BDC700) call it first. The X360 SDK's xmassiveadclient.lib names the callee at the same place CRequestObject::ReadRemoveSignature; our body gives the 92 bytes with no differing word."
+    },
+    "0x82BD2840": {
+      "exported_name": null,
+      "symbol": "MassiveAdClient3::CMassiveCriticalSection::TryEnter",
+      "size": 124,
+      "tu": "src/SDKs/Packages/MassiveAd/MassiveAdClient3.cpp",
+      "evidence": "Unnamed in ARTIST. CRequestManager::GetNextRequest 0x82BD0B40 calls it at 0x82BD0B60 where the X360 SDK's xmassiveadclient.lib calls CMassiveCriticalSection::TryEnter; our body gives the 124 bytes with no differing word."
+    },
     "0x82B765E0": {
       "exported_name": "sub_82B765E0",
       "symbol": "Snd::dct64",
