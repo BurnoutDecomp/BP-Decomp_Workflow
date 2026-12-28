@@ -1063,7 +1063,7 @@
     },
     "0x82AD5078": {
       "exported_name": "STUB",
-      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr. ClearSysState_C compares exact across 4 bytes, and ARTIST's InitVPUtil at 0x82B59520 calls this address where our source calls it. htonll compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteU64 at 0x82BD01B8 calls this address where our source calls it. htonf compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteFloat at 0x82BD0220 calls this address where our source calls it. RealmcCore::allocator::allocator has the same body, and ARTIST's the string constructor at 0x82B558F0 calls this address where our source calls it.",
+      "evidence": "Each listed XDK 6534.4 symbol matches all 4 bytes at 0x82AD5078 with no relocations. The SDK caller has a branch relocation to that symbol at the instruction that branches to 0x82AD5078 in ARTIST. EA::Thread::Mutex::~Mutex compares exact across 4 bytes and the aligned caller at 0x82B6BD88 targets this address. MassiveAdClient3::MassiveLog compares exact across 4 bytes and the aligned caller at 0x82BD15C4 targets this address. The callback is the single relocation-free blr at 0x82AD5078. The AsyncOp constructor, Read and Write all materialize this same address when selecting their original no-op completion. ARTIST calls the EA::Jobs::EntryPoint method on the embedded Job+4 at 82810568 in CollisionBatch::SetupJob and 82810E38 in RunFillTriangleCacheStream. The typed XDK provider and the original 82AD5078 are each exactly one blr. ClearSysState_C compares exact across 4 bytes, and ARTIST's InitVPUtil at 0x82B59520 calls this address where our source calls it. htonll compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteU64 at 0x82BD01B8 calls this address where our source calls it. htonf compares exact across 4 bytes, and ARTIST's MassiveAdClient3::CRequestObject::WriteFloat at 0x82BD0220 calls this address where our source calls it. RealmcCore::allocator::allocator has the same body, and ARTIST's the string constructor at 0x82B558F0 calls this address where our source calls it. The PS3's RwShaderProgramBufferResourceType::FixDown (0xC45F78) calls renderengine::ProgramBuffer::EndianSwapUnfix (stub 0x82273C); ARTIST's FixDown 0x828A8D00 passes the program buffer to the one-instruction return 0x82AD5078 at 0x828A8D1C. Our body is empty and compiles to the same single blr. DWARF programbuffer.h:139 declares it.",
       "aliases": {
         "MassiveAdClient3::CLog::Log": "xmassiveadclient.lib:obj\\xbox\\massiveadobject.obj",
         "MassiveAdClient3::CRequestObject::DumpByteArray": "xmassiveadclient.lib:obj\\xbox\\requestobject.obj",
@@ -1082,7 +1082,8 @@
         "ClearSysState_C": "src/SDKs/EATech/include/Common/vp6/vp6_bitstream.cpp",
         "htonll": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp",
         "htonf": "src/SDKs/Packages/MassiveAd/MassiveAdClient3Platform.cpp",
-        "RealmcCore::allocator::allocator": "src/SDKs/Realmc/RealmcCoreUnity.cpp"
+        "RealmcCore::allocator::allocator": "src/SDKs/Realmc/RealmcCoreUnity.cpp",
+        "renderengine::ProgramBuffer::EndianSwapUnfix": ""
       },
       "call_evidence": {
         "VP6_VPDeInitLibrary": "ARTIST MoviePlayer::ReleaseResources at 827EF290 calls the single-return native playback shutdown after releasing the stream buffers and before resetting vp6::SetAllocator. The same lifecycle calls VP6_VPInitLibrary at 827FAFF4. The parallel On2 encoder source declares the pair and calls VP6_VPDeInitLibrary from VPEDeInitLibrary.",
@@ -2949,6 +2950,12 @@
     }
   },
   "functions": {
+    "AptFile>::`vector deleting destructor'": {
+      "symbol": "AptSharedPtr<AptFile>::`vector deleting destructor'",
+      "x360_address": "0x82AEC678",
+      "byte_match": true,
+      "evidence": "ARTIST's name is cut in front. StringAsVectorPolicy::ReAlloc<AptSharedPtr<AptFile> > 0x82AFD5E0 deletes its old array with it (0x82AFD75C, flags 3), and its element work is AptSharedPtr<AptFile>::Dispose 0x8284D158. Our compiler-made destructor of AptSharedPtr<AptFile> gives the 176 bytes."
+    },
     "CgsGraphics::Basic2dColouredVertex>::Render": {
       "symbol": "CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredVertex>::Render",
       "x360_address": "0x82404858",
