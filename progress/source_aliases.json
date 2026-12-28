@@ -16,6 +16,13 @@
     }
   },
   "folded_functions": {
+    "0x82839610": {
+      "exported_name": "CgsGeometric::PolygonSoupListSpatialMap::Prepare",
+      "evidence": "The start-up function 0x82C71050 of the polygon soup tester job constructs NULLResourceHandle (0x831B9C10) by calling 0x82839610 with 0 and 0, where our initializer calls ResourceHandle's two-pointer constructor; an optimised copy of that constructor stores r4 at +0 and r5 at +4, the 12 bytes of 0x82839610.",
+      "aliases": {
+        "CgsResource::ResourceHandle::ResourceHandle": ""
+      }
+    },
     "0x825B27F8": {
       "exported_name": "CgsGeometric::Sphere::GetPosition",
       "evidence": "PolygonSoupTesterJob::LineTestNearestSS 0x829165D8 calls 0x825B27F8 at 0x82916698 where our source calls Line::GetStart. Our optimised copy (CgsPolygonSoupListSpatialMap_Query.cpp) has the 12 bytes of 0x825B27F8.",
@@ -32916,13 +32923,6 @@
       "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
       "evidence": "AptUpdate (0x82B0DB68) calls it at 0x82B0DBAC, where our exact body of the same function names ?AptUpdateReplaySavedInputs@@YAXHH@Z."
     },
-    "0x82B1F6B0": {
-      "exported_name": "sub_82B1F6B0",
-      "symbol": "_GameManagerIdle",
-      "size": 16,
-      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
-      "evidence": "GameManagerCreate (0x82B1F6C8) takes its address at 0x82B1F804, where our exact body of the same function names ?_GameManagerIdle@@YAXPAXI@Z."
-    },
     "0x82B230D8": {
       "exported_name": "sub_82B230D8",
       "symbol": "_LobbyStatbookViewCb",
@@ -33153,13 +33153,6 @@
       "size": 164,
       "tu": "vendor/lua/etc/all.c",
       "evidence": "luaopen_package (0x82BE80F8) calls it at 0x82BE821C, where our exact body of the same function names setpath."
-    },
-    "0x82C00090": {
-      "exported_name": "sub_82C00090",
-      "symbol": "block_follow",
-      "size": 84,
-      "tu": "vendor/lua/etc/all.c",
-      "evidence": "chunk (0x82BFFF38) calls it at 0x82BFFF6C, where our exact body of the same function names block_follow."
     },
     "0x82C08378": {
       "exported_name": "sub_82C08378",
@@ -56577,6 +56570,42 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C00090": {
+      "exported_name": "sub_82C00090",
+      "symbol": "block_follow",
+      "previous_size": 84,
+      "size": 192,
+      "tu": "vendor/lua/etc/all.c",
+      "source": "vendor/lua/src/lparser.c",
+      "caller": "0x82C00090",
+      "call_site": "0x82C000B0",
+      "evidence": "A frameless leaf without .pdata record, sized from the export's line count, which prints its 28-entry jump table (0x82C000D0) as one line. Code and table run to the return at 0x82C0014C; 0x82C00150 starts the next function. The head's own bgt cr6,0x82C00148 at 0x82C000B0 reaches the omitted return-0 arm. chunk (0x82BFFF38) calls it at 0x82BFFF6C. Our block_follow compiles to 192 bytes without a differing word."
+    },
+    "0x82AECE40": {
+      "symbol": "AptCIH::SetIsInserted",
+      "previous_size": 16,
+      "size": 20,
+      "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
+      "fallthrough": true,
+      "evidence": "IDA cuts the export after the tail call at 0x82AECE4C. The compiler still writes the function's blr (0x82AECE50) behind it; a zero alignment word follows at 0x82AECE54."
+    },
+    "0x82B1F6B0": {
+      "exported_name": "sub_82B1F6B0",
+      "symbol": "_GameManagerIdle",
+      "previous_size": 16,
+      "size": 20,
+      "tu": "vendor/dirtysdk/src/x360/gamemanager.cpp",
+      "fallthrough": true,
+      "evidence": "IDA cuts the export after the tail call at 0x82B1F6BC. The compiler still writes the function's blr (0x82B1F6C0) behind it; a zero alignment word follows at 0x82B1F6C4. GameManagerCreate (0x82B1F6C8) takes the address at 0x82B1F804."
+    },
+    "0x82B43E88": {
+      "symbol": "EA::Thread::Thread::~Thread",
+      "previous_size": 56,
+      "size": 60,
+      "tu": "src/SDKs/EATech/eathread/BB_runtime.eathread.cpp",
+      "fallthrough": true,
+      "evidence": "IDA cuts the export after the tail call at 0x82B43EBC. The compiler still writes the function's blr (0x82B43EC0) behind it; a zero alignment word follows at 0x82B43EC4."
+    },
     "0x82C74000": {
       "symbol": "rw::math::vpu::detail::`dynamic initializer for 'gQuatFromMat_xSigns''",
       "size": 48,
