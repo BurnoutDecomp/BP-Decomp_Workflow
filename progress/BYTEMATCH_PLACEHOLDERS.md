@@ -20,7 +20,7 @@ distance. Their own code is ARTIST's either way.
 | `KAI_RESULT_TYPE_MEMORY_SIZE` | {80, 112, 0} | `CgsCollisionResult.h` |
 | `MIN_FLOAT` | 1.17549435e-38 | `CgsAxisAlignedBox.h` |
 
-96 functions, 127,248 bytes, matched on 2026-12-29:
+108 functions, 155,408 bytes, matched on 2026-12-29:
 
 | Address | Bytes | Function |
 |---|---|---|
@@ -30,6 +30,7 @@ distance. Their own code is ARTIST's either way.
 | `0x822A7140` | 864 | `BrnWorld::PowerParkingManager::UpdateScoring` |
 | `0x822A9D38` | 176 | `BrnWorld::PropEntityInstance::CalculateEaseInSpeedModulation` |
 | `0x822BDAB0` | 1388 | `BrnWorld::RaceCarEntityModule::DebugRenderPosition` |
+| `0x822C1128` | 1196 | `BrnWorld::BoostBurnout2::ApplyUpdate` |
 | `0x822C2538` | 2884 | `BrnWorld::RaceCarEntityModuleDebugComponent::OnActivate` |
 | `0x822CE9E0` | 1220 | `BrnWorld::RaceCarEntityModule::CheckForResetOnTrackConditions` |
 | `0x822D1600` | 1484 | `BrnWorld::RaceCarEntityModule::SubmitCoronasForRaceCar` |
@@ -48,11 +49,17 @@ distance. Their own code is ARTIST's either way.
 | `0x823129A0` | 140 | `BrnGameState::CrashModeScoring::HasCrashModeEnded` |
 | `0x82320808` | 1284 | `BrnGameState::CrashModeScoring::Update` |
 | `0x82331E98` | 1056 | `BrnGameState::StuntAttackMode::Start` |
+| `0x8240A778` | 6188 | `BrnRendererModule::Construct` |
 | `0x8257A1E8` | 348 | `BrnNetwork::PlayerFinishedRoundMessage::PackOrUnpack` |
 | `0x825CF718` | 760 | `BrnPhysics::Vehicle::VehiclePhysics::SetupSuspension` |
 | `0x825CFD20` | 740 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateFreezing` |
 | `0x825D41A8` | 1736 | `BrnPhysics::Vehicle::VehiclePhysics::HandleWheelFrictionCrashing` |
 | `0x825D63B8` | 764 | `BrnPhysics::Vehicle::Wheel::TireAttribs::PrepareRearTireForAI` |
+| `0x825F6338` | 780 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateDownForce` |
+| `0x825F6648` | 820 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateWheelInertia` |
+| `0x8262EBE8` | 2616 | `BrnPhysics::Vehicle::RaceCarPhysics::UpdateAftertouch` |
+| `0x82638148` | 1732 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateDriving` |
+| `0x82644FA8` | 4152 | `BrnPhysics::Vehicle::VehicleManager::UpdateVehiclePhysics` |
 | `0x82687480` | 456 | `BrnSound::Logic::MusicEffect::JumpHpf::Prepare` |
 | `0x82687648` | 408 | `BrnSound::Logic::MusicEffect::JumpHpf::Release` |
 | `0x826B78A0` | 3408 | `BrnSound::Vehicles::Wheels::WheelControl::UpdateSkidValues` |
@@ -73,11 +80,13 @@ distance. Their own code is ARTIST's either way.
 | `0x82727BB0` | 2128 | `BrnTraffic::TrafficEntityModule::SubmitCoronasForVehicle` |
 | `0x8272BC68` | 936 | `BrnTraffic::TrafficEntityModule::Pressure_PickSplitToTake` |
 | `0x8272C010` | 564 | `BrnTraffic::TrafficEntityModule::CheckIfPhysicalVehicleIsStuck` |
+| `0x8272CDA0` | 3296 | `BrnTraffic::TrafficEntityModule::Reset` |
 | `0x82738468` | 2072 | `BrnTraffic::TrafficEntityModule::UpdateParam_CheckIfNeedToSlow` |
 | `0x82738C80` | 2528 | `BrnTraffic::TrafficEntityModule::UpdateParams_IncrementParam` |
 | `0x8273D378` | 2388 | `BrnTraffic::TrafficEntityModule::UpdateSympatheticCrashing` |
 | `0x8273DFC0` | 1972 | `BrnTraffic::TrafficEntityModule::DriveTowardsTarget` |
 | `0x8273EB60` | 932 | `BrnTraffic::TrafficEntityModule::UpdateGiveUpManoeuvre` |
+| `0x82740220` | 5472 | `BrnTraffic::TrafficEntityModule::Construct` |
 | `0x82742CE8` | 232 | `BrnTraffic::TrafficEntityModule::HandleResetRaceCarEvents` |
 | `0x82743038` | 1476 | `BrnTraffic::TrafficEntityModule::SpawnShowtimeTraffic` |
 | `0x82743600` | 1404 | `BrnTraffic::TrafficEntityModule::FillNewHull` |
@@ -99,6 +108,7 @@ distance. Their own code is ARTIST's either way.
 | `0x8276F610` | 652 | `BrnAI::AICar::CalcPersonalitySpeed` |
 | `0x827747F8` | 548 | `BrnAI::RaceBalancingDebugComponent::DrawGraphFrame` |
 | `0x82778598` | 1432 | `BrnAI::ResetOnTrackDebugComponent::RenderHUD` |
+| `0x8277BD20` | 684 | `BrnAI::AICar::OnModeStart` |
 | `0x8277DFC8` | 140 | `BrnAI::AIAggression::CanSlam` |
 | `0x82780288` | 652 | `BrnAI::RouteMapDebugComponent::DrawAISectionInfo` |
 | `0x82780B18` | 2780 | `BrnAI::RacingLineGenerator::GetPointAndNormalOnCurve` |
@@ -109,7 +119,9 @@ distance. Their own code is ARTIST's either way.
 | `0x8278BBE0` | 1580 | `BrnAI::AIDebugComponent::DrawChevrons` |
 | `0x8278DD28` | 1092 | `BrnAI::RouteMapDebugComponent::DrawEventBlockSectionsInMap` |
 | `0x8278E930` | 724 | `BrnAI::RacingLineGenerator::GetCentreCentreLineHere` |
+| `0x827916E0` | 320 | `BrnAI::RaceBalancingManager::ComputeTargetSpeed` |
 | `0x827940A0` | 320 | `BrnAI::RouteMapDebugComponent::RenderHUD` |
+| `0x827D6060` | 904 | `BrnWorld::EnvironmentSettings::EnvironmentManager::Update` |
 | `0x828BB1E8` | 692 | `CgsSceneManager::LooseOctree::PrepareRecursive` |
 | `0x828BFE80` | 2904 | `CgsSceneManager::TriangleCollisionDebugComponent::TestPolySoupBoxCollision` |
 | `0x82C4B940` | 72 | `BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''` |
