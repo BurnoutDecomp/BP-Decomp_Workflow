@@ -1,455 +1,170 @@
-# Burnout Paradise Decompilation Workflow
+# BP-Decomp_Workflow
 
-This repository is the orchestration workspace for reverse-engineering Burnout 5 /
-Burnout Paradise. It is not the decompilation source tree itself. It holds the
-analysis databases, reference material, work ledger, and automation that let agents
-reconstruct the Xbox 360 build as compilable PC C++.
+This is the **orchestration repository for the Burnout Paradise decompilation**. It brings the tools, evidence and shared [skills](.agents/skills/README.md) for **automated agentic reconstruction** into one workspace.
 
-Recovered C++ lives in the [`b5-decomp`](https://github.com/BurnoutDecomp/b5-decomp) submodule. This repo answers:
+**The standing goal is a 100% byte match for the catalogued code in Artist Breaker**, the Xbox 360 development build of Burnout Paradise (`BURNOUT_X360_ARTIST.XEX`). AI coding agents reconstruct C++ on [`b5-decomp/x360`](https://github.com/BurnoutDecomp/b5-decomp/tree/x360). This workflow compiles it with the Xbox 360 XDK and compares the resulting PowerPC instructions with the original.
 
-- which functions exist in the X360 target build;
-- which translation unit owns each function;
-- what reference evidence is available for each unit;
-- which units are todo, in progress, compiled, reviewed, blocked, or done;
-- how to claim, reconstruct, verify, review, and coordinate work.
+The campaign is open-ended. A maintainer can give an agent that goal once and let it work through successive rounds. The agent chooses what to tackle next, tests changes, records verified gains and returns to unresolved functions as new evidence emerges. The ledger carries that work across sessions.
 
-## Bugs and public roadmap
+**[Explore live progress on the project website](https://decomp.adriwin.fr/#bytematch)** · [Browse individual functions](https://decomp.adriwin.fr/#bytematchExplorer) · [View ByteMatch history](https://bytematch.dev/BurnoutDecomp/b5-decomp)
 
-Report game bugs and crashes in [b5-decomp issues](https://github.com/BurnoutDecomp/b5-decomp/issues/new/choose).
-Start with its [reporting guide](https://github.com/BurnoutDecomp/b5-decomp/blob/dev/CONTRIBUTING.md)
-for build details, reproduction steps and screenshots. Its
-[milestones](https://github.com/BurnoutDecomp/b5-decomp/milestones) track public outcomes;
-the ledger here continues to track individual TUs and reconstruction claims.
+## How the campaign keeps moving
 
-Known workflow CLI, build-script, asset-converter, exporter and CI failures belong in
-[this repository's tracker](https://github.com/BurnoutDecomp/BP-Decomp_Workflow/issues/new/choose).
-If unsure, start in b5-decomp; maintainers can route the report without duplicate issues.
+At the start of each round, the coordinating agent reviews the remaining mismatches and looks for shared causes. A cluster of functions with the same discrepancy can point to one header, a missing inline helper or a compiler setting. Fixing the shared cause can resolve an entire group.
 
-## Read First
+In an authorized parallel campaign, the coordinator assigns disjoint files to workers, checks their combined changes and gives available workers new targets while earlier batches go through verification. Each worker follows the same loop.
 
-For reconstruction work, read these in order:
+| Step | What the agent does | What the workflow automates |
+| --- | --- | --- |
+| Select | Choose a function or group of related mismatches. | `work match next` ranks candidates from the [native ledger](progress/bytematch/) and identifies compiled copies. |
+| Investigate | Trace callers and check the proposed declaration against Xbox 360 assembly. | [`work match dossier`](tools/bytematch/dossier.py) gathers the owning translation unit, PS3 debug information, constants, assertions, current C++ and annotated diff. |
+| Reconstruct | Edit the owning implementation or shared header using the recovered types and helpers. | `work match diff NAME --compile` invokes the [native compiler](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/tools/build_x360.py) and compares the emitted instructions with ARTIST. |
+| Iterate | Use the first difference to test a specific explanation, then revise the source. | The [comparator](tools/bytematch/compare.py) distinguishes instruction differences from incorrect call targets and literal values. |
+| Verify | Check source fidelity and explain unusual constructs to a reviewer. | [`work match check`](tools/bytematch/check.py) rebuilds affected objects, including shared-header consumers and unity builds, and checks for lost matches. |
 
-1. [`AGENTS.md`](AGENTS.md) - the operating guide for every agent and maintainer.
-2. [`STRATEGY.md`](STRATEGY.md) - the technical plan and rules of evidence.
-3. [`progress/README.md`](progress/README.md) - the ledger and `work` CLI reference.
+After integration, the coordinator uses the updated results to choose the next round. A function that resisted several attempts may become tractable once another worker recovers a shared type or identifies the compiler that built its library.
 
-`CLAUDE.md` exists only as a redirect for Claude Code (it imports `AGENTS.md`). The canonical
-instructions are shared in `AGENTS.md` and the skills under `.agents/skills/` so all agents
-follow the same process.
+### When human review is needed
 
-## Why Several Builds Are Used
+Agents choose targets, revise code and verify matches independently. They ask a maintainer to decide when the evidence or existing rules leave a question open.
 
-No single binary contains enough information. The workflow triangulates:
+- **Toolchain changes.** Should the project adopt a different compiler or change build flags for a library? The maintainer reviews the evidence for the change, its effect on existing matches and whether the tools come from a trusted source.
+- **Exceptions to source fidelity.** The binary may prove that a constant existed without revealing which code referenced it. Using a [documented placeholder](progress/BYTEMATCH_PLACEHOLDERS.md) to reproduce the layout requires explicit approval, even if the resulting bytes match.
 
-| Build or artifact | Role |
+The agent presents what it tried, what remains uncertain and which option it recommends. While the decision is pending, it can continue working on unrelated functions.
+
+### Retry limits and review
+
+The optional [`work match try`](tools/bytematch/worker.py) command limits attempts on a **single-file change**. If the worker exhausts that budget, the tool restores the saved file byte for byte. The worker can escalate its findings and move on. The campaign continues toward the same goal.
+
+An exact edit from this loop stays uncommitted for review. Before a batch lands, `work match review-packet` gathers the diff, source checks and DWARF evidence so a reviewer can judge whether the C++ reflects the original design. The [recorder and CI](#recording-and-publication) publish measurements against the integrated revision.
+
+## How agents use skills
+
+[`AGENTS.md`](AGENTS.md) is the common entry point. It defines repository-wide rules and maps each task to a [skill](.agents/skills/README.md). Each skill is a versioned `SKILL.md` procedure with the commands, evidence requirements, failure cases and supporting references for that task. An agent loads the relevant procedures before it starts work.
+
+| Task | Skill | What it governs |
+| --- | --- | --- |
+| Recover a function | [`byte-match`](.agents/skills/byte-match/SKILL.md) | Build the dossier, interpret the diff, preserve existing matches and record the result. |
+| Resolve conflicting evidence | [`console-evidence`](.agents/skills/console-evidence/SKILL.md) | Decide which build can establish a signature, layout, constant or behavior. |
+| Compile or link | [`x360-toolchain`](.agents/skills/x360-toolchain/SKILL.md) | Configure the XDK, build native objects and verify the Xbox 360 executable. |
+| Coordinate parallel work | [`campaign-conductor`](.agents/skills/campaign-conductor/SKILL.md) and [`campaign-lane`](.agents/skills/campaign-lane/SKILL.md) | Divide an authorized campaign into distinct file assignments and verify the combined changes. |
+| Submit changes | [`land-change`](.agents/skills/land-change/SKILL.md) and [`commit-trailer`](.agents/skills/commit-trailer/SKILL.md) | Keep unrelated edits out of commits and credit the models that wrote the changes. |
+
+Codex and Antigravity read `.agents/skills/` directly. Claude Code uses the same files through `work skills link`. Other clients can load a complete procedure with `work skills show byte-match --references`. The shared ledger and Git history let another contributor pick up the work without access to an agent's chat history.
+
+## Where the pieces live
+
+| Path | Responsibility |
 | --- | --- |
-| `BURNOUT_X360_ARTIST.XEX` | Target/spine. Its symbols, pseudocode, asm, and xrefs define what is reconstructed. |
-| `Burnout_External_PS3.ELF` | Symbol-rich PS3 corroboration for names and behavior. |
-| `DecFIGS_Burnout_Internal_PS3.ELF` | DWARF source/file attribution plus declaration, type, enum, global, signature, and local-variable hints. |
-| `BurnoutPR.exe` and `TUB_Burnout_PC_External.exe` | Stripped PC references, consulted selectively for platform-specific code paths. |
-| `rwtypes_master.obj.i64` | Supplemental x64 RenderWare ABI corroboration; Paradise structure and behavior still come from ARTIST. |
-| `references/LegacySrc/` | A real source-code slice used as the highest-fidelity template where it overlaps. |
-| `references/Wiki/` | burnout.wiki-derived type tables. Use names/types/semantics, never offsets. |
+| [`tools/work/`](tools/work/) | The `work` CLI, task routing and reconstruction utilities. |
+| [`tools/ida/`](tools/ida/) and [`tools/re/`](tools/re/) | Disassembly exports, image readers and analysis tools. Large databases and licensed inputs stay local. |
+| [`tools/bytematch/`](tools/bytematch/) | Function boundaries, compiler orchestration, COFF parsing, comparisons, regression checks and report export. |
+| [`progress/bytematch/`](progress/bytematch/) | The target catalogue, per-source measurements and the native revision verified by the recorder. |
+| [`b5-x360/`](https://github.com/BurnoutDecomp/b5-decomp/tree/x360) | Local worktree of the active native branch. Changes to game and middleware source belong here. |
+| [`b5-decomp/`](https://github.com/BurnoutDecomp/b5-decomp/tree/dev) | Submodule preserving the archived PC port. Its older translation-unit ledger and semantic review process are separate from native byte matching. |
 
-The canonical identity is a normalized qualified function name, not an address.
-Addresses are build-local and must not be treated as stable across binaries.
+## Cross-build reconstruction
 
-## Repository Layout
+Functions are joined across builds by normalized qualified name. Addresses are local to a build. Overloads can share a normalized name, so verify candidates against their callers and signatures.
 
-| Path | What it is |
-| --- | --- |
-| [`AGENTS.md`](AGENTS.md) | Tool-agnostic operating guide, always loaded: resume behavior, coordination setup, the source-of-truth ladder, the rules for every task, "don't" rules, and the routing table that names the skill to load before each kind of work. |
-| [`.agents/skills/`](.agents/skills/README.md) | The skills: one procedure per kind of work (the TU loop, review, console evidence, bug triage, harness runs, landing, builds, partfiles, assets, the sweep, campaigns, maintenance). Codex and Antigravity read them natively; Claude Code after `work skills link`. |
-| [`STRATEGY.md`](STRATEGY.md) | Design document for the workflow: target, build roles, identity model, TU model, stubs, verification, goals, and phase status. |
-| [`BUILD.md`](BUILD.md) | The canonical build recipe: prerequisites, `build.config.toml`, `build doctor`, `build all`, run. |
-| [`build.config.example.toml`](build.config.example.toml) | Machine-path template; copy to the gitignored `build.config.toml`. |
-| [`IDA Files/`](IDA%20Files/) | IDA Pro databases and RenderWare library/PDB inputs. Some large `.i64` files are intentionally git-ignored and must be supplied locally. |
-| [`.ida-exports/`](.ida-exports/) | Generated per-function JSON exports from IDA: names, prototypes, locals, pseudocode, asm, callers, and callees. Git-ignored. |
-| [`references/`](references/) | Non-disassembly evidence: LegacySrc source slice, DecFIGS DWARF artifacts, BPR module map, wiki index, and naming conventions. |
-| [`tools/`](tools/) | Domain-organized IDA, build, asset, RenderWare, diagnostic, and `tools/work/` ledger/reconstruction tooling. |
-| [`progress/`](progress/) | Shared ledger inputs and outputs: identity, TU index, dependencies, status mirror, goals, verification/review configs, and generated review packets. |
-| [`b5-decomp/`](https://github.com/BurnoutDecomp/b5-decomp) | Submodule containing recovered C++, vendor libraries, RenderWare headers, and CMake project files. |
-| [`build/`](build/) | Local build tree for `b5-decomp`; not source of truth. |
-| [`.env.example`](.env.example) | Optional work-server configuration template. Copy to `.env` only if a maintainer gives you a worker id. |
+1. **Xbox 360 ARTIST** determines behavior, register usage, field offsets and widths. Read constants from the [mapped image](tools/re/x360rd.py).
+2. **PS3 DecFIGS** supplies DWARF information about source files, declarations, virtual methods, fields and locals. Confirm each declaration exists in ARTIST before using it.
+3. **Other builds and earlier source fragments** can clarify names, platform-specific implementations and inlining. A later x64 layout cannot establish an Xbox 360 offset.
 
-Generated review packets under `progress/reviews/` and vendor Markdown under
-`b5-decomp/vendor/` are artifacts/upstream documentation, not primary workflow docs.
+## Native setup
 
-## Evidence: how close to the console is it?
+For native work, read [STRATEGY.md](STRATEGY.md) alongside the [Xbox 360 branch rules](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/AGENTS.md). Use the [byte-match procedure](.agents/skills/byte-match/SKILL.md) for the full iteration loop.
 
-Every status in the ledger is something a person declared. Three static audits measure
-the reconstruction against the console itself, with no judgement involved; CI runs them
-and the dashboard at <https://decomp.adriwin.fr> draws its **Verified vs Console** panel
-from their output. They are a ratchet, not byte-matching: a function they cannot fault is
-"nothing these tools can name differs", never "identical".
+<details>
+<summary>Configure a Windows checkout and the Xbox 360 XDK</summary>
 
-| Tier | Tool | Runs | Compares | Output |
-| --- | --- | --- | --- | --- |
-| Glue audit | [`tools/re/funcaudit.py`](tools/re/funcaudit.py) | every b5-decomp commit | each reconstructed body vs the console's pseudocode: missing bodies, switch case ids, event posts, named callees, asserts; log strings and uncited data as context | `progress/funcaudit.json` |
-| Stub inventory | [`tools/re/stubaudit.py`](tools/re/stubaudit.py) | every b5-decomp commit | every body that is still a stand-in, tiered, with the reconstructed callers that reach it today | `progress/stubs.json` |
-| Instruction shape | [`tools/re/asmaudit.py`](tools/re/asmaudit.py) | every published build | each function of the **built exe** vs the console's machine code: named callees, conditional-branch count, integer and float constants; tiers A same shape / B close / C diverges / T trivial; `[FLAG PC ...]` markers counted, never discounted | `progress/asmaudit.json` |
+On Windows, use Git, PowerShell and Python 3.11 or newer. From a fresh checkout, keep the default submodule and native worktree separate. The submodule URL uses SSH. Initialize only the three EA dependencies below because their test submodules can recurse.
 
-What they cannot see: argument order, field offsets, the arithmetic between two
-constants, a `<` that should be `<=`, anything the console does through a vtable.
-[`tools/re/asmmatch.py`](tools/re/asmmatch.py) is the exact tier for the functions that
-can take it: PowerPC instruction streams diffed decomp.me-style (`--decfigs` against the
-PS3 rendering; `--compile` with the Xbox 360 SDK, `$XEDK`).
+```powershell
+git clone --no-recurse-submodules https://github.com/BurnoutDecomp/BP-Decomp_Workflow.git
+cd BP-Decomp_Workflow
+git submodule update --init b5-decomp
+git -C b5-decomp fetch origin x360
+git -C b5-decomp worktree add ../b5-x360 x360
+git -C b5-x360 submodule update --init vendor/EABase vendor/EASTL vendor/EAThread
+```
 
-For agents the same evidence is one command away: `work audit <tu>` (also printed by
-`work show <tu>`), `python tools/re/asmaudit.py --func NAME --asm` for one function's
-two instruction streams. The rules for acting on it are in [`AGENTS.md`](AGENTS.md),
-verification rung 2c.
+**Compiler target** · Microsoft PowerPC `cl 14.00.6502` from Xbox 360 XDK 2.0.6534.4, C++03-era source, 32-bit pointers, big-endian data. Supply the extracted SDK outside the checkout. The MassiveAd library uses `cl 14.00.2909` from XDK 2.0.2920. A missing secondary compiler causes a warning and fallback to the primary compiler, which can change the emitted code.
 
-## Prerequisites
+Set `BRN_XDK` and `BRN_XDK_2909` or add these roots to your local [build configuration](build.config.example.toml).
 
-These are the prerequisites for ledger/reconstruction work. **To build the
-playable exe and convert the game data, follow [BUILD.md](BUILD.md)** (one
-config file, `build doctor`, `build all`).
+```toml
+[x360]
+xdk = "C:/SDKs/6534.4/XDK"
+xdk_2909 = "C:/SDKs/2920/XDK"
+```
 
-Required for normal ledger work:
+The [image reader](tools/re/x360rd.py) needs local ARTIST bytes. Set `BRN_ARTIST_RAW` for the unpacked ARTIST IDA database or `BRN_IMAGE_BIN` for a flat mapped image. Full dossiers also use local IDA exports and DecFIGS DWARF. The [XEX build guide](.agents/skills/x360-toolchain/references/build-xex.md) covers the extra inputs for linking. Keep SDKs, reference binaries, objects and generated images out of Git.
 
-- Python 3
-- Git
-- PowerShell on Windows
-- initialized submodules under `b5-decomp/vendor/`
+Run `work match setup` from the workflow root to check the primary XDK, native tree, ARTIST image and function catalogue.
 
-Required for the compile gate:
+The [driver](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/tools/build_x360.py) applies `FLAGS`, path-specific `PATH_FLAGS` and compiler selection through `PATH_COMPILERS`. The baseline includes `/O2 /Oi /Ob2 /GR- /GS- /EHs-c- /Gy /FAc`. Matching adds `/showIncludes` for dependency tracking and `/DCGS_MATCH_ASSERT_LOCATIONS=1` for original assertion file and line values. Check the actual compiler in the object record. [Toolchain details](.agents/skills/x360-toolchain/SKILL.md) cover extraction, generated inputs and linker setup.
 
-- Visual Studio 2022 (any edition) — MSVC is auto-located by
-  `tools/build/msvc_env.bat` (default install paths, then `vswhere`); set the
-  `VCVARS64` environment variable only if VS lives somewhere non-standard.
-  Flags and include dirs come from the canonical `tools/build/msvc_flags.txt` +
-  `tools/build/msvc_includes.txt` (the same set the shipping exe build uses).
+</details>
 
-If no MSVC is found, `work submit` reports a skipped compile gate and continues;
-that is useful for bookkeeping but does not catch compiler errors.
+## Object comparison
 
-Required only for regenerating analysis exports or generating new skeletons from IDA:
-
-- IDA Pro with Hex-Rays (`idat.exe`)
-- The relevant `.i64` databases under `IDA Files/`
-- Generated `.ida-exports/` for the target databases. If they are missing or stale,
-  run the IDA export script before doing reconstruction work:
-
-  ```powershell
-  tools/export_db.ps1
-  ```
-
-Large or licensed local inputs are intentionally not all committed. At minimum, local
-work that regenerates exports may need the git-ignored PS3/PC IDBs and the LegacySrc
-source tree documented in the reference READMEs.
-
-## Fresh Clone / Resume
-
-For a new local workspace:
-
-1. Clone this repository without submodules:
-
-   ```powershell
-   git clone --no-recurse-submodules https://github.com/BurnoutDecomp/BP-Decomp_Workflow
-   cd BP-Decomp_Workflow
-   ```
-
-2. Supply the local inputs described in [BUILD.md](BUILD.md) and the reference READMEs.
-
-3. Bootstrap the workspace:
-
-   ```powershell
-   work bootstrap
-   ```
-
-4. Generate the IDA export cache:
-
-   ```powershell
-   tools/export_db.ps1
-   ```
-
-5. To produce a playable build (exe + converted game data), continue with
-   [BUILD.md](BUILD.md): copy `build.config.example.toml` to `build.config.toml`,
-   then `build doctor` and `build all`.
-
-After that, open an AI coding agent such as Codex or Claude Code in the repository and
-give it a normal work instruction, for example:
+The [COFF reader](tools/bytematch/coff.py) extracts code and relocations. The [comparator](tools/bytematch/compare.py) requires equal lengths, rejects unknown relocation types and compares big-endian instruction words at corresponding offsets. For each word, the positional test is equivalent to
 
 ```text
-Continue with the next 5 [or any number you want]
+((object_word XOR artist_word) AND NOT relocation_mask) == 0
 ```
 
-The agent will read `AGENTS.md`, claim the next ready translation units, reconstruct the
-code under `b5-decomp/src/<mirrored path>`, run the compile/parity gates, and record the
-review verdicts.
+The mask comes from the object's relocation records. Fields outside the mask must agree bit for bit. The comparator separately checks the meaning of supported relocated fields.
 
-Server coordination is optional. If you want your claims and completed work to be sent
-to the shared work server, ask a maintainer for a worker id, then copy `.env.example` to
-`.env` and set `WORK_AGENT`. Without that token setup, the workflow still works locally.
-
-## Core Work Loop
-
-```powershell
-work status                         # ledger counts and active goal
-work next -n 5                      # preview ready work; reserves nothing
-work claim [-n N]                   # claim next ready TU(s)
-work claim <tu> [<tu> ...]          # claim specific TU(s)
-work show <tu> --full [--asm]       # reconstruction dossier
-work stubs <tu> --list              # unresolved callees and owning headers
-work submit <tu> [--files path ...] # compile gate, parity, reviewer packet
-work parity <tu>                    # standalone deterministic parity check
-work review <tu> --verdict pass     # mark done after review/self-check
-work review <tu> --verdict fail     # return to in_progress with notes
-work block <tu> "reason"            # stop it being reclaimed
-work reset-tu <tu>                  # delete produced files and return TU/functions to todo locally and server-side
-```
-
-The compile gate is per translation unit (`cl /c`, no link). The target is semantic
-parity with the X360 build expressed as source-like PC C++, not byte matching.
-
-## Byte Matching Setup (optional second track)
-
-Byte matching compiles b5-decomp's `x360` branch with the Xbox 360 XDK's own PowerPC
-compiler and compares it against ARTIST function by function. It needs a one-time setup
-on Windows. Agents get the full procedure from the `x360-toolchain` and `byte-match`
-skills; this is the short version for people.
-
-1. **Get the XDK setup yourself**: `XDKSetupXenon6534.4.exe` (Xbox 360 SDK 2.0.6534.4).
-   It is Microsoft's: never commit it, copy it into either repository or upload it.
-
-2. **Extract it; don't install it.** On a machine without Visual Studio 2008/2010 the
-   installer only puts down the tools: no `bin/win32/cl.exe`, no `link.exe`, no
-   `include/`, no `lib/`. It also sets a machine-wide `XEDK` variable pointing at that
-   incomplete folder. The setup is a self-extractor around one CAB holding the whole
-   `XDK/` tree, so extract it with [7-Zip](https://www.7-zip.org/) into a new, empty
-   folder outside both repositories:
-
-   ```powershell
-   7z x -tcab XDKSetupXenon6534.4.exe -oC:\xdk6534
-   ```
-
-   `C:\xdk6534\XDK` then holds `bin/win32/cl.exe`, `link.exe`, `include/xbox` and
-   `lib/xbox`.
-
-3. **Point the tools at it** in `build.config.toml` (or set `BRN_XDK`):
-
-   ```toml
-   [x360]
-   xdk = "C:/xdk6534/XDK"
-   ```
-
-   If you ran the installer earlier, this setting takes precedence over its `XEDK`.
-
-4. **Create the native worktree** beside `b5-decomp` (initialise only these three
-   submodules, never `--recursive`):
-
-   ```powershell
-   git -C b5-decomp fetch origin x360
-   git -C b5-decomp worktree add ../b5-x360 x360
-   git -C b5-x360 submodule update --init vendor/EABase vendor/EASTL vendor/EAThread
-   ```
-
-5. **Check it**: `work match setup` reports the XDK, worktree, ARTIST image and universe,
-   and names whatever is still missing.
-
-Then ask your agent to byte-match (it loads the `byte-match` skill), or see
-[`progress/bytematch/`](progress/bytematch/) for the current state.
-
-## Tool Inventory
-
-The authoritative inventory of repo tools is [`tools/README.md`](tools/README.md).
-At a glance:
-
-| Tool area | Entry points |
+| Relocation or reference | Test |
 | --- | --- |
-| Day-to-day ledger work | `work bootstrap`, `work status`, `work next`, `work claim`, `work show`, `work submit`, `work parity`, `work review`, `work block`, `work reset-tu` |
-| Goal scoping and traces | `work goal ...`, `work goal import-trace`, `tools/work/trace_import.py` |
-| IDA export pipeline | `tools/export_db.ps1`, `tools/ida/export_all.py`, `tools/ida/export_lineinfo.py`, `tools/ida/decompile.py` |
-| Derived ledger builders | `tools/work/build_identity.py`, `tools/work/build_tu_index.py`, `tools/work/build_type_deps.py`, `work seed --deps` |
-| Reconstruction helpers | `tools/work/dossier.py`, `tools/work/gen_stubs.py`, `tools/work/gen_skeleton.py`, `tools/work/auto_draft.py` |
-| Verification/review | `tools/work/verify.py`, `tools/work/parity.py`, `progress/review.config.json` (gate compile paths live in the canonical build config since `983df68`) |
-| Reference and maintenance | `tools/work/wiki_index.py`, `tools/work/check_vendor_lib.py`, `tools/work/reconcile_from_files.py`, `tools/work/find_local_redefs.py`, `tools/renderware/generate_headers.py` |
-| Optional server coordination | `work sync`, `work server-sync`, `work server-update`, `work resolve-class-homes`, `work server-reset`, `work worker-add`, `work worker-list`, `work worker-revoke` |
+| `REL24` / `REL14` branch | Decode the original destination and compare the named target with the object's symbol. Unnamed targets increase `calls_unverified`. |
+| Numeric and vector pools | Reconstruct the loaded address and compare literal bytes with ARTIST. |
+| Pooled and unpooled strings | Compare supported `??_C@` and `$SG` references through the terminator. An interior pointer into a pooled string can remain unchecked. |
+| Function pointer | Check the target when the loaded address identifies a named function. |
+| Other data references | Inspect `data_unchecked`. An instruction storing to the wrong global can pass the masked comparison. |
 
-## Goals And Execution Traces
+A recorded native exception scope adds a scope comparison and requires clear unverified-call and unchecked-data counts. For other functions, inspect these counters even on `exact` rows. `first_diff` is a byte offset within the function. For a positional mismatch, add it to the ARTIST start address to locate the instruction.
 
-By default `work next` ranks the whole program leaf-first. A goal scopes the queue to a
-membership set, either hand-authored globs or an execution-derived Xenia trace:
+### Regression gates
 
-```powershell
-work goal
-work goal show boot-trace
-work goal set boot-trace
-work goal clear
-work goal import-trace <name> [--trace-dir .trace/funcdata]
-```
+Recover original types, layouts, helpers and APIs before changing control flow. Cite the evidence for exceptional casts, padding, compiler directives or handwritten assembly. Never paste instruction arrays or suppress differences in the comparator.
 
-Goals live in [`progress/goals.json`](progress/goals.json). The full schema and Xenia
-trace procedure are documented in [`references/GOAL_SCOPING.md`](references/GOAL_SCOPING.md).
+The [regression check](tools/bytematch/check.py) follows header dependencies and unity includes, recompiles consumers, detects lost exact functions and checks for SDK reimplementations. A source change must preserve previous matches. If the evidence and generated instructions still disagree, retain the verified baseline and document the outstanding diff. See the [matching procedure](.agents/skills/byte-match/SKILL.md).
 
-## Optional Coordination Server
+A comparator change starts with a failing [regression test](tools/bytematch/test_bytematch.py). CI runs the [comparison and guardrail suites](.github/workflows/bytematch.yml) before publishing a summary.
 
-The default mode is local: the ledger and git are the only state. If a maintainer gives
-you a server URL and worker id, copy `.env.example` to `.env` and set:
+## Metric definitions
 
-```text
-WORK_SERVER=https://...
-WORK_AGENT=<server-issued-worker-id>
-WORK_LEASE_SECONDS=7200
-```
+[`ledger.build_summary`](tools/bytematch/ledger.py) joins the [ARTIST catalogue](progress/bytematch/universe.json.gz) to [per-source records](progress/bytematch/objects). For each target address, it prefers the current target length, then an exact copy, then the best remaining score. A duplicate inline or template instantiation cannot earn additional credit.
 
-With a server configured, `work claim` is atomic across agents and live claims live on
-the server. Durable states tied to committed code (`done`, `blocked`) still sync through
-`progress/status.json`.
+| Metric in [`bytematch.json`](progress/bytematch.json) | Numerator | Denominator |
+| --- | --- | --- |
+| Catalogued code | `totals.all.matched_bytes` · union of `exact` and `sdk` ranges | `totals.all.bytes` · union of all target ranges |
+| Functions | `totals.all.matched` · exact source entries plus verified SDK entries | `totals.all.functions` · all catalogue entries, including unnamed ones |
+| Game and middleware | `totals.game.exact_bytes` or `totals.game.exact` | `totals.game.bytes` or `totals.game.functions` within the game category |
+| Compilation | `totals.objects.compiled` · successful sources plus documented unity-only members | `totals.objects.sources` · measured native source records |
+| Source similarity | `totals.game.fuzzy_bytes` · sum of each size weighted by normalized instruction similarity | `totals.game.bytes` |
 
-### Resilience to an unreachable server
+- [Function boundaries](tools/bytematch/artist.py) use unwind and disassembly evidence. The byte total excludes alignment outside functions, [verified exception metadata](tools/bytematch/reconcile_artist.py), assets, container overhead and uncatalogued gaps. Use `work match gaps` to audit mapped text outside the catalogue.
+- [SDK attribution](tools/bytematch/sdk.py) covers verified library bodies, runtime helpers and import stubs. The source category excludes SDK and unnamed entries. The sweep selects tracked C and C++ under `src/` and `vendor/` outside `pc` directories.
+- `nonmatching` and `missing` earn zero exact bytes. `unpaired` object symbols have no catalogue entry. Fuzzy similarity never increases the exact total.
+- The [dashboard naming pass](tools/bytematch/dashboard_names.py) can move an unidentified entry to `missing` after measurement. The [objdiff export](tools/bytematch/objdiff_report.py) uses the underlying catalogue. Source denominators can therefore differ while the whole-catalogue totals agree.
 
-A configured server that is *down* does not break the work loop — the CLI degrades
-gracefully and self-heals on reconnect, so agents never have to manage outages.
+## Link verification
 
-- **Connection failure vs. rejection.** A server that *can't be reached* is treated as a
-  recoverable outage; a server that *answers with an error* (HTTP) is a real decision.
-  Only a genuine **auth rejection** (missing/invalid `WORK_AGENT`) still stops a command —
-  that's a config error, not an outage.
-- **Degrade locally.** While the server is unreachable, reads (`work next`, `work status`)
-  fall back to the local leaf-first ranking and counts; writes (`work claim`,
-  `work submit` → compiled, `work review`, `work block`/`unblock`) apply to the local
-  ledger and are recorded in an **offline outbox** (a `pending_op` table in the git-ignored
-  ledger cache).
-- **Self-heal on reconnect.** The outbox **replays automatically** before the next
-  server-mode command, or on demand with `work sync`. `work status` shows the queued-op
-  count and whether it is reporting the server or the local ledger.
-- **Nothing finished is ever lost.** `done`/`blocked` are durable in git
-  (`progress/status.json`), so even after a long outage they reconcile into the server via
-  `work server-sync`. Only the *ephemeral* claim layer can drift offline (a lease may lapse
-  on the server, or an offline claim may collide with another agent). Such conflicts are
-  **reported** during sync — never silently dropped, never overwriting local state.
+The [XEX builder](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/tools/x360/build_xex.py) selects unity owners, applies [documented link exclusions](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/tools/x360/xex_link_exclusions.json), runs the XDK linker and [verifies the mapped image](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/tools/x360/verify_native_title_xex.py). It checks the rebuilt PE against its XEX container. An excluded object can still supply an exact comparison in the ledger.
 
-```powershell
-work sync                                 # flush queued offline ops (auto-runs otherwise)
-```
+The [link audit](tools/bytematch/link_coverage.py) resolves a native function against the selected object and decorated map symbol. An archive provider must agree on library member and symbol. Imports require the module and ordinal. A linked function can still be `nonmatching`. An objdiff unit is complete only when all its functions resolve.
 
-Maintainer commands:
+The exporter can carry forward an ancestor's link evidence while a new build is pending. For a build-specific claim, the native SHA and ledger tree in [`bytematch-link.json`](progress/bytematch-link.json) must correspond to the measured revision. The map and XEX hashes identify the artifacts used. Static verification does not establish runtime parity.
 
-```powershell
-work server-sync [--branch <branch>]      # tell the server to pull + re-import (preserves live claims/events)
-work server-update [--reconcile] [--no-push]
-                                          # one-shot: refresh class homes (+status), push, re-import on the server
-work resolve-class-homes [--apply]        # map class TUs to their real committed home files (progress/class_homes.json)
-work reconcile-from-files [--apply] [--allow-demote]
-                                          # derive from committed b5-decomp files + vendor coverage;
-                                          # --allow-demote makes the current files/index authoritative
-work server-reset [--to <ref>]            # local reset + server reseed
-work worker-add "Name" [--admin]
-work worker-list
-work worker-revoke <worker-id>
-```
+## Recording and publication
 
-### Automated status reconcile
+1. **Measure locally.** [`work match`](tools/bytematch/bytematch.py) tracks source blobs, compiler settings and included files. Refresh recompiles affected objects. The recorder requires a clean, published native revision and checks for lost exact functions.
+2. **Record the evidence.** [Object records](progress/bytematch/objects) can predate the latest measurement when their inputs stay unchanged. [`state.json`](progress/bytematch/state.json) identifies the native commit at which the full set was verified. One recorder updates a shared ledger at a time.
+3. **Publish the reports.** [CI](.github/workflows/bytematch.yml) joins the committed records to the branch head and flags changed or deleted sources. Stale results can remain visible until remeasurement. The optional [Wine cross-check](tools/bytematch/wine.py) uses the XDK compiler. The [native reporting workflow](https://github.com/BurnoutDecomp/b5-decomp/blob/x360/.github/workflows/publish-objdiff.yml) exports the verified revision for ByteMatch under `BREAKER_ISLAND_ARTIST`. See the [report format and history guide](tools/bytematch/objdiff.md).
 
-Because every claim/submit/review is mirrored to the server, the committed
-`progress/status.json` is a *derived* view of the server's durable state, not an
-independent source. A GitHub Action keeps git in step with the server automatically, so
-**the people doing the decompilation only ever push to `b5-decomp` — they need no write
-access to this workflow repo and never hand-edit `status.json`.**
-
-It runs **once per b5-decomp commit**. The notifier workflow
-[`b5-decomp/.github/workflows/notify-workflow.yml`](b5-decomp/.github/workflows/notify-workflow.yml)
-fires on every push to b5-decomp's `dev` branch and sends a `repository_dispatch` (carrying
-the new commit SHA) to [`.github/workflows/reconcile-status.yml`](.github/workflows/reconcile-status.yml)
-in this repo, which then:
-
-1. regenerates `progress/status.json` from the server's `GET /export/status`. The server
-   is the **only full authority**: a files-only reconcile can recover `done` (its file
-   exists) but not `blocked` (a blocked TU leaves no file), so the durable set is pulled
-   straight from the server;
-2. advances the `b5-decomp` submodule pointer to the commit that triggered the run;
-3. cross-checks the server's `done` set against the committed b5-decomp files with
-   `reconcile_from_files.py` (non-blocking — it only emits a warning if the server marks a
-   TU `done` whose committed file is missing or still a trap-stub/partial);
-4. commits and pushes the regenerated `status.json` + bumped pointer under a bot identity.
-
-**Setup (one-time):** the notifier needs a `WORKFLOW_DISPATCH_TOKEN` secret on the
-b5-decomp repo — a token that can send `repository_dispatch` to
-`BurnoutDecomp/BP-Decomp_Workflow`. For a fine-grained PAT, select the
-`BurnoutDecomp` organization as its resource owner, grant access to
-`BP-Decomp_Workflow`, and grant repository Contents write permission. A classic PAT
-needs `repo` scope and any organization authorization required by GitHub. Without the
-secret the notifier no-ops (so nothing breaks), but the automatic reconcile won't fire.
-The reconcile Action also has a manual `workflow_dispatch` trigger (optionally pin a
-specific `b5_sha`) for backfills.
-
-You can refresh the committed mirror manually too:
-
-```powershell
-python tools/work/fetch_server_status.py            # rewrite status.json from the server
-python tools/work/fetch_server_status.py --check    # report drift, write nothing (exit 1 if stale)
-```
-
-If commits reached `b5-decomp` without going through the server's normal claim/submit
-flow, update the server so its dashboard reflects the committed state:
-
-```powershell
-work server-update                 # refresh class homes, push, re-import on the server
-work server-update --reconcile     # also reconcile status.json from committed files (promote-only)
-```
-
-This is the supported path. There is **no event-reconstruction command**: the old
-`server-reconcile-events` synthesised `review_pass` events from git history with
-commit-date timestamps — fabricated activity — and has been removed. Per-contributor
-credit on the dashboard is now derived purely from **Git attribution** (surviving-line
-authorship of each TU's committed files):
-
-- `class:` TUs carry no source path, so [`tools/work/resolve_class_homes.py`](tools/work/resolve_class_homes.py)
-  maps each to its real committed home file and writes [`progress/class_homes.json`](progress/class_homes.json),
-  which the server reads on import. `work server-update` refreshes it for you; run it
-  standalone with `work resolve-class-homes [--apply]`.
-- A class whose home cannot be identified unambiguously is **left unmapped** (shown as
-  unattributed) rather than guessed — the map only ever points at a real file that
-  contains the class.
-
-Two operational notes:
-
-- **The server is now a durable store for `blocked`.** `done` is always recoverable from
-  the committed files, but a blocked TU's state and reason live only on the server — so
-  back up its DB (`/var/lib/bp-work-server`). The bot-committed `status.json` doubles as a
-  backup of the `done`/`blocked` set.
-- **The Action pushes to the default branch.** If it is protected against direct pushes,
-  point the Action at a side branch with an auto-PR instead of allowing the bot to push.
-
-## Automated Helpers
-
-These helpers are optional. They do not replace manual reconstruction:
-
-```powershell
-work auto --scan              # find fully mechanical TUs
-work auto --run [-n N]        # draft/gate safe forwarder/thunk-only TUs
-work reconcile-from-files [--apply] [--allow-demote]
-                            # promote-only by default; --allow-demote makes the current
-                            # files/index authoritative and permits removals
-python tools/work/find_local_redefs.py [--summary]
-python tools/work/wiki_index.py [--lookup <Type>]
-python tools/work/check_vendor_lib.py <tu>
-```
-
-Vendor SDK TUs must be checked with `check_vendor_lib.py` before decompiling. `PRESENT`
-means original buildable source exists and the TU can be blocked. Otherwise reconstruct
-the body from ARTIST, or use a documented platform leaf where appropriate.
-
-## Regeneration Pipeline
-
-Most agents do not need to regenerate exports if `.ida-exports/` is already present
-and current. On a fresh machine without that cache, or whenever IDA analysis changes,
-run the IDA database export first:
-
-```powershell
-tools/export_db.ps1                          # generate .ida-exports/ from IDA Files/*.i64
-tools/export_db.ps1 -DbName "BURNOUT_X360_ARTIST.XEX"
-```
-
-Then rebuild derived DecFIGS/ledger artifacts as needed:
-
-```powershell
-python tools/ida/build_source_tree.py
-python tools/work/build_identity.py
-python tools/work/build_tu_index.py
-work seed --deps --reset
-```
-
-Use `tools/README.md` for the full script inventory and command details.
+For automated comparisons, join the [dashboard API](https://decomp.adriwin.fr/api/bytematch/summary) and [ByteMatch JSON](https://bytematch.dev/BurnoutDecomp/b5-decomp.json) on `meta.verified_commit` and `commit.sha`. Check the dashboard's `meta.b5_commit` and `totals.objects.stale` before treating a report as current. Report [tooling issues](https://github.com/BurnoutDecomp/BP-Decomp_Workflow/issues) with both repository revisions, the source path and the failing command.
