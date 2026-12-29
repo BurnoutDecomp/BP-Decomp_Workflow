@@ -153,3 +153,14 @@ on 2026-12-29 for these two and no others.
 |---|---|---|
 | `0x82B2C5F8` | 76 | `SocketCallback` |
 | `0x82B500F8` | 452 | `EA::Allocator::GeneralAllocator::Shutdown` |
+
+## One assert whose wording is not original
+
+`PhotoBoothComponent::SetVisualStyle` had an assert for unknown styles: the PS3's line numbers leave the room for a
+fourth arm of its switch, and the order of ARTIST's strings needs a streamed assert there. Every caller passes a
+constant, so both builds fold it away and no build keeps its text. The maintainer allowed our own wording on
+2026-12-29, for this one only. The source says so.
+
+| Address | Bytes | Function that needs it |
+|---|---|---|
+| `0x824C1F68` | 1128 | `BrnGui::Intro::HandleIncomingEvents` |
