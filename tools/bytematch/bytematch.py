@@ -84,6 +84,13 @@ def find_xdk(explicit=None):
     return None
 
 
+def other_compilers():
+    """BRN_XDK_<build> for every [x360].xdk_<build> of build.config.toml: the other compiler releases the tree's
+    build_x360.py asks for by version. A tree outside this checkout (the recorder's) finds them only through these."""
+    return {"BRN_" + key.upper(): value for key, value in _config().get("x360", {}).items()
+            if re.fullmatch(r"xdk_\d+", key) and value}
+
+
 def find_tree(explicit=None):
     cfg = _config().get("x360", {})
     for candidate in (explicit, os.environ.get("BRN_X360_TREE"), cfg.get("tree")):
@@ -182,7 +189,8 @@ def compile_sources(tree, xdk, sources, jobs=8, batch=150):
     ensure_generated_includes(tree)
     out = cache_dir(tree) / "objects"
     index = load_index(tree)
-    env = dict(os.environ, MSYS_NO_PATHCONV="1")
+    env = dict(other_compilers(), **os.environ)
+    env["MSYS_NO_PATHCONV"] = "1"
     build_head = clean_build_head(tree)
     report_path = out / "compile-results.json"
     for start in range(0, len(sources), batch):
@@ -258,8 +266,18 @@ def compiler_version(xdk):
     return _CL_VERSION[xdk]
 
 
+def compiler_root(command, xdk):
+    """The XDK root whose cl.exe a command runs. A folder ARTIST built with another release names its own compiler
+    (PATH_COMPILERS in the tree's build_x360.py); every other command runs the configured XDK's."""
+    m = re.fullmatch(r"([A-Za-z]:[\\/].*?)[\\/]bin[\\/]win32[\\/]cl\.exe", command[0], re.I)
+    if m and m.group(1).replace("\\", "/").lower() != str(xdk).replace("\\", "/").rstrip("/").lower():
+        return m.group(1)
+    return xdk
+
+
 def toolchain(command, tree, xdk):
     """Compiler version + a fingerprint of the flags, with machine paths taken out."""
+    xdk = compiler_root(command, xdk)
     flags = []
     for arg in command[1:-1]:
         if arg.startswith(("/Fo", "/Fa")) or arg == "/showIncludes":

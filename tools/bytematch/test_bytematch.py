@@ -1779,6 +1779,29 @@ def test_exported_native_leaf_can_recover_a_fallthrough_tail():
         recover([early[0], 0x4E800420, BLR], early_proof)
 
 
+def test_a_command_of_another_xdk_carries_that_compilers_fingerprint(monkeypatch):
+    import bytematch
+    monkeypatch.setattr(bytematch, "_CL_VERSION", {r"D:\XDK": "14.00.6502", r"D:\Old\XDK": "14.00.2909"})
+
+    def command(root):
+        return [root + r"\bin\win32\cl.exe", "/O2", r"/ID:\tree\src", "/I" + root + r"\include\xbox", r"/FoD:\o.obj", "a.cpp"]
+
+    main = bytematch.toolchain(command(r"D:\XDK"), r"D:\tree", r"D:\XDK")
+    other = bytematch.toolchain(command(r"D:\Old\XDK"), r"D:\tree", r"D:\XDK")
+    assert main.startswith("cl 14.00.6502 flags ") and other.startswith("cl 14.00.2909 flags ")
+    # The flags are the same once each compiler's own root is taken out, wherever the XDK lies.
+    assert main.split()[-1] == other.split()[-1]
+    # The configured XDK spelled another way stays the configured one, and a path that is no Windows XDK is left to it.
+    assert bytematch.compiler_root(["d:/xdk/bin/win32/cl.exe"], r"D:\XDK") == r"D:\XDK"
+    assert bytematch.compiler_root(["/work/xdk/bin/win32/cl.exe"], r"D:\XDK") == r"D:\XDK"
+
+
+def test_the_config_names_the_other_compilers(monkeypatch):
+    import bytematch
+    monkeypatch.setattr(bytematch, "_config", lambda: {"x360": {"xdk": "D:/XDK", "xdk_2909": "D:/Old/XDK", "xdk_6251": "", "tree": "b5-x360"}})
+    assert bytematch.other_compilers() == {"BRN_XDK_2909": "D:/Old/XDK"}
+
+
 def _universe():
     return {"meta": {"functions": 5},
             "functions": [["82100000", 40, "A::f", "game", "GameSource/World", "tuA"],

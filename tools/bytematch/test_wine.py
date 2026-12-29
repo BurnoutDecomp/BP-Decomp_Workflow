@@ -88,6 +88,28 @@ def test_a_path_flag_source_keeps_the_windows_fingerprint(tmp_path):
     assert compiler.current("src/a.cpp") != expected
 
 
+def tree_with_path_compilers(tmp_path, table):
+    tree = tree_with(tmp_path, ["/nologo", "/c", "/O2"])
+    script = tree / "tools" / "build_x360.py"
+    script.write_text("PATH_COMPILERS = %r\n" % (table,) + script.read_text(encoding="utf-8"), encoding="utf-8")
+    return tree
+
+
+def test_the_server_leaves_a_folder_of_another_compiler_alone(tmp_path):
+    table = wine.build_path_compilers(tree_with_path_compilers(tmp_path, {"src/Ads/": "14.00.2909"}))
+    assert table == {"src/Ads/": "14.00.2909"}
+    sources = ["src/Ads/a.cpp", "src/Adsense/b.cpp", "src/c.cpp"]
+    assert wine.other_compiler_sources(sources, table, "14.00.6502") == ["src/Ads/a.cpp"]
+    assert wine.other_compiler_sources(sources, table, "14.00.2909") == []
+    assert wine.build_path_compilers(tree_with(tmp_path / "plain", ["/nologo"])) == {}
+
+
+@pytest.mark.parametrize("table", [{"src/Ads": "14.00.2909"}, {"src/Ads/": "newest"}, {"src/Ads/": 2909}, ["src/Ads/"]])
+def test_a_malformed_compiler_table_is_refused(tmp_path, table):
+    with pytest.raises(SystemExit, match="PATH_COMPILERS"):
+        wine.build_path_compilers(tree_with_path_compilers(tmp_path, table))
+
+
 def test_native_sources_follow_the_windows_selection():
     entries = {p: ("blob", "0" * 40) for p in (
         "src/a.cpp", "src/b.c", "src/pc/c.cpp", "src/Game/PC/d.cpp", "vendor/zlib/e.c", "tools/f.cpp", "src/g.h")}

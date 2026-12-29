@@ -40,6 +40,7 @@ ENV_MAP = [
     ("toolchain", "ida_path",        "IDA_PATH"),
     ("toolchain", "undname_exe",     "UNDNAME_EXE"),
     ("x360",      "xdk",             "BRN_XDK"),
+    ("x360",      "xdk_2909",        "BRN_XDK_2909"),
     ("x360",      "tree",            "BRN_X360_TREE"),
 ]
 

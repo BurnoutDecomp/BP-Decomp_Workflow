@@ -136,6 +136,33 @@ def build_path_flags(tree: Path):
     return table
 
 
+def build_path_compilers(tree: Path):
+    """PATH_COMPILERS of the tree's tools/build_x360.py: {source folder prefix: compiler version}.
+
+    Optional. The server holds one XDK, so it leaves the sources of a folder ARTIST built with another
+    release to the records Windows writes.
+    """
+    script = tree / "tools" / "build_x360.py"
+    try:
+        table = {}
+        for node in ast.parse(script.read_text(encoding="utf-8")).body:
+            if (isinstance(node, ast.Assign) and len(node.targets) == 1
+                    and isinstance(node.targets[0], ast.Name) and node.targets[0].id == "PATH_COMPILERS"):
+                table = ast.literal_eval(node.value)
+    except (OSError, SyntaxError, ValueError, RecursionError) as exc:
+        raise SystemExit(f"cannot read PATH_COMPILERS from {script} without running it: {exc}")
+    if not isinstance(table, dict) or not all(
+            isinstance(k, str) and k.endswith("/") and isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)+", v)
+            for k, v in table.items()):
+        raise SystemExit(f"{script}: PATH_COMPILERS is not a {{folder prefix: compiler version}} table")
+    return table
+
+
+def other_compiler_sources(sources, table, version):
+    """The sources whose folder needs a compiler other than VERSION."""
+    return [s for s in sources if any(s.startswith(prefix) and wanted != version for prefix, wanted in table.items())]
+
+
 def read_listing(path: Path):
     """{path: (type, object id)} from `git ls-tree -r --full-tree <commit>` output."""
     entries = {}
@@ -411,6 +438,10 @@ def refresh(args):
                         path_flags=build_path_flags(tree))
     compiler.start()
     bytematch._CL_VERSION[compiler.xdk_dos] = compiler.version()
+    other = other_compiler_sources(sources, build_path_compilers(tree), bytematch._CL_VERSION[compiler.xdk_dos])
+    if other:
+        print(f"{len(other)} sources need another compiler release than this server's: their records stay as they are", flush=True)
+        sources = [s for s in sources if s not in set(other)]
     # The tree-wide fingerprint (state.json, result.json); a source under a PATH_FLAGS folder
     # carries its own (compiler.current), like the Windows records do.
     current = compiler.fingerprint([str(compiler.compiler)] + compiler.flags + ["source"])
