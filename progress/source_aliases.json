@@ -56570,6 +56570,30 @@
     }
   },
   "native_leaf_functions": {
+    "0x82C66318": {
+      "symbol": "BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2350",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2350 registers this 72-byte initializer; DecFIGS BrnTrafficTweakConstants.h:240 declares kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W. The object of BrnTrafficUnity.cpp at b5-x360 468efa122f1a registers ??__EkfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W@BrnTraffic@@YAXXZ at .CRT$XCU+0xA0; its 72 bytes and every literal it loads equal ARTIST's (2500, 400, 3.40282e+38, 0). It writes 0x8300CEF0, which BrnTraffic::TrafficEntityModule::UpdateCollidableVehicles reads at 0x82730E98; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C66E08": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfManoeuvreStuckReverse_MaxTime_Phase0Dot_Phase1Speed_W''",
+      "size": 72,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2438",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2438 registers this 72-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:378 declares kfManoeuvreStuckReverse_MaxTime_Phase0Dot_Phase1Speed_W. The object of BrnTrafficUnity.cpp at b5-x360 468efa122f1a registers ??__EkfManoeuvreStuckReverse_MaxTime_Phase0Dot_Phase1Speed_W@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x188; its 72 bytes and every literal it loads equal ARTIST's (3, 0.866, 2, 0). It writes 0x8300C9C0, which BrnTraffic::TrafficEntityModule::UpdateStuckReverseManoeuvre reads at 0x82719690; our exact body of that function refers to the same global at the same offset."
+    },
+    "0x82C66ED8": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW''",
+      "size": 64,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD2444",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD2444 registers this 64-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:396 declares kfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW. The object of BrnTrafficUnity.cpp at b5-x360 468efa122f1a registers ??__EkfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x194; its 64 bytes and every literal it loads equal ARTIST's (1600, 10000, 0). It writes 0x8300CC40, which BrnTraffic::TrafficEntityModule::UpdateParams_TryStartSympatheticCrashing reads at 0x82716788; our exact body of that function refers to the same global at the same offset."
+    },
     "0x82C00090": {
       "exported_name": "sub_82C00090",
       "symbol": "block_follow",
