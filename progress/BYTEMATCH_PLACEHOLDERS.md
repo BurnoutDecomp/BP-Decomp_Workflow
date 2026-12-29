@@ -9,6 +9,12 @@ and no others: inline functions named `PlaceholderReader_*`, never called and ne
 say that they are not original code. Without them the functions below read their constants at the wrong
 distance. Their own code is ARTIST's either way.
 
+On 2026-12-29 the maintainer allowed one more, for the physics unit only: `KF_JOINT_ANGLE_BREAK_EXTENT` also has a
+placeholder that is compiled (`PlaceholderReader_KF_JOINT_ANGLE_BREAK_EXTENT_Compiled` in `BrnPhysicsUnity2.cpp`).
+ARTIST's functions there read every 0.8 through that constant, which the compiler does only after a compiled
+function has read it. The linker drops the placeholder, as it dropped the original: it is not in the linked image.
+The four functions that need it are marked "compiled" below.
+
 | Constant | Value | Header |
 |---|---|---|
 | `ICE::MILE` | 1.609 | `src/SDKs/Packages/ICE/ICEMath.hpp` |
@@ -20,7 +26,7 @@ distance. Their own code is ARTIST's either way.
 | `KAI_RESULT_TYPE_MEMORY_SIZE` | {80, 112, 0} | `CgsCollisionResult.h` |
 | `MIN_FLOAT` | 1.17549435e-38 | `CgsAxisAlignedBox.h` |
 
-108 functions, 155,408 bytes, matched on 2026-12-29:
+112 functions, 168,976 bytes, matched on 2026-12-29:
 
 | Address | Bytes | Function |
 |---|---|---|
@@ -51,14 +57,18 @@ distance. Their own code is ARTIST's either way.
 | `0x82331E98` | 1056 | `BrnGameState::StuntAttackMode::Start` |
 | `0x8240A778` | 6188 | `BrnRendererModule::Construct` |
 | `0x8257A1E8` | 348 | `BrnNetwork::PlayerFinishedRoundMessage::PackOrUnpack` |
+| `0x825C6088` | 3952 | `BrnPhysics::Vehicle::VehicleManager::ValidateRaceCarWorldContact` (compiled) |
 | `0x825CF718` | 760 | `BrnPhysics::Vehicle::VehiclePhysics::SetupSuspension` |
 | `0x825CFD20` | 740 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateFreezing` |
 | `0x825D41A8` | 1736 | `BrnPhysics::Vehicle::VehiclePhysics::HandleWheelFrictionCrashing` |
 | `0x825D63B8` | 764 | `BrnPhysics::Vehicle::Wheel::TireAttribs::PrepareRearTireForAI` |
+| `0x825F3FB8` | 3356 | `BrnPhysics::Vehicle::VehicleAttribs::Construct` (compiled) |
+| `0x825F58E0` | 2488 | `BrnPhysics::Vehicle::VehicleAttribs::SetupAttribsForAI` (compiled) |
 | `0x825F6338` | 780 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateDownForce` |
 | `0x825F6648` | 820 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateWheelInertia` |
 | `0x8262EBE8` | 2616 | `BrnPhysics::Vehicle::RaceCarPhysics::UpdateAftertouch` |
 | `0x82638148` | 1732 | `BrnPhysics::Vehicle::VehiclePhysics::UpdateDriving` |
+| `0x8263B7C8` | 3772 | `BrnPhysics::Vehicle::VehicleManager::Construct` (compiled) |
 | `0x82644FA8` | 4152 | `BrnPhysics::Vehicle::VehicleManager::UpdateVehiclePhysics` |
 | `0x82687480` | 456 | `BrnSound::Logic::MusicEffect::JumpHpf::Prepare` |
 | `0x82687648` | 408 | `BrnSound::Logic::MusicEffect::JumpHpf::Release` |
@@ -132,3 +142,14 @@ distance. Their own code is ARTIST's either way.
 | `0x82C66E08` | 72 | `BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfManoeuvreStuckReverse_MaxTime_Phase0Dot_Phase1Speed_W''` |
 | `0x82C66ED8` | 64 | `BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW''` |
 | `0x82C679C0` | 72 | `BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''` |
+
+## Functions compiled without optimisation
+
+ARTIST holds two functions as unoptimised code inside objects that are optimised everywhere else: every local is
+stored and read again. Only `#pragma optimize("", off)` around the function gives that. The maintainer allowed it
+on 2026-12-29 for these two and no others.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x82B2C5F8` | 76 | `SocketCallback` |
+| `0x82B500F8` | 452 | `EA::Allocator::GeneralAllocator::Shutdown` |
