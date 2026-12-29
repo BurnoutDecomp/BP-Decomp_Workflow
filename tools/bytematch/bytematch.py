@@ -277,20 +277,21 @@ def compiler_root(command, xdk):
 
 def toolchain(command, tree, xdk):
     """Compiler version + a fingerprint of the flags, with machine paths taken out."""
-    xdk = compiler_root(command, xdk)
+    own = compiler_root(command, xdk)      # its headers stay the configured XDK's, so both roots are taken out
     flags = []
     for arg in command[1:-1]:
         if arg.startswith(("/Fo", "/Fa")) or arg == "/showIncludes":
             continue
         if arg.startswith("/I"):
             path = arg[2:].replace("\\", "/")
-            for root, label in ((str(tree).replace("\\", "/"), "<tree>"), (str(xdk).replace("\\", "/"), "<xdk>")):
+            for root, label in ((str(tree).replace("\\", "/"), "<tree>"), (str(xdk).replace("\\", "/"), "<xdk>"),
+                                (str(own).replace("\\", "/"), "<xdk>")):
                 if path.lower().startswith(root.lower()):
                     path = label + path[len(root):]
             arg = "/I" + path
         flags.append(arg)
     digest = hashlib.sha1(json.dumps(flags).encode()).hexdigest()[:12]
-    return f"cl {compiler_version(xdk)} flags {digest}"
+    return f"cl {compiler_version(own)} flags {digest}"
 
 
 # ---------------------------------------------------------------------------- measure

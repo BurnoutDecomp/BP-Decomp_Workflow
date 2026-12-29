@@ -60,6 +60,12 @@ def test_a_tree_without_path_flags_compiles_every_source_with_flags(tmp_path):
     assert wine.build_path_flags(tree_with(tmp_path, ["/nologo"])) == {}
 
 
+def test_a_table_may_name_one_source(tmp_path):
+    table = {"src/movie/a.cpp": ["/Os"]}
+    assert wine.build_path_flags(tree_with_path_flags(tmp_path, table)) == table
+    assert not any(wine.path_prefix(p) for p in ("a.cpp", "src/../a.cpp", "/etc/a.c", "src/a.dll", "src/a", "src"))
+
+
 @pytest.mark.parametrize("table", [{"vendor/dirtysdk/": ["/B1evil.dll"]}, {"../outside/": ["/GF-"]},
                                    {"vendor/dirtysdk": ["/GF-"]}, {"/etc/": ["/GF-"]}, {"vendor/": "/GF-"}])
 def test_a_path_flag_outside_the_compile_only_set_is_refused(tmp_path, table):

@@ -1791,6 +1791,9 @@ def test_a_command_of_another_xdk_carries_that_compilers_fingerprint(monkeypatch
     assert main.startswith("cl 14.00.6502 flags ") and other.startswith("cl 14.00.2909 flags ")
     # The flags are the same once each compiler's own root is taken out, wherever the XDK lies.
     assert main.split()[-1] == other.split()[-1]
+    # The other compiler with the configured XDK's headers names no folder of this machine either.
+    mixed = bytematch.toolchain(command(r"D:\Old\XDK")[:3] + command(r"D:\XDK")[3:], r"D:\tree", r"D:\XDK")
+    assert mixed == other
     # The configured XDK spelled another way stays the configured one, and a path that is no Windows XDK is left to it.
     assert bytematch.compiler_root(["d:/xdk/bin/win32/cl.exe"], r"D:\XDK") == r"D:\XDK"
     assert bytematch.compiler_root(["/work/xdk/bin/win32/cl.exe"], r"D:\XDK") == r"D:\XDK"

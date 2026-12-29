@@ -110,6 +110,13 @@ def build_config(tree: Path):
     return flags, includes
 
 
+def path_prefix(prefix: str) -> bool:
+    """A key of PATH_FLAGS or PATH_COMPILERS: a folder of the tree with its closing slash, or one source of it."""
+    folder, _, name = prefix.rpartition("/")
+    return bool(folder and SAFE_DIR.fullmatch(folder) and ".." not in folder.split("/")
+                and (not name or re.fullmatch(r"\w[\w.-]*\.(cpp|c)", name)))
+
+
 def build_path_flags(tree: Path):
     """PATH_FLAGS of the tree's tools/build_x360.py: {source folder prefix: [extra flags]}.
 
@@ -128,7 +135,7 @@ def build_path_flags(tree: Path):
     if not isinstance(table, dict) or not all(
             isinstance(k, str) and isinstance(v, list) and all(isinstance(f, str) for f in v) for k, v in table.items()):
         raise SystemExit(f"{script}: PATH_FLAGS is not a {{folder prefix: [flags]}} table")
-    bad = [k for k in table if not k.endswith("/") or not SAFE_DIR.fullmatch(k[:-1]) or ".." in k.split("/")]
+    bad = [k for k in table if not path_prefix(k)]
     bad += [f for v in table.values() for f in v if not SAFE_FLAG.fullmatch(f) or ".." in f]
     if bad:
         raise SystemExit(f"{script}: refusing {bad}: PATH_FLAGS takes folder prefixes inside the tree and the "
@@ -152,7 +159,7 @@ def build_path_compilers(tree: Path):
     except (OSError, SyntaxError, ValueError, RecursionError) as exc:
         raise SystemExit(f"cannot read PATH_COMPILERS from {script} without running it: {exc}")
     if not isinstance(table, dict) or not all(
-            isinstance(k, str) and k.endswith("/") and isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)+", v)
+            isinstance(k, str) and path_prefix(k) and isinstance(v, str) and re.fullmatch(r"\d+(\.\d+)+", v)
             for k, v in table.items()):
         raise SystemExit(f"{script}: PATH_COMPILERS is not a {{folder prefix: compiler version}} table")
     return table
