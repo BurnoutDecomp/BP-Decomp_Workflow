@@ -17,7 +17,11 @@ build folder is skipped (`--force` deletes the folder and builds again). Exit co
 verified (or already built), 1 the link or the check failed (read diagnostics.json), 2 another
 build still held the lock after 45 minutes (it waits for a live holder and clears a dead one's lock).
 
-  work match xex [--head REV] [--jobs N] [--force]
+Compiling all sources is nearly all of a build's time. `--reuse-from TREE` links the objects another native
+tree already compiled for matching (same compiler, flags and assertion option), when the matcher's own test
+proves every one of them for this head; one that is not proved, and everything is compiled as usual.
+
+  work match xex [--head REV] [--jobs N] [--force] [--reuse-from TREE]
 """
 from __future__ import annotations
 
@@ -269,7 +273,41 @@ def prune_old_builds(out: Path, keep: Path) -> None:
         old.unlink(missing_ok=True)
 
 
-def build(head: str, jobs: int = 6, force: bool = False) -> int:
+def reuse_objects(donor: Path, head: str, folder: Path) -> tuple[int, int]:
+    """Describe DONOR's matching objects in FOLDER as build_xex.py reads them. (sources, how many are not proved for HEAD);
+    FOLDER is written only when every source is proved."""
+    import bytematch
+
+    donor = Path(donor).resolve()
+    xdk = bytematch.need_xdk(argparse.Namespace(xdk=None))
+    index = bytematch.load_index(donor)
+    inputs = bytematch.BuildInputs(bytematch.tree_entries(donor, head))
+    sources = sorted(s for s in inputs.blobs if s.endswith((".cpp", ".c")) and s.startswith(("src/", "vendor/"))
+                     and "pc" not in s.lower().split("/"))
+    unproved = list(bytematch.unverified_objects(donor, xdk, head, inputs, index, sources, allow_failed=True))
+    if unproved:
+        return len(sources), len(unproved)
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    # build_xex.py reads the logs only for the sources that a source includes (unity members), by their path inside its
+    # own tree. All others share one empty log: thousands of new files take minutes to open while a virus scanner looks.
+    empty = folder / "no-members.log"
+    empty.write_text("", encoding="utf-8")
+    rows = []
+    for source in sources:
+        entry = index[source]
+        members = [path for path in entry["includes"] if path.lower().endswith((".cpp", ".c"))]
+        log = folder / (Path(entry["log"]).stem + ".log") if members else empty
+        if members:
+            log.write_text("".join(f"Note: including file: {TREE / path}\n" for path in members), encoding="utf-8")
+        rows.append({"source": source, "passed": bool(entry["passed"]), "object": entry["object"], "log": str(log),
+                     "command": entry["command"]})
+    (folder / "compile-results.json").write_text(json.dumps({"stage": "reused", "donor": str(donor), "results": rows}), encoding="utf-8")
+    (folder / "head.json").write_text(json.dumps({"head": head}), encoding="utf-8")
+    return len(sources), 0
+
+
+def build(head: str, jobs: int = 6, force: bool = False, reuse_from: Path | None = None) -> int:
     import bytematch
 
     native = bytematch.find_tree(None)
@@ -298,11 +336,19 @@ def build(head: str, jobs: int = 6, force: bool = False) -> int:
         _prepare_tree(native, head)
         log = OUT / f"build-{head[:12]}.log"
         OUT.mkdir(parents=True, exist_ok=True)
-        print(f"building the XEX at {head[:12]} (about 7 minutes at --jobs {jobs}); log {log}", flush=True)
+        objects = ["--compile", "--jobs", str(jobs)]
+        if reuse_from:
+            total, unproved = reuse_objects(reuse_from, head, OUT / "reused")
+            if unproved:
+                print(f"{unproved} of {total} objects of {reuse_from} are not proved for {head[:12]}: compiling all", flush=True)
+            else:
+                print(f"linking the {total} objects {reuse_from} compiled for {head[:12]}", flush=True)
+                objects = ["--objects", str(OUT / "reused")]
+        print(f"building the XEX at {head[:12]} (compiling takes about 7 minutes at --jobs {jobs}); log {log}", flush=True)
         env = dict(os.environ, MSYS_NO_PATHCONV="1")
         with log.open("w", encoding="utf-8") as handle:
             run = subprocess.run([sys.executable, "-B", str(TREE / "tools" / "x360" / "build_xex.py"),
-                                  "--compile", "--jobs", str(jobs), "--out", str(OUT)],
+                                  *objects, "--out", str(OUT)],
                                  cwd=TREE, env=env, stdout=handle, stderr=subprocess.STDOUT)
         folder = build_folder(OUT, head)
         if folder is None:
@@ -325,11 +371,13 @@ def main(argv=None) -> int:
     ap.add_argument("--head", help="x360 commit to build (default: the recorded head in progress/bytematch/state.json)")
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--force", action="store_true", help="delete this head's build folder and build it again")
+    ap.add_argument("--reuse-from", type=Path, metavar="TREE",
+                    help="link the matching objects of this native tree when all are proved for the head; else compile")
     args = ap.parse_args(argv)
     head = args.head or recorded_head()
     if not head:
         raise SystemExit("no recorded head in progress/bytematch/state.json; pass --head")
-    return build(head, jobs=args.jobs, force=args.force)
+    return build(head, jobs=args.jobs, force=args.force, reuse_from=args.reuse_from)
 
 
 if __name__ == "__main__":

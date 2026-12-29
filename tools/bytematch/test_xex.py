@@ -66,6 +66,34 @@ def test_acquire_lock_waits_for_a_live_holder_and_clears_a_dead_one(tmp_path, mo
     assert xex.acquire_lock(wait_seconds=3, poll=1) is None
 
 
+@pytest.mark.parametrize("unproved", [[], ["src/b.cpp"]])
+def test_reused_objects_are_described_only_when_all_are_proved(tmp_path, monkeypatch, unproved):
+    import bytematch
+
+    donor, folder = tmp_path / "donor", tmp_path / "reused"
+    donor.mkdir()
+    index = {}
+    for name in ("a", "b"):
+        index[f"src/{name}.cpp"] = {"passed": name == "a", "object": str(donor / f"{name}-1.obj"),
+                                    "log": str(donor / f"{name}-1.log"), "command": ["cl", "/showIncludes"],
+                                    "includes": ["src/a.h", "src/b.cpp"] if name == "a" else ["src/a.h"]}
+    blobs = dict.fromkeys(["src/a.cpp", "src/b.cpp", "src/pc/host.cpp", "src/a.h", "tools/x.c"], "0")
+    monkeypatch.setattr(bytematch, "need_xdk", lambda args: "XDK")
+    monkeypatch.setattr(bytematch, "load_index", lambda tree: index)
+    monkeypatch.setattr(bytematch, "tree_entries", lambda tree, head: {path: ("blob", oid) for path, oid in blobs.items()})
+    monkeypatch.setattr(bytematch, "unverified_objects", lambda *args, **options: iter(unproved))
+    assert xex.reuse_objects(donor, HEAD, folder) == (2, len(unproved))
+    if unproved:
+        assert not folder.exists()
+        return
+    rows = {row["source"]: row for row in json.loads((folder / "compile-results.json").read_text(encoding="utf-8"))["results"]}
+    assert {source: row["passed"] for source, row in rows.items()} == {"src/a.cpp": True, "src/b.cpp": False}
+    notes = Path(rows["src/a.cpp"]["log"]).read_text(encoding="utf-8")
+    assert notes == f"Note: including file: {xex.TREE / 'src/b.cpp'}\n"
+    assert Path(rows["src/b.cpp"]["log"]).read_text(encoding="utf-8") == ""
+    assert json.loads((folder / "head.json").read_text(encoding="utf-8")) == {"head": HEAD}
+
+
 def test_build_folder_finds_a_head_clean_or_dirty(tmp_path):
     assert xex.build_folder(tmp_path / "none", HEAD) is None
     _build(tmp_path, "2026-12-05_8f62d7135ba7", linked=True)
