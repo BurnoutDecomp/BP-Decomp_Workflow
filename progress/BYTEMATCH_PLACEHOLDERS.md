@@ -20,7 +20,7 @@ distance. Their own code is ARTIST's either way.
 | `KAI_RESULT_TYPE_MEMORY_SIZE` | {80, 112, 0} | `CgsCollisionResult.h` |
 | `MIN_FLOAT` | 1.17549435e-38 | `CgsAxisAlignedBox.h` |
 
-93 functions, 127,040 bytes, matched on 2026-12-29:
+96 functions, 127,248 bytes, matched on 2026-12-29:
 
 | Address | Bytes | Function |
 |---|---|---|
@@ -116,4 +116,7 @@ distance. Their own code is ARTIST's either way.
 | `0x82C4BD40` | 384 | ``dynamic initializer for 'KAV_GLASS_FRACTURE_UV_OFFSETS''` |
 | `0x82C4BFC8` | 144 | `BrnWorld::`dynamic initializer for 'KA_CAR_SELECT_NORMAL_RANDOMISE''` |
 | `0x82C61860` | 72 | `BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''` |
+| `0x82C66318` | 72 | `BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''` |
+| `0x82C66E08` | 72 | `BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfManoeuvreStuckReverse_MaxTime_Phase0Dot_Phase1Speed_W''` |
+| `0x82C66ED8` | 64 | `BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW''` |
 | `0x82C679C0` | 72 | `BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''` |
