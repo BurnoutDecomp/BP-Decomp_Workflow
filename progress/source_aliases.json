@@ -29400,7 +29400,10 @@
       "member": "obj\\xbox\\streamingwavebank.obj",
       "archive_symbol": "?GetRefCount@CObjectRefCount@XAUDIO@@UAAKXZ",
       "vtable_slots": ["0x821B5538"],
-      "evidence": "The archive CEngine destructor loads the vtable at 0x821B5528. Its deleting destructor, AddRef, Release and AbsoluteRelease slots agree. The final GetRefCount slot points here, and the complete XDK body matches."
+      "native_aliases": {
+        "Nicotine::DMixIO::GetDMixID": "src/SDKs/EATech/include/Nicotine/DMixIO.cpp"
+      },
+      "evidence": "The archive CEngine destructor loads the vtable at 0x821B5528. Its deleting destructor, AddRef, Release and AbsoluteRelease slots agree. The final GetRefCount slot points here, and the complete XDK body matches. NFSMixMap::SETSFXID 0x82B481C0 calls it at 0x82B4824C where our source calls GetDMixID, whose native body is the same two words (lwz r3,4(r3); blr)."
     },
     "0x82C75B30": {
       "symbol": "`operator new'::`6'::`dynamic atexit destructor for 'nomem''",
