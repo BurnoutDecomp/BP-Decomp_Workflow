@@ -15,6 +15,13 @@
       "evidence": "The original __C_specific_handler table at 0x821BA920 attaches the filter at 0x82B430B8. Both extents are already catalogued and independently bounded by packed unwind records."
     }
   },
+  "overload_symbols": {
+    "0x828E0518": {
+      "exported_name": "CgsDev::StrStreamBase::operator<<",
+      "symbol": "??6StrStreamBase@CgsDev@@QAAAAU01@_J@Z",
+      "evidence": "The signed 64-bit overload has the unsigned one's bytes (0x82203EE8). It calls the signed Append64IntHex 0x828D6030, the other one 0x821F1138, and its only caller is GetDifferenceInSeconds 0x828E12E0, which prints two signed differences."
+    }
+  },
   "folded_functions": {
     "0x82839610": {
       "exported_name": "CgsGeometric::PolygonSoupListSpatialMap::Prepare",
@@ -51212,9 +51219,9 @@
     "0x82AF1208": {
       "exported_name": null,
       "size": 88,
-      "symbol": "AptObject::operator delete",
+      "symbol": "AptScriptFunctionBase::operator delete",
       "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
-      "evidence": "ARTIST AptScriptFunctionBase deleting destructor calls the sized AptObject deallocator at 82AF5B44. AptObject.h declares the sized overload. The same 88-byte native body is selected in the linked image and reaches DOGMA_PoolManager::Deallocate and _AptValueGC_MemItem::SetIsAllocated with the original pool pointer and size-field selector."
+      "evidence": "0x82AF1208 stands between AptScriptFunctionBase's constructor 0x82AF1030 and its CreateFrameStack 0x82AF1260, and only its deleting destructor 0x82AF5B08 calls it. AptObject's own is 0x82AF0078, called by the deleting destructors of AptObject and five plain derived classes. The body compares exact."
     },
     "0x82847130": {
       "exported_name": "sub_82847130",
