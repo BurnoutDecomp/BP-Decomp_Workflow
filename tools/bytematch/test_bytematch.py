@@ -1071,6 +1071,25 @@ def test_sdk_initializer_requires_archive_registration_and_linked_data_target(mo
         sdk.verify_leaf_providers(art, tmp_path)
 
 
+def test_sdk_leaf_may_carry_the_name_of_a_native_function_the_linker_folded_into_it():
+    caller, address, unwind = 0x821F1000, 0x821F1010, 0x821F1020
+    body = [0x80630004, BLR]
+    image = FakeArtist([(caller, "Caller", [bl_to(caller, address), BLR]), (address, "XAUDIO::GetRefCount", body)])
+    pdata = struct.pack(">II", unwind, 0x40000100)
+
+    def read(ea, size):
+        return pdata if ea == PDATA_START else image.bytes(ea, size)
+
+    proof = {"symbol": "XAUDIO::GetRefCount", "size": 8, "caller": f"{caller:X}", "call_site": f"{caller:X}", "lib": "xact.lib",
+             "member": "x.obj", "archive_symbol": "GetRefCount",
+             "native_aliases": {"Nicotine::DMixIO::GetDMixID": "src/DMixIO.cpp"}}
+    pack = {**{key: value for key, value in image.pack.items() if int(key, 16) != address},
+            f"0x{address:08X}": {"unlisted": True, "sdk_leaf": proof}}
+    art = Artist(pack=pack, read=read)
+    assert art.folded_names[address] == {"Nicotine::DMixIO::GetDMixID"}
+    assert art.names[address] == "XAUDIO::GetRefCount"
+
+
 def test_sdk_folded_alias_needs_an_independent_archive_match(monkeypatch, tmp_path):
     import sdk
 
