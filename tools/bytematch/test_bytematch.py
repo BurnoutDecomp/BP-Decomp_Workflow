@@ -1071,10 +1071,12 @@ def test_sdk_initializer_requires_archive_registration_and_linked_data_target(mo
         sdk.verify_leaf_providers(art, tmp_path)
 
 
-def test_an_overload_with_a_recorded_symbol_pairs_with_its_own_address_when_both_bodies_are_equal(tmp_path):
+def test_an_overload_with_a_recorded_symbol_pairs_with_its_own_address_when_both_bodies_are_equal(monkeypatch, tmp_path):
     """Two overloads of one name with the same bytes: only the callee's overload tells them apart, so the registry names the symbol."""
     from bytematch import measure_object
 
+    # The decoder is a Windows library; CI runs these tests on Linux.
+    monkeypatch.setattr("artist.demangle", lambda symbol: "Stream::Put" if symbol.startswith("?Put@Stream@@") else symbol)
     unsigned, signed = 0x821F1000, 0x828E0518
     body = [0x38600007, BLR]
     image = FakeArtist([(unsigned, "Stream::Put", body), (signed, "Stream::Put", body)])
