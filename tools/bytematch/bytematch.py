@@ -315,12 +315,17 @@ def measure_object(path, artist):
     for fn in obj.functions():
         groups[normal_name(demangle(fn.symbol))].append(fn)
     rows = []
+    home = {symbol: address for address, symbol in artist.overload_symbols.items()}
     for name, fns in groups.items():
         candidates = artist.by_name.get(name, [])
         trials = []
         for fn in fns:
+            symbol = portable_symbol(fn.symbol)
             for address in candidates:
                 if not artist.accepts_object(address, path):
+                    continue
+                # Overloads with equal bodies: a recorded symbol pairs with its own address only, and the address with it.
+                if artist.overload_symbols.get(address, symbol) != symbol or home.get(symbol, address) != address:
                     continue
                 size, _ = artist.size(address)
                 if size:

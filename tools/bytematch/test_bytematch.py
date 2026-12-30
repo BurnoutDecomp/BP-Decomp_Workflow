@@ -1071,6 +1071,27 @@ def test_sdk_initializer_requires_archive_registration_and_linked_data_target(mo
         sdk.verify_leaf_providers(art, tmp_path)
 
 
+def test_an_overload_with_a_recorded_symbol_pairs_with_its_own_address_when_both_bodies_are_equal(tmp_path):
+    """Two overloads of one name with the same bytes: only the callee's overload tells them apart, so the registry names the symbol."""
+    from bytematch import measure_object
+
+    unsigned, signed = 0x821F1000, 0x828E0518
+    body = [0x38600007, BLR]
+    image = FakeArtist([(unsigned, "Stream::Put", body), (signed, "Stream::Put", body)])
+    image.pack[f"0x{signed:08X}"]["overload_symbol"] = "?Put@Stream@@QAAX_J@Z"
+    art = Artist(pack=image.pack, read=lambda ea, n: b"" if ea == PDATA_START else image.bytes(ea, n))
+    path = tmp_path / "overloads.obj"
+
+    def rows(*symbols):
+        path.write_bytes(make_object([(symbol, body, []) for symbol in symbols]))
+        return {row["symbol"]: row.get("artist") for row in measure_object(path, art)}
+
+    assert rows("?Put@Stream@@QAAX_J@Z") == {"?Put@Stream@@QAAX_J@Z": f"{signed:08X}"}
+    assert rows("?Put@Stream@@QAAX_K@Z") == {"?Put@Stream@@QAAX_K@Z": f"{unsigned:08X}"}
+    assert rows("?Put@Stream@@QAAX_K@Z", "?Put@Stream@@QAAX_J@Z") == {
+        "?Put@Stream@@QAAX_K@Z": f"{unsigned:08X}", "?Put@Stream@@QAAX_J@Z": f"{signed:08X}"}
+
+
 def test_sdk_leaf_may_carry_the_name_of_a_native_function_the_linker_folded_into_it():
     caller, address, unwind = 0x821F1000, 0x821F1010, 0x821F1020
     body = [0x80630004, BLR]

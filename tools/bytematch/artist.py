@@ -105,6 +105,10 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
                 row["name"] = proof["symbol"]
                 if exported_name in xdk_aliases and "sdk_provider" in proof:
                     row["sdk_provider"] = proof["sdk_provider"]
+        for address, proof in registry.get("overload_symbols", {}).items():
+            row = functions.get(address)
+            if row and row.get("name") == proof["exported_name"]:
+                row["overload_symbol"] = proof["symbol"]
         leaf_folds = {}
         for address, proof in registry.get("folded_functions", {}).items():
             row = functions.get(address)
@@ -252,6 +256,7 @@ class Artist:
             unidentified = load_unidentified()
         self.names = {}          # address -> name
         self.folded_names = {}   # verified call targets sharing a linked body
+        self.overload_symbols = {}  # address -> decorated symbol, where overloads of one name have equal bodies
         self.identified_tus = {}  # optional ledger placement for recovered identities
         self.local_objects = {}  # CRT initializer or callback -> sole attested native object
         self._local_crt = {}
@@ -295,6 +300,8 @@ class Artist:
                     self.folded_names[address] = {normal_name(name) for name in row["folded_names"]}
                 continue
             self.names[address] = row["name"]
+            if "overload_symbol" in row:
+                self.overload_symbols[address] = row["overload_symbol"]
             if "sdk_provider" in row:
                 self.sdk_leaves[address] = row["sdk_provider"]
             if row.get("folded_names"):
