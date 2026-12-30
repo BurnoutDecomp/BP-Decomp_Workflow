@@ -164,3 +164,27 @@ constant, so both builds fold it away and no build keeps its text. The maintaine
 | Address | Bytes | Function that needs it |
 |---|---|---|
 | `0x824C1F68` | 1128 | `BrnGui::Intro::HandleIncomingEvents` |
+
+## Asserts on ObjectPool::Prepare
+
+ARTIST keeps the fill of an object pool as a loop where its owner runs `ObjectPool::Prepare`, however small the pool
+is, and unrolls it everywhere else. An assert on the result, which is always true and leaves no code, gives exactly
+that, and then `Prepare` is `Clear()`, as DWARF's locals say. No build keeps the asserts' texts: ours are the checked
+expressions, in the style of ARTIST's `mResultsQueue.Prepare()` (`0x82007FE4`). The maintainer allowed them on
+2026-12-30, for these three places only.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x8223DBE0` | 172 | `BrnDirector::Camera::BehaviourManager::Prepare` |
+| `0x82338B50` | 64 | `BrnGameState::StuntModeScoringOnline::Prepare` |
+| `0x826FAA18` | 160 | `CgsSound::Logic::StateManager::StateManager` |
+
+## Two start values that no build shows
+
+`SatNavRenderer::RenderIconsForSatNav` has two locals that nobody reads. DWARF gives their names and types. ARTIST's
+code needs both to have a start value, and no build shows which: ours is zero. The maintainer allowed it on
+2026-12-30, for this function only.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x8245F978` | 1972 | `BrnGui::SatNavRenderer::RenderIconsForSatNav` |
