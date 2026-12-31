@@ -188,3 +188,20 @@ code needs both to have a start value, and no build shows which: ours is zero. T
 | Address | Bytes | Function |
 |---|---|---|
 | `0x8245F978` | 1972 | `BrnGui::SatNavRenderer::RenderIconsForSatNav` |
+
+## Values that nothing reads
+
+ARTIST's data holds single values that no function reads and that neither DWARF nor the PS3 build names. They are
+real bytes of the image, found by comparing the layout of our data with ARTIST's; without them a function addresses
+what stands behind at the wrong distance. The source defines them with ARTIST's value under a provisional name that
+carries the address. No code was added for them.
+
+| Address | Value | Source | Function that needs it | Bytes |
+|---|---|---|---|---|
+| `0x82FAE288`, `0x82FAE289` | two zero bytes | `BrnGameModule.cpp` | `0x823C9EA8` `BrnGame::BrnGameModule::Construct` | 5116 |
+| `0x8207A94C` | 0.00001 | `ICECamera.cpp` | `0x82534950` `ICE::ICEWidgetMenu::Render` | 2444 |
+| `0x8202ABFC` | 5.0 | `BrnMugshotManager.cpp` | `0x82365B20` `BrnGameState::TrainingManager::RequestTraining` | 1192 |
+| `0x820C4874` | 4.5 | `BrnAISteeringFan.cpp` | `0x82787E58` `BrnAI::SteeringFan::IncludeDriveCloseToPlayer` | 856 |
+
+Six older ones of the same kind stand in the sound and physics units (`KF_UNREAD_820AA45C`, `KAF_UNREAD_820AA4CC`,
+`KF_UNREAD_820AA514`, `KF_UNREAD_820AA518`, `KF_UNREAD_820AA544`, `KF_UNREAD_82FB8380`).
