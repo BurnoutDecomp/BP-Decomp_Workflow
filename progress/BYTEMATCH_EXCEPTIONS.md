@@ -1,4 +1,23 @@
-# Byte matches that need a placeholder
+# Exceptions and workarounds in the byte-matched source
+
+A function counts as matched when our C++ compiles to ARTIST's exact bytes. That does not prove that every line of it is
+the original's. This list names every place on the `x360` branch where we know that the source goes beyond the evidence,
+depends on a special setting, or is exact only under a condition. Last full review: 2027-01-01.
+
+| Group | How much | What it means |
+|---|---|---|
+| [1. Exceptions the maintainer allowed](#1-exceptions-the-maintainer-allowed) | 127 functions, 185,880 bytes | Everything is proven but one named detail, which is ours |
+| [2. Older workarounds that are still needed](#2-older-workarounds-that-are-still-needed) | 11 functions, 4,512 bytes | Written to fit the bytes before the rules were strict |
+| [3. Exact only outside their unit](#3-exact-only-outside-their-unit) | 20 functions, 4,500 bytes | The file matches when compiled alone, not inside its unit |
+| [4. Compiler versions and settings](#4-compiler-versions-and-settings) | 2 older compilers, 27 entries for folders | How single libraries were built |
+| [5. Assembly, jumps and forced inlining](#5-assembly-jumps-and-forced-inlining) | see there | Constructs that need a reason |
+| [6. Names and locals that are ours](#6-names-and-locals-that-are-ours) | 2,564 functions | No trace in the bytes, so nothing but the debug data can show them |
+| [7. What an exact verdict does not check](#7-what-an-exact-verdict-does-not-check) | all | The limits of the comparison |
+
+Groups 1 and 2 hold functions whose source we would change if a build showed the original. A new entry in group 1 needs the
+maintainer's yes, each time.
+
+## 1. Exceptions the maintainer allowed
 
 ARTIST's constant blocks hold eight constants of shared headers that no function in the image reads. The
 Xbox 360 compiler keeps such a word when any function it parses names the constant, even one that is never
@@ -143,7 +162,7 @@ The four functions that need it are marked "compiled" below.
 | `0x82C66ED8` | 64 | `BrnTraffic::`anonymous namespace'::`dynamic initializer for 'kfSympCrash_MaxDistFromCameraSq_MaxDistFromCameraShowTimeSq_ZW''` |
 | `0x82C679C0` | 72 | `BrnPhysics::Deformation::`dynamic initializer for 'KVF_CAR_BBOX_SHRINK''` |
 
-## Functions compiled without optimisation
+### Functions compiled without optimisation
 
 ARTIST holds two functions as unoptimised code inside objects that are optimised everywhere else: every local is
 stored and read again. Only `#pragma optimize("", off)` around the function gives that. The maintainer allowed it
@@ -154,7 +173,7 @@ on 2026-12-29 for these two and no others.
 | `0x82B2C5F8` | 76 | `SocketCallback` |
 | `0x82B500F8` | 452 | `EA::Allocator::GeneralAllocator::Shutdown` |
 
-## One assert whose wording is not original
+### One assert whose wording is not original
 
 `PhotoBoothComponent::SetVisualStyle` had an assert for unknown styles: the PS3's line numbers leave the room for a
 fourth arm of its switch, and the order of ARTIST's strings needs a streamed assert there. Every caller passes a
@@ -165,7 +184,7 @@ constant, so both builds fold it away and no build keeps its text. The maintaine
 |---|---|---|
 | `0x824C1F68` | 1128 | `BrnGui::Intro::HandleIncomingEvents` |
 
-## Asserts on ObjectPool::Prepare
+### Asserts on ObjectPool::Prepare
 
 ARTIST keeps the fill of an object pool as a loop where its owner runs `ObjectPool::Prepare`, however small the pool
 is, and unrolls it everywhere else. An assert on the result, which is always true and leaves no code, gives exactly
@@ -179,7 +198,7 @@ expressions, in the style of ARTIST's `mResultsQueue.Prepare()` (`0x82007FE4`). 
 | `0x82338B50` | 64 | `BrnGameState::StuntModeScoringOnline::Prepare` |
 | `0x826FAA18` | 160 | `CgsSound::Logic::StateManager::StateManager` |
 
-## Two start values that no build shows
+### Two start values that no build shows
 
 `SatNavRenderer::RenderIconsForSatNav` has two locals that nobody reads. DWARF gives their names and types. ARTIST's
 code needs both to have a start value, and no build shows which: ours is zero. The maintainer allowed it on
@@ -189,13 +208,13 @@ code needs both to have a start value, and no build shows which: ours is zero. T
 |---|---|---|
 | `0x8245F978` | 1972 | `BrnGui::SatNavRenderer::RenderIconsForSatNav` |
 
-## A tenth placeholder, in one traffic unit
+### A tenth placeholder, in one traffic unit
 
 ARTIST keeps `KF_VEHICLE_BRAKING_FACTOR` (or one of the two 2.0 behind it) at `0x820C0E00` in the unit of the traffic
 debug component, although no function there reads it. `BrnTrafficUnity2.cpp` therefore has one more labelled inline
-placeholder, `PlaceholderReader_KF_VEHICLE_BRAKING_FACTOR`, never called and never emitted. The same unit does not hold
-the replay stream's `REPLAY ` marker, so it did not read that header: a switch of ours,
-`BRN_UNIT_WITHOUT_REPLAY_STREAM_HEADER`, leaves it out. The maintainer allowed both on 2027-01-01, for this unit only.
+placeholder, `PlaceholderReader_KF_VEHICLE_BRAKING_FACTOR`, never called and never emitted. The maintainer allowed it on
+2027-01-01, for this unit only. (A switch of ours that kept the replay stream's header out of this unit was allowed with it
+and is gone: the headers now include what ARTIST's units show.)
 
 | Address | Bytes | Function |
 |---|---|---|
@@ -205,7 +224,7 @@ the replay stream's `REPLAY ` marker, so it did not read that header: a switch o
 Seven functions of the first table stand in the same unit and rely on it as well: `0x82755058`, `0x82756D48`, `0x82759D68`,
 `0x8275A0F8`, `0x8275BE28`, `0x82762530` and `0x82C679C0`.
 
-## Three functions with a detail no build shows
+### Three functions with a detail no build shows
 
 In each of these everything but one detail is proven, and the source marks the detail as ours. The maintainer allowed
 them on 2027-01-01, for these three functions only.
@@ -216,7 +235,30 @@ them on 2027-01-01, for these three functions only.
 | `0x82301BB0` | 1156 | `BrnWorld::RaceCarEntityModule::UpdateReplayStreaming` | the names of two one-line accessors of the replay serialiser |
 | `0x8275AEC0` | 1064 | `BrnTraffic::DebugComponent::DrawStuckDetection` | two statements that leave no code; DWARF and the PS3's line numbers show that something stood there |
 
-## Values that nothing reads
+### An eleventh placeholder, in the game state unit
+
+From `CarSelectManager::UpdateRequestCarChangeState` on, ARTIST's functions of the game state unit read 0.85 through
+`KF_CAR_DEFORMED_AMOUNT` (`0x82029BB8`). The compiler does that only when a function compiled before them reads the
+constant, and no build shows which one did. `PlaceholderReader_KF_CAR_DEFORMED_AMOUNT_Compiled` in
+`BrnGameStateUnity.cpp` takes its place: it is compiled, never called, and the linker drops it. The maintainer allowed it
+on 2027-01-01, for this unit only.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x82387AB8` | 540 | `BrnGameState::CarSelectManager::UpdateRequestCarChangeState` |
+
+### Two constants of a function that no build names
+
+ARTIST's code loads these two values the way it does for a static constant of the function and not for a literal, and DWARF
+lists no such constant there. Their names and places are ours, and the source says so. The maintainer allowed them on
+2027-01-01, for these two functions only.
+
+| Address | Bytes | Function | The constant |
+|---|---|---|---|
+| `0x82429C08` | 3112 | `BrnGui::EventInfoComponent::UpdateStuntAttack` | the empty text of the blank fields |
+| `0x8275B678` | 1224 | `BrnTraffic::DebugComponent::DrawKillZone` | 2.0, added to the divisor of the centre |
+
+### Values that nothing reads
 
 ARTIST's data holds single values that no function reads and that neither DWARF nor the PS3 build names. They are
 real bytes of the image, found by comparing the layout of our data with ARTIST's; without them a function addresses
@@ -228,7 +270,132 @@ carries the address. No code was added for them.
 | `0x82FAE288`, `0x82FAE289` | two zero bytes | `BrnGameModule.cpp` | `0x823C9EA8` `BrnGame::BrnGameModule::Construct` | 5116 |
 | `0x8207A94C` | 0.00001 | `ICECamera.cpp` | `0x82534950` `ICE::ICEWidgetMenu::Render` | 2444 |
 | `0x8202ABFC` | 5.0 | `BrnMugshotManager.cpp` | `0x82365B20` `BrnGameState::TrainingManager::RequestTraining` | 1192 |
+| `0x8204BD08` | 1.0 | `BrnEventInfo.cpp` | `0x824356C8` `BrnGui::RoadRuleComponent::Update` | 524 |
+| `0x8214AF1C`, `0x8214AF24` | "Master", "Basic Master" | `CreateBasicMasterVoice.cpp` | `0x82B6F048` `rw::audio::core::FastFirEngine::Configure` | 732 |
+| `0x82180F50` | the 64-bit FNV basis | `RwHash32String.cpp` | `0x82BBD228` `InitOSGlobalSystem` | 340 |
 | `0x820C4874` | 4.5 | `BrnAISteeringFan.cpp` | `0x82787E58` `BrnAI::SteeringFan::IncludeDriveCloseToPlayer` | 856 |
+
+The same function needs the name list of the event information component in ARTIST's order. One of its entries,
+`0x8204BC10` ("TakedownNumbersAnimator"), is read by the code but named by no build:
+`KAC_TAKEDOWN_NUMBERS_ANIMATOR_NAME` is ours, in the style of its neighbours.
 
 Six older ones of the same kind stand in the sound and physics units (`KF_UNREAD_820AA45C`, `KAF_UNREAD_820AA4CC`,
 `KF_UNREAD_820AA514`, `KF_UNREAD_820AA518`, `KF_UNREAD_820AA544`, `KF_UNREAD_82FB8380`).
+
+## 2. Older workarounds that are still needed
+
+These are older than today's rules. The source marks them `FAKEMATCH`. On 2027-01-01 all 21 such marks were tested against
+plain forms. Eleven workarounds were not needed and are gone: where a local of ours or a `volatile` stood, a local that
+DWARF lists gives the same bytes, and two constructors that were kept out of line by force stand in their source file, as
+DWARF says. Three marks stood at ordinary comparisons and sums written in ARTIST's order; they only lost the mark. Seven
+remain:
+
+| Address | Bytes | Where | What is not proven |
+|---|---|---|---|
+| `0x82802DB8`<br>`0x82802E60`<br>`0x82803560`<br>`0x8280A248`<br>`0x8280DFB0` | 816 | `attribhashmap.h`, `AddRef` | `__forceinline`: as a plain inline function the unit of the attribute system calls it, and ARTIST expands it. |
+| `0x82B07D58` | 92 | `Apt.cpp`, `AptCallFunctionInternal` | External linkage for a function that looks file-local. With `static` our compiler expands it into its only caller; ARTIST calls it. |
+| `0x82435040` | 92 | `BrnChallengeListComponent.cpp`, `GetHighlightedChallengeID` | A local for the found entry that DWARF does not list. Without it the lookup runs twice; ARTIST runs it once. |
+| `0x822E85F0` | 452 | `BrnRaceCarEntityModule.cpp`, `UpdateCrashingPlayerContacts` | Three locals for the two ids and the owner that DWARF does not list. ARTIST keeps all three in registers across a call. |
+| `0x8248FF50` | 1608 | `BrnOnlineGameRoomPlayerInfo.cpp`, `CheckForComponents` | A `char*` local for a component name that DWARF does not list. ARTIST measures the length of the name at run time. |
+| `0x822CD650` | 176 | `BrnReplayPropEntitySerialiser.h`, `CheckPreviousFrameCleared` | A reference to the live frame. The class exists on the Xbox 360 only, so no build lists its locals. |
+| `0x82320808` | 1276 | `BrnCrashModeScoring.cpp`, `Update` | Five file-scope names that DWARF does not list, and nine constants that DWARF names but the source writes as numbers. With the names, three functions of other game modes lose their bytes. |
+
+## 3. Exact only outside their unit
+
+ARTIST compiled most sources through unity files, and a function's bytes can depend on what stands before it. The functions
+below are exact when their own file is compiled alone, but differ inside their unit, so something in that unit is not the
+original's yet.
+
+| Address | Bytes | Function | Exact in | Differs in |
+|---|---|---|---|---|
+| `0x82857468` | 732 | `CgsGui::GetGuiCamera` | `CgsGuiShared.cpp` | `CgsGuiUnity.cpp` |
+| `0x82B57880` | 360 | `RealmcCore::String16::append` | `RealmcTrc.cpp` and 1 more | `RealmcCoreUnity.cpp` |
+| `0x823ABED8` | 252 | `CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredTexturedVertex>::BeginRendering` | `CgsIm2dColTex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x823F9640` | 252 | `CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredVertex>::BeginRendering` | `CgsIm2dUntex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DC568` | 252 | `CgsGraphics::ImRenderer<CgsGraphics::BasicColouredVertex>::BeginRendering` | `CgsIm3dUntex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DBC98` | 224 | `CgsGraphics::ImRenderer<CgsGraphics::BasicColouredTexturedVertex>::SetProgram` | `CgsIm3d.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DBD78` | 224 | `CgsGraphics::ImRenderer<CgsGraphics::BasicColouredVertex>::SetProgram` | `CgsIm3dUntex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DBE58` | 224 | `CgsGraphics::ImRenderer<CgsGraphics::PositionOnlyVertex>::SetProgram` | `CgsIm3dZOnly.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DBF38` | 224 | `CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredTexturedVertex>::SetProgram` | `CgsIm2dColTex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x827DC018` | 224 | `CgsGraphics::ImRenderer<CgsGraphics::Basic2dColouredVertex>::SetProgram` | `CgsIm2dUntex.cpp` | `CgsGraphicsUnity.cpp` |
+| `0x82878EC0` | 220 | `CgsNetwork::ServerInterfacePlayerInfo::FindUserCallback` | `CgsServerInterfacePlayerInfo.cpp` | `CgsNetworkUnity.cpp` |
+| `0x828A7DE0` | 220 | `CgsResource::RwRenderableResourceType::DebugValidate` | `CgsRwRenderableResourceType.cpp` | `CgsRwUnity.cpp` |
+| `0x823FF848` | 176 | `renderengine::Texture::GetResourceDescriptor` | `textureresourcedescriptors.cpp` | `RenderEngineUnity.cpp` |
+| `0x829149E8` | 176 | `cLionEffectManager::EffectCreate` | `LionEffectManager.cpp` | `Lion_Unity.cpp` |
+| `0x823C4CB8` | 152 | `renderengine::Texture2D::GetResourceDescriptor` | `textureresourcedescriptors.cpp` | `RenderEngineUnity.cpp` |
+| `0x82B555D8` | 144 | `RealmcCore::Trc::~Trc` | `RealmcIfaceBootupCheckTask.cpp` and 4 more | `RealmcCoreUnity.cpp` |
+| `0x82B558F0` | 140 | `RealmcCore::String16::String16` | `RealmcIfaceBootupCheckTask.cpp` and 4 more | `RealmcCoreUnity.cpp` |
+| `0x82B55508` | 120 | `RealmcCore::String16::AllocateSelf` | `RealmcIfaceBootupCheckTask.cpp` and 4 more | `RealmcCoreUnity.cpp` |
+| `0x82276870` | 92 | `renderengine::VertexDescriptor::Parameters::Parameters` | `vertexdescriptorparameters.cpp` | `RenderEngineUnity.cpp` |
+| `0x82B57820` | 92 | `RealmcCore::String16::String16` | `RealmcTrc.cpp` and 1 more | `RealmcCoreUnity.cpp` |
+
+Also, some original files are split into several on the `x360` branch (`..._w1_02.cpp`, `GameStateModule_*.cpp`). Their unity
+files include the parts in the original's order, and the comments there say so.
+
+## 4. Compiler versions and settings
+
+All sources use the XDK's compiler 14.00.6502 with `/O2 /Oi /Ob2 /GR- /GS- /Gy`. ARTIST shows that some libraries were built
+differently. The table of settings, with the evidence, is `PATH_FLAGS` and `PATH_COMPILERS` in `tools/build_x360.py` on the
+branch.
+
+| Setting | Folders | Evidence |
+|---|---|---|
+| Compiler 14.00.2909 | the ad client (`MassiveAd/`) | ARTIST's header counts 38 objects of that build, and the folder has 38 sources |
+| Compiler 14.00.6251 | the sound mixer (`NFSMix/`, `Nicotine/`) | The header counts 22 such objects; the division by a constant exists only there |
+| `/Os` (for size) | physics, collision, audio, job manager, threads, file system, allocator, movie, memory card, Apt, EASTL and other EA libraries | Comparisons into `cr0`, compare trees instead of jump tables |
+| `/GF-` (no string pooling) | network library, allocator, file system, memory card, audio, collision, core, sound, VP6, Apt | The same text stands several times in one object |
+| `/Od` | the polygon soup job, Lua | Unoptimised code in ARTIST |
+| `/EHsc` | the sound mixer | Frame pointers and handler data in front of the functions |
+| `/DXM_NO_MISALIGNED_VECTOR_ACCESS` | the particle library (`Lion/`) | The form of its vector loads |
+| `#pragma optimize("s", on)` | 17 files of the graphics library (`RenderEngineClub/`) | As `/Os`, but ARTIST mixes both within the library |
+| `#pragma function(memset)` | `vertexdescriptor.cpp`, `protoping_x360.cpp` | ARTIST calls `memset` there instead of expanding it |
+| `#pragma init_seg(compiler)` | `BrnEAThreadX360.cpp` | The thread library's start-up runs first in ARTIST |
+
+The two functions compiled without optimisation are in group 1.
+
+## 5. Assembly, jumps and forced inlining
+
+**Assembly** stands in three places, each where ARTIST shows that the original wrote it too:
+
+| Place | Instruction | Evidence |
+|---|---|---|
+| `GetCpuCycle` (`0x82B64558`) | `mftb` | No form of the compiler's own intrinsic gives these two instructions |
+| `prefetch` (`0x82908220`) | `dcbt` | One copy, unoptimised inside an optimised unit, which the compiler does only to a function with assembly |
+| `CGS_JOB_ASSERT_BREAK` (439 places) | five instructions that stop the debugger | The compiler has no intrinsic for them, and they are the same everywhere |
+
+**Jumps.** Outside the public libraries (Lua, the network library) 27 files hold 105 `goto` statements. Some of the audio
+library's stand where the debug data names the label. The others (`CSchemaAccess.cpp`, `NFSMixMap.cpp`, `sndaems.cpp`,
+`DXTCompressAlgorithmFast.cpp`, `deviceparameters.cpp`, `XCamConfig.cpp` and single ones) are our reading of ARTIST's
+control flow. They were not reviewed one by one.
+
+**Forced inlining.** 138 files use `__forceinline` and 20 use `__declspec(noinline)`. About 600 of the 960 places are in the
+maths headers. For 491 lines the source gives no evidence, so some of them may be unnecessary, like those removed on
+2027-01-01.
+
+## 6. Names and locals that are ours
+
+A local's name leaves no trace in the bytes. The PS3 build's debug data lists the locals of most functions, but older matches
+were not checked against it. Of the matched functions it covers:
+
+- **1,374 use other names** for the same number of locals (`luFrame` where the original has `i`).
+- **1,190 have at least one local more** than the debug data lists. Some are explained by Xbox-only code or by helpers that
+  the PS3 compiler expanded; the others are ours.
+
+`python tools/re/unlisted_locals.py` prints every one of them with the unused original names. New matches may not add to this
+group.
+
+Where no build gives a name at all, mostly in Xbox-only code and in libraries without debug data, the source says that the name
+is ours (about 90 such notes in 67 files).
+
+The fidelity check (`work match lint --files`) also reports lines without a citation: about 6,400 float constants without
+ARTIST's address, 4,600 casts and 80 raw offsets. These are gaps in the documentation, not known errors.
+
+## 7. What an exact verdict does not check
+
+Every instruction, call target, constant and text of an exact function is compared with ARTIST. Three things are not:
+
+- an access to a global variable, where only the instruction is compared and not which variable it is;
+- a call to an ARTIST function that has no name yet;
+- a function that the linker merged with identical ones, which can carry any of their names.
+
+Each record in `progress/bytematch/objects/` counts such cases per function.

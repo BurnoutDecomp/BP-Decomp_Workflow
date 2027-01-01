@@ -29,7 +29,7 @@ After integration, the coordinator uses the updated results to choose the next r
 Agents choose targets, revise code and verify matches independently. They ask a maintainer to decide when the evidence or existing rules leave a question open.
 
 - **Toolchain changes.** Should the project adopt a different compiler or change build flags for a library? The maintainer reviews the evidence for the change, its effect on existing matches and whether the tools come from a trusted source.
-- **Exceptions to source fidelity.** The binary may prove that a constant existed without revealing which code referenced it. Using a [documented placeholder](progress/BYTEMATCH_PLACEHOLDERS.md) to reproduce the layout requires explicit approval, even if the resulting bytes match.
+- **Exceptions to source fidelity.** The binary may prove that a constant existed without revealing which code referenced it. Using a documented placeholder to reproduce the layout requires explicit approval, even if the resulting bytes match. [One list](progress/BYTEMATCH_EXCEPTIONS.md) names every exception, workaround and special compiler setting on the branch.
 
 The agent presents what it tried, what remains uncertain and which option it recommends. While the decision is pending, it can continue working on unrelated functions.
 
