@@ -6,7 +6,7 @@ depends on a special setting, or is exact only under a condition. Last full revi
 
 | Group | How much | What it means |
 |---|---|---|
-| [1. Exceptions the maintainer allowed](#1-exceptions-the-maintainer-allowed) | 127 functions, 185,880 bytes | Everything is proven but one named detail, which is ours |
+| [1. Exceptions the maintainer allowed](#1-exceptions-the-maintainer-allowed) | 137 functions, 201,696 bytes | Everything is proven but one named detail, which is ours |
 | [2. Older workarounds that are still needed](#2-older-workarounds-that-are-still-needed) | 11 functions, 4,512 bytes | Written to fit the bytes before the rules were strict |
 | [3. Exact only outside their unit](#3-exact-only-outside-their-unit) | 20 functions, 4,500 bytes | The file matches when compiled alone, not inside its unit |
 | [4. Compiler versions and settings](#4-compiler-versions-and-settings) | 2 older compilers, 27 entries for folders | How single libraries were built |
@@ -258,6 +258,45 @@ lists no such constant there. Their names and places are ours, and the source sa
 | `0x82429C08` | 3112 | `BrnGui::EventInfoComponent::UpdateStuntAttack` | the empty text of the blank fields |
 | `0x8275B678` | 1224 | `BrnTraffic::DebugComponent::DrawKillZone` | 2.0, added to the divisor of the centre |
 
+### Two more placeholders, for two tables
+
+Both constants are in DWARF and in ARTIST's image, and no build shows which function named them. The maintainer allowed
+both placeholders on 2027-01-01, each for its unit only; they are the twelfth and the thirteenth.
+
+- ARTIST keeps `kfTwoThirds` at `0x8203DBFC`, but the corona table loads its 2/3 from another word, `0x8200AECC`.
+  `PlaceholderReader_kfTwoThirds` in `BrnCoronaManager.cpp` is inline, never called and never emitted. The table writes the
+  number out.
+- ARTIST's start-up code of the effects unit reads 80.0 through `kfNumParticlePerSecond` (`0x8200DD00`).
+  `PlaceholderReader_kfNumParticlePerSecond_Compiled` in `EffectsModule.cpp` is compiled, never called, and the linker drops it.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x82C4EDD8` | 1596 | start-up code of `BrnCoronaManager::s_atlasUVs` |
+| `0x82C4A260` | 312 | start-up code of `BrnEffects::gSparkShowerControllerShowtimeBounce` |
+
+### Start values that nothing reads
+
+DWARF names these locals. Nothing reads the value they start with, and no build shows that they had one, but ARTIST's
+order of operands and reloads needs it. The maintainer allowed them on 2027-01-01, for these places only.
+
+| Address | Bytes | Function | What is ours |
+|---|---|---|---|
+| `0x82800798` | 4608 | `CgsGraphics::TextRenderer::RenderStringFadingY` | `lpFontChar` starts as `NULL` |
+| `0x827FF670` | 4388 | `CgsGraphics::TextRenderer::RenderStringInternal` | `lpFontChar` starts as `NULL` |
+| `0x8234E8C8` | 1736 | `BrnGameState::StreetManager::FindUpcomingStreetsByRecursiveWalking` | `liCornerIndex` starts as 0 |
+| `0x827F9510` | 612 | `CgsGraphics::Camera::LookAt` | only the names of its locals; its form changes a header that `0x8234E8C8` shares, which then needs the 0 above |
+| `0x82816EC0` | 344 | `CgsDev::Debug3DImmediateRender::BuildSphereIndices` | `liIndex2` starts as 0 |
+
+### Three more functions with a detail no build shows
+
+The maintainer allowed them on 2027-01-01, for these three functions only.
+
+| Address | Bytes | Function | What is ours |
+|---|---|---|---|
+| `0x82B46248` | 844 | `NFSLiveLink::UpdateChannelMonitoring` | a local, `lpParams`, that nobody reads |
+| `0x8288C960` | 708 | `CgsNetwork::BuddyManagerX360::Update` | the name and the place of a small function, `HasSession`; ARTIST's code shows what it does |
+| `0x82B4C2A8` | 668 | `NFSMixMap::UpdateEvtMixCtls` | a statement that leaves no code; the length of ARTIST's jump table shows that something stood there |
+
 ### Values that nothing reads
 
 ARTIST's data holds single values that no function reads and that neither DWARF nor the PS3 build names. They are
@@ -386,6 +425,10 @@ group.
 
 Where no build gives a name at all, mostly in Xbox-only code and in libraries without debug data, the source says that the name
 is ours (about 90 such notes in 67 files).
+
+**One inner block read from the stack.** In `GripCurveDebugWindow::Render` (`0x8262FEC8`, 868 bytes) two locals stand in an inner
+block that the debug data does not prove. ARTIST keeps one of them in a stack slot that the compiler shares only with locals
+of an inner block.
 
 The fidelity check (`work match lint --files`) also reports lines without a citation: about 6,400 float constants without
 ARTIST's address, 4,600 casts and 80 raw offsets. These are gaps in the documentation, not known errors.
