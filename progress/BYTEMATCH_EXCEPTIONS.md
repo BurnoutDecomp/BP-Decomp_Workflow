@@ -6,8 +6,8 @@ depends on a special setting, or is exact only under a condition. Last full revi
 
 | Group | How much | What it means |
 |---|---|---|
-| [1. Exceptions the maintainer allowed](#1-exceptions-the-maintainer-allowed) | 137 functions, 201,696 bytes | Everything is proven but one named detail, which is ours |
-| [2. Older workarounds that are still needed](#2-older-workarounds-that-are-still-needed) | 11 functions, 4,512 bytes | Written to fit the bytes before the rules were strict |
+| [1. Exceptions the maintainer allowed](#1-exceptions-the-maintainer-allowed) | 142 functions, 207,516 bytes | Everything is proven but one named detail, which is ours |
+| [2. Older workarounds that are still needed](#2-older-workarounds-that-are-still-needed) | 11 functions, 4,520 bytes | Written to fit the bytes before the rules were strict |
 | [3. Exact only outside their unit](#3-exact-only-outside-their-unit) | 20 functions, 4,500 bytes | The file matches when compiled alone, not inside its unit |
 | [4. Compiler versions and settings](#4-compiler-versions-and-settings) | 2 older compilers, 27 entries for folders | How single libraries were built |
 | [5. Assembly, jumps and forced inlining](#5-assembly-jumps-and-forced-inlining) | see there | Constructs that need a reason |
@@ -297,6 +297,24 @@ The maintainer allowed them on 2027-01-01, for these three functions only.
 | `0x8288C960` | 708 | `CgsNetwork::BuddyManagerX360::Update` | the name and the place of a small function, `HasSession`; ARTIST's code shows what it does |
 | `0x82B4C2A8` | 668 | `NFSMixMap::UpdateEvtMixCtls` | a statement that leaves no code; the length of ARTIST's jump table shows that something stood there |
 
+### Five functions behind three details no build shows
+
+The maintainer allowed them on 2027-01-01 (evening), for these places only.
+
+| Address | Bytes | Function | What is ours |
+|---|---|---|---|
+| `0x82468170` | 3248 | `BrnGui::InGameMessageRenderer::RecvEvent` | the first loop of `BitArray::ORArrays` (see below) |
+| `0x82220BC0` | 680 | `BrnDirector::Camera::CameraState::Interpolate` | the first loop of `BitArray::ANDArrays` |
+| `0x8242C338` | 108 | `BrnGui::AchievementPopupComponent::DisplayNewAchievementNotification` | the first loop of `BitArray::ORArrays` |
+| `0x828228D0` | 756 | `CgsDev::DebugUI::DebugUI::DockWindow` | an empty block under `default:`, which runs on into the top edge; the PS3 has four lines there that left no code |
+| `0x82363A88` | 104 | `BrnGameState::MugshotManager::Construct` | the condition and the wording of an assert that always holds; DWARF has a block there that left no code |
+
+`ORArrays` and `ANDArrays` combine two sets of flags field by field. Both builds only combine sets of one field, so a
+loop over sixteen fields at a time would never run and would leave no code. Two things point to one: in both helpers
+the PS3's line table has 24 lines between the loop's variable and the only statement, which is exactly the room such a
+loop takes; and ARTIST loads the second set first, which our compiler does only when a loop that never runs stands in
+front. What the loop holds is our reading.
+
 ### Values that nothing reads
 
 ARTIST's data holds single values that no function reads and that neither DWARF nor the PS3 build names. They are
@@ -337,7 +355,7 @@ remain:
 | `0x822E85F0` | 452 | `BrnRaceCarEntityModule.cpp`, `UpdateCrashingPlayerContacts` | Three locals for the two ids and the owner that DWARF does not list. ARTIST keeps all three in registers across a call. |
 | `0x8248FF50` | 1608 | `BrnOnlineGameRoomPlayerInfo.cpp`, `CheckForComponents` | A `char*` local for a component name that DWARF does not list. ARTIST measures the length of the name at run time. |
 | `0x822CD650` | 176 | `BrnReplayPropEntitySerialiser.h`, `CheckPreviousFrameCleared` | A reference to the live frame. The class exists on the Xbox 360 only, so no build lists its locals. |
-| `0x82320808` | 1276 | `BrnCrashModeScoring.cpp`, `Update` | Five file-scope names that DWARF does not list, and nine constants that DWARF names but the source writes as numbers. With the names, three functions of other game modes lose their bytes. |
+| `0x82320808` | 1284 | `BrnCrashModeScoring.cpp`, `Update` | Five file-scope names that DWARF does not list, and nine constants that DWARF names but the source writes as numbers. With the names, three functions of other game modes lose their bytes. |
 
 ## 3. Exact only outside their unit
 
