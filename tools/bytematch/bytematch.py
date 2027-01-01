@@ -699,12 +699,19 @@ def ledger_exact_before_after():
     return before, after
 
 
+def folds_changed():
+    """Whether progress/source_aliases.json names other folded functions than HEAD's."""
+    path = "progress/source_aliases.json"
+    now = json.loads((REPO / path).read_text(encoding="utf-8")).get("folded_functions")
+    return now != json.loads(git(REPO, "show", f"HEAD:{path}")).get("folded_functions")
+
+
 def record_cmd(args):
     """Record the ledger at the native tree's pushed head and report what changed.
 
     Steps, each stopping the command when it fails: pull the native tree (--pull); rebuild the
     universe when progress/source_aliases.json differs from HEAD or --universe is given (reusing the
-    saved SDK identification); `refresh --record`; compare the exact functions with HEAD's records.
+    saved SDK identification unless the folded functions changed); `refresh --record`; compare the exact functions with HEAD's records.
     A lost exact function exits 3 and stages nothing. --stage then stages the ledger paths the
     recording changed (modified, deleted and new records, state.json, the universe, the aliases).
     --commit (implies --stage) commits them with a message naming the head and the totals, ended by
@@ -721,8 +728,10 @@ def record_cmd(args):
         git(tree, "pull", "-q", "--ff-only")
     if args.universe or git(REPO, "diff", "--name-only", "HEAD", "--", "progress/source_aliases.json").strip():
         providers = cache_dir(tree) / "sdk_providers.json"
-        print("rebuilding the universe" + (" (saved SDK identification)" if providers.is_file() else ""), flush=True)
-        universe(argparse.Namespace(**{**vars(args), "providers": str(providers) if providers.is_file() else None}))
+        # A new fold can make an XDK body recognisable (its callee has a second name now): identify again then.
+        saved = providers.is_file() and not folds_changed()
+        print("rebuilding the universe" + (" (saved SDK identification)" if saved else ""), flush=True)
+        universe(argparse.Namespace(**{**vars(args), "providers": str(providers) if saved else None}))
         from reconcile_artist import reconcile   # the attested exclusions `work match universe` applies too
         reconcile()
     refresh(argparse.Namespace(**{**vars(args), "record": True}))

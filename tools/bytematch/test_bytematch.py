@@ -2333,17 +2333,17 @@ def test_function_copy_pairs_only_with_the_unit_that_emitted_it(monkeypatch):
     # with it and the library's own copy stays unpaired.
     gui, library, slot = 0x82100000, 0x82200000, artist.RDATA_START + 8
     source = "src/Gui/GuiUnity.cpp"
-    proof = {"symbol": "Value::DeleteThis", "tu": source, "vtable_slots": [f"0x{slot:08X}"]}
+    proof = {"symbol": "DeleteThis", "tu": source, "vtable_slots": [f"0x{slot:08X}"]}
     image = {gui: struct.pack(">I", BLR), library: struct.pack(">I", BLR), slot: struct.pack(">I", gui)}
 
     def build(**extra):
-        pack = {f"0x{gui:08X}": {"name": "Value::DeleteThis", "n": 1, **extra},
-                f"0x{library:08X}": {"name": "Value::DeleteThis", "n": 1}}
+        pack = {f"0x{gui:08X}": {"name": "DeleteThis", "n": 1, **extra},
+                f"0x{library:08X}": {"name": "DeleteThis", "n": 1}}
         art = Artist(pack=pack, read=lambda addr, size: image[addr][:size])
         art._extents = art._exception_extents = {}
         return art
 
-    obj = coff.ObjectFile(make_object([("?DeleteThis@Value@@UAAXXZ", [BLR], [])]))
+    obj = coff.ObjectFile(make_object([("DeleteThis", [BLR], [])]))
     monkeypatch.setattr(coff, "read_object", lambda path: obj)
     paired = lambda art, path: bytematch.measure_object(path, art)[0]["artist"]
     assert paired(build(), "apt-00000000.obj") == f"{gui:08X}"
@@ -2436,6 +2436,18 @@ def test_sdk_body_with_funclets_binds_to_its_whole_unwind_chain(monkeypatch):
     shorter = [{"offset": 0, "flags": "0xC0000100"}, {"offset": 4, "flags": "0x40000300"}]
     with pytest.raises(ValueError, match="no matching archive unwind tail|Invalid or overlapping"):  # a primary that ends before the export does
         build({**called, "archive_unwind_records": shorter}, [begin, 0xC0000100, begin + 4, 0x40000300])
+
+
+def test_changed_folds_ask_for_a_new_sdk_identification(monkeypatch, tmp_path):
+    aliases = tmp_path / "progress/source_aliases.json"
+    aliases.parent.mkdir()
+    head = {"folded_functions": {"0x821F1000": {"aliases": ["A"]}}, "functions": {}}
+    monkeypatch.setattr(bytematch, "REPO", tmp_path)
+    monkeypatch.setattr(bytematch, "git", lambda *_: json.dumps(head))
+    aliases.write_text(json.dumps({**head, "functions": {"Renamed": {}}}), encoding="utf-8")
+    assert not bytematch.folds_changed()
+    aliases.write_text(json.dumps({**head, "folded_functions": {"0x821F1000": {"aliases": ["A", "B"]}}}), encoding="utf-8")
+    assert bytematch.folds_changed()
 
 
 def _code_address_load(target, name):
