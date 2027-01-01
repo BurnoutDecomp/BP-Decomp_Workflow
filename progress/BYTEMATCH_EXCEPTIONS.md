@@ -448,6 +448,15 @@ is ours (about 90 such notes in 67 files).
 block that the debug data does not prove. ARTIST keeps one of them in a stack slot that the compiler shares only with locals
 of an inner block.
 
+**Spellings that only the bytes chose.** In three places the original's meaning is known and two ways of writing it are equally
+plain, but only one gives ARTIST's code. The source says so at each place.
+
+- `GameStateModule::ProcessGameEvents` (`0x823A0A18`, 17,744 bytes): five event ids do nothing. ARTIST's jump table shows that
+  each is a written case. Each has its own `break` instead of all sharing one, and the order of three of them is ours.
+- `MoviePlayer::Update` (`0x827EEFB0`, 592 bytes): a sum is written `a - (b - 1)` instead of `a - b + 1`.
+- `Section::CalcDistanceFromEndOfSection`: one pair of parentheses, which `UpdateParams_UpdatePlan` (`0x82737CE8`, 1,920
+  bytes) needs.
+
 The fidelity check (`work match lint --files`) also reports lines without a citation: about 6,400 float constants without
 ARTIST's address, 4,600 casts and 80 raw offsets. These are gaps in the documentation, not known errors.
 
