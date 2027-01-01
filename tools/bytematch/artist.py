@@ -153,6 +153,10 @@ def load_pack(path=PACK, *, aliases_path=SOURCE_ALIASES):
             if functions.get(address, {}).get("name") != proof["exported_name"]:
                 raise ValueError(f"Native leaf split {address} no longer agrees with the export")
             functions[address]["native_leaf_split"] = proof
+        for address, proof in registry.get("function_copies", {}).items():
+            if functions.get(address, {}).get("name") != proof["symbol"]:
+                raise ValueError(f"Function copy {address} no longer agrees with the export")
+            functions[address]["copy"] = proof
         for address, proof in registry.get("native_exception_functions", {}).items():
             if functions.get(address, {}).get("name") != proof["symbol"]:
                 raise ValueError(f"Native exception function {address} no longer agrees with the export")
@@ -243,7 +247,8 @@ def demangled_export(name: str):
 class NativeExceptionScope:
     native_symbol: str
     unwind: dict[int, int]
-    table: tuple[tuple[int, int, int, int], ...]
+    table: tuple
+    cxx: bool = False   # table is (fixed FuncInfo words, unwind map, ip map) of __CxxFrameHandler, not C scope records
 
 
 class Artist:
@@ -307,6 +312,8 @@ class Artist:
             if row.get("folded_names"):
                 self.folded_names[address] = {normal_name(name) for name in row["folded_names"]}
             self.ida_size[address] = 4 * int(row.get("n") or 0)
+            if "copy" in row:
+                self._bind_copy(address, row["copy"])
             # unnamed: the ledger's unidentified set when known, else an IDA placeholder name
             if (address in unidentified) if unidentified is not None else row["name"].startswith("sub_"):
                 self.unnamed.add(address)
@@ -372,6 +379,18 @@ class Artist:
         """A registration for a header static identifies only one TU's copy."""
         owner = self.local_objects.get(address)
         return owner is None or Path(path).name.casefold() == owner
+
+    def _bind_copy(self, address, proof):
+        """A second linked copy of an inline member: only the unit that emitted it may pair with this address.
+
+        The witness is the vtables of that unit, whose slots hold the copy's address."""
+        source, slots = proof["tu"], [int(slot, 16) for slot in proof["vtable_slots"]]
+        if not slots or any(slot % 4 or not RDATA_START <= slot <= RDATA_END - 4
+                            or self.bytes(slot, 4) != struct.pack(">I", address) for slot in slots):
+            raise ValueError(f"Function copy {address:08X} has no matching vtable witness")
+        suffix = hashlib.sha256(source.lower().encode()).hexdigest()[:8]
+        self.local_objects[address] = f"{Path(source).stem}-{suffix}.obj".casefold()
+        self.identified_tus[address] = source
 
     def _bind_crt_object(self, address, proof, native):
         source = proof.get("tu")
@@ -479,7 +498,9 @@ class Artist:
             if not eligible or set((address, *funclets)) != {
                     start for start, size in occupied.items() if start < end and start + size > address}:
                 raise ValueError(f"Native exception function {address:08X} has incompatible code extents")
-            table = self._read_c_exception_table(address, primary, funclets)
+            cxx = proof.get("handler") == "__CxxFrameHandler"
+            read_table = self._read_cxx_function_info if cxx else self._read_c_exception_table
+            table = read_table(address, primary, funclets)
             unwind = {start - address: flags for start, flags in linked if address <= start < end}
             if unwind.keys() != {0, *(fragment - address for fragment in funclets)}:
                 raise ValueError(f"Native exception function {address:08X} has unexpected unwind entries")
@@ -507,13 +528,36 @@ class Artist:
                             raise ValueError(f"Native exception function {address:08X} has a branch into its prefix")
                 self.leaf_extents[leaf] = (size, "native_leaf")
                 occupied[leaf] = size
-            self.native_exception_scopes[address] = NativeExceptionScope(proof["native_symbol"], unwind, table)
+            self.native_exception_scopes[address] = NativeExceptionScope(proof["native_symbol"], unwind, table, cxx)
             for fragment in funclets:
                 self.names.pop(fragment, None)
                 self.unnamed.discard(fragment)
                 del occupied[fragment]
             self.leaf_extents[address] = (end - address, "native_exception")
             occupied[address] = end - address
+
+    def _read_cxx_function_info(self, address, primary, funclets):
+        """The C++ FuncInfo of a function without try blocks; code addresses relative to the function.
+
+        Its unwind map must name exactly the registered funclets."""
+        def words(at, count):
+            if at % 4 or not RDATA_START <= at <= RDATA_END - 4 * count:
+                raise ValueError(f"Native exception function {address:08X} has invalid C++ unwind data")
+            return struct.unpack(f">{count}I", self.bytes(at, 4 * count))
+
+        handler, table = struct.unpack(">II", self.bytes(address - 8, 8))
+        if self.name_at(handler) != "__CxxFrameHandler":
+            raise ValueError(f"Native exception function {address:08X} has no C++ frame handler")
+        magic, states, unwind_map, tries, _, ips, ip_map, types, flags = words(table, 9)
+        if magic != 0x19930522 or tries or types or not 0 < states < 1024 or not 0 < ips < 4096:
+            raise ValueError(f"Native exception function {address:08X} has unsupported C++ unwind data")
+        unwinds, points = words(unwind_map, 2 * states), words(ip_map, 2 * ips)
+        if ({action for action in unwinds[1::2] if action} != funclets.keys()
+                or any(not address <= ip < address + primary for ip in points[::2])):
+            raise ValueError(f"Native exception function {address:08X} has incompatible C++ unwind targets")
+        return ((magic, states, ips, flags),
+                tuple((state, action and action - address) for state, action in zip(unwinds[::2], unwinds[1::2])),
+                tuple((ip - address, state) for ip, state in zip(points[::2], points[1::2])))
 
     def _read_c_exception_table(self, address, primary, funclets):
         handler, table = struct.unpack(">II", self.bytes(address - 8, 8))
@@ -638,7 +682,7 @@ class Artist:
             deferred = []
             for start, address, kind, proof in pending:
                 if (not {"crt_slot", "vtable_slots", "function_table_slots", "data_table_slot", "fallthrough",
-                         "export_ordinal"}
+                         "export_ordinal", "scope_table"}
                         & proof.keys() and int(proof["caller"], 16) not in occupied):
                     deferred.append((start, address, kind, proof))
                     continue
@@ -671,7 +715,10 @@ class Artist:
                                                     "crt_slot", "table_entry", "archive_switch_case"))
                     or not self._matches_sdk_unwind_tail(address, start, address + size, proof)):
                 raise ValueError(f"{label} {address:08X} has no matching archive unwind tail")
-            if "refhi_site" in proof:
+            if proof.get("scope_table") is True:     # an entry point nobody calls: its own C scope table names the funclets
+                self._read_c_exception_table(address, start - address,
+                                             {int(part["address"], 16): part["size"] for part in proof["fragments"]})
+            elif "refhi_site" in proof:
                 self._check_leaf_address(occupied, address, address, proof)
             else:
                 self._check_leaf_branch(proof, occupied, label, address, address, address + size)
@@ -745,7 +792,7 @@ class Artist:
             size = ((flags >> 8) & 0x3FFFFF) * 4
             expected_kind = 3 if index == 0 else 1
             if (record_start != cursor or flags >> 30 != expected_kind or not size
-                    or cursor + size > end or (index == 0 and cursor + size != tail)):
+                    or cursor + size > end or (index == 0 and cursor + size < tail)):
                 return False
             described.append((record_start, flags))
             cursor += size

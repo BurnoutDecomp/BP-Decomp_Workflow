@@ -329,7 +329,11 @@ def measure_object(path, artist):
                     continue
                 size, _ = artist.size(address)
                 if size:
-                    result = compare(fn, obj, artist, address, size)
+                    scope = artist.native_exception_scopes.get(address)
+                    # C++ unwind funclets are symbols of their own (`__unwind$3305`, a new number each compile):
+                    # the registered whole is the parent with the funclets behind it in its section.
+                    body = obj.slice(fn, size) if scope is not None and scope.cxx else fn
+                    result = compare(body, obj, artist, address, size)
                     # A C++ symbol (`?strstr@@YAPADPADPBD@Z`, <cstring>'s inline overload) is not the C library
                     # function of the same name: the archive symbol is `strstr`. Where its bytes are not the
                     # library's either, it is a function of its own, not a failed attempt at that one. (Equal

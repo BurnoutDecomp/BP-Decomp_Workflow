@@ -2328,6 +2328,116 @@ def test_attested_native_exception_scope_requires_matching_metadata(monkeypatch)
     assert compare(fn, obj, art, begin, 12).status == "nonmatching"
 
 
+def test_function_copy_pairs_only_with_the_unit_that_emitted_it(monkeypatch):
+    # An inline virtual linked twice: the GUI unit's copy stands first, so without the row every object pairs
+    # with it and the library's own copy stays unpaired.
+    gui, library, slot = 0x82100000, 0x82200000, artist.RDATA_START + 8
+    source = "src/Gui/GuiUnity.cpp"
+    proof = {"symbol": "Value::DeleteThis", "tu": source, "vtable_slots": [f"0x{slot:08X}"]}
+    image = {gui: struct.pack(">I", BLR), library: struct.pack(">I", BLR), slot: struct.pack(">I", gui)}
+
+    def build(**extra):
+        pack = {f"0x{gui:08X}": {"name": "Value::DeleteThis", "n": 1, **extra},
+                f"0x{library:08X}": {"name": "Value::DeleteThis", "n": 1}}
+        art = Artist(pack=pack, read=lambda addr, size: image[addr][:size])
+        art._extents = art._exception_extents = {}
+        return art
+
+    obj = coff.ObjectFile(make_object([("?DeleteThis@Value@@UAAXXZ", [BLR], [])]))
+    monkeypatch.setattr(coff, "read_object", lambda path: obj)
+    paired = lambda art, path: bytematch.measure_object(path, art)[0]["artist"]
+    assert paired(build(), "apt-00000000.obj") == f"{gui:08X}"
+    art = build(copy=proof)
+    assert paired(art, "apt-00000000.obj") == f"{library:08X}"
+    assert paired(art, art.local_objects[gui]) == f"{gui:08X}"
+    image[slot] = struct.pack(">I", library)
+    with pytest.raises(ValueError, match="no matching vtable witness"):
+        build(copy=proof)
+
+
+def test_attested_cxx_funclets_count_with_their_parent(monkeypatch, tmp_path):
+    # `new ("name") T()` leaves a funclet that calls the matching operator delete. The compiler names it
+    # `__unwind$3305`, another number in every compile, so only the parent's FuncInfo can identify it.
+    begin, funclet, handler = 0x821F1008, 0x821F1010, 0x821F1100
+    info, unwind_map, ip_map = (artist.RDATA_START + at for at in (0, 0x40, 0x60))
+    flags = 0xC0000206, 0x40000100
+    pdata = struct.pack(">4I", begin, flags[0], funclet, flags[1])
+    monkeypatch.setattr(artist, "PDATA_END", PDATA_START + len(pdata))
+    proof = {"symbol": "Scoped", "native_symbol": "Scoped", "handler": "__CxxFrameHandler", "primary_size": 8,
+             "funclets": {f"0x{funclet:08X}": 4}}
+    code = struct.pack(">3I", 0x38600001, BLR, BLR)
+    image = {PDATA_START: pdata, begin - 8: struct.pack(">II", handler, info), begin: code,
+             info: struct.pack(">9I", 0x19930522, 1, unwind_map, 0, 0, 1, ip_map, 0, 1),
+             unwind_map: struct.pack(">2I", 0xFFFFFFFF, funclet), ip_map: struct.pack(">2I", begin + 4, 0)}
+    pack = {f"0x{begin:08X}": {"name": "Scoped", "n": 2, "native_exception": proof},
+            f"0x{handler:08X}": {"name": "__CxxFrameHandler", "n": 1}}
+    art = Artist(pack=pack, read=lambda addr, size: image[addr][:size])
+    assert art.size(begin) == (12, "native_exception") and funclet not in art.names
+    broken = image | {unwind_map: struct.pack(">2I", 0xFFFFFFFF, begin + 4)}
+    with pytest.raises(ValueError, match="incompatible C\\+\\+ unwind targets"):
+        Artist(pack=pack, read=lambda addr, size: broken[addr][:size])
+
+    ext, static = coff.CLASS_EXTERNAL, coff.CLASS_STATIC
+    obj = coff.ObjectFile.__new__(coff.ObjectFile)
+    obj.symbols = {1: coff.Symbol(1, "__CxxFrameHandler", 0, 0, 0, ext), 2: coff.Symbol(2, "$T1", 0, 3, 0, static),
+                   3: coff.Symbol(3, "Scoped", 8, 1, 0x20, ext), 4: coff.Symbol(4, "__unwind$3305", 16, 1, 0x20, static)}
+    addr32 = coff.REL_ADDR32
+    xdata = (struct.pack(">9I", 0x19930522, 1, 36, 0, 0, 1, 44, 0, 1) + struct.pack(">4I", 0xFFFFFFFF, 0, 4, 0))
+    obj.sections = {
+        1: coff.Section(1, ".text", bytes(8) + code, 0x20, [coff.Reloc(0, 1, addr32), coff.Reloc(4, 2, addr32)]),
+        2: coff.Section(2, ".pdata", struct.pack(">4I", 0, flags[0], 0, flags[1]), 0,
+                        [coff.Reloc(0, 3, addr32), coff.Reloc(8, 4, addr32)]),
+        3: coff.Section(3, ".rdata", xdata, 0, [coff.Reloc(8, 2, addr32), coff.Reloc(24, 2, addr32),
+                                                coff.Reloc(40, 4, addr32), coff.Reloc(44, 3, addr32)])}
+    monkeypatch.setattr(coff, "read_object", lambda path: obj)
+    row = next(r for r in bytematch.measure_object("x.obj", art) if r["name"] == "Scoped")
+    assert row["status"] == "exact" and row["size"] == 12
+    obj.sections[3].data = xdata[:-4] + struct.pack(">I", 1)        # another state at the same address
+    row = next(r for r in bytematch.measure_object("x.obj", art) if r["name"] == "Scoped")
+    assert row["status"] == "nonmatching"
+
+
+def test_sdk_body_with_funclets_binds_to_its_whole_unwind_chain(monkeypatch):
+    # IDA's export can stop inside the primary body (`_callthreadstartex`: 56 of 84 bytes); the unwind records
+    # decide where it ends. An entry point has no caller (`mainCRTStartup`): its own C scope table names the funclet.
+    begin, funclet, caller, handler = 0x821F1008, 0x821F1014, 0x821F1100, 0x821F1200
+    table, flags = artist.RDATA_START, (0xC0000300, 0x40000100)
+    proof = {"symbol": "Whole", "exported_name": "Whole", "previous_size": 8, "size": 16, "lib": "sdk.lib",
+             "member": "whole.obj", "archive_symbol": "Whole",
+             "fragments": [{"address": f"0x{funclet:08X}", "size": 4, "archive_symbol": "$LN1"}],
+             "archive_unwind_records": [{"offset": 0, "flags": f"0x{flags[0]:08X}"},
+                                        {"offset": 12, "flags": f"0x{flags[1]:08X}"}]}
+    called = {"caller": f"0x{caller:08X}", "call_site": f"0x{caller:08X}"}
+    words = {begin - 8: [handler, table, 0x38600001, 0x38600002, BLR, BLR], caller: [bl_to(caller, begin), BLR],
+             handler: [BLR], table: [1, begin, begin + 4, funclet, 0]}
+    pdata = [begin, flags[0], funclet, flags[1]]
+    monkeypatch.setattr(artist, "PDATA_END", PDATA_START + 4 * len(pdata))
+
+    def build(witness, records=pdata, **changed):
+        memory = {at + 4 * i: word for at, row in {**words, PDATA_START: records}.items() for i, word in enumerate(row)}
+        memory.update({int(at, 16): word for at, word in changed.items()})
+        pack = {f"0x{begin:08X}": {"name": "Whole", "n": 2, "sdk_leaf": {**proof, **witness}},
+                f"0x{funclet:08X}": {"name": f"sub_{funclet:08X}", "n": 1},
+                f"0x{caller:08X}": {"name": "Caller", "n": 2}, f"0x{handler:08X}": {"name": "__C_specific_handler", "n": 1}}
+        return Artist(pack=pack, read=lambda at, size: b"".join(struct.pack(">I", memory.get(a, 0))
+                                                                for a in range(at, at + size, 4)))
+
+    for witness in (called, {"scope_table": True}):
+        art = build(witness)
+        assert art.size(begin) == (16, "sdk_leaf") and funclet not in art.names
+        for records in ([begin, flags[0], funclet, 0x40000104], [begin, 0xC0000200, funclet, flags[1]],
+                        [begin, flags[0], begin + 8, flags[1]]):
+            with pytest.raises(ValueError, match="no matching archive unwind tail|Invalid or overlapping"):
+                build(witness, records)
+    with pytest.raises(ValueError, match="incompatible C scope targets"):
+        build({"scope_table": True}, **{f"{table + 12:X}": begin + 8})
+    with pytest.raises(ValueError, match="no matching branch"):
+        build(called, **{f"{caller:X}": bl_to(caller, begin + 4)})
+    shorter = [{"offset": 0, "flags": "0xC0000100"}, {"offset": 4, "flags": "0x40000300"}]
+    with pytest.raises(ValueError, match="no matching archive unwind tail|Invalid or overlapping"):  # a primary that ends before the export does
+        build({**called, "archive_unwind_records": shorter}, [begin, 0xC0000100, begin + 4, 0x40000300])
+
+
 def _code_address_load(target, name):
     hi, lo = (target + 0x8000) >> 16, target & 0xFFFF
     artist_words = [0x3D600000 | hi, 0x388B0000 | lo, BLR]   # lis r11,@ha ; addi r4,r11,@l ; blr

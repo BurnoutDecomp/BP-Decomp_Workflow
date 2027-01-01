@@ -239,6 +239,45 @@ def artist_tokens(words, address, size, artist: Artist):
     return tokens
 
 
+def _cxx_function_info(fn, obj, table):
+    """Our FuncInfo in the form Artist._read_cxx_function_info gives; None when it is not that plain."""
+    def word(place, offset):
+        section, start = place
+        data = obj.sections[section].data
+        if not 0 <= start + offset <= len(data) - 4:
+            raise ValueError
+        return struct.unpack_from(">I", data, start + offset)[0]
+
+    def pointer(place, offset):
+        section, start = place
+        rels = [rel for rel in obj.sections[section].relocs if rel.offset == start + offset]
+        if not rels and not word(place, offset):
+            return None
+        symbol = obj.symbols.get(rels[0].symbol) if len(rels) == 1 and rels[0].type == REL_ADDR32 else None
+        if symbol is None or symbol.section not in obj.sections:
+            raise ValueError
+        return symbol.section, symbol.value + word(place, offset)
+
+    def code(place, offset):
+        target = pointer(place, offset)
+        if target is None:
+            return 0
+        if target[0] != fn.section:
+            raise ValueError
+        return target[1] - fn.offset
+
+    try:
+        magic, states, tries, ips, types, flags = (word(table, at) for at in (0, 4, 12, 20, 28, 32))
+        unwinds, points = pointer(table, 8), pointer(table, 24)
+        if tries or types or unwinds is None or points is None:
+            return None
+        return ((magic, states, ips, flags),
+                tuple((word(unwinds, 8 * i), code(unwinds, 8 * i + 4)) for i in range(states)),
+                tuple((code(points, 8 * i), word(points, 8 * i + 4)) for i in range(ips)))
+    except ValueError:
+        return None
+
+
 def _matches_exception_scope(fn, obj, address, scope):
     """Bind native COFF handler, unwind flags and each scope word to the original."""
     if (fn.symbol != scope.native_symbol or fn.offset < 8
@@ -248,11 +287,14 @@ def _matches_exception_scope(fn, obj, address, scope):
     start = fn.offset - 8
     prefix = sorted((rel for rel in text.relocs if start <= rel.offset < fn.offset), key=lambda rel: rel.offset)
     if ([(rel.offset, rel.type) for rel in prefix] != [(start, REL_ADDR32), (start + 4, REL_ADDR32)]
-            or symbol_name(obj, prefix[0].symbol) != "__C_specific_handler"):
+            or symbol_name(obj, prefix[0].symbol) != ("__CxxFrameHandler" if scope.cxx else "__C_specific_handler")):
         return False
     handler_addend, table_addend = struct.unpack_from(">II", text.data, start)
     symbol = obj.symbols.get(prefix[1].symbol)
     section = obj.sections.get(symbol.section) if symbol else None
+    if scope.cxx:
+        return (not handler_addend and section is not None
+                and _cxx_function_info(fn, obj, (symbol.section, symbol.value + table_addend)) == scope.table)
     if handler_addend or section is None or not section.name.startswith(".xdata"):
         return False
     begin = symbol.value + table_addend
@@ -373,7 +415,8 @@ def compare(fn: Function, obj: ObjectFile, artist: Artist, address: int, artist_
     scope = artist.native_exception_scopes.get(address)
     if exact and scope is not None:
         result.exception_scope_wrong = not _matches_exception_scope(fn, obj, address, scope)
-        exact = not (result.exception_scope_wrong or result.calls_unverified or result.data_unchecked)
+        # A C++ body keeps the ordinary rule for globals: they are masked and counted, not refused.
+        exact = not (result.exception_scope_wrong or result.calls_unverified or (result.data_unchecked and not scope.cxx))
     result.first_diff = None if exact else (first if first is not None else
                                             (result.calls_wrong[0]["at"] if result.calls_wrong else
                                              result.data_wrong[0]["at"] if result.data_wrong else 0))
