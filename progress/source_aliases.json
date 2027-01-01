@@ -1,7 +1,68 @@
 {
   "version": 1,
   "description": "Explicitly reviewed source and XDK identities for truncated or renamed ARTIST symbols. Identities require an exact address; no prefix or leaf inference.",
+  "function_copies": {
+    "0x824ED4B8": {
+      "symbol": "AptValue::DeleteThis",
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "vtable_slots": [
+        "0x82070748",
+        "0x820E0A40"
+      ],
+      "evidence": "ARTIST links a second copy of this inline member (PS3 line table AptValue.h:512) between BrnGui::GuiCacheDebugComponent's callback at 0x824ED410 and CgsGui::ObjectController's deleting destructor at 0x824ED558. Only two vtables hold it, 0x82070748 and 0x820E0A40, both of classes derived from AptExtObject in the GUI; the 33 vtables of Apt itself hold 0x82AD4DD8. BrnGuiUnity's object emits DeleteThis, ForceDelete and AptExtObject::operator delete in this order, as 0x824ED4B8, 0x824ED4D8 and 0x824ED540 stand."
+    },
+    "0x824ED4D8": {
+      "symbol": "AptValue::ForceDelete",
+      "tu": "src/GameSource/Unity/BrnGuiUnity.cpp",
+      "vtable_slots": [
+        "0x82070754",
+        "0x820E0A4C"
+      ],
+      "evidence": "ARTIST links a second copy of this inline member (PS3 line table AptValue.h:538) between BrnGui::GuiCacheDebugComponent's callback at 0x824ED410 and CgsGui::ObjectController's deleting destructor at 0x824ED558. Only two vtables hold it, 0x82070754 and 0x820E0A4C, both of classes derived from AptExtObject in the GUI; the 33 vtables of Apt itself hold 0x82AD4DF8. BrnGuiUnity's object emits DeleteThis, ForceDelete and AptExtObject::operator delete in this order, as 0x824ED4B8, 0x824ED4D8 and 0x824ED540 stand."
+    }
+  },
   "native_exception_functions": {
+    "0x82B44AD0": {
+      "symbol": "Nicotine::IDynamicMixer::CreateInstance",
+      "native_symbol": "?CreateInstance@IDynamicMixer@Nicotine@@QAAXPBUMAP_CREATE_PARAMS@12@@Z",
+      "handler": "__CxxFrameHandler",
+      "primary_size": 272,
+      "funclets": {
+        "0x82B44BE0": 48,
+        "0x82B44C10": 48
+      },
+      "evidence": "The FuncInfo at 0x82147868 in front of this body names exactly these unwind funclets, which stand behind it in the image as they do in our object (IDynamicMixer.cpp). The flags of every unwind record, the unwind map and the map from code to states are equal. Each calls the matching operator delete with the name its new expression passed."
+    },
+    "0x82B465C8": {
+      "symbol": "NFSLiveLink::UpdateActiveSnapshots",
+      "native_symbol": "?UpdateActiveSnapshots@NFSLiveLink@@QAAXPAVSnapshotMixer@Nicotine@@M@Z",
+      "handler": "__CxxFrameHandler",
+      "primary_size": 648,
+      "funclets": {
+        "0x82B46850": 40
+      },
+      "evidence": "The FuncInfo at 0x82147AD8 in front of this body names exactly these unwind funclets, which stand behind it in the image as they do in our object (NFSLiveLink.cpp). The flags of every unwind record, the unwind map and the map from code to states are equal. It destroys the local GameTalkMessage."
+    },
+    "0x82B45868": {
+      "symbol": "NFSMixMaster::CreateMainMainMap",
+      "native_symbol": "?CreateMainMainMap@NFSMixMaster@@QAAXPAH0@Z",
+      "handler": "__CxxFrameHandler",
+      "primary_size": 132,
+      "funclets": {
+        "0x82B458EC": 48
+      },
+      "evidence": "The FuncInfo at 0x821478F8 in front of this body names exactly these unwind funclets, which stand behind it in the image as they do in our object (NFSMixMaster.cpp). The flags of every unwind record, the unwind map and the map from code to states are equal. It calls the matching operator delete with the name \"NFSMixMap\"."
+    },
+    "0x82B49750": {
+      "symbol": "NFSMixMap::AllocateDMixIOArrays",
+      "native_symbol": "?AllocateDMixIOArrays@NFSMixMap@@QAAXXZ",
+      "handler": "__CxxFrameHandler",
+      "primary_size": 2464,
+      "funclets": {
+        "0x82B4A0F0": 44
+      },
+      "evidence": "The FuncInfo at 0x82148218 in front of this body names exactly these unwind funclets, which stand behind it in the image as they do in our object (NFSMixMap.cpp). The flags of every unwind record, the unwind map and the map from code to states are equal. It calls the placement form of operator delete, which the linker folded into 0x8284CB38."
+    },
     "0x82B43000": {
       "symbol": "EA::Thread::Thread::SetName",
       "native_symbol": "?SetName@Thread@1EA@@QAAXPBD@Z",
@@ -23,6 +84,48 @@
     }
   },
   "folded_functions": {
+    "0x829DA908": {
+      "exported_name": "BrnDirector::MomentPassengerSeesAction::GetInstanceType",
+      "evidence": "m_InitFncPtrAndZigzag 0x829BE518 (796 bytes, every word of the xmedia.lib routine in init_wmv.obj) stores this address where the archive names WMVDecode_NotImplemented (lis / addi at 0x829BE75C), and the 8 bytes at this address are that function's in the XDK's xmedia.lib (obj\\xbox\\vopdec_bframe.obj), every word outside its relocated fields. The 20 other functions and calls it names are at the archive's addresses, each with the archive's bytes. The linker folded the two eight-byte bodies.",
+      "aliases": {
+        "WMVDecode_NotImplemented": "xmedia.lib:obj\\xbox\\vopdec_bframe.obj"
+      }
+    },
+    "0x82988390": {
+      "exported_name": "XCAM::COverlappedIO::ApcNormalRoutine",
+      "evidence": "XCAM::SetupOverlap 0x82982340 (232 bytes, every word of the xcam.lib routine in xcamutil.obj) passes this address where the archive names the free function XCAM::ApcNormalRoutine (addi at 0x829823B4), and the 36 bytes at this address are that function's in the XDK's xcam.lib (obj\\xbox\\xcamutil.obj), every word outside its relocated fields. ApcRundownRoutine and ApcKernelRoutine beside it are at their own addresses. The linker folded it with COverlappedIO's static member of the same body.",
+      "aliases": {
+        "XCAM::ApcNormalRoutine": "xcam.lib:obj\\xbox\\xcamutil.obj"
+      }
+    },
+    "0x82C31358": {
+      "exported_name": "XAUDIO::CXMASourceEffect::AddRef",
+      "evidence": "The adjustor thunk 0x82963068 of CBatchAllocator::AddRef (xaudio.lib, batchallocator.obj) branches here, and the 20 bytes at this address are that function's in the XDK's xaudio.lib (obj\\xbox\\batchallocator.obj), every word outside its relocated fields. The linker folded it with CXMASourceEffect::AddRef.",
+      "aliases": {
+        "XAUDIO::CBatchAllocator::AddRef": "xaudio.lib:obj\\xbox\\batchallocator.obj"
+      }
+    },
+    "0x82968918": {
+      "exported_name": "XAUDIO::CPCMSourceEffect::GetParam",
+      "evidence": "The adjustor thunk 0x829692B0 of CXMASourceEffect::GetParam (xaudio.lib, xmasourceeffect.obj) branches here, and the 8 bytes at this address are that function's in the XDK's xaudio.lib (obj\\xbox\\xmasourceeffect.obj), every word outside its relocated fields. The linker folded it with CPCMSourceEffect::GetParam.",
+      "aliases": {
+        "XAUDIO::CXMASourceEffect::GetParam": "xaudio.lib:obj\\xbox\\xmasourceeffect.obj"
+      }
+    },
+    "0x82968768": {
+      "exported_name": "XAUDIO::CXMASourceEffect::GetFrequencyScale",
+      "evidence": "The adjustor thunk 0x8296B5C8 of CPCMSourceEffect::GetFrequencyScale (xaudio.lib, pcmsourceeffect.obj) branches here, and the 16 bytes at this address are that function's in the XDK's xaudio.lib (obj\\xbox\\pcmsourceeffect.obj), every word outside its relocated fields. The linker folded it with CXMASourceEffect::GetFrequencyScale.",
+      "aliases": {
+        "XAUDIO::CPCMSourceEffect::GetFrequencyScale": "xaudio.lib:obj\\xbox\\pcmsourceeffect.obj"
+      }
+    },
+    "0x82968700": {
+      "exported_name": "XAUDIO::CXMASourceEffect::GetState",
+      "evidence": "The adjustor thunk 0x8296B5D0 of CPCMSourceEffect::GetState (xaudio.lib, pcmsourceeffect.obj) branches here, and the 16 bytes at this address are that function's in the XDK's xaudio.lib (obj\\xbox\\pcmsourceeffect.obj), every word outside its relocated fields. The linker folded it with CXMASourceEffect::GetState.",
+      "aliases": {
+        "XAUDIO::CPCMSourceEffect::GetState": "xaudio.lib:obj\\xbox\\pcmsourceeffect.obj"
+      }
+    },
     "0x82839610": {
       "exported_name": "CgsGeometric::PolygonSoupListSpatialMap::Prepare",
       "evidence": "The start-up function 0x82C71050 of the polygon soup tester job constructs NULLResourceHandle (0x831B9C10) by calling 0x82839610 with 0 and 0, where our initializer calls ResourceHandle's two-pointer constructor; an optimised copy of that constructor stores r4 at +0 and r5 at +4, the 12 bytes of 0x82839610.",
@@ -2989,6 +3092,12 @@
     }
   },
   "functions": {
+    "sub_82C10A50": {
+      "symbol": "_callthreadstartex",
+      "x360_address": "0x82C10A50",
+      "byte_match": true,
+      "evidence": "_threadstartex (0x82C10AD8, the 140-byte archive function of the same member) calls this body at 0x82C10B48. All 132 bytes equal the archive's function; its kind-3 primary record (84 bytes) and the attached 48-byte kind-1 record equal ARTIST's at 0x82C10A50 and 0x82C10AA4. IDA's export stops at 56 bytes."
+    },
     "BrnPhysics::Deformation::LocatorPointSpecList::GetLocatorXf": {
       "symbol": "BrnPhysics::Deformation::LocatorPointSpecList::GetLocatorXform",
       "x360_address": "0x825B31E0",
@@ -28999,6 +29108,113 @@
     }
   },
   "sdk_leaf_functions": {
+    "0x82C1D6D0": {
+      "previous_size": 164,
+      "exported_name": "type_info::_Type_info_dtor",
+      "symbol": "type_info::_Type_info_dtor",
+      "size": 200,
+      "lib": "libcMT.lib",
+      "member": "obj\\xbox\\typname.obj",
+      "archive_symbol": "?_Type_info_dtor@type_info@@CAXPAV1@@Z",
+      "fragments": [
+        {
+          "address": "0x82C1D774",
+          "size": 36,
+          "archive_symbol": "$LN24"
+        }
+      ],
+      "archive_unwind_records": [
+        {
+          "offset": 0,
+          "flags": "0xC0002906"
+        },
+        {
+          "offset": 164,
+          "flags": "0x40000903"
+        }
+      ],
+      "caller": "0x82C14558",
+      "call_site": "0x82C14580",
+      "evidence": "type_info's scalar deleting destructor calls this body at 0x82C14580. All 200 bytes equal the archive's function; its kind-3 primary record (164 bytes) and the attached 36-byte kind-1 record equal ARTIST's at 0x82C1D6D0 and 0x82C1D774, and the primary branches to the funclet at 0x82C1D758. The funclet is the archive function's own __finally block.",
+      "archive_data_targets": {
+        "?__type_info_root_node@@3U__type_info_node@@A": "0x832BB060"
+      }
+    },
+    "0x82C71E60": {
+      "symbol": "`dynamic initializer for 'cdxvawmv''",
+      "size": 12,
+      "lib": "xmedia.lib",
+      "member": "obj\\xbox\\dxvadecoder.obj",
+      "archive_symbol": "??__Ecdxvawmv@@YAXXZ",
+      "crt_slot": "0x82CD3BBC",
+      "crt_data_targets": {
+        "?cdxvawmv@@3VCDXVAWMV@@A": "0x83241998"
+      },
+      "evidence": "ARTIST CRT slot 0x82CD3BBC registers this 12-byte initializer, as the archive's .CRT$XCU section does. It passes 0x83241998 to CDXVAWMV::CDXVAWMV (0x82ACC9B0), the constructor the archive's body tail-calls; all 12 bytes agree. The slot before it is the XDK's g_Schema, the next one Apt's."
+    },
+    "0x82C10A50": {
+      "previous_size": 56,
+      "exported_name": "_callthreadstartex",
+      "symbol": "_callthreadstartex",
+      "size": 132,
+      "lib": "libcMT.lib",
+      "member": "obj\\xbox\\threadex.obj",
+      "archive_symbol": "_callthreadstartex",
+      "fragments": [
+        {
+          "address": "0x82C10AA4",
+          "size": 48,
+          "archive_symbol": "$LN18"
+        }
+      ],
+      "archive_unwind_records": [
+        {
+          "offset": 0,
+          "flags": "0xC0001505"
+        },
+        {
+          "offset": 84,
+          "flags": "0x40000C03"
+        }
+      ],
+      "caller": "0x82C10AD8",
+      "call_site": "0x82C10B48",
+      "evidence": "_threadstartex (0x82C10AD8, the 140-byte archive function of the same member) calls this body at 0x82C10B48. All 132 bytes equal the archive's function; its kind-3 primary record (84 bytes) and the attached 48-byte kind-1 record equal ARTIST's at 0x82C10A50 and 0x82C10AA4. IDA's export stops at 56 bytes."
+    },
+    "0x8292B480": {
+      "previous_size": 448,
+      "exported_name": "mainCRTStartup",
+      "symbol": "mainCRTStartup",
+      "size": 484,
+      "lib": "xapilibi.lib",
+      "member": "obj\\xbox\\xapi0.obj",
+      "archive_symbol": "mainCRTStartup",
+      "fragments": [
+        {
+          "address": "0x8292B640",
+          "size": 36,
+          "archive_symbol": "$LN39"
+        }
+      ],
+      "archive_unwind_records": [
+        {
+          "offset": 0,
+          "flags": "0xC0007004"
+        },
+        {
+          "offset": 448,
+          "flags": "0x40000903"
+        }
+      ],
+      "scope_table": true,
+      "evidence": "The title's entry point, called by nobody. All 484 bytes equal the archive's function; its kind-3 primary record (448 bytes) and the attached 36-byte kind-1 record equal ARTIST's at 0x8292B480 and 0x8292B640, and the C scope table in front of 0x8292B480 names 0x8292B640 as its filter.",
+      "archive_data_targets": {
+        "__onexitend": "0x832BE410",
+        "__onexitbegin": "0x832BE414",
+        "_CRTCommandLineArgs": "0x8321D664",
+        "??_C@_0BI@IDEPEPLM@?$FLXAPI?5RETURN?5VALUE?$FN?5?$CFd?6?$AA@": "0x82102A78"
+      }
+    },
     "0x829B4F18": {
       "symbol": "ResetCoefBuffer8x4",
       "size": 36,
@@ -32069,6 +32285,17 @@
     }
   },
   "identified_functions": {
+    "0x8292B290": {
+      "exported_name": null,
+      "symbol": "XapiPAL50Incompatible",
+      "size": 488,
+      "sdk_provider": {
+        "lib": "xapilibi.lib",
+        "member": "obj\\xbox\\xapi0.obj",
+        "archive_symbol": "XapiPAL50Incompatible"
+      },
+      "evidence": "mainCRTStartup, the archive's own caller in the same member, calls this body at 0x8292B4BC. All 488 bytes equal the archive's function. Its kind-1 unwind record (488 bytes) is in ARTIST's .pdata; the name export has no row for it."
+    },
     "0x825BF090": {
       "exported_name": "sub_825BF090",
       "symbol": "CgsGeometric::BoxOverlappingTest",
@@ -32891,10 +33118,10 @@
     },
     "0x82AF5108": {
       "exported_name": "sub_82AF5108",
-      "symbol": "BasicString<StringAsVectorEncoding<AptFileSavedInputState>,StringAsVectorPolicy>::Reserve",
+      "symbol": "EA::String::BasicString<StringAsVectorEncoding<AptFileSavedInputState>,StringAsVectorPolicy>::Reserve",
       "size": 228,
       "tu": "src/SDKs/EATech/Apt/BB_runtime.Apt.cpp",
-      "evidence": "Called by the Insert of the same string class; the twin of Reserve for AptSharedPtr<AptFile> (0x82AFF1A0)."
+      "evidence": "Insert of the same string class (0x82AF8460) calls it at 0x82AF85D8; the PS3 body 0x7F5774 is BasicString<StringAsVectorEncoding<AptFileSavedInputState>, StringAsVectorPolicy>::Reserve(int). The class stands in EA::String, as its twin 0x82AFF1A0 is named; without the namespace our symbol never paired with it."
     },
     "0x82AF6A38": {
       "exported_name": "sub_82AF6A38",
@@ -56599,6 +56826,30 @@
     }
   },
   "native_leaf_functions": {
+    "0x82B44A50": {
+      "symbol": "MixerMemBase::operator delete",
+      "size": 36,
+      "tu": "src/SDKs/EATech/include/Nicotine/IDynamicMixer.cpp",
+      "caller": "0x82B44BE0",
+      "call_site": "0x82B44BFC",
+      "evidence": "The unwind funclet of IDynamicMixer::CreateInstance (FuncInfo 0x82147868) calls this leaf with the allocated block and the name its new expression passed: the operator delete(void*, const char*) that matches that operator new. It calls Free on the mixer allocator at 0x83250004. The name export has no row for it; the next function starts at 0x82B44A78."
+    },
+    "0x82C4A260": {
+      "symbol": "BrnEffects::`anonymous namespace'::`dynamic initializer for 'gSparkShowerControllerShowtimeBounce''",
+      "size": 312,
+      "tu": "src/GameSource/Unity/BrnEffectsUnity.cpp",
+      "crt_slot": "0x82CD02D0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD02D0 registers this 312-byte initializer, between kvPositionOffset (0x82CD02CC, EffectsModule.cpp:97) and gSparkShowerControllerWorldGrinding (0x82CD02D4, :229). DecFIGS EffectsModule.cpp:209 declares gSparkShowerControllerShowtimeBounce there. It writes 0x82CDB020, the first of five controllers of 0x70 bytes each (0x82CDB090, B100, B170 and B1E0 are the named ones). Ours has the same size and values and reads 80.0 from the pool, ARTIST from kfNumParticlePerSecond at 0x8200DD00."
+    },
+    "0x82C66810": {
+      "symbol": "BrnTraffic::`anonymous namespace'::`dynamic initializer for 'KAV_GLASS_FRACTURE_UV_OFFSETS''",
+      "size": 380,
+      "tu": "src/GameSource/Unity/BrnTrafficUnity.cpp",
+      "crt_slot": "0x82CD23C0",
+      "object_local": true,
+      "evidence": "ARTIST CRT slot 0x82CD23C0 registers this 380-byte initializer; DecFIGS BrnTrafficEntityModule.cpp:207 declares KAV_GLASS_FRACTURE_UV_OFFSETS. The object of BrnTrafficUnity.cpp at b5-x360 81348e9170f4 registers ??__EKAV_GLASS_FRACTURE_UV_OFFSETS@?A0xdf68132b@BrnTraffic@@YAXXZ at .CRT$XCU+0x110; its 380 bytes and every literal it loads equal ARTIST's (0.1, -0, -0.2, 0.5, 0.9). It writes 0x8300CA40, which BrnTraffic::TrafficEntityModule::RenderTrafficCar (0x82728B08) reads; our body of the same function reads this global."
+    },
     "0x82C66318": {
       "symbol": "BrnTraffic::`dynamic initializer for 'kfVehicle_AvoidRadiusSq_CollideRadiusSq_MaxFloat_W''",
       "size": 72,
