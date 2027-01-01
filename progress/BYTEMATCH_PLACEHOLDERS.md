@@ -189,6 +189,33 @@ code needs both to have a start value, and no build shows which: ours is zero. T
 |---|---|---|
 | `0x8245F978` | 1972 | `BrnGui::SatNavRenderer::RenderIconsForSatNav` |
 
+## A tenth placeholder, in one traffic unit
+
+ARTIST keeps `KF_VEHICLE_BRAKING_FACTOR` (or one of the two 2.0 behind it) at `0x820C0E00` in the unit of the traffic
+debug component, although no function there reads it. `BrnTrafficUnity2.cpp` therefore has one more labelled inline
+placeholder, `PlaceholderReader_KF_VEHICLE_BRAKING_FACTOR`, never called and never emitted. The same unit does not hold
+the replay stream's `REPLAY ` marker, so it did not read that header: a switch of ours,
+`BRN_UNIT_WITHOUT_REPLAY_STREAM_HEADER`, leaves it out. The maintainer allowed both on 2027-01-01, for this unit only.
+
+| Address | Bytes | Function |
+|---|---|---|
+| `0x82755F40` | 1520 | `BrnTraffic::Param::Initialise` |
+| `0x8275D500` | 1772 | `BrnTraffic::Fuzzy::FuzzyBehaviourLogic::ResetToDefaults` |
+
+Seven functions of the first table stand in the same unit and rely on it as well: `0x82755058`, `0x82756D48`, `0x82759D68`,
+`0x8275A0F8`, `0x8275BE28`, `0x82762530` and `0x82C679C0`.
+
+## Three functions with a detail no build shows
+
+In each of these everything but one detail is proven, and the source marks the detail as ours. The maintainer allowed
+them on 2027-01-01, for these three functions only.
+
+| Address | Bytes | Function | What is ours |
+|---|---|---|---|
+| `0x8260FB60` | 3416 | `BrnPhysics::Props::PropManager::HandleContactWithLeanProp` | the values of three locals that DWARF names and nobody reads |
+| `0x82301BB0` | 1156 | `BrnWorld::RaceCarEntityModule::UpdateReplayStreaming` | the names of two one-line accessors of the replay serialiser |
+| `0x8275AEC0` | 1064 | `BrnTraffic::DebugComponent::DrawStuckDetection` | two statements that leave no code; DWARF and the PS3's line numbers show that something stood there |
+
 ## Values that nothing reads
 
 ARTIST's data holds single values that no function reads and that neither DWARF nor the PS3 build names. They are
